@@ -7,13 +7,14 @@ Billy's Mac and GitHub.
 
 - The project is Billy V's (William Reno's) Everybody Soccer page "America's 100 Greatest Goalkeepers".
   It has a **Year-by-Year** view, opened from the page's **More** menu, that shows the top 15 American
-  goalkeepers for each year: men 1920–2026, women 2015–2026. The view has three sub-tabs:
-  **Yearbook**, **Rank River** and **Records**.
+  goalkeepers for each year: men 1920–2026, women 2015–2026. The view has two sub-tabs:
+  **Yearbook** and **Rank River** (the Records tab was removed in Round 6).
 - GitHub Pages (public repo `billreno/top100`, deployed from `main`, folder `/`):
   **https://billreno.github.io/top100/**
 - The Squarespace post where Billy embeds it:
   **https://everybodysoccer.com/even-the-goalkeepers-like-to/2026/1/26/americas-100-greatest-goalkeepers**
-- Current live commit: `8a73bb9`. The live `index.html` was checked against the repo and is byte-identical.
+- Current live commit: the Round 6 commit (see section 7). Before Round 6, the repo history was
+  scrubbed on Dec 16, 2026 (see Round 6, "History scrub").
 
 ## 2. Billy's rules (please follow them)
 
@@ -47,8 +48,9 @@ Billy's Mac and GitHub.
   height, hash and modal behaviour. That was fixed in commit `2abd8b2`.
 - The alternative Squarespace block is `100-best-goalkeepers-with-year-by-year.txt`. It is the full
   self-contained code (top 100 plus Year-by-Year) and needs no iframe.
-- Hash formats: `#gk-year-by-year`, `#yearbook/1974`, `#river/Tim%20Howard`, `#river/1970`, `#records`,
-  `#women/yearbook/2020`, `#men/yearbook/1958`. Navigation inside the page uses
+- Hash formats: `#gk-year-by-year`, `#yearbook/1974`, `#river/Tim%20Howard`, `#river/1970`,
+  `#women/yearbook/2020`, `#men/yearbook/1958`. Old `#records`, `#men/records` and `#women/records` links still open
+  Year-by-Year, on the Yearbook (Round 6). Navigation inside the page uses
   `history.replaceState`, which does **not** fire `hashchange`.
 
 ## 4. Data sources
@@ -147,7 +149,7 @@ Round 3 (commit `8a73bb9`):
   - It sits inside the Yearbook panel, so it is **not visible on the Rank River or Records sub-tabs**.
 - **2026 uses the latest monthly ranking** (see section 5).
 - Deleted **"Women's rankings currently start in 2015."** next to the Men/Women switch. The footer
-  line was left as is.
+  line was left as is at the time; it was removed in Round 6.
 - The **Men/Women toggle and the Yearbook / Rank River / Records sub-tabs share one control row**
   (`.tg-controls-row`). On mobile the sub-tabs wrap onto their own line, with nothing overlapping.
 - Deleted the per-year count line ("15 keepers ranked in 2015") for every year, men and women.
@@ -172,6 +174,76 @@ Round 5 (Dec 16, later):
   - The button keeps its previous size: 110×40 on desktop and 106×44 on mobile, set with `min-width`.
   - At 380px wide and below, the button used to hide the "Random" text and show only the dice (47×44).
     It now shows "Random" there too, at 106×44, because otherwise the button would be blank.
+
+Round 6 (Dec 16, later):
+- **History scrub (Dec 16, 2026):** with Billy's approval, the repo history was rewritten with
+  `git filter-repo` and force-pushed to remove the two Excel files
+  (`src/by-year/data/alltimegkrank.xlsx`, `src/by-year/data/goalkeepers.xlsx`) and the build
+  intermediates that had been committed by accident. The rewritten commits are `1b3c93d`
+  (was `7a07178`, dice removal) and `6b2fb2a` (was `53219e0`, Excel/intermediate removal).
+  All earlier commits kept their SHAs. The file tree did not change.
+- **Removed the "#1 in <year>" line** (e.g. "#1 in 1974") under the #1 keeper's name on the Yearbook
+  #1 card, for men and women. The `.rank1` CSS was removed too.
+- **Back button moved into the control row.** The Year-by-Year "← Back" button used to sit above the
+  section title. It now sits at the start of the control row, before the Men/Women switch and the
+  Yearbook / Rank River tabs. It is styled like the Random button (white, 2px #222 border, 4px
+  corners; 40px tall on desktop, 44px on mobile).
+  - It is the same button (`#gk-yearbyyear-back`). `patch-nav.py` now creates it inside the
+    template's slot (`[data-tg="back-slot"]`) instead of above the section, and it runs the same
+    `ybClose()`, which returns to the main all-time Top 100 list and clears the yearbook hash.
+    The page reports the cleared hash to the parent frame (`top100-gk-hash`), so the parent
+    page's deep link drops the yearbook hash too.
+  - Mobile: at 360–390px, Back and Men/Women share the first line and the tabs go on the second.
+    At 320–340px they also share the first line, now that the "Show" label is gone.
+- **Rank River: hovering no longer changes the highlight.** The `mouseenter` handlers on lines and
+  dots and the `mouseleave` handler on the chart were removed. Only a click (or tap) selects a
+  line; clicking the selected line again clears it. A selected line stays highlighted while the
+  mouse moves over other lines. The dot tooltips stay, because they don't change the highlight.
+- **Removed the Records tab**: its button, panel, `renderRecords()`/`topList()`, and its CSS.
+  Old `#records`, `#men/records`, `#women/records` links fall back to the Yearbook.
+- **Removed the footer** under Year-by-Year ("Everybody Soccer · Top American Goalkeepers by Year"
+  and "Men's/Women's rankings, … (… in progress)"). The whole `.tg-foot` element, its CSS and the
+  code that filled it were removed, so no gap is left.
+- **Removed the "Keeper spotlight"** side panel from the Rank River: the panel, `renderSide()`,
+  `miniChart()`, its CSS, and its "Clear highlight" / "Open in Yearbook" buttons. The chart now
+  uses the full width. Clicking a line still highlights it.
+- **Search bar** just below the control row ("Search goalkeepers").
+  - Type-ahead over every keeper in the current gender's data; case- and accent-insensitive
+    (Unicode NFD, diacritics stripped); matches any part of the name. Names that start with the
+    query come first. Up to 8 matches, each with "Ranked 1988–2015 · best #1".
+  - Choosing a keeper shows a compact result with one chip per ranked year ("1988 #2"). Clicking a
+    chip opens that year's Yearbook page.
+  - If the Rank River is showing, choosing a keeper also highlights that keeper's line (same
+    `state.keeper` as a click).
+  - Keyboard: Up/Down move through matches, Enter chooses, Esc closes the list (or clears the
+    search). There is a × clear button.
+  - Full width on mobile. Switching Men/Women hides a result from the other gender.
+- **Removed the Rank River hint text** ("Hover a line (tap on touch screens)…" / later "Click (or tap)
+  a line…") and its element.
+- **Removed the Rank River legend** ("Highlighted keeper", "Other keepers ranked in this window",
+  "Dashed = not ranked that year") and its CSS. The dashed and faded line styling is unchanged.
+- **Removed the "← 5 yrs" / "5 yrs →" buttons**, the "Jump to" decade buttons and the old single
+  "Scroll" slider, replaced by the range slider below.
+- **Dual-handle range slider** above the Rank River chart sets which years the chart shows.
+  - Left handle = first year, right handle = last year. Dragging the filled band slides the whole
+    window. Tapping the track moves the nearer handle.
+  - Bounds: men 1920–2026, women 2015–2026. Minimum span 3 years.
+  - Default window: 20 years (the old span) ending at the current Yearbook year, shifted to stay
+    inside the bounds. `#river/1970` links start the window at that year with the current span.
+    Clicking a keeper in the Yearbook ("View career in Rank River") centers the window on that
+    career, keeping the span.
+  - The selected range is shown as text (e.g. "1970 – 1989") next to the slider. The chart updates
+    live while dragging. Year labels thin out for wide windows (every 2 years up to 24 years,
+    every 5 up to 48, then every 10).
+  - Handles are 30px (32px on mobile), touch-friendly. Keyboard: arrow keys move the focused
+    handle by one year, Home/End move it to the bound.
+  - Switching Men/Women resets the window to the default for that gender.
+  - The chart's horizontal scroll (and the "swipe the chart sideways" hint) was removed; the chart
+    always fits the width. On narrow charts the SVG uses a narrower coordinate space so text stays
+    readable.
+- **Removed the "Show" label** in front of the Men/Women switch (it was only a label, not a button).
+- **Removed the "Everybody Soccer" kicker** above the "Top American Goalkeepers, Year by Year" title.
+  It was only in the Year-by-Year section; the main Top 100 page was not changed.
 
 ## 8. File map
 
@@ -290,5 +362,6 @@ Don't hand-edit the outputs.
 
 ## 13. Open ideas
 
-- The **footer date line** (e.g. "Men's rankings, 1920–2026 (2026 in progress)") was **left in place**.
-  Billy hasn't decided whether to remove it.
+- The **footer date line** (e.g. "Men's rankings, 1920–2026 (2026 in progress)"): Billy decided to
+  remove it, and it was removed in Round 6, together with the "Everybody Soccer · Top American
+  Goalkeepers by Year" footer text.

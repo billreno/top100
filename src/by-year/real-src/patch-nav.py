@@ -192,6 +192,20 @@ js = """
   }
   if (ybBtn && panel) {
     if (ybBtn.tagName === "BUTTON") ybBtn.addEventListener("click", () => ybOpen(true));
+    // Round 6: the Back button sits at the start of the Year-by-Year control row.
+    // It is created here (it used to be above the section) and closes the view exactly as before,
+    // clearing the yearbook hash; the page then reports the cleared hash to the parent frame.
+    const backSlot = panel.querySelector('#es-topgk [data-tg="back-slot"]');
+    if (backSlot && !back) {
+      const nb = document.createElement("button");
+      nb.type = "button"; nb.className = "gk-tournaments-back"; nb.id = "gk-yearbyyear-back";
+      nb.innerHTML = "&#8592; Back";
+      nb.setAttribute("aria-label", "Back to the all-time Top 100 list");
+      backSlot.appendChild(nb);
+      nb.addEventListener("click", () => ybClose(false));
+    } else if (backSlot && back) {
+      backSlot.appendChild(back);
+    }
     if (back) back.addEventListener("click", () => ybClose(false));
     const tBtn = document.getElementById("gk-tournaments-btn");
     const eBtn = document.getElementById("gk-encyclopedia-btn");
@@ -251,7 +265,6 @@ if mode == "integrate":
     y = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', '', y)
     y = y.replace('<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">', '')
     panel = """  <div class="gk-yearbyyear gk-tournaments" id="gk-yearbyyear" hidden>
-    <button type="button" class="gk-tournaments-back" id="gk-yearbyyear-back">&#8592; Back</button>
 """ + y + """
   </div>
 """
