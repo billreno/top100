@@ -245,6 +245,46 @@ Round 6 (Dec 16, later):
 - **Removed the "Everybody Soccer" kicker** above the "Top American Goalkeepers, Year by Year" title.
   It was only in the Year-by-Year section; the main Top 100 page was not changed.
 
+Round 7 (Dec 16, later): hidden **Check** tab for verifying every year's ranking.
+- **Reveal:** type exactly `xcheckx` (any case) in the Year-by-Year search box. A **Check** tab
+  appears in the control row after Rank River, and the view switches to it. The input is cleared and
+  no search results are shown for that string. The reveal is saved in `localStorage` under the key
+  `top100-gk-check-revealed` (works inside the github.io iframe, per browser). Typing `xcheckx` again
+  hides the tab and clears the flag; if the Check view is open, it goes back to the Yearbook.
+  Normal visitors never see the tab.
+- **Hash:** `#check` opens the Check view only if it is revealed; otherwise it falls back to the
+  Yearbook. The outer page's hash check in `patch-nav.py` also accepts `check`.
+- **Score:** each (gender, year) is one entry: men 1920–2026, women 2015–2026.
+  - tally = sum of (16 − rank) over that year's ranks 1–15 whose keeper is **not** checked off.
+    With nothing checked off, every tally is 120 (15 + 14 + … + 1).
+  - score = tally × (year − 1919) / 10.
+- **View:** the top 5 entries by score across both genders, as 5 side-by-side columns, highest first.
+  Ties go to the later year, then men before women. With nothing checked off, the top 5 are
+  2026 Men, 2026 Women, 2025 Men, 2025 Women, 2024 Men.
+  - Column header: "2026 · Men", the score to 1 decimal, and "tally × factor". Clicking a header
+    opens that year in the Yearbook (switching gender if needed).
+  - Under it, ranks 1–15 as a compact vertical list. Checked-off keepers stay in the list, faded and
+    struck through, with a ✓.
+  - On screens 820px and narrower the columns are at least 150px wide and the row scrolls sideways.
+- **Checked-off data:** `data/checked.json` (bundle root; in the repo it is `src/data/checked.json`):
+  `{"men": {"1974": ["Name A"]}, "women": {}}`. Names are the exact display names from the
+  year-by-year data. It starts empty.
+  - It is **embedded at build time**: `rebuild.sh` runs `by-year/real-src/embed-checked.py`, which
+    writes the JSON into `<script type="application/json" id="es-topgk-checked">` in the template.
+    So the page stays a single file and the Squarespace block keeps working. Billy only needs to
+    paste a new block if he wants Squarespace updated.
+- **CLI:** `check.py` in the bundle root (repo: `src/check.py`). It validates the name against that
+  year's top 15 (case and accents ignored; otherwise it lists the year's keepers and suggests close
+  spellings), stores the exact display name, writes `data/checked.json` and runs `rebuild.sh`.
+  - `python3 check.py --men 1974 "Mike Ivanow"`
+  - `python3 check.py --women 2019 "Alyssa Naeher"`
+  - add `--uncheck` to undo, `--no-rebuild` to skip the rebuild
+  - `python3 check.py --list` (all checked-off keepers), `python3 check.py --list --men 1974` (one year)
+- **When Billy says "check X from 1974 men":** run `python3 check.py --men 1974 "X"` in the bundle
+  (on the box: `/workspace/mac-staging/handoff-bundle`), confirm with `--list`, copy the changed
+  files into the repo (`index.html`, `src/`), then commit and push `main` normally (never force-push).
+  Squarespace changes only if Billy wants the Squarespace copy updated, and he pastes it himself.
+
 ## 8. File map
 
 Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/williamreno/grok/top100/`.
@@ -256,6 +296,8 @@ Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/
 | `index.html` | GitHub Pages page (live site) |
 | `100-best-goalkeepers-with-year-by-year.txt` | Squarespace single block: top 100 + Year-by-Year, self-contained |
 | `top100-github-embed.txt` | Squarespace iframe snippet that loads the GitHub Pages site |
+| `data/checked.json` | Round 7: keepers checked off for the hidden Check tab (starts empty) |
+| `check.py` | Round 7: CLI to check/uncheck keepers and rebuild |
 | `reference/100-best-goalkeepers.txt` | Original top-100 code block, never edited (md5 0b706717…) |
 | `by-year/top-us-gk-tabs-real.html` / `.txt` | Yearly-only embed (same content, two names) |
 | `by-year/real-src/template-real.html` | Year-by-Year template: HTML, CSS, JS, and the embedded age/team JSON |

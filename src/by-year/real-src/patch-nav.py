@@ -185,7 +185,7 @@ js = """
     root.classList.remove("gk-yearbyyear-open");
     panel.hidden = true;
     const cur = String(location.hash || "").replace(/^#/, "");
-    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records)/.test(cur)) {
+    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records|check)/.test(cur)) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     }
     if (!keepScroll && ybBtn) root.scrollIntoView({ block: "start" });
@@ -212,7 +212,7 @@ js = """
     if (tBtn) tBtn.addEventListener("click", () => ybClose(true));
     if (eBtn) eBtn.addEventListener("click", () => ybClose(true));
     const cur = String(location.hash || "").replace(/^#/, "");
-    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records)/.test(cur)) ybOpen(false);
+    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records|check)/.test(cur)) ybOpen(false);
   }
 })();
 """

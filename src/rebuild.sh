@@ -28,6 +28,7 @@ python3 patch-nav.py "$ROOT/reference/100-best-goalkeepers.txt" "$ROOT/100-best-
 # 5. age/team lookup (reads the block from step 4), embed it in the template, rebuild 3 and 4
 python3 build_age_team.py
 python3 embed-age-team.py
+python3 embed-checked.py   # Round 7: embed data/checked.json for the hidden Check tab
 python3 build-real.py
 python3 patch-nav.py "$ROOT/reference/100-best-goalkeepers.txt" "$ROOT/100-best-goalkeepers-with-year-by-year.txt" integrate
 # 6. GitHub Pages index.html
