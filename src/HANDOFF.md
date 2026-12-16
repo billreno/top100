@@ -166,6 +166,13 @@ Round 4 (Dec 16, later):
   (the `.yb-page::before` line, previously at about x=350 on desktop). The grid's own outer border and
   cell borders are unchanged. Mobile was already hiding this line, and mobile is pixel-identical.
 
+Round 5 (Dec 16, later):
+- **Removed the dice icon from the Random button**, leaving just the text "Random".
+  - The text is centered in the button.
+  - The button keeps its previous size: 110×40 on desktop and 106×44 on mobile, set with `min-width`.
+  - At 380px wide and below, the button used to hide the "Random" text and show only the dice (47×44).
+    It now shows "Random" there too, at 106×44, because otherwise the button would be blank.
+
 ## 8. File map
 
 Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/williamreno/grok/top100/`.

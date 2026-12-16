@@ -413,7 +413,6 @@ __PORTRAITS__
 @media (max-width: 520px){ #es-topgk .yb-card .nm{font-size:14px} }
 /* Random year button in the Yearbook controls */
 #es-topgk .yb-random{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;white-space:nowrap;cursor:pointer}
-#es-topgk .yb-random .dice{font-size:17px;line-height:1;letter-spacing:0;text-transform:none}
 @media (max-width: 520px){
   #es-topgk .yb-random{min-height:44px;min-width:44px;padding:6px 10px}
 }
@@ -432,11 +431,11 @@ __PORTRAITS__
   #es-topgk .yb-random{margin-left:auto}
 }
 #es-topgk .tg-controls-row .tg-tab{white-space:nowrap}
-@media (max-width: 380px){
-  #es-topgk .yb-random .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  #es-topgk .yb-random{position:relative;padding:6px 9px}
-  #es-topgk .yb-random .dice{font-size:20px}
-}
+/* Round 5: keep the button the same width as when it also showed the dice */
+#es-topgk .yb-random{min-width:110px}
+@media (max-width: 520px){ #es-topgk .yb-random{min-width:106px} }
+@container (max-width: 520px){ #es-topgk .yb-random{min-width:106px} }
+/* Round 5: dice icon removed; the "Random" text shows at every width (it used to be hidden at 380px and below, leaving only the dice) */
 /* One control row: Men/Women toggle and the Yearbook / Rank River / Records tabs */
 #es-topgk .tg-controls-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:14px 0 16px}
 #es-topgk .tg-controls-row .tg-gender{margin:0;flex:none}
@@ -483,7 +482,7 @@ __PORTRAITS__
       <button class="tg-btn yb-arrow" data-yb="prev" aria-label="Previous year">&#9664;</button>
       <div class="yb-year" data-yb="yr">1974</div>
       <button class="tg-btn yb-arrow" data-yb="next" aria-label="Next year">&#9654;</button>
-      <button type="button" class="tg-btn ghost yb-random" data-yb="random" aria-label="Random year" title="Jump to a random year"><span class="dice" aria-hidden="true">&#127922;</span><span class="lbl">Random</span></button>
+      <button type="button" class="tg-btn ghost yb-random" data-yb="random" aria-label="Random year" title="Jump to a random year"><span class="lbl">Random</span></button>
       <div class="yb-sliderwrap">
         <input type="range" data-yb="slider" min="1920" max="2026" value="1974" aria-label="Year">
         <div class="yb-ticks" data-yb="ticks"></div>
