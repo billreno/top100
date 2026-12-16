@@ -1,4 +1,40 @@
 {
-  "men": {},
-  "women": {}
+  "men": {
+    "2026": [
+      "Andrew Thomas",
+      "Brad Stuver",
+      "Brian Schwake",
+      "Chris Brady",
+      "Diego Kochen",
+      "Drake Callender",
+      "Ethan Horvath",
+      "JT Marcinkowski",
+      "John McCarthy",
+      "John Pulskamp",
+      "Josh Cohen",
+      "Matt Freese",
+      "Matt Turner",
+      "Patrick Schulte",
+      "Roman Celentano"
+    ]
+  },
+  "women": {
+    "2026": [
+      "Abby Smith",
+      "Angelina Anderson",
+      "Bridgette Skiba",
+      "Casey Murphy",
+      "Cassie Miller",
+      "Claudia Dickey",
+      "Jane Campbell",
+      "Jordan Silkowitz",
+      "Jordyn Bloomer",
+      "Katie Atkinson",
+      "Laurel Ivory",
+      "Mandy McGlynn",
+      "Phallon Tullis-Joyce",
+      "Samantha Murphy",
+      "Shelby Hogan"
+    ]
+  }
 }
