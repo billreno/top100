@@ -1,0 +1,222 @@
+import sys
+src, dst, mode = sys.argv[1], sys.argv[2], sys.argv[3]   # mode: integrate | link
+s = open(src, encoding="utf-8").read()
+def rep(a, b, n=1):
+    global s
+    c = s.count(a)
+    assert c == n, (c, a[:80])
+    s = s.replace(a, b)
+
+# ---------- dropdown arrow fix ----------
+rep("""      background: #fff;
+      color: #000;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    #gk-top100 #gk-sort-field,""", """      background: #fff;
+      color: #000;
+      cursor: pointer;
+      min-height: 40px;
+      /* Custom chevron so the arrow sits ~12px from the right edge (native arrow was ~5.5px). */
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      padding-right: 2.1rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.2 1.4 6 6.2l4.8-4.8' fill='none' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 8px;
+    }
+    #gk-top100 .gk-sort-select::-ms-expand { display: none; }
+    #gk-top100 #gk-sort-field,""")
+
+# ---------- nav: tournaments button -> More menu ----------
+old_btn = """      <button type="button" id="gk-tournaments-btn" class="gk-sort-dir-btn" aria-pressed="false" aria-label="International Tournaments">International Tournaments</button>
+    </div>"""
+if mode == "integrate":
+    yby_item = """<button type="button" role="menuitem" tabindex="-1" id="gk-yearbyyear-btn" class="gk-more-item">Year-by-Year</button>"""
+else:
+    yby_item = """<a role="menuitem" tabindex="-1" id="gk-yearbyyear-btn" class="gk-more-item" href="#es-topgk">Year-by-Year</a>"""
+new_menu = """      <div class="gk-more" id="gk-more">
+        <button type="button" id="gk-more-btn" class="gk-sort-dir-btn gk-more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="gk-more-menu">More <span class="gk-more-caret" aria-hidden="true">&#9662;</span></button>
+        <div class="gk-more-menu" id="gk-more-menu" role="menu" aria-labelledby="gk-more-btn" hidden>
+          <button type="button" role="menuitem" tabindex="-1" id="gk-tournaments-btn" class="gk-more-item" aria-pressed="false">Tournaments</button>
+          """ + yby_item + """
+          <button type="button" role="menuitem" tabindex="-1" id="gk-encyclopedia-btn" class="gk-more-item" aria-expanded="false">Encyclopedia</button>
+        </div>
+      </div>
+    </div>"""
+rep(old_btn, new_menu)
+
+# remove the old encyclopedia CTA button below the grid (it now lives in the More menu)
+rep("""  <div class="gk-encyclopedia-cta" id="gk-encyclopedia-cta">
+    <button type="button" id="gk-encyclopedia-btn" class="gk-sort-dir-btn" aria-label="Full Encyclopedia: every goalkeeper listed alphabetically">Full Encyclopedia</button>
+  </div>
+""", "")
+
+css = """
+    /* ===== "More" menu (Tournaments / Year-by-Year / Encyclopedia) ===== */
+    #gk-top100 .gk-sort-actions { overflow: visible; position: relative; }
+    #gk-top100 .gk-sort-actions > .gk-sort-dir-btn:first-child { border-radius: 2px 0 0 2px; }
+    #gk-top100 .gk-more { position: relative; display: inline-flex; align-items: stretch; border-left: 2px solid #222; }
+    #gk-top100 .gk-more-btn { border-radius: 0 2px 2px 0; gap: 0.3rem; }
+    #gk-top100 .gk-more-btn[aria-expanded="true"] { background: #f3f7fa; }
+    #gk-top100 .gk-more-caret { font-size: 0.8em; line-height: 1; display: inline-block; transition: transform 0.15s ease; }
+    #gk-top100 .gk-more-btn[aria-expanded="true"] .gk-more-caret { transform: rotate(180deg); }
+    #gk-top100 .gk-more-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: -2px;
+      z-index: 50;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 2px solid #222;
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+    #gk-top100 .gk-more-menu[hidden] { display: none; }
+    #gk-top100 .gk-more-item {
+      display: flex !important;
+      justify-content: flex-start !important;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: left;
+      text-decoration: none !important;
+      padding: 0.6rem 0.9rem;
+      min-height: 40px;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      color: #222 !important;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #gk-top100 .gk-more-item + .gk-more-item { border-top: 1px solid #ddd; }
+    #gk-top100 .gk-more-item:hover,
+    #gk-top100 .gk-more-item:focus { outline: none; background: #f3f7fa; }
+    #gk-top100 .gk-more-item:focus-visible { background: #e8f0f5; box-shadow: inset 3px 0 0 var(--gk-accent); }
+    @media (max-width: 520px) {
+      #gk-top100 .gk-more-item { min-height: 44px; font-size: 0.92rem; }
+      #gk-top100 .gk-more-menu { min-width: 160px; }
+    }
+    /* ===== Year-by-Year view ===== */
+    #gk-top100.gk-yearbyyear-open .gk-grid,
+    #gk-top100.gk-yearbyyear-open .gk-sort-bar,
+    #gk-top100.gk-yearbyyear-open .gk-encyclopedia-cta { display: none; }
+    #gk-top100 .gk-yearbyyear { max-width: 1100px; margin: 0 auto 1.5rem; padding: 0 0.15rem 1rem; }
+    #gk-top100 .gk-yearbyyear[hidden] { display: none; }
+"""
+rep("""    #gk-top100 .gk-sort-dir-btn {
+      font-family: inherit;""", css + """    #gk-top100 .gk-sort-dir-btn {
+      font-family: inherit;""")
+
+js = """
+// ==================== "MORE" MENU + YEAR-BY-YEAR ====================
+(function gkMoreMenu() {
+  const wrap = document.getElementById("gk-more");
+  const btn = document.getElementById("gk-more-btn");
+  const menu = document.getElementById("gk-more-menu");
+  if (!wrap || !btn || !menu) return;
+  const items = () => Array.from(menu.querySelectorAll('[role="menuitem"]'));
+  function open(focusIdx) {
+    menu.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const it = items();
+    if (typeof focusIdx === "number" && it.length) it[(focusIdx + it.length) % it.length].focus();
+  }
+  function close(refocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (refocus) btn.focus();
+  }
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (menu.hidden) open(); else close(false);
+  });
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); open(0); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); open(-1); }
+  });
+  menu.addEventListener("keydown", (e) => {
+    const it = items();
+    const i = it.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); close(true); }
+    else if (e.key === "Tab") { close(false); }
+  });
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest('[role="menuitem"]')) close(false);
+  });
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) close(true); });
+  wrap.addEventListener("focusout", (e) => {
+    setTimeout(() => { if (!wrap.contains(document.activeElement)) close(false); }, 0);
+  });
+
+  // Year-by-Year view (integrated yearly embed)
+  const ybBtn = document.getElementById("gk-yearbyyear-btn");
+  const panel = document.getElementById("gk-yearbyyear");
+  const back = document.getElementById("gk-yearbyyear-back");
+  const root = document.getElementById("gk-top100");
+  function ybOpen(updateHash) {
+    if (!panel) return;
+    if (typeof gkCloseEncyclopedia === "function") gkCloseEncyclopedia(true);
+    if (typeof gkTournamentBack === "function" && root.classList.contains("gk-tournaments-open")) gkTournamentBack();
+    root.classList.add("gk-yearbyyear-open");
+    panel.hidden = false;
+    if (updateHash !== false) { try { history.replaceState(null, "", "#gk-year-by-year"); } catch (e) {} }
+    window.dispatchEvent(new Event("resize"));
+    panel.scrollIntoView({ block: "start" });
+  }
+  function ybClose(keepScroll) {
+    if (!panel || panel.hidden) return;
+    root.classList.remove("gk-yearbyyear-open");
+    panel.hidden = true;
+    const cur = String(location.hash || "").replace(/^#/, "");
+    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records)/.test(cur)) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+    if (!keepScroll && ybBtn) root.scrollIntoView({ block: "start" });
+  }
+  if (ybBtn && panel) {
+    if (ybBtn.tagName === "BUTTON") ybBtn.addEventListener("click", () => ybOpen(true));
+    if (back) back.addEventListener("click", () => ybClose(false));
+    const tBtn = document.getElementById("gk-tournaments-btn");
+    const eBtn = document.getElementById("gk-encyclopedia-btn");
+    if (tBtn) tBtn.addEventListener("click", () => ybClose(true));
+    if (eBtn) eBtn.addEventListener("click", () => ybClose(true));
+    const cur = String(location.hash || "").replace(/^#/, "");
+    if (cur === "gk-year-by-year" || /^(men\\/|women\\/)?(yearbook|river|records)/.test(cur)) ybOpen(false);
+  }
+})();
+"""
+rep("""
+gkBindSortControls();""", js + """
+gkBindSortControls();""")
+
+if mode == "integrate":
+    y = open("/workspace/top-us-gk-mockups/top-us-gk-tabs-real.html", encoding="utf-8").read()
+    # drop duplicate font links (top 100 already loads Playfair Display 700)
+    import re
+    y = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', '', y)
+    y = y.replace('<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">', '')
+    panel = """  <div class="gk-yearbyyear gk-tournaments" id="gk-yearbyyear" hidden>
+    <button type="button" class="gk-tournaments-back" id="gk-yearbyyear-back">&#8592; Back</button>
+""" + y + """
+  </div>
+"""
+    rep("""  <div class="gk-encyclopedia gk-tournaments" id="gk-encyclopedia" hidden>""", panel + """  <div class="gk-encyclopedia gk-tournaments" id="gk-encyclopedia" hidden>""")
+
+open(dst, "w", encoding="utf-8").write(s)
+print("ok", mode, len(s.encode()))
