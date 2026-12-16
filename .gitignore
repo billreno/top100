@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.xlsx
+src/by-year/real-src/data-block-real.weighted.txt
+src/by-year/real-src/players.js
+src/by-year/real-src/players.json
+src/by-year/real-src/report-2026-latest.json
+src/by-year/real-src/yearly.rebuilt.json
