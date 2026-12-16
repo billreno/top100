@@ -1,6 +1,6 @@
 # America's 100 Greatest Goalkeepers
 
-Live page: https://billreno.github.io/top100-goalkeepers/
+Live page: https://billreno.github.io/top100/
 
 This is the Everybody Soccer "America's 100 Greatest Goalkeepers" page, including the
 Year-by-Year view (top 15 American goalkeepers each year: men 1920 to today, women 2015 to today).
