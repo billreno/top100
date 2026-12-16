@@ -205,6 +205,44 @@ rep("""
 gkBindSortControls();""", js + """
 gkBindSortControls();""")
 
+# ---------- Dec 16: make the three "More" menu items identical ----------
+# Leftover rule from the old standalone Tournaments button shrank #gk-tournaments-btn
+# (font-size .82rem, padding-left/right .55rem). Remove it, then pin all three items to the same style.
+rep("""    #gk-top100 #gk-tournaments-btn {
+      font-size: 0.82rem;
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
+    }
+""", "")
+rep("""    #gk-top100 .gk-more-item + .gk-more-item { border-top: 1px solid #ddd; }""",
+"""    #gk-top100 .gk-more-item + .gk-more-item { border-top: 1px solid #ddd; }
+    /* All three items (Tournaments, Year-by-Year, Encyclopedia) share padding, alignment, font and size. */
+    #gk-top100 .gk-more-menu > .gk-more-item,
+    #gk-top100 .gk-more-menu > #gk-tournaments-btn,
+    #gk-top100 .gk-more-menu > #gk-yearbyyear-btn,
+    #gk-top100 .gk-more-menu > #gk-encyclopedia-btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0.6rem 0.9rem !important;
+      font-family: inherit !important;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      letter-spacing: normal !important;
+      text-align: left !important;
+      text-transform: none !important;
+      min-height: 40px !important;
+    }
+    @media (max-width: 520px) {
+      #gk-top100 .gk-more-menu > .gk-more-item,
+      #gk-top100 .gk-more-menu > #gk-tournaments-btn,
+      #gk-top100 .gk-more-menu > #gk-yearbyyear-btn,
+      #gk-top100 .gk-more-menu > #gk-encyclopedia-btn { min-height: 44px !important; font-size: 0.92rem !important; padding: 0.6rem 0.9rem !important; }
+    }""")
+
 if mode == "integrate":
     y = open("/workspace/top-us-gk-mockups/top-us-gk-tabs-real.html", encoding="utf-8").read()
     # drop duplicate font links (top 100 already loads Playfair Display 700)
