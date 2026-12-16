@@ -161,6 +161,11 @@ Round 3 (commit `8a73bb9`):
   - Deep links with a year (`#yearbook/1974`, `#women/yearbook/2020`) still open exactly that year.
   - The random pick does not write a year into the hash, so the hash stays `#gk-year-by-year`.
 
+Round 4 (Dec 16, later):
+- **Removed the vertical divider line** between the #1 column and the ranks 2–15 grid in the Yearbook
+  (the `.yb-page::before` line, previously at about x=350 on desktop). The grid's own outer border and
+  cell borders are unchanged. Mobile was already hiding this line, and mobile is pixel-identical.
+
 ## 8. File map
 
 Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/williamreno/grok/top100/`.

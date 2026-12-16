@@ -3870,7 +3870,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .yb-arrow{width:40px;height:40px;border-radius:50%;font-size:18px;padding:0;line-height:1;flex:none}
 #es-topgk .yb-page{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:26px;background:var(--card);border:1px solid var(--rule);padding:22px 24px 24px;position:relative;
   box-shadow:inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--rule)}
-#es-topgk .yb-page::before{content:"";position:absolute;left:372px;top:18px;bottom:18px;border-left:1px dashed var(--rule)}
+/* Dec 16: divider between the #1 column and the ranks 2-15 grid removed (Billy) */
+#es-topgk .yb-page::before{content:none;display:none}
 #es-topgk .yb-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
 #es-topgk .yb-hero .lbl{font-family:var(--cond);letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-size:14px}
 #es-topgk .yb-photo{width:230px;max-width:100%;height:270px;margin:10px 0 12px;background:#e3dccb;border:8px solid #fff;outline:1px solid var(--rule);box-shadow:0 3px 8px rgba(0,0,0,.15);

@@ -64,7 +64,8 @@
 #es-topgk .yb-controls .yb-year small{font-family:var(--sans);color:#005689;font-weight:700;letter-spacing:.08em}
 #es-topgk .yb-ticks{font-family:var(--sans);color:#555}
 #es-topgk .yb-page{background:#fff;border:3px solid #222;box-shadow:none}
-#es-topgk .yb-page::before{border-left:2px solid #222}
+/* Dec 16: divider between the #1 column and the ranks 2-15 grid removed (Billy) */
+#es-topgk .yb-page::before{content:none;display:none}
 #es-topgk .yb-hero .lbl{font-family:var(--sans);color:#005689;font-weight:700;letter-spacing:.12em}
 #es-topgk .yb-photo{background:#f4f4f4;border:2px solid #222;outline:none;box-shadow:none;color:#b0b0b0}
 #es-topgk .yb-photo .ph{font-family:var(--sans);color:#888;letter-spacing:.1em}
