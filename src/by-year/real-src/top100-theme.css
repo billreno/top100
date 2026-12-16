@@ -1,0 +1,128 @@
+
+/* =====================================================================
+   TOP 100 THEME - matches "America's 100 Greatest Goalkeepers" (#gk-top100):
+   white background, Helvetica Neue text, Playfair Display bold for ranks and
+   names, accent blue #005689, near-black #222 2-3px borders, 4px button radius,
+   photo tiles with the rank in blue Playfair.
+   ===================================================================== */
+#es-topgk{
+  --paper:#ffffff; --paper2:#f7f7f7; --card:#ffffff; --ink:#222222; --muted:#555555;
+  --green:#005689; --green2:#003d5c; --rule:#222222; --gold:#005689; --stamp:#005689;
+  --line:#dddddd; --soft:#f3f7fa;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --cond:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  max-width:1100px; background-color:#fff; background-image:none; color:#222;
+  border:none; box-shadow:none; padding:8px 0 12px;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+/* header */
+#es-topgk .tg-head{border-bottom:3px solid #222;padding-bottom:12px;align-items:flex-end}
+#es-topgk .tg-kicker{font-family:var(--sans);letter-spacing:.12em;color:#005689;font-weight:700;font-size:12px}
+#es-topgk .tg-title{font-family:var(--sans);font-weight:700;color:#111;font-size:clamp(1.35rem,2.4vw,1.75rem);line-height:1.2;text-transform:none}
+#es-topgk .tg-sub{color:#333}
+#es-topgk .tg-note{border-left:3px solid #005689;color:#555}
+#es-topgk .tg-note b{font-family:var(--sans);color:#005689;font-weight:700;letter-spacing:.08em}
+#es-topgk .tg-foot{border-top:1px solid #ddd;color:#555}
+
+/* buttons: top 100 style = white, 2px #222 border, 4px radius, 600 weight, hover #f3f7fa, active blue */
+#es-topgk .tg-btn, #es-topgk .tg-gbtn, #es-topgk .tg-tab,
+#es-topgk .yb-decades button, #es-topgk .rr-controls button.dec{
+  font-family:var(--sans);font-weight:600;letter-spacing:normal;text-transform:none;
+  background:#fff;color:#222;border:2px solid #222;border-radius:4px;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+#es-topgk .tg-btn{font-size:14px;padding:7px 14px;min-height:40px}
+#es-topgk .tg-btn:hover, #es-topgk .tg-gbtn:hover, #es-topgk .tg-tab:hover,
+#es-topgk .yb-decades button:hover, #es-topgk .rr-controls button.dec:hover{background:#f3f7fa}
+#es-topgk .tg-btn.ghost{background:#fff;color:#222;border:2px solid #222}
+#es-topgk .yb-arrow{border-radius:4px;width:40px;height:40px;font-size:15px;color:#222;background:#fff}
+#es-topgk .yb-arrow:hover{background:#f3f7fa;color:#005689}
+
+/* men / women: segmented control like the top 100 button group */
+#es-topgk .tg-gender{gap:0;margin:14px 0 0}
+#es-topgk .tg-gender-lbl{font-family:var(--sans);letter-spacing:.04em;text-transform:none;font-size:14px;color:#005689;font-weight:600;margin-right:8px}
+#es-topgk .tg-gbtn{font-size:14px;padding:6px 20px;min-height:40px;border-radius:0}
+#es-topgk .tg-gbtn[data-gender="men"]{border-radius:4px 0 0 4px}
+#es-topgk .tg-gbtn[data-gender="women"]{border-radius:0 4px 4px 0;border-left:none}
+#es-topgk .tg-gbtn[aria-pressed="true"]{background:#005689;color:#fff;border-color:#005689}
+#es-topgk .tg-gbtn:focus-visible, #es-topgk .tg-tab:focus-visible{outline:2px solid #005689;outline-offset:2px}
+#es-topgk .tg-gender-note{margin-left:12px;color:#555}
+
+/* view tabs: same segmented control */
+#es-topgk .tg-tabs{gap:0;border-bottom:none;margin:12px 0 16px;align-items:stretch}
+#es-topgk .tg-tab{font-size:14px;padding:7px 20px;min-height:40px;border-radius:0;margin-bottom:0;border-left-width:0}
+#es-topgk .tg-tab:first-child{border-left-width:2px;border-radius:4px 0 0 4px}
+#es-topgk .tg-tab:last-child{border-radius:0 4px 4px 0}
+#es-topgk .tg-tab[aria-selected="true"]{background:#005689;color:#fff;border-color:#005689}
+#es-topgk .tg-tab[aria-selected="true"] + .tg-tab{border-left-color:#005689}
+
+/* yearbook */
+#es-topgk input[type=range]{accent-color:#005689}
+#es-topgk .yb-controls{background:#fff;border:2px solid #222;border-radius:4px}
+#es-topgk .yb-controls .yb-year{font-family:var(--serif);font-weight:700;color:#005689}
+#es-topgk .yb-controls .yb-year small{font-family:var(--sans);color:#005689;font-weight:700;letter-spacing:.08em}
+#es-topgk .yb-ticks{font-family:var(--sans);color:#555}
+#es-topgk .yb-page{background:#fff;border:3px solid #222;box-shadow:none}
+#es-topgk .yb-page::before{border-left:2px solid #222}
+#es-topgk .yb-hero .lbl{font-family:var(--sans);color:#005689;font-weight:700;letter-spacing:.12em}
+#es-topgk .yb-photo{background:#f4f4f4;border:2px solid #222;outline:none;box-shadow:none;color:#b0b0b0}
+#es-topgk .yb-photo .ph{font-family:var(--sans);color:#888;letter-spacing:.1em}
+#es-topgk .yb-photo img{object-position:center top}
+#es-topgk .yb-hero .nm{font-family:var(--serif);font-weight:700;color:#111}
+#es-topgk .yb-hero .nm:hover, #es-topgk .yb-card .nm:hover{text-decoration-color:#005689}
+#es-topgk .yb-hero .meta{color:#555}
+#es-topgk .yb-hero .rank1{background:#005689;color:#fff;font-family:var(--sans);font-weight:700;letter-spacing:.08em;border-radius:3px}
+#es-topgk .yb-hero .river-link{font-size:13px}
+#es-topgk .yb-grid h3{font-family:var(--sans);font-weight:700;letter-spacing:.08em;color:#111;border-bottom:2px solid #222}
+#es-topgk .yb-grid h3 span{color:#555;letter-spacing:.02em;font-weight:600}
+#es-topgk .yb-cards{gap:2px;background:#222;border:3px solid #222;padding:0}
+#es-topgk .yb-card{background:#fff;border:none;padding:8px 6px 8px}
+#es-topgk .yb-card:hover{background:#f3f7fa}
+#es-topgk .yb-card.sel{outline:3px solid #005689;outline-offset:-3px}
+#es-topgk .yb-card .rk{top:4px;left:4px;background:transparent;color:#005689;font-family:var(--serif);font-weight:700;font-size:18px;padding:0 2px;min-width:0;line-height:1}
+#es-topgk .yb-card.top3 .rk{background:transparent;color:#005689}
+#es-topgk .yb-card .pic{height:84px;color:#b0b0b0;margin:8px auto 6px}
+#es-topgk .yb-card .pic img{height:84px;width:70px;object-fit:cover;object-position:center top;border:1px solid #ddd}
+#es-topgk .yb-card .nm{font-family:var(--serif);font-weight:700;font-size:15px;color:#111}
+#es-topgk .yb-card .sm{color:#555}
+#es-topgk .yb-decades button{font-size:13px;padding:4px 10px;font-weight:600}
+#es-topgk .yb-decades button.on, #es-topgk .rr-controls button.dec.on{background:#005689;color:#fff;border-color:#005689}
+#es-topgk .tg-hint, #es-topgk .rc-note{color:#555}
+#es-topgk .tg-hint b{color:#005689;font-weight:700}
+
+/* rank river */
+#es-topgk .rr-controls .lbl, #es-topgk .rr-scroll span{font-family:var(--sans);color:#555;letter-spacing:.04em;font-weight:600}
+#es-topgk .rr-controls button.dec{font-size:13px;padding:4px 10px}
+#es-topgk .rr-controls .win{font-family:var(--serif);color:#005689}
+#es-topgk .rr-chart, #es-topgk .rr-side{background:#fff;border:2px solid #222;border-radius:0}
+#es-topgk .rr-side h3{font-family:var(--sans);font-weight:700;letter-spacing:.08em;color:#111;border-bottom:2px solid #222}
+#es-topgk .rr-side .nm{font-family:var(--serif);color:#111}
+#es-topgk .rr-side .hint, #es-topgk .rr-legend, #es-topgk .rr-scrollhint{color:#555}
+#es-topgk .rr-stats div{background:#f7f7f7;border:1px solid #ddd}
+#es-topgk .rr-stats b{font-family:var(--serif);color:#005689}
+#es-topgk .rr-stats span{font-family:var(--sans);color:#555}
+#es-topgk .rr-toplist div{border-bottom:1px dotted #bbb}
+#es-topgk .rr-toplist b{color:#005689}
+#es-topgk .rr-actions .tg-btn{font-size:13px}
+
+/* records */
+#es-topgk .rc-card{background:#fff;border:2px solid #222;border-top:5px solid #005689}
+#es-topgk .rc-card.gold{border-top-color:#005689}
+#es-topgk .rc-card h3{font-family:var(--sans);font-weight:700;letter-spacing:.08em;color:#111}
+#es-topgk .rc-card.gold h3{color:#005689}
+#es-topgk .rc-leader{border-bottom:1px solid #ddd}
+#es-topgk .rc-num{font-family:var(--serif);font-weight:700;color:#005689}
+#es-topgk .rc-card.gold .rc-num{color:#005689}
+#es-topgk .rc-leader .nm{font-family:var(--serif);color:#111}
+#es-topgk .rc-leader:hover .nm, #es-topgk .rc-list li:hover .nm{text-decoration-color:#005689}
+#es-topgk .rc-leader .sp, #es-topgk .rc-list .yrs{color:#555}
+#es-topgk .rc-list li{border-bottom:1px dotted #bbb}
+#es-topgk .rc-list .p{font-family:var(--sans);color:#777}
+#es-topgk .rc-list .v{font-family:var(--sans);font-weight:700;color:#005689}
+
+@media (max-width: 520px){
+  #es-topgk .tg-tab{padding:9px 6px 7px;font-size:14px;letter-spacing:normal}
+  #es-topgk .yb-card .pic, #es-topgk .yb-card .pic img{height:76px}
+  #es-topgk .yb-card .pic img{width:64px}
+}

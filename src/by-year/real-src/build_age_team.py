@@ -13,10 +13,11 @@ Team in that year: the top 100 page's "teams" lists, using only entries that car
 Loans are shown after the main club; indoor only if nothing else. Keepers not in the top 100 have no
 team-by-year source, so their team is n/a.
 """
-import json, collections, re, openpyxl, unicodedata
-RD = '/workspace/top-us-gk-mockups/real-data/'
-SRC = '/workspace/mac-staging/top100-nav/100-best-goalkeepers.INTEGRATED-year-by-year.txt'
-HERE = '/workspace/yby-age-team/'
+import json, collections, re, openpyxl, unicodedata, os
+HERE = os.path.dirname(os.path.abspath(__file__)) + os.sep
+RD = os.path.join(HERE, '..', 'data') + os.sep
+SRC = os.path.join(HERE, '..', '..', '100-best-goalkeepers-with-year-by-year.txt')
+HERE = os.path.dirname(os.path.abspath(__file__)) + os.sep
 
 def norm(n):
     n = unicodedata.normalize('NFKD', str(n)); n = ''.join(c for c in n if not unicodedata.combining(c))

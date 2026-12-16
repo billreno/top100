@@ -1,3 +1,4 @@
+import os
 import sys
 src, dst, mode = sys.argv[1], sys.argv[2], sys.argv[3]   # mode: integrate | link
 s = open(src, encoding="utf-8").read()
@@ -244,7 +245,7 @@ rep("""    #gk-top100 .gk-more-item + .gk-more-item { border-top: 1px solid #ddd
     }""")
 
 if mode == "integrate":
-    y = open("/workspace/top-us-gk-mockups/top-us-gk-tabs-real.html", encoding="utf-8").read()
+    y = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "top-us-gk-tabs-real.html"), encoding="utf-8").read()
     # drop duplicate font links (top 100 already loads Playfair Display 700)
     import re
     y = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', '', y)

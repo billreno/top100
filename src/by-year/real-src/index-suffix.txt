@@ -1,0 +1,95 @@
+
+<script>
+/* Report page height to a parent frame (e.g. a Squarespace embed) so the iframe can size itself. */
+(function () {
+  if (window.parent === window) return;
+  var last = 0;
+  function send() {
+    var h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0));
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: 'top100-gk-height', height: h }, '*'); } catch (e) {} }
+  }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  window.addEventListener('hashchange', function () { setTimeout(send, 50); });
+  document.addEventListener('click', function () { setTimeout(send, 100); setTimeout(send, 600); });
+  if (typeof ResizeObserver !== 'undefined') { new ResizeObserver(send).observe(document.documentElement); if (document.body) new ResizeObserver(send).observe(document.body); }
+  setInterval(send, 1000);
+  send();
+
+  /* Tell the parent frame where the iframe sits inside the parent's visible window, and ask
+     it to scroll, so fixed overlays (keeper cards, lightboxes) and scrollIntoView behave as
+     they do on a normal page even though the iframe is as tall as the whole page. */
+  var parentInfo = null, lastReq = 0;
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'top100-gk-parent' && typeof d.top === 'number') { parentInfo = d; placeFixed(); }
+    if (d && d.type === 'top100-gk-sethash' && typeof d.hash === 'string') {
+      var want = d.hash || '';
+      if ((location.hash || '') !== want) {
+        if (want) location.hash = want;
+        else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} window.dispatchEvent(new Event('hashchange')); }
+        lastHash = location.hash || '';
+      }
+    }
+  });
+  function post(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  post({ type: 'top100-gk-hello' });
+  function placeFixed() {
+    if (!parentInfo) return;
+    document.documentElement.classList.add('tg-embedded');
+    var vh = parentInfo.height, top = parentInfo.top;
+    var els = document.querySelectorAll('.gk-modal-backdrop, .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') { if (el.dataset.tgFixed) { el.style.top = ''; el.style.bottom = ''; el.style.height = ''; delete el.dataset.tgFixed; } continue; }
+      var t = Math.max(0, Math.min(top, document.documentElement.scrollHeight - vh));
+      el.dataset.tgFixed = '1';
+      el.style.top = t + 'px';
+      el.style.bottom = 'auto';
+      el.style.height = vh + 'px';
+    }
+  }
+  setInterval(placeFixed, 150);
+  /* Route programmatic scrolling (scrollIntoView / window.scrollTo) to the parent page. */
+  function visible() { return parentInfo ? { top: parentInfo.top, height: parentInfo.height } : null; }
+  function askScroll(y, smooth) {
+    var now = Date.now();
+    post({ type: 'top100-gk-scroll', top: Math.max(0, Math.round(y)), smooth: !!smooth });
+  }
+  try {
+    var origSIV = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (opt) {
+      if (!parentInfo) return origSIV.apply(this, arguments);
+      var r = this.getBoundingClientRect(), y = r.top + window.scrollY;
+      var block = (opt && typeof opt === 'object' && opt.block) || 'start';
+      var vh = parentInfo.height;
+      if (block === 'center') y = y - (vh - r.height) / 2;
+      else if (block === 'end') y = y - vh + r.height;
+      else if (block === 'nearest') {
+        if (y >= parentInfo.top && y + r.height <= parentInfo.top + vh) return;
+        if (y < parentInfo.top) {} else y = y - vh + r.height;
+      }
+      askScroll(y - 12, opt && typeof opt === 'object' && opt.behavior === 'smooth');
+    };
+    var origST = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) {
+      if (!parentInfo) return origST(a, b);
+      var y, smooth = false;
+      if (typeof a === 'object' && a) { y = a.top || 0; smooth = a.behavior === 'smooth'; } else { y = b || 0; }
+      askScroll(y, smooth);
+    };
+  } catch (e) {}
+
+  /* Deep links: report this page's hash to the parent so its address bar can match. */
+  var lastHash = null;
+  function sendHash() {
+    var h = location.hash || '';
+    if (h !== lastHash) { lastHash = h; post({ type: 'top100-gk-hash', hash: h }); }
+  }
+  window.addEventListener('hashchange', sendHash);
+  setInterval(sendHash, 500);
+  sendHash();
+})();
+</script>
+</body>
+</html>

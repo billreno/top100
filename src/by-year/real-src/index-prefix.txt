@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>America's 100 Greatest Goalkeepers</title>
+<meta name="description" content="America's 100 Greatest Goalkeepers, with a Year-by-Year ranking of the top American goalkeepers from 1920 to today.">
+<link rel="icon" href="data:,">
+<style>
+/* Standalone page shell. The embed below is unchanged from the Squarespace code block. */
+html, body { margin: 0; padding: 0; background: #fff; }
+body { padding: 12px 8px 32px; }
+@media (max-width: 768px) { body { padding: 8px 4px 24px; } }
+</style>
+<style>
+/* When embedded in an auto-height iframe, fixed overlays are moved to the parent's visible window by script. */
+html.tg-embedded .gk-modal-backdrop, html.tg-embedded .gk-lightbox, html.tg-embedded .gk-media-viewer, html.tg-embedded .gk-video-prompt { inset: auto 0 auto 0; }
+</style>
+</head>
+<body>

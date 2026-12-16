@@ -1,0 +1,282 @@
+# Handoff: Everybody Soccer, "America's 100 Greatest Goalkeepers" + Year-by-Year
+
+Written Dec 16, 2026 (ET). This covers everything needed to keep building the page. You only need
+Billy's Mac and GitHub.
+
+## 1. Goal and live URLs
+
+- The project is Billy V's (William Reno's) Everybody Soccer page "America's 100 Greatest Goalkeepers".
+  It has a **Year-by-Year** view, opened from the page's **More** menu, that shows the top 15 American
+  goalkeepers for each year: men 1920–2026, women 2015–2026. The view has three sub-tabs:
+  **Yearbook**, **Rank River** and **Records**.
+- GitHub Pages (public repo `billreno/top100`, deployed from `main`, folder `/`):
+  **https://billreno.github.io/top100/**
+- The Squarespace post where Billy embeds it:
+  **https://everybodysoccer.com/even-the-goalkeepers-like-to/2026/1/26/americas-100-greatest-goalkeepers**
+- Current live commit: `8a73bb9`. The live `index.html` was checked against the repo and is byte-identical.
+
+## 2. Billy's rules (please follow them)
+
+1. **Only Billy edits Squarespace.** Never edit or publish anything on Squarespace or
+   everybodysoccer.com. Give Billy the finished code and he pastes it himself.
+2. **Never touch the `ncaaHistory` folder on the Mac.**
+3. **Never edit the original** `100-best-goalkeepers.txt`. The reference copy is
+   `reference/100-best-goalkeepers.txt` (md5 `0b706717e2736118e974ad511e67444e`).
+4. **Never invent ages or teams.** When a value is unknown, the card shows `n/a`.
+5. The repo `billreno/top100-goalkeepers` was an extra repo created by mistake. Billy deleted it.
+   Don't recreate it.
+6. **Keep the Excel files out of the public repo.** They are on Billy's Mac (see section 4).
+
+## 3. How the Squarespace embed works (`top100-github-embed.txt`)
+
+- The snippet is an `<iframe>` pointing at `https://billreno.github.io/top100/`, plus a small script.
+  Billy pastes the whole snippet into the post's code block, replacing what is there now.
+- **Auto-height.** The page inside the iframe posts `{type:"top100-gk-height", height}` to the parent,
+  and the parent sets the iframe height. The page therefore has no inner scrollbar. The iframe also
+  sends `top100-gk-hello` when it loads.
+- **Deep links.** On first load, the parent passes its own `#hash` into the iframe
+  (`frame.src = BASE + hash`). Later parent hash changes (back/forward, typed links) are sent as
+  `top100-gk-sethash`. The iframe reports its own hash back as `top100-gk-hash`, and the parent puts
+  that in the address bar with `replaceState`.
+- **Fixed overlays and scrolling.** The parent tells the iframe where it sits in the visible window
+  (`top100-gk-parent`), so modals appear in view. Scroll requests come back as `top100-gk-scroll`.
+- The helper code that does the iframe side lives only in `index.html`, wrapped around the Squarespace
+  block. It is kept in `by-year/real-src/index-prefix.txt` and `index-suffix.txt`.
+- **Gotcha:** if you write the helper, build its closing `</script>` tag by concatenation
+  (`"</" + "script>"`). In one earlier build the tag came out escaped as `<\/script>`, which broke
+  height, hash and modal behaviour. That was fixed in commit `2abd8b2`.
+- The alternative Squarespace block is `100-best-goalkeepers-with-year-by-year.txt`. It is the full
+  self-contained code (top 100 plus Year-by-Year) and needs no iframe.
+- Hash formats: `#gk-year-by-year`, `#yearbook/1974`, `#river/Tim%20Howard`, `#river/1970`, `#records`,
+  `#women/yearbook/2020`, `#men/yearbook/1958`. Navigation inside the page uses
+  `history.replaceState`, which does **not** fire `hashchange`.
+
+## 4. Data sources
+
+Published Google Sheet, monthly rankings. Columns run newest first. Headers look like `Sep.26`, and
+each cell holds that keeper's rank for the month.
+
+- Men (gid 0):
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vS-OrvLV6H-UAItT_ABqu7E7RShHaLzjHqwGGhTx-prTY2Pt8BjzyM4X0IdUoYZCnWQt6CtWgSXKbZC/pub?gid=0&single=true&output=csv`
+- Women (gid 838428733):
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vS-OrvLV6H-UAItT_ABqu7E7RShHaLzjHqwGGhTx-prTY2Pt8BjzyM4X0IdUoYZCnWQt6CtWgSXKbZC/pub?gid=838428733&single=true&output=csv`
+
+Saved copies are in `by-year/data/pub/`:
+- `gid0.csv` and `gid838428733.csv` were fetched Dec 16, 2026.
+- `USMNT_gid0.csv` and `USWNT_gid838428733.csv` are identical copies and are what `build_data.py` reads.
+
+Excel files (**not in the GitHub repo; they are on Billy's Mac**, and in this bundle under `by-year/data/`):
+- `alltimegkrank.xlsx`
+  - Sheet `yearly` holds the men's yearly rankings for 1920–2012.
+  - Sheets `m.historic.rank` (`b.year`) and `top100` (`born`) are birth-year sources.
+- `goalkeepers.xlsx`: sheets `men.us` and `women.us` hold birth years.
+
+Other data files:
+- `by-year/data/yearly.json`: the Excel `yearly` sheet converted to JSON.
+- `by-year/data/2013-present.csv` and `women-2015-present.csv`: the computed yearly lists.
+- `by-year/real-src/portraits-compact.json`: keeper portraits and silhouette placeholders, as data URIs.
+- The top-100 player data embedded in the original page (`birthDate`, `teams`) is used for ages and teams.
+
+## 5. Ranking method
+
+- **Men 1920–2012** come straight from the Excel `yearly` sheet.
+- **Men 2013 onward and women 2015 onward** are computed from the monthly rankings:
+  - Each year's score is a **weighted average of the monthly ranks**. **Oct, Nov and Dec count 2x**,
+    and the other months count 1x.
+  - A keeper needs **at least 3 ranked months** in the year.
+  - These count as unranked for that month: **`n/a`, `inj`, `c.b.`, `x`** and blanks.
+  - Sort order: lowest weighted average first. **Tie-break:** more ranked months first, then name
+    (A–Z). See `annual.py`: `elig.sort(key=lambda s: (s[0], -s[1], s[2]))`.
+- **15 keepers every year**, men and women. Billy decided this on Dec 16; earlier scaling was dropped.
+- **Women start in 2015.**
+- **2026 only, men and women:** the yearbook uses the **latest populated monthly column** of the
+  published sheet, not the weighted average. That was `Sep.26` for men and `Nov.26` for women on
+  Dec 16. It takes the top 15 in that column's order, skipping the unranked tokens, and the
+  3-month minimum does not apply. `apply-2026-latest.py` does this.
+  - If the page ever describes how 2026 is computed, the wording should be
+    "latest monthly ranking (Mon YYYY)". The page doesn't say it anywhere today.
+  - Rank River and Records are built from the yearly lists, so they use the new 2026 lists too.
+- 2026 lists after the change:
+  - Men: Diego Kochen, Ethan Horvath, Matt Turner, Brian Schwake, Roman Celentano, JT Marcinkowski,
+    Chris Brady, Matt Freese, Drake Callender, Andrew Thomas, Patrick Schulte, Brad Stuver,
+    John Pulskamp, Josh Cohen, John McCarthy.
+  - Women: Mandy McGlynn, Jane Campbell, Claudia Dickey, Angelina Anderson, Phallon Tullis-Joyce,
+    Jordan Silkowitz, Jordyn Bloomer, Casey Murphy, Katie Atkinson, Abby Smith, Laurel Ivory,
+    Cassie Miller, Shelby Hogan, Bridgette Skiba, Samantha Murphy.
+
+## 6. Age and team on the Yearbook cards (ranks 2–15)
+
+Built by `build_age_team.py` into `age-team.json`, shaped `{gender: {name: {year: [age|null, team|null]}}}`.
+
+- **Age = year − birth year.** Each birth-year source gets one vote:
+  1. the top-100 `birthDate` in the page;
+  2. `alltimegkrank.xlsx` sheet `m.historic.rank`, column `b.year`;
+  3. `alltimegkrank.xlsx` sheet `top100`, column `born`;
+  4. `goalkeepers.xlsx` sheets `men.us` / `women.us`, birth year.
+
+  A majority wins. An even split, or one source giving conflicting years, gives `n/a`. An age outside
+  14–50 is also `n/a`.
+- **Team** comes only from dated entries in the top-100 `teams` lists, for example
+  "Blackburn Rovers (2000-2008)". Loans are shown after the main club, and indoor teams only if there
+  is nothing else. Keepers who are not in the top 100 have no team source, so their team is `n/a`.
+- Coverage of ranks 2–15:
+  - Men: 1396 of 1498 have an age, 728 have a team.
+  - Women: 151 of 168 have an age, 81 have a team.
+
+## 7. Design changes Billy asked for (don't revert these)
+
+Year-by-Year in general:
+- It is integrated into the top-100 page and opens from **More → Year-by-Year**, with a **← Back** button.
+- It is styled to match the top-100 page (`top100-theme.css`).
+- It has a Men/Women switch and the Yearbook / Rank River / Records sub-tabs.
+- The three More-menu items (Tournaments, Year-by-Year, Encyclopedia) share the same style and alignment.
+
+Round 2 (commit `cdda653`):
+- Removed the coverage note ("Rankings currently cover…").
+- Removed the "Men/Women · years" label.
+- Removed the intro sentence under the title.
+- On the #1 card, removed the "Ranked … · best #" line and the "seasons ranked #1" line.
+- Ranks 2–15 show **"Age: N"** and the team on separate lines, with `n/a` when unknown.
+- Names are never cut off with "…". They wrap instead.
+
+Round 3 (commit `8a73bb9`):
+- **Random button** (🎲 Random) in the yearbook controls, after the next-year arrow.
+  - It picks a random year within the current gender's range and never the year already showing.
+  - It updates the hash, e.g. `#yearbook/1958` or `#women/yearbook/2019`.
+  - On screens 380px wide and below, only the dice shows. The tap target is 44px on mobile.
+  - It sits inside the Yearbook panel, so it is **not visible on the Rank River or Records sub-tabs**.
+- **2026 uses the latest monthly ranking** (see section 5).
+- Deleted **"Women's rankings currently start in 2015."** next to the Men/Women switch. The footer
+  line was left as is.
+- The **Men/Women toggle and the Yearbook / Rank River / Records sub-tabs share one control row**
+  (`.tg-controls-row`). On mobile the sub-tabs wrap onto their own line, with nothing overlapping.
+- Deleted the per-year count line ("15 keepers ranked in 2015") for every year, men and women.
+- Deleted the **"Ranks 2–15"** heading above the card grid.
+- On screens 600px wide and below, the year slider moves to its own full-width row under the arrows
+  and Random, so its year labels don't collide. The Random button added this problem on mobile.
+- **Opening Year-by-Year without a year in the URL** (More menu, plain `#gk-year-by-year`, or no hash)
+  opens the yearbook on a **random gender (50/50)** and a **random year** in that gender's range:
+  men 1920–2026, women 2015–2026. It used to always open men 1990.
+  - Each More-menu open picks again.
+  - Deep links with a year (`#yearbook/1974`, `#women/yearbook/2020`) still open exactly that year.
+  - The random pick does not write a year into the hash, so the hash stays `#gk-year-by-year`.
+
+## 8. File map
+
+Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/williamreno/grok/top100/`.
+
+| Bundle path | What it is |
+|---|---|
+| `HANDOFF.md` | This file |
+| `rebuild.sh` | Rebuilds every output (see section 9) |
+| `index.html` | GitHub Pages page (live site) |
+| `100-best-goalkeepers-with-year-by-year.txt` | Squarespace single block: top 100 + Year-by-Year, self-contained |
+| `top100-github-embed.txt` | Squarespace iframe snippet that loads the GitHub Pages site |
+| `reference/100-best-goalkeepers.txt` | Original top-100 code block, never edited (md5 0b706717…) |
+| `by-year/top-us-gk-tabs-real.html` / `.txt` | Yearly-only embed (same content, two names) |
+| `by-year/real-src/template-real.html` | Year-by-Year template: HTML, CSS, JS, and the embedded age/team JSON |
+| `by-year/real-src/data-block-real.txt` | Yearly ranking data that goes into the template (`__DATA__`) |
+| `by-year/real-src/data-block-real.pre-2026latest.txt` | The same data before the 2026 change (reference only) |
+| `by-year/real-src/portraits-compact.json` | Portraits (`__PORTRAITS__`) |
+| `by-year/real-src/age-team.json` | Age/team lookup |
+| `by-year/real-src/top100-theme.css` | Theme reference |
+| `by-year/real-src/annual.py`, `build_data.py`, `apply-2026-latest.py` | Ranking data build |
+| `by-year/real-src/build-real.py` | Builds the yearly-only embed |
+| `by-year/real-src/patch-nav.py` | Builds the Squarespace block from the original + yearly embed |
+| `by-year/real-src/build_age_team.py`, `embed-age-team.py` | Age/team lookup, and embedding it in the template |
+| `by-year/real-src/build-index.py`, `index-prefix.txt`, `index-suffix.txt` | Builds `index.html` |
+| `by-year/real-src/history-patches/` | One-off patches that produced the current template. Kept for history; **don't rerun them**, because the template already contains their changes and they use old box paths |
+| `by-year/data/` | CSVs, `yearly.json`, and the Excel files `alltimegkrank.xlsx` and `goalkeepers.xlsx` |
+
+In GitHub (`billreno/top100`):
+- `index.html`, `.nojekyll`, `README.md`.
+- `src/HANDOFF.md`: this file.
+- `src/squarespace-code-block.txt`: same as the Squarespace single block.
+- `src/` mirrors this bundle exactly, minus the Excel files and the outputs at the bundle root:
+  `src/rebuild.sh`, `src/reference/`, `src/by-year/data/`, `src/by-year/real-src/`,
+  `src/by-year/top-us-gk-tabs-real.html`/`.txt`, and `src/top100-github-embed.txt`.
+  Running `bash rebuild.sh` inside `src/` writes `src/index.html` and
+  `src/100-best-goalkeepers-with-year-by-year.txt` as well.
+- **The Excel files are not in the repo.** They are on Billy's Mac. Put them in `src/by-year/data/` before
+  rebuilding from the repo, or copy them from this bundle.
+
+## 9. Build / rebuild
+
+Requirements: `python3` with `openpyxl`, `node`, and `bash`.
+
+From the bundle root (on the Mac, `/Users/williamreno/grok/top100/`):
+
+    bash rebuild.sh            # uses the saved CSVs in by-year/data/pub
+    bash rebuild.sh --fetch    # first re-downloads the published Google Sheet CSVs (use this when months are added)
+
+From a repo clone, the same files are under `src/`:
+
+    cd src && cp <Mac alltimegkrank.xlsx> <Mac goalkeepers.xlsx> by-year/data/ && bash rebuild.sh
+
+What the script does:
+1. `build_data.py` writes `data-block-real.weighted.txt`, the weighted yearly rankings.
+2. `apply-2026-latest.py` replaces 2026 with the latest monthly column and writes `data-block-real.txt`.
+3. `build-real.py` writes `by-year/top-us-gk-tabs-real.html` and `.txt`.
+4. `patch-nav.py reference/100-best-goalkeepers.txt 100-best-goalkeepers-with-year-by-year.txt integrate`
+   writes the Squarespace block.
+5. `build_age_team.py` writes `age-team.json`. `embed-age-team.py` puts it into the template.
+   Steps 3 and 4 then run again.
+6. `build-index.py` writes `index.html` = prefix + Squarespace block + suffix.
+
+All paths in the scripts are relative to the project folder.
+
+**Clean rebuild test (Dec 16, 2026):** a fresh copy of this bundle, with the generated outputs deleted,
+was rebuilt with `bash rebuild.sh`. `index.html`, `100-best-goalkeepers-with-year-by-year.txt`,
+`by-year/top-us-gk-tabs-real.html`/`.txt`, `data-block-real.txt`, `age-team.json` and
+`template-real.html` all came out **byte-for-byte identical** to the current outputs.
+
+To change the design, edit `by-year/real-src/template-real.html`, then run `bash rebuild.sh`.
+Don't hand-edit the outputs.
+
+## 10. Push and deploy
+
+- The repo is public: `billreno/top100`. Pages serves `main`, folder `/`.
+- Copy the rebuilt `index.html` into the clone, and the Squarespace block into
+  `src/squarespace-code-block.txt`. Commit and push to `main`. Pages redeploys within a few minutes.
+- Commits so far used the author `billreno <364224573+billreno@users.noreply.github.com>`.
+- Check the deploy with `curl -s https://billreno.github.io/top100/ | cmp - index.html`.
+- Give Billy the Squarespace files to paste. Never paste them into Squarespace yourself.
+
+## 11. Known flags
+
+- **Burkard / Burkhardt, 1945–51.** The men's yearly lists contain both **Bob Burkard** (1940–1960)
+  and **Robert Burkhardt** (1945 #15, 1946 #13, 1947 #11, 1948 #10, 1949 #9, 1950 #5, 1951 #5).
+  They may be the same keeper spelled two ways, which would mean duplicates in those years. This has
+  not been resolved. Ask Billy before merging them. "Robert Burkhardt" also has no age/team entry.
+- **Birth-year conflicts.** Where the sources disagree without a majority, the age shows `n/a`.
+  These conflicts have not been reviewed one by one.
+- **Low team coverage.** Only about half of men's ranks 2–15 (728/1498) and about half of women's
+  (81/168) have a team, because teams come only from dated top-100 team lists.
+- **Random button visibility.** It only appears on the Yearbook sub-tab (see section 7).
+
+## 12. Open issues
+
+- **Hash sync edge case (not fixed; live left as is).**
+  - Symptom: when Year-by-Year is showing **women**, for example after a random open on
+    `#gk-year-by-year`, and the address then changes to a **men's deep link without a gender prefix**,
+    such as `#yearbook/1974`, the hash updates to `#yearbook/1974` but the view stays on the women's year.
+  - This happens both inside the Squarespace iframe (parent address changed to `#yearbook/1974`) and
+    on the standalone page (go to `#women/yearbook/2020`, then change the hash to `#yearbook/1974`).
+  - Loading `#yearbook/1974` fresh works, and so does `#men/yearbook/1974`.
+  - Cause: it predates this round. It reproduces on the previous commit `cdda653`. In `readHash()`,
+    the gender only changes when the hash starts with `men/` or `women/`. A hash with no prefix keeps
+    the current gender instead of meaning men. It became easier to hit once a no-year open could land on women.
+  - Likely fix, not applied: in `readHash()`, treat a missing prefix on `yearbook`/`river`/`records`
+    as men. Then rebuild, test and push.
+  - What was tried: logging `replaceState`, `hashchange` and `postMessage` inside the iframe. The
+    `top100-gk-sethash` message arrives and `hashchange` fires, but the view doesn't change when the
+    current gender is women. When the random open landed on men, the same step switched to men 1974
+    correctly. The parent embed script is not the cause.
+  - Separately, the parent address bar follows iframe hash changes with up to about 500 ms delay,
+    because the helper polls. It always caught up within 1 second in testing.
+- The Random button is not shown on the Rank River or Records sub-tabs.
+
+## 13. Open ideas
+
+- The **footer date line** (e.g. "Men's rankings, 1920–2026 (2026 in progress)") was **left in place**.
+  Billy hasn't decided whether to remove it.
