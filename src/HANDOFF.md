@@ -429,6 +429,19 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 39. Update: Dec 17, 2026, ~5:42 PM ET (supersedes sections 14–38 where they differ)
+
+Billy (t167u) gave the 1982 Women top 15.
+
+- **1982 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
+  1 Mary Lou Breen, 2 Marianne Johnson, 3 Lori Farber Taylor, 4 Joan Schockow, 5 Beth Huber, 6 Sue O'Hare, 7 Jeanne Paul,
+  8 Monica Hall, 9 Linda Hilberath, 10 Lisa Frumhoff, 11 Robyn Waltz, 12 Gina Burrows, 13 Ruth Harker, 14 Kim Wyant,
+  15 Lori Kats.
+- Previous 1982 Women: Marianne Johnson, Kats, Schockow, Huber, O'Hare, Harker, Wyant, Maslin, Harvey, Griffin, Burrows,
+  Szpara, DeSantis, Richter, Taggart.
+- All spellings match existing data (Sue O'Hare straight apostrophe). Lori Farber Taylor has no birth year, so no age.
+- Check tab untouched.
+
 ## 38. Update: Dec 17, 2026, ~5:40 PM ET (supersedes sections 14–37 where they differ)
 
 Billy (t166u) gave the 1983 Women top 15.
