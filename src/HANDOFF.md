@@ -429,6 +429,23 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 27. Update: Dec 17, 2026, ~4:10 PM ET (supersedes sections 14–26 where they differ)
+
+Billy said: "clear the number one spot for the 05-03 women rankings".
+
+### Changes
+- **Check-offs:** #1 checked off for 2005 Women (Hope Solo), 2004 Women (Hope Solo) and 2003 Women (Briana Scurry).
+  Total check-offs: 147 (was 144). No ranking changes.
+- **Check tab:** 2005, 2004 and 2003 Women dropped out of the top 5; their notes were cleared. 2001 Women, 2012 Women and
+  2000 Women rolled in; each got a note. No column was auto-cleared.
+
+### Check tab columns now
+1. **2014 Women (997.5):** Naeher, Harris, Loyden (Solo checked).
+2. **2002 Women (996.0):** Scurry, Solo, Mullinix.
+3. **2001 Women (984.0):** Scurry, Noonan, Mullinix.
+4. **2012 Women (976.5):** Naeher, Harris, Barnhart (Solo checked).
+5. **2000 Women (972.0):** Scurry, Mead, Noonan.
+
 ## 26. Update: Dec 17, 2026, ~2:35 AM ET (supersedes sections 14–25 where they differ)
 
 Billy said: "clear top 2 for 2008 women", "can bump branam under luckebill for 2008", "clear hope for 2007 women",
