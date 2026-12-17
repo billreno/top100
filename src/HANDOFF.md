@@ -426,3 +426,80 @@ Don't hand-edit the outputs.
 - The **footer date line** (e.g. "Men's rankings, 1920–2026 (2026 in progress)"): Billy decided to
   remove it, and it was removed in Round 6, together with the "Everybody Soccer · Top American
   Goalkeepers by Year" footer text.
+
+
+## 14. Latest state and handoff to the next bot (Dec 16, 2026, ~9:40 PM ET)
+
+This section is the current picture. Where older sections disagree with it, this section wins.
+
+### 14.1 Live commit
+- \`billreno/top100\` \`main\`: **52e1e3b** ("Check tab: show no-photo symbol next to keepers without a picture; clear 2019 men top 3, 2017 women top 3, 2016 women top 2, 2015 men top 3; 2016 men: bump Luis Robles to #3 and clear top 3; notes for 2015 women, 2014 men, 2013 men, 2012 men, 2011 men").
+- If \`src/HANDOFF.md\` shows a later commit that only updates this file, the site content is still 52e1e3b.
+- Verified: live https://billreno.github.io/top100/ matched \`index.html\` byte-for-byte after the deploy.
+- Previous commits: 6031f11 (Yearbook redesign), 413f671 (2019 men Horvath under Melia + clears).
+
+### 14.2 Recent UI changes (all live)
+- **Check tab notes** (Round 8): a note sits under each of the 5 columns, with a label computed by the page from that column's 3 highest **unchecked** ranks (\`RANKS 1–3\`, \`RANKS 4–6\`, \`RANKS 4, 6, 7\`...). CLI: \`python3 check.py --men 2025 --note "..."\`, \`--women 2025 --clear-note\`, \`--notes\` (add \`--no-rebuild\` to skip the rebuild). When a column's top unchecked ranks change, clear or rewrite its note.
+- **Check tab checked-row styling:** checked-off keepers stay listed with a **gray rank badge (\`#c9ced3\`)** and a **gentle strikethrough** on the name (muted gray \`#8a9096\`); the old ✓ and the faded row were removed.
+- **Check tab no-photo symbol** (52e1e3b): a small muted inline SVG "camera with slash" (13px, \`#9aa1a8\`, lighter on done rows) right after the name of any keeper without a picture, inside the \`.nm\` span, with \`<title>No photo</title>\` and \`aria-label="No photo"\`. Code: \`CK_NOPHOTO\`, \`ckHasPhoto(en, e)\`, \`ckGenericPhotos()\` in \`template-real.html\`; CSS \`#es-topgk .ck-list .ck-nophoto\`.
+  - Detection follows what the Yearbook **profile panel** shows (\`ybPhotoHTML\`): the Top 100 / Encyclopedia player's photo via \`top100For(name)\` (normalized names, including maiden-name aliases such as Hope Solo -> Hope Stevens (née Solo)), otherwise the Year-by-Year portrait (\`K[key].photo\`: entry photo or \`PORTRAITS\`).
+  - A photo counts as missing if there is no source, or if the source is a **shared generic crest/shield**: 165 of the Encyclopedia players (ranks 101–289) use one of 13 generic U.S. crest images that several players share. Any photo URL used by more than one \`players\` entry is treated as generic, as is the Top 100 \`placeholderImage\` (picsum).
+  - Timing: the \`players\` data is defined later in the page, so \`ckRefreshAfterLoad()\` re-renders the Check tab on \`DOMContentLoaded\` (same pattern as the Yearbook's \`ybRefreshProfile\`). \`top100Index()\` retries until \`players\` exists, and \`ckGenericPhotos()\` recomputes until then.
+- **Rank River:** the "debut" label was removed.
+- **Yearbook redesign:** the Yearbook shows a left **profile panel** and a **3×5 grid of ranks #1–#15** on the right. #1 is in the grid and shows its club and age like #2–#15 (club from \`build_age_team.py\`; 14 older men's #1 slots have no club in the source data and show \`n/a\`). Clicking a grid card shows that keeper's profile on the left, defaulting to #1 when a year opens: Top 100 keepers get a Top 100-style card with a "Full Top 100 profile" button, Encyclopedia keepers (101–289) get their photo and details, and others get a fallback card (club, age, clickable ranked years). Every profile has "View career in Rank River →". The **Random** button moved to the top control row, immediately right of **Rank River** (it is no longer inside the Yearbook), and works from any sub-tab.
+
+### 14.3 Billy's standing rules
+1. For each of the 5 Check tab columns, write a **very brief note** on the ordering of the 3 highest unchecked keepers.
+2. **Auto-clear rule (going forward):** if you would say "all good" for a column's 3 highest unchecked keepers, clear those 3 yourself (\`check.py\`), then evaluate the column(s) that roll in, and continue until all 5 displayed columns have a real case note. **Do NOT clear a top 3 that has a real case unless Billy explicitly says clear/check.** In the 52e1e3b batch none were auto-cleared, because all 5 new columns had a real case.
+3. Unless Billy says clear/check, don't clear anything that isn't genuinely "all good".
+4. **Only Billy edits Squarespace** (everybodysoccer.com). Never edit or publish there.
+5. **Never commit Excel files** to the public repo \`billreno/top100\`; they live only on Billy's Mac.
+6. Never touch the Mac's \`ncaahistory\` folder, or unrelated \`/workspace\` folders (e.g. \`/workspace/top100-gh\`).
+7. **Never force-push** without Billy's explicit confirmation. **Never print \`$GITHUB_PAGES_TOKEN\`.**
+8. Keep \`reference/100-best-goalkeepers.txt\` untouched (md5 \`0b706717e2736118e974ad511e67444e\`).
+9. Never invent stats: check the keepers' actual performances for that calendar year (WebSearch) before writing a note.
+10. After pushing, verify the live page byte-for-byte, and keep this bundle and Billy's Mac copy (\`/Users/williamreno/grok/top100/\`) in sync.
+
+### 14.4 Permanent data overrides (\`by-year/real-src/build_data.py\`)
+These are applied in code, so they survive rebuilds and \`--fetch\`:
+- \`EXCLUDE = {('women', 2024, 'Lainey Burdett')}\`: Lainey Burdett removed from 2024 Women; everyone below moved up.
+- \`REORDER\`:
+  - 2021 Men: Matt Turner #1, Zack Steffen #2, Ethan Horvath #3.
+  - 2020 Men: Matt Turner #1, Zack Steffen #2.
+  - 2019 Men: Zack Steffen #1, Brad Guzan #2, Tim Melia #3, Ethan Horvath #4.
+  - 2016 Men: Brad Guzan #1, Tim Howard #2, Luis Robles #3, Tyler Deric #4, Bill Hamid #5 (#6–#15 unchanged).
+
+### 14.5 Checked-off state
+All check-offs and notes are in \`data/checked.json\` (repo: \`src/data/checked.json\`). Run \`python3 check.py --list\` and \`python3 check.py --notes\`. As of 52e1e3b, 90 keeper/year check-offs:
+- Men: 2015 (Guzan, Howard, Robles), 2016 (Guzan, Howard, Robles), 2017 (Guzan, Howard, Melia), 2018 (Horvath, Frei, Melia), 2019 (Steffen, Guzan, Melia), 2020–2023 (Turner, Steffen, Horvath), 2024 (Turner, Horvath, Stuver), 2025 (Turner, Steffen), 2026 (all 15).
+- Women: 2016 (Naeher, Harris; #3 Brittany Cameron intentionally left unchecked), 2017 (Naeher, Harris, Franch), 2018 (Naeher, Franch), 2019 (Naeher, Kingsbury, Franch), 2020 (Kingsbury, Naeher, Campbell), 2021–2023 (Kingsbury, Bixby, Naeher), 2024 (Kingsbury, Campbell, C. Murphy), 2025 (Kingsbury, Campbell, McGlynn), 2026 (all 15).
+
+### 14.6 Check tab columns now (52e1e3b)
+1. **2015 Women (1152.0):** Harris, Hope Solo, Naeher. Note: case for Solo over Harris at No. 1.
+2. **2014 Men (1140.0):** Howard, Guzan, Friedel. Note: case for Rimando (#4) over Friedel at No. 3.
+3. **2013 Men (1128.0):** Howard, Guzan, Friedel. Note: case for Rimando (#4) over Friedel at No. 3.
+4. **2012 Men (1116.0):** Howard, Guzan, Rimando. Note: case for Rimando over Guzan at No. 2.
+5. **2011 Men (1104.0):** Howard, Guzan, Rimando. Note: case for Rimando over Guzan at No. 2.
+Women's data starts in 2015, so after 2015 Women the next columns are men's years.
+
+### 14.7 Quick start for the next bot
+    cd /workspace/mac-staging/handoff-bundle          # box; on the Mac: /Users/williamreno/grok/top100
+    python3 check.py --notes                           # current notes
+    python3 check.py --list --men 2014                 # one year with check-offs
+    python3 check.py --men 2014 "Tim Howard" --no-rebuild
+    python3 check.py --men 2014 --clear-note --no-rebuild
+    python3 check.py --women 2015 --note "Case for ..." --no-rebuild
+    bash rebuild.sh                                    # rebuild every output (needs the Excel files in by-year/data)
+    md5sum reference/100-best-goalkeepers.txt          # must be 0b706717e2736118e974ad511e67444e
+
+    cd /workspace/check2026/repo && git pull --ff-only
+    # copy changed bundle files to src/<same path>; bundle index.html -> index.html and src/index.html;
+    # bundle 100-best-goalkeepers-with-year-by-year.txt -> src/squarespace-code-block.txt
+    git status --short                                 # make sure no .xlsx appears
+    git add -A && git -c user.name=billreno -c user.email=364224573+billreno@users.noreply.github.com commit -m "..."
+    git push origin main                               # normal push only
+    curl -s "https://billreno.github.io/top100/?cb=$RANDOM" | cmp - index.html
+
+To preview the Check tab, open \`index.html#check\` after revealing it (type \`xcheckx\` in the search box, or set localStorage \`top100-gk-check-revealed\` = 1).
+
+Sync to the Mac: tar the bundle as \`top100-handoff.tgz\` (extracting to \`handoff-bundle/\`), copy it to \`/Users/williamreno/grok/top100/\`, then run \`tar xzf top100-handoff.tgz && rsync -a handoff-bundle/ ./ && rm -rf handoff-bundle top100-handoff.tgz\` there.
