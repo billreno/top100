@@ -429,6 +429,19 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 37. Update: Dec 17, 2026, ~5:35 PM ET (supersedes sections 14–36 where they differ)
+
+Billy (t165u) gave the 1984 Women top 15.
+
+- **1984 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
+  1 Kim Wyant, 2 Gina Burrows, 3 Ruth Harker, 4 Beth Huber, 5 Sue O'Hare, 6 Mary Harvey, 7 Gretchen Gegg, 8 Jeanne Paul,
+  9 Monica Hall, 10 Linda Hilberath, 11 Lisa Frumhoff, 12 Robyn Waltz, 13 Kim Maslin, 14 Kathleen O’Dell, 15 Kathy Kostic.
+- Previous 1984 Women: Kats, Wyant, Maslin, Harker, Schockow, Harvey, Griffin, Szpara, Burrows, DeSantis, Richter, Taggart,
+  Scurry, Webber, Wall.
+- Spellings: Sue O'Hare uses a straight apostrophe (as in the data and goalkeepers.xlsx); Kathleen O’Dell uses the curly
+  apostrophe (U+2019, as in goalkeepers.xlsx). Kathy Kostic has no birth year, so no age.
+- Check tab untouched.
+
 ## 36. Update: Dec 17, 2026, ~5:25 PM ET (supersedes sections 14–35 where they differ)
 
 - **1986 Women** (t162u, commit 9bd6d4d, section 35): Bill's #1–#14 with Barb Wickstrand at #15.

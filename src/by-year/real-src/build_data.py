@@ -235,6 +235,10 @@ for y, cfg in SLOT_WOMEN_2.items():
 
 # Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
 REPLACE_LIST_WOMEN = {
+    # Billy (Dec 17, 2026, t165u): 1984 Women top 15.
+    1984: ['Kim Wyant', 'Gina Burrows', 'Ruth Harker', 'Beth Huber', "Sue O'Hare", 'Mary Harvey', 'Gretchen Gegg',
+           'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',
+           'Kathleen O\u2019Dell', 'Kathy Kostic'],
     # Billy (Dec 17, 2026, t164u): 1985 Women #1-14; #15 Jan Holland (UMass) chosen as strongest verified Fall 1985 keeper not listed.
     1985: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Lori Kats', 'Gina Burrows', 'Ruth Harker', 'Mary Harvey',
            'Joan Schockow', 'Barb Wickstrand', 'Kathleen O\u2019Dell', 'Kathy Kostic', 'Tracee Whitley', 'Janine Szpara',
