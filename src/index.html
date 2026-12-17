@@ -3778,7 +3778,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
      keyed by exact name. Used in the Yearbook when an entry has no "photo".
      ===================================================================== -->
 <script type="application/json" id="es-topgk-checked">
-{"men": {"2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "women": {"2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
+{"men": {"2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "notes": {"men": {"2023": "All good.", "2024": "Case for Stuver over Horvath at No. 2: Stuver started all 34 Austin matches with 143 saves, while Horvath was dropped by Cardiff in fall 2024 after a poor start. Turner stays No. 1 as the USMNT starter.", "2025": "Case for Steffen over Turner at No. 1: Steffen started for Colorado and was called the best keeper in MLS in 2025, while Turner was backup at Crystal Palace (no league games), lost the USMNT job to Freese by the Gold Cup, and played 10 MLS games for New England."}, "women": {"2024": "Case against Burdett at No. 3: she missed 2024 with a shoulder injury (Vittsjö signed a replacement that spring), while Campbell played 25 matches and led the NWSL with 112 saves. Kingsbury over Campbell looks fair.", "2025": "All good."}}, "women": {"2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
 
 </script>
 <script type="application/json" id="es-topgk-ageteam">
@@ -4194,6 +4194,10 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .ck-list .ok{margin-left:auto;color:#1a7f37;font-weight:700;flex:none}
 @media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
 @container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
+/* Check notes (Round 8): brief note under each column on the 3 highest unchecked ranks */
+#es-topgk .ck-note{border-top:2px solid #222;background:#fafbfc;padding:6px 7px 7px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.35;color:#222;overflow-wrap:anywhere;contain:inline-size}
+#es-topgk .ck-note .ck-note-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;margin-bottom:2px}
+#es-topgk .ck-note .ck-note-txt{display:block}
 </style>
 
 <div id="es-topgk">
@@ -4801,7 +4805,7 @@ if(ybPanelEl && typeof MutationObserver !== "undefined"){
 /* ======================= CHECK TAB (Round 7) ======================= */
 function checkRevealed(){ try { return localStorage.getItem("top100-gk-check-revealed") === "1"; } catch(e){ return !!window.__tgCheckRevealed; } }
 function setCheckRevealed(v){ window.__tgCheckRevealed = !!v; try { if(v) localStorage.setItem("top100-gk-check-revealed", "1"); else localStorage.removeItem("top100-gk-check-revealed"); } catch(e){} }
-var CHECKED = (function(){ var el = document.getElementById("es-topgk-checked"); try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {} }; } catch(e){ return { men: {}, women: {} }; } })();
+var CHECKED = (function(){ var el = document.getElementById("es-topgk-checked"); try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {}, notes: d.notes || {} }; } catch(e){ return { men: {}, women: {}, notes: {} }; } })();
 function applyCheckReveal(){
   var b = document.getElementById("es-topgk-tab-check"); if(!b) return;
   var on = checkRevealed();
@@ -4834,6 +4838,21 @@ function checkEntries(){
   out.sort(function(a, b){ return b.score - a.score || b.year - a.year || (a.g === b.g ? 0 : (a.g === "men" ? -1 : 1)); });
   return out;
 }
+/* Round 8: note under a Check column, labelled with that column's 3 highest unchecked ranks. */
+function checkNoteHtml(en){
+  // Read the embedded JSON directly: on the initial #check load this runs before "var CHECKED" is assigned.
+  var all = (function(){ var el = document.getElementById("es-topgk-checked"); try { return (el ? JSON.parse(el.textContent).notes : null) || {}; } catch(e){ return {}; } })();
+  var notes = all[en.g] || {};
+  var txt = notes[String(en.year)];
+  if(typeof txt !== "string" || !txt.trim()) return "";
+  var open = en.list.filter(function(e){ return e.rank >= 1 && e.rank <= 15 && en.done.indexOf(e.name) < 0; })
+    .map(function(e){ return e.rank; }).sort(function(a, b){ return a - b; }).slice(0, 3);
+  if(!open.length) return "";
+  var lbl = open.length > 1 && open[open.length - 1] - open[0] === open.length - 1
+    ? "Ranks " + open[0] + "\u2013" + open[open.length - 1]
+    : (open.length === 1 ? "Rank " : "Ranks ") + open.join(", ");
+  return '<div class="ck-note"><span class="ck-note-lbl">' + lbl + '</span><span class="ck-note-txt">' + esc(txt.trim()) + '</span></div>';
+}
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
 function renderCheck(){
   var host = q('[data-ck="cols"]'); if(!host) return;
@@ -4847,7 +4866,7 @@ function renderCheck(){
       '<ol class="ck-list">' + en.list.filter(function(e){ return e.rank <= 15; }).map(function(e){
         var isDone = en.done.indexOf(e.name) >= 0;
         return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + esc(e.name) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
-      }).join("") + '</ol></div>';
+      }).join("") + '</ol>' + checkNoteHtml(en) + '</div>';
   }).join("") + '</div>';
 }
 (function(){

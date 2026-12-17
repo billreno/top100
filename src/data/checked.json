@@ -36,5 +36,16 @@
       "Samantha Murphy",
       "Shelby Hogan"
     ]
+  },
+  "notes": {
+    "men": {
+      "2023": "All good.",
+      "2024": "Case for Stuver over Horvath at No. 2: Stuver started all 34 Austin matches with 143 saves, while Horvath was dropped by Cardiff in fall 2024 after a poor start. Turner stays No. 1 as the USMNT starter.",
+      "2025": "Case for Steffen over Turner at No. 1: Steffen started for Colorado and was called the best keeper in MLS in 2025, while Turner was backup at Crystal Palace (no league games), lost the USMNT job to Freese by the Gold Cup, and played 10 MLS games for New England."
+    },
+    "women": {
+      "2024": "Case against Burdett at No. 3: she missed 2024 with a shoulder injury (Vittsjö signed a replacement that spring), while Campbell played 25 matches and led the NWSL with 112 saves. Kingsbury over Campbell looks fair.",
+      "2025": "All good."
+    }
   }
 }

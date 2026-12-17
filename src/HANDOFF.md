@@ -280,6 +280,25 @@ Round 7 (Dec 16, later): hidden **Check** tab for verifying every year's ranking
   - `python3 check.py --women 2019 "Alyssa Naeher"`
   - add `--uncheck` to undo, `--no-rebuild` to skip the rebuild
   - `python3 check.py --list` (all checked-off keepers), `python3 check.py --list --men 1974` (one year)
+Round 8 (Dec 16, later): **notes under the Check tab columns.**
+- Billy asked for a very brief take under each of the 5 columns on the ordering of that column's
+  3 highest **unchecked** ranks: "All good." if the order looks fair, otherwise 1-2 short sentences
+  with the case for a different order.
+- **Storage:** data/checked.json has a third top-level key, "notes":
+  {"men": {...checked...}, "women": {...checked...}, "notes": {"men": {"2025": "..."}, "women": {"2025": "..."}}}.
+  check.py keeps "notes" when keepers are checked or unchecked.
+- **Display:** the note sits at the bottom of its column card, under rank 15, with a small label
+  naming that column's 3 highest unchecked ranks (RANKS 1-3, RANKS 7-9, or RANKS 7, 9, 10 when they
+  are not consecutive). The label is computed by the page, so it follows check-offs. A column with no
+  note shows nothing extra. Notes are static text per year/gender, so **rewrite a column's note after
+  its top unchecked ranks change** (e.g. once ranks 1-3 are cleared, the note should be about ranks 4-6).
+- **CLI:**
+  - python3 check.py --men 2025 --note "All good."   (sets or replaces the note)
+  - python3 check.py --women 2025 --clear-note      (removes it)
+  - python3 check.py --notes                        (lists all notes)
+  - add --no-rebuild to skip rebuild.sh, as with check-offs.
+- embed-checked.py now embeds "notes" too (and escapes < so note text can never close the script tag).
+
 - **When Billy says "check X from 1974 men":** run `python3 check.py --men 1974 "X"` in the bundle
   (on the box: `/workspace/mac-staging/handoff-bundle`), confirm with `--list`, copy the changed
   files into the repo (`index.html`, `src/`), then commit and push `main` normally (never force-push).
@@ -296,8 +315,8 @@ Bundle on the box: `/workspace/mac-staging/handoff-bundle/`. It mirrors `/Users/
 | `index.html` | GitHub Pages page (live site) |
 | `100-best-goalkeepers-with-year-by-year.txt` | Squarespace single block: top 100 + Year-by-Year, self-contained |
 | `top100-github-embed.txt` | Squarespace iframe snippet that loads the GitHub Pages site |
-| `data/checked.json` | Round 7: keepers checked off for the hidden Check tab (starts empty) |
-| `check.py` | Round 7: CLI to check/uncheck keepers and rebuild |
+| `data/checked.json` | Round 7: keepers checked off for the hidden Check tab (starts empty); Round 8: plus `notes` per year/gender |
+| `check.py` | Round 7: CLI to check/uncheck keepers and rebuild; Round 8: `--note`, `--clear-note`, `--notes` |
 | `reference/100-best-goalkeepers.txt` | Original top-100 code block, never edited (md5 0b706717…) |
 | `by-year/top-us-gk-tabs-real.html` / `.txt` | Yearly-only embed (same content, two names) |
 | `by-year/real-src/template-real.html` | Year-by-Year template: HTML, CSS, JS, and the embedded age/team JSON |
