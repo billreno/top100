@@ -429,6 +429,23 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 36. Update: Dec 17, 2026, ~5:25 PM ET (supersedes sections 14–35 where they differ)
+
+- **1986 Women** (t162u, commit 9bd6d4d, section 35): Bill's #1–#14 with Barb Wickstrand at #15.
+- **Wickstrand 1987–1989** (t163u: "barb wickstrand should be in the top 15 from 1986-1989"), @@WICKSTRAND_WOMEN@@ in
+  @@by-year/real-src/build_data.py@@, applied after @@REPLACE_LIST_WOMEN@@:
+  - 1987 Women: #15 Barb Wickstrand, replacing Melissa Gambrell (bottom of Bill's 1987 list). Wickstrand was a 1987 ISAA
+    third-team All-American and NC State's senior starter.
+  - 1988 Women: #10 Barb Wickstrand, replacing Heather Taggart (#10, lowest keeper outside Bill's #11–#15, so those stay).
+  - 1989 Women: #12 Barb Wickstrand, replacing Heather Taggart (#12, not one of Bill's 1989 slots, so those stay).
+  - Wickstrand played at NC State 1984–87 (record book), so she was no longer a college keeper in 1988–89; added anyway
+    per Bill.
+- **1985 Women** (t164u), via @@REPLACE_LIST_WOMEN@@: 1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Lori Kats,
+  5 Gina Burrows, 6 Ruth Harker, 7 Mary Harvey, 8 Joan Schockow, 9 Barb Wickstrand, 10 Kathleen O’Dell, 11 Kathy Kostic,
+  12 Tracee Whitley, 13 Janine Szpara, 14 Noreen Paris, 15 Jan Holland (UMass; 1985 NCAA semifinalist, 0.28 GAA per the
+  UMass record book).
+- Check tab untouched.
+
 ## 35. Update: Dec 17, 2026, ~5:20 PM ET (supersedes sections 14–34 where they differ)
 
 Billy (t162u) gave 1986 Women #1–#14 and picked Barb Wickstrand for #15.

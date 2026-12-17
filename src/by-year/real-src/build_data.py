@@ -235,6 +235,10 @@ for y, cfg in SLOT_WOMEN_2.items():
 
 # Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
 REPLACE_LIST_WOMEN = {
+    # Billy (Dec 17, 2026, t164u): 1985 Women #1-14; #15 Jan Holland (UMass) chosen as strongest verified Fall 1985 keeper not listed.
+    1985: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Lori Kats', 'Gina Burrows', 'Ruth Harker', 'Mary Harvey',
+           'Joan Schockow', 'Barb Wickstrand', 'Kathleen O\u2019Dell', 'Kathy Kostic', 'Tracee Whitley', 'Janine Szpara',
+           'Noreen Paris', 'Jan Holland'],
     # Billy (Dec 17, 2026, t162u): 1986 Women top 15, Barb Wickstrand picked for #15.
     1986: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Kathleen O\u2019Dell', 'Joan Schockow',
            'Kathy Kostic', 'Amy Griffin', 'Janine Szpara', 'Tracee Whitley', 'Carla DeSantis', 'Jen Starr', 'Anne Sherow',
@@ -246,6 +250,14 @@ REPLACE_LIST_WOMEN = {
 for y, lst in REPLACE_LIST_WOMEN.items():
     assert len(lst) == 15 and len(set(lst)) == 15, (y, lst)
     won_hist[y] = list(lst)
+# Billy (Dec 17, 2026, t163u): "barb wickstrand should be in the top 15 from 1986-1989".
+# 1987: replaces Melissa Gambrell at #15. 1988: replaces Heather Taggart at #10. 1989: replaces Heather Taggart at #12.
+WICKSTRAND_WOMEN = {1987: (15, 'Melissa Gambrell'), 1988: (10, 'Heather Taggart'), 1989: (12, 'Heather Taggart')}
+for y, (slot, drop) in WICKSTRAND_WOMEN.items():
+    lst = list(won_hist[y])
+    assert lst[slot - 1] == drop and 'Barb Wickstrand' not in lst, (y, lst)
+    lst[slot - 1] = 'Barb Wickstrand'
+    won_hist[y] = lst
 
 women = []
 for y in sorted(won_hist):
