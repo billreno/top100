@@ -57,7 +57,7 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (Dec 17, 2026): "put solo number one for 2014"
            ('women', 2014): ['Hope Solo', 'Alyssa Naeher'],
            # Billy (Dec 17, 2026): "bump barnhart over harris in 2013"
-           ('women', 2013): ['Hope Solo', 'Alyssa Naeher', 'Nicole Barnhart'],
+           ('women', 2013): ['Hope Solo', 'Nicole Barnhart', 'Alyssa Naeher'],  # t172u: Barnhart #2
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
            ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"

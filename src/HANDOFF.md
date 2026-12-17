@@ -429,6 +429,16 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 41. Update: Dec 17, 2026, ~6:45 PM ET (supersedes sections 14–40 where they differ)
+
+Billy (t172u): "nicole barnhart should be number two for 2013".
+
+- **2013 Women:** @@REORDER@@ entry changed to ['Hope Solo', 'Nicole Barnhart', 'Alyssa Naeher'].
+  Before: 1 Hope Solo, 2 Alyssa Naeher, 3 Nicole Barnhart, 4 Ashlyn Harris. After: 1 Hope Solo, 2 Nicole Barnhart,
+  3 Alyssa Naeher, 4 Ashlyn Harris. #4–#15 unchanged; all 15 kept.
+- Check-offs for 2013 Women (Solo, Naeher, Barnhart) are by name, so they stay correct with Barnhart at #2. No check-off or
+  Check tab note changes.
+
 ## 40. Update: Dec 17, 2026, ~6:45 PM ET (supersedes sections 14–39 where they differ)
 
 Billy (t171u): "how about when giving a reasoning for the next ranks, you make a case for what you think should be the next
