@@ -2762,18 +2762,12 @@ function drawRiver(){
   // labels for highlighted keeper
   if(active && K[active]){
     var kk = K[active], lab2 = el("g", {}, svg);
-    var last = null, first = null;
+    var last = null;
     for(var y3 = Math.min(end, kk.last); y3 >= Math.max(rrStart, kk.first); y3--){ if(kk.ranks[y3]){ last = [y3, kk.ranks[y3]]; break; } }
-    for(var y4 = Math.max(rrStart, kk.first); y4 <= Math.min(end, kk.last); y4++){ if(kk.ranks[y4]){ first = [y4, kk.ranks[y4]]; break; } }
     if(last){
       var lx = rrX(last[0]), ly = rrY(last[1]), right = lx > W - MR - 110;
       var lt = el("text", {x: right ? lx - 10 : lx + 10, y: ly + 5, "text-anchor": right ? "end" : "start", "font-size": 16, fill: "#005689", "font-family": "Playfair Display, serif", "font-weight": 700, stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke"}, lab2);
       lt.textContent = kk.name;
-    }
-    if(first && last && first[0] !== last[0] && first[0] === kk.first){
-      var fx = rrX(first[0]), left = fx < ML + 50;
-      var ft = el("text", {x: left ? fx + 4 : fx - 10, y: rrY(first[1]) - 12, "text-anchor": left ? "start" : "end", "font-size": 13, fill: "#005689", "font-family": "Playfair Display, serif", "font-weight": 700, stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke"}, lab2);
-      ft.textContent = "debut";
     }
   }
 }
