@@ -235,6 +235,10 @@ for y, cfg in SLOT_WOMEN_2.items():
 
 # Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
 REPLACE_LIST_WOMEN = {
+    # Billy (Dec 17, 2026, t166u): 1983 Women top 15.
+    1983: ['Mary Lou Breen', 'Lori Farber Taylor', 'Beth Huber', "Sue O'Hare", 'Joan Schockow', 'Gina Burrows',
+           'Ruth Harker', 'Kim Wyant', 'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz',
+           'Ellen Corliss', 'Mary Harvey'],
     # Billy (Dec 17, 2026, t165u): 1984 Women top 15.
     1984: ['Kim Wyant', 'Gina Burrows', 'Ruth Harker', 'Beth Huber', "Sue O'Hare", 'Mary Harvey', 'Gretchen Gegg',
            'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',

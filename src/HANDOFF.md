@@ -429,6 +429,21 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 38. Update: Dec 17, 2026, ~5:40 PM ET (supersedes sections 14–37 where they differ)
+
+Billy (t166u) gave the 1983 Women top 15.
+
+- **1983 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@. 1983 Women already existed
+  (from the Excel @@w.historic.rank@@ December ranks, 1982–2014), so this replaces that list:
+  1 Mary Lou Breen, 2 Lori Farber Taylor, 3 Beth Huber, 4 Sue O'Hare, 5 Joan Schockow, 6 Gina Burrows, 7 Ruth Harker,
+  8 Kim Wyant, 9 Jeanne Paul, 10 Monica Hall, 11 Linda Hilberath, 12 Lisa Frumhoff, 13 Robyn Waltz, 14 Ellen Corliss,
+  15 Mary Harvey.
+- Previous 1983 Women: Kats, Harker, Schockow, Wyant, Maslin, Huber, O'Hare, Harvey, Griffin, Burrows, Szpara, DeSantis,
+  Richter, Taggart, Scurry.
+- Spellings: goalkeepers.xlsx (@@ncaa.w@@) has "Lori Farber Taylor (UCLA)"; the site uses "Lori Farber Taylor" as Bill wrote.
+  Sue O'Hare uses a straight apostrophe. Lori Farber Taylor has no birth year, so no age.
+- Check tab untouched.
+
 ## 37. Update: Dec 17, 2026, ~5:35 PM ET (supersedes sections 14–36 where they differ)
 
 Billy (t165u) gave the 1984 Women top 15.
