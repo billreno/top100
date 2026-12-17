@@ -429,6 +429,23 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 40. Update: Dec 17, 2026, ~6:45 PM ET (supersedes sections 14–39 where they differ)
+
+Billy (t171u): "how about when giving a reasoning for the next ranks, you make a case for what you think should be the next
+three, considering all the gks listed (or even ones not). i am looking at 2012 women and naeher and harris should be beneath
+barnhart/loyden"
+
+### New Check tab note standard (add to 14.3)
+- Each Check tab note makes a case for **the next three unchecked slots**, considering every unchecked goalkeeper in that
+  year's top 15 and any strong unlisted candidate, not just the keepers currently in those slots.
+- Format: lead with "#a-#c: Name, Name, Name", then short verified evidence, then say whether the current order holds or
+  who is currently sitting in those slots. Verified facts only.
+- Notes only: do not reorder lists or add check-offs unless Billy asks.
+
+### This pass
+- Rewrote the notes for all 10 shown columns: 2012, 2000, 2009, 2007, 1995, 2018, 2016 and 2003 Women, and 1993 Men and
+  1993 Women. No reorders, no check-off changes.
+
 ## 39. Update: Dec 17, 2026, ~5:42 PM ET (supersedes sections 14–38 where they differ)
 
 Billy (t167u) gave the 1982 Women top 15.
