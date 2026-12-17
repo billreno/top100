@@ -428,6 +428,27 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 19. Update: Dec 17, 2026, ~12:15 AM ET (supersedes sections 14–18 where they differ)
+
+Billy asked: "clear the top 2 2004 men.", "put keller over friedel in 2000" and "put keller over friedel in 1999".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+
+### Changes
+- **Ranking overrides** (permanent, in `build_data.py` `REORDER`):
+  - 2000 Men: `['Kasey Keller', 'Brad Friedel']`, so Keller #1, Friedel #2, Howard #3.
+  - 1999 Men: `['Kasey Keller', 'Brad Friedel']`, so Keller #1, Friedel #2, Hahnemann #3.
+  - Only 1999 and 2000 Men changed in the data block; no women's year changed.
+- **Check-offs:** 2004 Men #1 Brad Friedel and #2 Kasey Keller, per Billy. Total check-offs: 125 (was 123).
+- 2004 Men dropped out of the top 5; its note was cleared. 1997 Men rolled in; note written for it.
+  Notes for 2000 and 1999 Men were rewritten for the new order. No column was auto-cleared.
+
+### Check tab columns now
+1. **2003 Men (1008.0):** Friedel, Keller, Howard. Note written.
+2. **2000 Men (972.0):** Keller, Friedel, Howard. Note written.
+3. **1999 Men (960.0):** Keller, Friedel, Hahnemann. Note written.
+4. **1998 Men (948.0):** Friedel, Keller, Hahnemann. Note written.
+5. **1997 Men (936.0):** Friedel, Keller, Meola. Note written.
+
 ## 18. Update: Dec 16, 2026, ~11:55 PM ET (supersedes sections 14–17 where they differ)
 
 Billy asked: "clear top two for 2005 men" and "clear top 2 (horvath/willis) for 2025 men".
