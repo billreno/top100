@@ -235,6 +235,10 @@ for y, cfg in SLOT_WOMEN_2.items():
 
 # Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
 REPLACE_LIST_WOMEN = {
+    # Billy (Dec 17, 2026, t162u): 1986 Women top 15, Barb Wickstrand picked for #15.
+    1986: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Kathleen O\u2019Dell', 'Joan Schockow',
+           'Kathy Kostic', 'Amy Griffin', 'Janine Szpara', 'Tracee Whitley', 'Carla DeSantis', 'Jen Starr', 'Anne Sherow',
+           'Barb Wickstrand'],
     1987: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Joan Schockow', 'Amy Griffin',
            'Tracee Whitley', 'Janine Szpara', 'Anne Sherow', 'Noreen Paris', 'Linn Gassaway', 'Carla DeSantis',
            'Lindsay Brecher', 'Melissa Gambrell'],

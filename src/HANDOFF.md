@@ -429,6 +429,19 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 35. Update: Dec 17, 2026, ~5:20 PM ET (supersedes sections 14–34 where they differ)
+
+Billy (t162u) gave 1986 Women #1–#14 and picked Barb Wickstrand for #15.
+
+- **1986 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
+  1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Kathleen O’Dell, 7 Joan Schockow,
+  8 Kathy Kostic, 9 Amy Griffin, 10 Janine Szpara, 11 Tracee Whitley, 12 Carla DeSantis, 13 Jen Starr, 14 Anne Sherow,
+  15 Barb Wickstrand.
+- Previous 1986 Women: Kats, Wyant, Maslin, Harvey, Schockow, Griffin, Szpara, DeSantis, Richter, Taggart, Scurry, Webber,
+  Wall, Eddy, Mead.
+- Kathleen O’Dell uses the curly apostrophe (U+2019) as in goalkeepers.xlsx. Kathy Kostic has no birth year there, so no age.
+- Check tab untouched.
+
 ## 34. Update: Dec 17, 2026, ~5:10 PM ET (supersedes sections 14–33 where they differ)
 
 Billy (t161u) gave the full 1987 Women top 15.
