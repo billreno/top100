@@ -52,7 +52,12 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2010): ['Tim Howard', 'Brad Friedel'],
            ('men', 2009): ['Tim Howard', 'Brad Friedel'],
            ('men', 2008): ['Tim Howard', 'Brad Friedel'],
-           ('men', 2007): ['Tim Howard', 'Brad Friedel']}
+           ('men', 2007): ['Tim Howard', 'Brad Friedel'],
+           # Billy (Dec 16, 2026): "put friedel over howard in 2005 and put keller over howard from 2004 and before"
+           ('men', 2005): ['Brad Friedel', 'Tim Howard'],
+           ('men', 2004): ['Brad Friedel', 'Kasey Keller', 'Tim Howard'],
+           ('men', 2003): ['Brad Friedel', 'Kasey Keller', 'Tim Howard'],
+           ('men', 2002): ['Brad Friedel', 'Kasey Keller', 'Tim Howard']}
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)

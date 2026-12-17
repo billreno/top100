@@ -3192,8 +3192,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 {"year": 2001, "rank": 14, "name": "Zach Thornton"},
 {"year": 2001, "rank": 15, "name": "Bo Oshoniyi"},
 {"year": 2002, "rank": 1, "name": "Brad Friedel"},
-{"year": 2002, "rank": 2, "name": "Tim Howard"},
-{"year": 2002, "rank": 3, "name": "Kasey Keller"},
+{"year": 2002, "rank": 2, "name": "Kasey Keller"},
+{"year": 2002, "rank": 3, "name": "Tim Howard"},
 {"year": 2002, "rank": 4, "name": "Marcus Hahnemann"},
 {"year": 2002, "rank": 5, "name": "Joe Cannon"},
 {"year": 2002, "rank": 6, "name": "Matt Reis"},
@@ -3207,8 +3207,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 {"year": 2002, "rank": 14, "name": "Bo Oshoniyi"},
 {"year": 2002, "rank": 15, "name": "Scott Garlick"},
 {"year": 2003, "rank": 1, "name": "Brad Friedel"},
-{"year": 2003, "rank": 2, "name": "Tim Howard"},
-{"year": 2003, "rank": 3, "name": "Kasey Keller"},
+{"year": 2003, "rank": 2, "name": "Kasey Keller"},
+{"year": 2003, "rank": 3, "name": "Tim Howard"},
 {"year": 2003, "rank": 4, "name": "Marcus Hahnemann"},
 {"year": 2003, "rank": 5, "name": "Joe Cannon"},
 {"year": 2003, "rank": 6, "name": "Matt Reis"},
@@ -3222,8 +3222,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 {"year": 2003, "rank": 14, "name": "Scott Garlick"},
 {"year": 2003, "rank": 15, "name": "Jonny Walker"},
 {"year": 2004, "rank": 1, "name": "Brad Friedel"},
-{"year": 2004, "rank": 2, "name": "Tim Howard"},
-{"year": 2004, "rank": 3, "name": "Kasey Keller"},
+{"year": 2004, "rank": 2, "name": "Kasey Keller"},
+{"year": 2004, "rank": 3, "name": "Tim Howard"},
 {"year": 2004, "rank": 4, "name": "Marcus Hahnemann"},
 {"year": 2004, "rank": 5, "name": "Joe Cannon"},
 {"year": 2004, "rank": 6, "name": "Matt Reis"},
@@ -3236,8 +3236,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 {"year": 2004, "rank": 13, "name": "Scott Garlick"},
 {"year": 2004, "rank": 14, "name": "Bo Oshoniyi"},
 {"year": 2004, "rank": 15, "name": "Jonny Walker"},
-{"year": 2005, "rank": 1, "name": "Tim Howard"},
-{"year": 2005, "rank": 2, "name": "Brad Friedel"},
+{"year": 2005, "rank": 1, "name": "Brad Friedel"},
+{"year": 2005, "rank": 2, "name": "Tim Howard"},
 {"year": 2005, "rank": 3, "name": "Joe Cannon"},
 {"year": 2005, "rank": 4, "name": "Marcus Hahnemann"},
 {"year": 2005, "rank": 5, "name": "Nick Rimando"},
@@ -3758,7 +3758,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
      keyed by exact name. Used in the Yearbook when an entry has no "photo".
      ===================================================================== -->
 <script type="application/json" id="es-topgk-checked">
-{"men": {"2006": ["Brad Friedel", "Tim Howard"], "2007": ["Brad Friedel", "Brad Guzan", "Tim Howard"], "2008": ["Brad Friedel", "Brad Guzan", "Tim Howard"], "2009": ["Brad Friedel", "Tim Howard"], "2010": ["Brad Friedel", "Tim Howard"], "2011": ["Brad Friedel", "Tim Howard"], "2012": ["Brad Guzan", "Tim Howard"], "2013": ["Brad Guzan", "Tim Howard"], "2014": ["Brad Guzan", "Tim Howard"], "2015": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2016": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2017": ["Brad Guzan", "Tim Howard", "Tim Melia"], "2018": ["Ethan Horvath", "Stefan Frei", "Tim Melia"], "2019": ["Brad Guzan", "Tim Melia", "Zack Steffen"], "2020": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2021": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2022": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2023": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2024": ["Brad Stuver", "Ethan Horvath", "Matt Turner"], "2025": ["Matt Turner", "Zack Steffen"], "2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "notes": {"men": {"2001": "Case for Tim Howard over Kasey Keller at No. 2: Howard was 2001 MLS Goalkeeper of the Year and an MLS All-Star with the MetroStars, while Keller played 23 games for Rayo Vallecano and started 4 USMNT matches; Friedel at No. 1 looks fair (6 USMNT starts, Blackburn won the League Cup and promotion).", "2002": "Case for Kasey Keller over Tim Howard at No. 2: Keller started all 5 Gold Cup games with 4 shutouts and started every Tottenham match, while Howard started 2 USMNT matches for the MetroStars; Friedel at No. 1 looks fair (started all 5 World Cup games).", "2003": "Case for Kasey Keller over Tim Howard at No. 2: Keller started every league and cup match for Tottenham in 2002-03 and 2003-04 and had 6 USMNT starts with 5 shutouts, while Howard played 13 games for the MetroStars before joining Manchester United; Friedel at No. 1 made the 2002-03 Premier League Team of the Year.", "2004": "Case for Kasey Keller over Tim Howard at No. 2: Keller started 8 USMNT matches in 2004, including 7 of 8 World Cup qualifiers, while Howard started 3; Friedel at No. 1 started 38 league games for Blackburn but only 1 USMNT match.", "2005": "Case for Brad Friedel over Tim Howard at No. 1: Friedel started every Premier League match for Blackburn, while Howard was mostly Manchester United's backup to Edwin van der Sar and started 2 USMNT matches; Keller, the USMNT first choice with 14 starts in 2005, is only No. 7."}, "women": {}}, "women": {"2015": ["Alyssa Naeher", "Ashlyn Harris", "Hope Solo"], "2016": ["Alyssa Naeher", "Ashlyn Harris"], "2017": ["Adrianna Franch", "Alyssa Naeher", "Ashlyn Harris"], "2018": ["Adrianna Franch", "Alyssa Naeher"], "2019": ["Adrianna Franch", "Alyssa Naeher", "Aubrey Kingsbury"], "2020": ["Alyssa Naeher", "Aubrey Kingsbury", "Jane Campbell"], "2021": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2022": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2023": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2024": ["Aubrey Kingsbury", "Casey Murphy", "Jane Campbell"], "2025": ["Aubrey Kingsbury", "Jane Campbell", "Mandy McGlynn"], "2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
+{"men": {"2001": ["Brad Friedel", "Kasey Keller", "Tim Howard"], "2002": ["Brad Friedel", "Kasey Keller", "Tim Howard"], "2006": ["Brad Friedel", "Tim Howard"], "2007": ["Brad Friedel", "Brad Guzan", "Tim Howard"], "2008": ["Brad Friedel", "Brad Guzan", "Tim Howard"], "2009": ["Brad Friedel", "Tim Howard"], "2010": ["Brad Friedel", "Tim Howard"], "2011": ["Brad Friedel", "Tim Howard"], "2012": ["Brad Guzan", "Tim Howard"], "2013": ["Brad Guzan", "Tim Howard"], "2014": ["Brad Guzan", "Tim Howard"], "2015": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2016": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2017": ["Brad Guzan", "Tim Howard", "Tim Melia"], "2018": ["Ethan Horvath", "Stefan Frei", "Tim Melia"], "2019": ["Brad Guzan", "Tim Melia", "Zack Steffen"], "2020": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2021": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2022": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2023": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2024": ["Brad Stuver", "Ethan Horvath", "Matt Turner"], "2025": ["Matt Turner", "Zack Steffen"], "2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "notes": {"men": {"2000": "Case for Kasey Keller over Brad Friedel at No. 1: Keller led all US goalkeepers with 7 appearances and 4 shutouts in 2000, while Friedel started 6 USMNT matches but also started all 3 Gold Cup games and the 2000 Olympics; No. 3 Howard was the backup on the 2000 Olympic team and made 9 MLS starts for the MetroStars.", "2003": "Bill put Keller over Howard, so the top three are now Friedel, Keller, Howard. Case for Kasey Keller over Brad Friedel at No. 1: Keller started every league and cup match for Tottenham and made 6 USMNT starts, while Friedel had no USMNT caps in 2003 and retired from the national team in February 2005.", "2004": "Bill put Keller over Howard, so the top three are now Friedel, Keller, Howard. Case for Kasey Keller over Brad Friedel at No. 1: Keller started 8 USMNT matches in 2004, including 7 of 8 World Cup qualifiers, while Friedel started only 1 USMNT match despite starting 38 league games for Blackburn.", "2005": "Bill put Friedel at No. 1 over Howard at No. 2. Case for Kasey Keller (No. 7) to move up: Keller was the USMNT first choice with 14 starts in 2005, while No. 3 Joe Cannon earned 1 cap and No. 4 Marcus Hahnemann made 2 starts; Cannon made 30 starts for the Rapids, who reached the Western Conference final.", "2025": "Case for Joe Willis over Ethan Horvath at No. 3: Willis started all 37 of Nashville's MLS matches (regular season and playoffs) with 9 clean sheets, while Horvath made 17 Championship league appearances for Cardiff in 2024-25 and then went on loan to Sheffield Wednesday for 2025-26; No. 5 Slonina made 11 League One appearances on loan at Barnsley in 2024-25."}, "women": {}}, "women": {"2015": ["Alyssa Naeher", "Ashlyn Harris", "Hope Solo"], "2016": ["Alyssa Naeher", "Ashlyn Harris"], "2017": ["Adrianna Franch", "Alyssa Naeher", "Ashlyn Harris"], "2018": ["Adrianna Franch", "Alyssa Naeher"], "2019": ["Adrianna Franch", "Alyssa Naeher", "Aubrey Kingsbury"], "2020": ["Alyssa Naeher", "Aubrey Kingsbury", "Jane Campbell"], "2021": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2022": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2023": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2024": ["Aubrey Kingsbury", "Casey Murphy", "Jane Campbell"], "2025": ["Aubrey Kingsbury", "Jane Campbell", "Mandy McGlynn"], "2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
 
 </script>
 <script type="application/json" id="es-topgk-ageteam">
