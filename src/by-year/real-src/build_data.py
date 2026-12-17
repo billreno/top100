@@ -37,9 +37,13 @@ json.dump(excel, open(os.path.join(HERE, 'yearly.rebuilt.json'), 'w'), indent=1,
 # ---- 2. annual rankings from monthly sheets ----
 men_recent, _, _ = annual(BASE + 'pub/USMNT_gid0.csv', N_MEN)
 won_recent, won_full, _ = annual(BASE + 'pub/USWNT_gid838428733.csv', N_WOMEN)
+won_full_all = won_full
 # Billy's decision (Dec 16, 2026): remove Lainey Burdett from 2024 Women completely; everyone below moves up.
 EXCLUDE = {('women', 2024, 'Lainey Burdett')}
-won_recent = {y: [s for s in won_full[y] if ('women', y, s[2]) not in EXCLUDE][:N_WOMEN(y)] for y in won_recent}
+# Billy (Dec 17, 2026): "karen bardsley needs to be removed and a new name needs to be added".
+# Remove Karen Bardsley from every women's yearly list (1982-2026); the next ranked keeper moves in.
+EXCLUDE_WOMEN_ALL_YEARS = {'Karen Bardsley'}
+won_recent = {y: [s for s in won_full[y] if ('women', y, s[2]) not in EXCLUDE and s[2] not in EXCLUDE_WOMEN_ALL_YEARS][:N_WOMEN(y)] for y in won_recent}
 
 # Billy's decision (Dec 16, 2026): 2021 Men, move Matt Turner to #1; Zack Steffen #2, Ethan Horvath #3 (#4-#15 unchanged).
 # Billy's decision (Dec 16, 2026): 2020 Men, move Matt Turner over Zack Steffen: Turner #1, Steffen #2 (#3-#15 unchanged).
@@ -50,6 +54,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath'],
            ('men', 2016): ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Tyler Deric', 'Bill Hamid'],
            ('women', 2015): ['Hope Solo', 'Ashlyn Harris'],
+           # Billy (Dec 17, 2026): "put solo number one for 2014"
+           ('women', 2014): ['Hope Solo', 'Alyssa Naeher'],
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
            ('men', 2011): ['Tim Howard', 'Brad Friedel'],
            ('men', 2010): ['Tim Howard', 'Brad Friedel'],
@@ -117,6 +123,7 @@ for j, v in enumerate(wh):
     if isinstance(v, datetime.datetime) and v.month == 12:
         rating_col.setdefault(v.year, []).append(j)
 won_hist = {}
+won_hist_full = {}
 for j, y in dec_cols:
     if y > 2014 or j != rating_col[y][0]: continue
     rc = rating_col[y][1] if len(rating_col[y]) > 1 else None
@@ -128,8 +135,16 @@ for j, y in dec_cols:
         rt = r[rc] if rc is not None and rc < len(r) and isinstance(r[rc], (int, float)) else 0
         lst.append((v, -rt, norm(r[wgi])))
     lst.sort()
-    won_hist[y] = [n for _, _, n in lst[:N_WOMEN(y)]]
+    won_hist_full[y] = [n for _, _, n in lst]
+    won_hist[y] = [n for n in won_hist_full[y] if n not in EXCLUDE_WOMEN_ALL_YEARS][:N_WOMEN(y)]
 assert sorted(won_hist) == list(range(1982, 2015)), sorted(won_hist)
+# Permanent reorders for Excel-sourced women's years (1982-2014): named keepers to the top in this order,
+# everyone else keeps their relative order.
+for (g, y), order in REORDER.items():
+    if g == 'women' and y in won_hist:
+        names = won_hist[y]
+        assert all(n in names for n in order), (y, order, names)
+        won_hist[y] = order + [n for n in names if n not in order]
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]

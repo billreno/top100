@@ -429,6 +429,35 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 23. Update: Dec 17, 2026, ~1:55 AM ET (supersedes sections 14–22 where they differ)
+
+Billy said: "put solo number one for 2014" and "karen bardsley needs to be removed and a new name needs to be added".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+Billy also wants small, fast updates, so the Yearbook card UI edits (remove the "2." prefix and the "Top 100 - No. X"
+label, center the left-side info, remove the Year-by-Year ranking, photos on the right) are a separate follow-up push.
+
+### Changes
+- **Karen Bardsley removed from all women's yearly lists** (`build_data.py` `EXCLUDE_WOMEN_ALL_YEARS = {'Karen Bardsley'}`,
+  applied to 1982–2014 `w.historic.rank` lists before the top-15 cut, and to 2015–2026 lists like the Burdett exclusion).
+  She was ranked in 2003–2014 Women only; she is not in the 2015+ monthly lists. Each affected year still has 15 keepers.
+  Keeper moved into #15: 2003 Allison Whitworth, 2004 Valerie Henderson, 2005 Anna Rodenbough, 2006 Robyn Jones,
+  2007 Robyn Jones, 2008 Michelle Betos, 2009 Robyn Jones, 2010 Ashley Phillips, 2011 Jillian Mastroianni,
+  2012 Emily Oliver, 2013 Aubrey Kingsbury, 2014 Haley Kopmeyer.
+- **Top 100 list:** Bardsley is not in the top 100. In `reference/100-best-goalkeepers.txt` she is an Encyclopedia entry,
+  `rank: 239`. The reference file is unchanged.
+- **2014 Women:** `REORDER` now has `('women', 2014): ['Hope Solo', 'Alyssa Naeher']`, and `REORDER` is now also applied to
+  the Excel-sourced women's years (1982–2014). 2014 Women is Solo #1, Naeher #2, Harris #3.
+- **Check-offs:** Hope Solo (#1) checked off for 2014 Women. Total check-offs: 132 (was 131). No column was auto-cleared.
+- 2014 Women dropped out of the top 5; its note was cleared. 2009 Women rolled in. Notes for 2013–2010 Women were rewritten
+  because Bardsley is gone; a note was written for 2009 Women.
+
+### Check tab columns now
+1. **2013 Women (1128.0):** Solo, Naeher, Harris.
+2. **2012 Women (1116.0):** Solo, Naeher, Harris.
+3. **2011 Women (1104.0):** Solo, Barnhart, Harris.
+4. **2010 Women (1092.0):** Solo, Barnhart, Harris.
+5. **2009 Women (1080.0):** Solo, Barnhart, Branam.
+
 ## 22. Update: Dec 17, 2026, ~1:45 AM ET (supersedes sections 14–21 where they differ)
 
 Billy said: "ignore m.yearly. i just re-titled it. i would like to get 1982-2014 women rankings in to get checked, yeah"
