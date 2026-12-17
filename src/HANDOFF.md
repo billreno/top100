@@ -429,6 +429,27 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 26. Update: Dec 17, 2026, ~2:35 AM ET (supersedes sections 14–25 where they differ)
+
+Billy said: "clear top 2 for 2008 women", "can bump branam under luckebill for 2008", "clear hope for 2007 women",
+"move surry up to 4 for 2007", and "clear top two women for 2006".
+
+### Changes
+- **2008 Women:** `REORDER` `('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam']`.
+  Luckenbill #3, Branam #4; #5–#15 unchanged.
+- **2007 Women:** `REORDER` `('women', 2007): ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Briana Scurry']`.
+  Scurry #4; Luckenbill, Harris and the rest shift down one.
+- **Check-offs:** 2008 Women Solo and Barnhart; 2007 Women Solo; 2006 Women Solo and Barnhart. Total check-offs: 144 (was 139).
+- **Check tab:** 2008, 2007 and 2006 Women dropped out of the top 5; their notes were cleared. 2003 Women, 2014 Women and
+  2002 Women rolled in; each got a note. No column was auto-cleared.
+
+### Check tab columns now
+1. **2005 Women (1032.0):** Solo, Barnhart, Branam.
+2. **2004 Women (1020.0):** Solo, Scurry, Barnhart.
+3. **2003 Women (1008.0):** Scurry, Solo, Mullinix.
+4. **2014 Women (997.5):** Naeher, Harris, Loyden (Solo checked).
+5. **2002 Women (996.0):** Scurry, Solo, Mullinix.
+
 ## 25. Update: Dec 17, 2026, ~2:20 AM ET (supersedes sections 14–24 where they differ)
 
 Billy said: "bump barnhart over harris in 2013 and then clear those top 3" and then "clear solo from 2009-2013".

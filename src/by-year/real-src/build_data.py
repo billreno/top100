@@ -58,6 +58,10 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 2014): ['Hope Solo', 'Alyssa Naeher'],
            # Billy (Dec 17, 2026): "bump barnhart over harris in 2013"
            ('women', 2013): ['Hope Solo', 'Alyssa Naeher', 'Nicole Barnhart'],
+           # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
+           ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
+           # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
+           ('women', 2007): ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Briana Scurry'],
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
            ('men', 2011): ['Tim Howard', 'Brad Friedel'],
            ('men', 2010): ['Tim Howard', 'Brad Friedel'],
