@@ -429,6 +429,16 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 33. Update: Dec 17, 2026, ~5:05 PM ET (supersedes sections 14–32 where they differ)
+
+Billy (t159u): "1988 11-15 should be: Jen Starr, Melissa Gambrell, Wendy Johanson, Kathy Carter, Andrea Rippe".
+
+- **1988 Women:** #11 Jen Starr, #12 Melissa Gambrell, #13 Wendy Johanson, #14 Kathy Carter, #15 Andrea Rippe
+  (added to @@SLOT_WOMEN_2@@ in @@by-year/real-src/build_data.py@@). Replaced Sue Wall, Skye Eddy, Jen Mead, Shelley Finger
+  and Tracy Noonan (the previous #11–#15). #1–#10 unchanged. Jen Starr is 21 in 1988 (born 1967); the other four have no
+  birth year in goalkeepers.xlsx.
+- Check tab untouched.
+
 ## 32. Update: Dec 17, 2026, ~5:10 PM ET (supersedes sections 14–31 where they differ)
 
 Billy (t157u/t158u) added more women's historical slots for 1989–1991 and said "drop from the top 15 who you think is best".
