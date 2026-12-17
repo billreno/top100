@@ -429,6 +429,33 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 30. Update: Dec 17, 2026, ~5:00 PM ET (supersedes sections 14–29 where they differ)
+
+Billy (t154u): "i'm going to tell you to add some gks at certain slots. i know this will bump someone out of the top 15.
+just remove whoever you think has the weakest case to be there." followed by 14 women's slot additions.
+
+### Changes (@@SLOT_WOMEN@@ in @@by-year/real-src/build_data.py@@, applied after @@REPLACE_WOMEN@@)
+None of the 14 keepers was already in that year's top 15, so each addition dropped one keeper.
+- **2006 Women:** Aly Winget #10. Dropped Robyn Jones (#15; W-League New Jersey Wildcats).
+- **2000 Women:** Saskia Webber #2, Erin Fahey #8. Dropped Emily Shaw (#15) and Danielle Dion (#12).
+- **1998 Women:** Karen Richter #7. Dropped Danielle Dion (#13).
+- **1996 Women:** Mary Harvey #5, Jen Grissinger #11. Dropped Meredith Flaherty (#15) and Danielle Dion (#13).
+- **1995 Women:** Karen Romero #10, Maja Hansen #12, Melissa Carr #15. Dropped Danielle Dion (#15) and Jaime Pagliarulo (#14).
+- **1991 Women:** Kim Maslin #3, Lori Walker #11. Dropped Sue Wall (#10) and Skye Eddy (#11).
+- **1990 Women:** Gretchen Gegg #4, Merridee Proost #8, Lindsay Brecher #9. Dropped Sue Wall (#11), Skye Eddy (#12) and Heather Taggart (#10).
+- Names match the existing data (Aly Winget, Saskia Webber, Kim Maslin, etc.); no duplicates.
+- **Ages:** @@build_age_team.py@@ now also reads birth years from @@goalkeepers.xlsx@@ sheets @@to do@@ and @@ncaa.w@@,
+  only for women with no birth year from the existing sources. Romero 1995 age 24, Walker 1991 age 24, Proost 1990 age 22,
+  Brecher 1990 age 23 are now filled; Melissa Carr has no birth year in the Excel, so her age stays n/a. No existing age changed.
+- **Check tab:** 2000 Women top 3 is now Scurry, Webber, Mead; its note was rewritten briefly. No auto-clears.
+
+### Check tab columns now
+1. **2012 Women (976.5):** Naeher, Harris, Barnhart.
+2. **2000 Women (972.0):** Scurry, Webber, Mead.
+3. **2009 Women (945.0):** Barnhart, Branam, Harris.
+4. **2007 Women (924.0):** Barnhart, Branam, Scurry.
+5. **1995 Women (912.0):** Scurry, Webber, Harvey.
+
 ## 29. Update: Dec 17, 2026, ~4:45 PM ET (supersedes sections 14–28 where they differ)
 
 Billy said: "clear top two 2014 women", "1995 justin bryant should be listed at 15. remove matt reis",

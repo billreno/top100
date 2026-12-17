@@ -175,6 +175,32 @@ for (y, gone), (rk, new) in REPLACE_WOMEN.items():
     lst.insert(rk - 1, new)
     won_hist[y] = lst
 
+# Billy (Dec 17, 2026): "i'm going to tell you to add some gks at certain slots. i know this will bump someone out of the
+# top 15. just remove whoever you think has the weakest case to be there." Drops chosen: bottom/borderline keepers with the
+# least  case that year (see HANDOFF section 30). Place the named keepers at the given slots (in slot order); the dropped
+# keepers leave the list; everyone else keeps their relative order and fills the remaining slots.
+SLOT_WOMEN = {
+    2006: {'slots': {10: 'Aly Winget'}, 'drop': ['Robyn Jones']},
+    2000: {'slots': {2: 'Saskia Webber', 8: 'Erin Fahey'}, 'drop': ['Emily Shaw', 'Danielle Dion']},
+    1998: {'slots': {7: 'Karen Richter'}, 'drop': ['Danielle Dion']},
+    1996: {'slots': {5: 'Mary Harvey', 11: 'Jen Grissinger'}, 'drop': ['Meredith Flaherty', 'Danielle Dion']},
+    1995: {'slots': {10: 'Karen Romero', 12: 'Maja Hansen', 15: 'Melissa Carr'}, 'drop': ['Danielle Dion', 'Jaime Pagliarulo']},
+    1991: {'slots': {3: 'Kim Maslin', 11: 'Lori Walker'}, 'drop': ['Sue Wall', 'Skye Eddy']},
+    1990: {'slots': {4: 'Gretchen Gegg', 8: 'Merridee Proost', 9: 'Lindsay Brecher'}, 'drop': ['Sue Wall', 'Skye Eddy', 'Heather Taggart']},
+}
+for y, cfg in SLOT_WOMEN.items():
+    lst = list(won_hist[y])
+    placed = [cfg['slots'][k] for k in sorted(cfg['slots'])]
+    for n in cfg['drop']:
+        assert n in lst and n not in placed, (y, n, lst)
+        lst.remove(n)
+    rest = [n for n in lst if n not in placed]
+    out = []
+    for i in range(1, 16):
+        out.append(cfg['slots'][i] if i in cfg['slots'] else rest.pop(0))
+    assert len(out) == 15 and len(set(out)) == 15, (y, out)
+    won_hist[y] = out
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]

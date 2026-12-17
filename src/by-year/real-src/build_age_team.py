@@ -86,6 +86,18 @@ for sh, nc, yc in [('men.us', 3, 8), ('women.us', 3, 9)]:
     for r in list(wb2[sh].iter_rows(values_only=True))[1:]:
         if r[nc]: add('goalkeepers ' + sh, r[nc], r[yc])
 
+# Dec 17, 2026: extra women's birth years from goalkeepers.xlsx 'to do' (column 9 name, column 10 birth year) and 'ncaa.w'
+# (column 2 name, column 5 birth year), used only for women who have no birth year from the sources above.
+_known = {n for n, d in src.items() if d}
+_extra = collections.defaultdict(set)
+for r in wb2['to do'].iter_rows(values_only=True):
+    if len(r) > 9 and isinstance(r[8], str): _extra[norm(r[8])].add(r[9])
+for r in wb2['ncaa.w'].iter_rows(values_only=True):
+    if len(r) > 4 and isinstance(r[1], str): _extra[norm(r[1])].add(r[4])
+for n, ys in _extra.items():
+    ys = {int(y) for y in ys if isinstance(y, (int, float)) and 1850 < y < 2015}
+    if n not in _known and len(ys) == 1: add('goalkeepers extra', n, next(iter(ys)))
+
 def birth(name):
     d = src.get(norm(name))
     if not d: return None
