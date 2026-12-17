@@ -1,5 +1,15 @@
 {
   "men": {
+    "2017": [
+      "Brad Guzan",
+      "Tim Howard",
+      "Tim Melia"
+    ],
+    "2018": [
+      "Ethan Horvath",
+      "Stefan Frei",
+      "Tim Melia"
+    ],
     "2020": [
       "Ethan Horvath",
       "Matt Turner",
@@ -48,6 +58,15 @@
     ]
   },
   "women": {
+    "2018": [
+      "Adrianna Franch",
+      "Alyssa Naeher"
+    ],
+    "2019": [
+      "Adrianna Franch",
+      "Alyssa Naeher",
+      "Aubrey Kingsbury"
+    ],
     "2020": [
       "Alyssa Naeher",
       "Aubrey Kingsbury",
@@ -98,13 +117,13 @@
   },
   "notes": {
     "men": {
-      "2017": "Case for Melia over Guzan at No. 1: Melia won 2017 MLS Goalkeeper of the Year and made the Best XI (league-best 0.78 GAA) and won the U.S. Open Cup, while Guzan started only 14 MLS games after joining Atlanta in July. Guzan's case is leading MLS in save percentage (79.2%) and starting the USMNT's first two 2017 Gold Cup games.",
-      "2018": "Case for Frei over Melia at No. 1: Frei was a 2018 MLS Goalkeeper of the Year finalist, while Melia was not; Melia's case is 34 league starts as Sporting KC won the Western Conference and reached the conference final.",
-      "2019": "Case for Guzan over Horvath at No. 1: Guzan played all 45 Atlanta matches in 2019, made the MLS All-Star team and won the U.S. Open Cup and Campeones Cup, while Horvath lost his Club Brugge starting job to Mignolet for 2019-20 (2 league apps) and had 1 USMNT cap."
+      "2015": "Case for Robles over Howard at No. 2: Robles won 2015 MLS Goalkeeper of the Year and started all 34 games as the Red Bulls won the Supporters' Shield, while Howard was Everton's backup by early 2016 and had 2 USMNT starts; Guzan at No. 1 looks fair (13 USMNT starts, 2015 Gold Cup Golden Glove).",
+      "2016": "Case for Robles (No. 5) over Deric at No. 3: Robles was a 2016 MLS Goalkeeper of the Year finalist and started all 34 Red Bulls games, while Deric made only 10 MLS appearances for Houston after injury; Guzan over Howard at No. 1 looks fair (11 USMNT starts, Copa America starter).",
+      "2019": "Case for Guzan over Steffen at No. 1: Guzan played all 45 Atlanta matches, made the 2019 MLS All-Star team and won the U.S. Open Cup and Campeones Cup, while Steffen played just 13 MLS games before leaving for Manchester City. Steffen's case is starting every 2019 Gold Cup match as the USMNT reached the final."
     },
     "women": {
-      "2018": "Case for Franch over Naeher at No. 1: Franch won 2018 NWSL Goalkeeper of the Year and made the Best XI as Portland reached the NWSL final, while Naeher missed the GK of the Year finalists. Naeher's case is 15 USWNT starts (9 shutouts), CONCACAF W Championship, and 2018 CONCACAF Goalkeeper of the Year.",
-      "2019": "Case for Kingsbury over Naeher at No. 1: Kingsbury (then Bledsoe) was 2019 NWSL Goalkeeper of the Year with 9 shutouts and made the Best XI, while Naeher was on the Second XI. Naeher's case is starting every minute of the USWNT's 2019 World Cup win."
+      "2016": "Case for Harris over Naeher at No. 1: Harris won 2016 NWSL Goalkeeper of the Year and was the Best XI first-team keeper, while Naeher was on the Second XI; Naeher's case is a 1.00 GAA, a share of the league lead with 6 clean sheets, and 5 USWNT starts to Harris's 3.",
+      "2017": "Case for Franch over Harris at No. 2: Franch won 2017 NWSL Goalkeeper of the Year and made the Best XI with a record 11 shutouts as Portland won the title, while Harris missed 8 weeks with a quad injury (14 games) and had only 3 USWNT starts; Naeher at No. 1 is backed by 13 USWNT starts."
     }
   }
 }
