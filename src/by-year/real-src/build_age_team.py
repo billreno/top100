@@ -1,4 +1,4 @@
-"""Build the Year-by-Year 'age and team' lookup for ranks 2-15 (Billy, Dec 16).
+"""Build the Year-by-Year 'age and team' lookup for ranks 1-15 (Billy, Dec 16).
 Output: age-team.json  ->  {gender: {name: {year: [age|null, team|null]}}}
 
 Age: year minus birth year. Birth-year sources, one vote each:
@@ -131,7 +131,7 @@ stats = collections.Counter()
 lut = {'men': {}, 'women': {}}
 for g in ['men', 'women']:
     for r in D[g]:
-        if r['rank'] < 2: continue
+        # Dec 16 (Billy): rank #1 is now shown in the 3x5 Yearbook grid too, so it gets age/team as well.
         y, n = r['year'], r['name']
         b = birth(n)
         age = (y - b) if b else None
