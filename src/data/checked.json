@@ -1,5 +1,10 @@
 {
   "men": {
+    "2022": [
+      "Ethan Horvath",
+      "Matt Turner",
+      "Zack Steffen"
+    ],
     "2023": [
       "Ethan Horvath",
       "Matt Turner",
@@ -33,6 +38,11 @@
     ]
   },
   "women": {
+    "2024": [
+      "Aubrey Kingsbury",
+      "Casey Murphy",
+      "Jane Campbell"
+    ],
     "2025": [
       "Aubrey Kingsbury",
       "Jane Campbell",
@@ -58,13 +68,13 @@
   },
   "notes": {
     "men": {
-      "2021": "Case for Turner over Steffen at No. 1: Turner was 2021 MLS Goalkeeper of the Year and the Gold Cup's best goalkeeper (5 clean sheets in 6 starts), while Steffen backed up Ederson at Manchester City and was hurt during the Nations League final.",
-      "2022": "All good."
+      "2020": "Case for Turner over Steffen at No. 1: Turner started 22 MLS matches and finished second in 2020 MLS Goalkeeper of the Year voting, while Steffen's knee injury kept him out from December 2019 and he was a cup backup at Manchester City that fall (Steffen did start both USMNT friendlies in November).",
+      "2021": "Case for Turner over Steffen at No. 1: Turner was 2021 MLS Goalkeeper of the Year and the Gold Cup's best goalkeeper (5 clean sheets in 6 starts), while Steffen backed up Ederson at Manchester City and was hurt during the Nations League final."
     },
     "women": {
+      "2021": "Case for Naeher over Bixby at No. 2: Naeher started 14 USWNT matches in 2021 (Olympic bronze, 8 shutouts), while Bixby started 16 NWSL matches with a league-best 0.69 GAA and made the Best XI Second Team. Kingsbury at No. 1 looks fair (NWSL Goalkeeper of the Year, championship MVP).",
       "2022": "Case for Naeher over Kingsbury at No. 2: Naeher started 8 USWNT matches in 2022 and won the CONCACAF W Championship, while Kingsbury made 1 USWNT start and the Spirit finished 11th. Bixby at No. 1 looks fair (NWSL champion, league-leading shutouts).",
-      "2023": "Case for Naeher over Kingsbury at No. 2: Naeher started every USWNT match at the 2023 World Cup, while Kingsbury was a backup there and the Spirit finished 8th, missing the playoffs by a point. Bixby at No. 1 looks fair (Thorns 2nd, playoff semifinals).",
-      "2024": "All good."
+      "2023": "Case for Naeher over Kingsbury at No. 2: Naeher started every USWNT match at the 2023 World Cup, while Kingsbury was a backup there and the Spirit finished 8th, missing the playoffs by a point. Bixby at No. 1 looks fair (Thorns 2nd, playoff semifinals)."
     }
   }
 }
