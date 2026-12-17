@@ -33,7 +33,10 @@ json.dump(excel, open(os.path.join(HERE, 'yearly.rebuilt.json'), 'w'), indent=1,
 
 # ---- 2. annual rankings from monthly sheets ----
 men_recent, _, _ = annual(BASE + 'pub/USMNT_gid0.csv', N_MEN)
-won_recent, _, _ = annual(BASE + 'pub/USWNT_gid838428733.csv', N_WOMEN)
+won_recent, won_full, _ = annual(BASE + 'pub/USWNT_gid838428733.csv', N_WOMEN)
+# Billy's decision (Dec 16, 2026): remove Lainey Burdett from 2024 Women completely; everyone below moves up.
+EXCLUDE = {('women', 2024, 'Lainey Burdett')}
+won_recent = {y: [s for s in won_full[y] if ('women', y, s[2]) not in EXCLUDE][:N_WOMEN(y)] for y in won_recent}
 
 # ---- 3. apply N rule to 1920-2012 and merge ----
 by_year = collections.defaultdict(list)

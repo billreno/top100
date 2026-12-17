@@ -1,5 +1,19 @@
 {
   "men": {
+    "2023": [
+      "Ethan Horvath",
+      "Matt Turner",
+      "Zack Steffen"
+    ],
+    "2024": [
+      "Brad Stuver",
+      "Ethan Horvath",
+      "Matt Turner"
+    ],
+    "2025": [
+      "Matt Turner",
+      "Zack Steffen"
+    ],
     "2026": [
       "Andrew Thomas",
       "Brad Stuver",
@@ -19,6 +33,11 @@
     ]
   },
   "women": {
+    "2025": [
+      "Aubrey Kingsbury",
+      "Jane Campbell",
+      "Mandy McGlynn"
+    ],
     "2026": [
       "Abby Smith",
       "Angelina Anderson",
@@ -39,13 +58,13 @@
   },
   "notes": {
     "men": {
-      "2023": "All good.",
-      "2024": "Case for Stuver over Horvath at No. 2: Stuver started all 34 Austin matches with 143 saves, while Horvath was dropped by Cardiff in fall 2024 after a poor start. Turner stays No. 1 as the USMNT starter.",
-      "2025": "Case for Steffen over Turner at No. 1: Steffen started for Colorado and was called the best keeper in MLS in 2025, while Turner was backup at Crystal Palace (no league games), lost the USMNT job to Freese by the Gold Cup, and played 10 MLS games for New England."
+      "2021": "Case for Turner over Steffen at No. 1: Turner was 2021 MLS Goalkeeper of the Year and the Gold Cup's best goalkeeper (5 clean sheets in 6 starts), while Steffen backed up Ederson at Manchester City and was hurt during the Nations League final.",
+      "2022": "All good."
     },
     "women": {
-      "2024": "Case against Burdett at No. 3: she missed 2024 with a shoulder injury (Vittsjö signed a replacement that spring), while Campbell played 25 matches and led the NWSL with 112 saves. Kingsbury over Campbell looks fair.",
-      "2025": "All good."
+      "2022": "Case for Naeher over Kingsbury at No. 2: Naeher started 8 USWNT matches in 2022 and won the CONCACAF W Championship, while Kingsbury made 1 USWNT start and the Spirit finished 11th. Bixby at No. 1 looks fair (NWSL champion, league-leading shutouts).",
+      "2023": "Case for Naeher over Kingsbury at No. 2: Naeher started every USWNT match at the 2023 World Cup, while Kingsbury was a backup there and the Spirit finished 8th, missing the playoffs by a point. Bixby at No. 1 looks fair (Thorns 2nd, playoff semifinals).",
+      "2024": "All good."
     }
   }
 }
