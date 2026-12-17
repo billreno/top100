@@ -428,6 +428,31 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 16. Update: Dec 16, 2026, ~10:30 PM ET (supersedes sections 14–15 where they differ)
+
+Billy asked: "i want friedel to be the number two from 2007-2011" and "you can clear the top 2 from 2006 men".
+
+### Changes
+- **2007–2011 Men: Brad Friedel #2 behind Tim Howard #1** (permanent overrides in `build_data.py`).
+  - 2008–2011 Men are now Howard #1, Friedel #2, Guzan #3 (Rimando #4 in 2009–2011, unchanged #4 in 2008).
+  - 2007 Men was already Howard, Friedel, Guzan and did not change.
+- **Check-offs:**
+  - 2006 Men: cleared top 2 (Howard, Friedel), per Billy.
+  - 2007–2010 Men: checked Howard #1 and Friedel #2.
+  - 2011 Men: kept Howard, checked Friedel (#2), unchecked Guzan (now #3).
+  - 2007 Men: also checked #3 Brad Guzan (2007 MLS Goalkeeper of the Year, 13 shutouts; #4 Joe Cannon had 29 starts
+    for a Galaxy side that missed the playoffs and no USMNT caps in 2007).
+  - 2008 Men: also checked #3 Brad Guzan (5 USMNT starts, Villa UEFA Cup starter; #4 Nick Rimando had no USMNT caps in 2008).
+  - Total check-offs: 113.
+- Removed the notes for 2006–2010 Men; added notes for 2005–2001 Men. No column was auto-cleared.
+
+### Check tab columns now
+1. **2005 Men (1032.0):** Howard, Friedel, Cannon. Note: case for Friedel over Howard at No. 1.
+2. **2004 Men (1020.0):** Friedel, Howard, Keller. Note: case for Keller over Howard at No. 2.
+3. **2003 Men (1008.0):** Friedel, Howard, Keller. Note: case for Keller over Howard at No. 2.
+4. **2002 Men (996.0):** Friedel, Howard, Keller. Note: case for Keller over Howard at No. 2.
+5. **2001 Men (984.0):** Friedel, Keller, Howard. Note: case for Howard over Keller at No. 2.
+
 ## 15. Update: Dec 16, 2026, ~10:15 PM ET (supersedes section 14 where they differ)
 
 Billy asked: "push solo over harris for 2015 women" and "clear top 2 for 2014-2011 men".
@@ -495,6 +520,9 @@ These are applied in code, so they survive rebuilds and \`--fetch\`:
   - 2019 Men: Zack Steffen #1, Brad Guzan #2, Tim Melia #3, Ethan Horvath #4.
   - 2016 Men: Brad Guzan #1, Tim Howard #2, Luis Robles #3, Tyler Deric #4, Bill Hamid #5 (#6–#15 unchanged).
   - 2015 Women: Hope Solo #1, Ashlyn Harris #2 (#3–#15 unchanged). (Billy, Dec 16, 2026: "push solo over harris for 2015 women".)
+  - 2007–2011 Men: Tim Howard #1, Brad Friedel #2, everyone else keeps their previous relative order.
+    (Billy, Dec 16, 2026: "i want friedel to be the number two from 2007-2011".) These are Excel-sourced years, so
+    `build_data.py` also applies `REORDER` to the Excel `yearly` rows (1920–2012) before the top-15 cut.
 
 ### 14.5 Checked-off state
 All check-offs and notes are in \`data/checked.json\` (repo: \`src/data/checked.json\`). Run \`python3 check.py --list\` and \`python3 check.py --notes\`. As of 52e1e3b, 90 keeper/year check-offs:

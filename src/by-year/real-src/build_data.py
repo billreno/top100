@@ -46,7 +46,13 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2020): ['Matt Turner', 'Zack Steffen'],
            ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath'],
            ('men', 2016): ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Tyler Deric', 'Bill Hamid'],
-           ('women', 2015): ['Hope Solo', 'Ashlyn Harris']}
+           ('women', 2015): ['Hope Solo', 'Ashlyn Harris'],
+           # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
+           ('men', 2011): ['Tim Howard', 'Brad Friedel'],
+           ('men', 2010): ['Tim Howard', 'Brad Friedel'],
+           ('men', 2009): ['Tim Howard', 'Brad Friedel'],
+           ('men', 2008): ['Tim Howard', 'Brad Friedel'],
+           ('men', 2007): ['Tim Howard', 'Brad Friedel']}
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
@@ -61,6 +67,17 @@ for (g, y), order in REORDER.items():
 # ---- 3. apply N rule to 1920-2012 and merge ----
 by_year = collections.defaultdict(list)
 for r in excel: by_year[r['year']].append(r)
+# Permanent reorders for Excel-sourced men's years (1920-2012): move the named keepers to the top in this order,
+# everyone else keeps their existing relative order; ranks are renumbered.
+for (g, y), order in REORDER.items():
+    if g == 'men' and y in by_year and y not in men_recent:
+        lst = sorted(by_year[y], key=lambda r: r['rank'])
+        names = [r['name'] for r in lst]
+        assert all(n in names for n in order), (y, order, names)
+        top = [next(r for r in lst if r['name'] == n) for n in order]
+        lst = top + [r for r in lst if r['name'] not in order]
+        for i, r in enumerate(lst): r['rank'] = i + 1
+        by_year[y] = lst
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
