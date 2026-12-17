@@ -43,7 +43,8 @@ won_recent = {y: [s for s in won_full[y] if ('women', y, s[2]) not in EXCLUDE][:
 # Billy's decision (Dec 16, 2026): 2019 Men, move Ethan Horvath under Tim Melia: Steffen #1, Guzan #2, Melia #3, Horvath #4 (#5-#15 unchanged).
 REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2020): ['Matt Turner', 'Zack Steffen'],
-           ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath']}
+           ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath'],
+           ('men', 2016): ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Tyler Deric', 'Bill Hamid']}
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)

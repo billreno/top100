@@ -3403,9 +3403,9 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 {"year": 2015, "rank": 15, "name": "Joe Willis"},
 {"year": 2016, "rank": 1, "name": "Brad Guzan"},
 {"year": 2016, "rank": 2, "name": "Tim Howard"},
-{"year": 2016, "rank": 3, "name": "Tyler Deric"},
-{"year": 2016, "rank": 4, "name": "Bill Hamid"},
-{"year": 2016, "rank": 5, "name": "Luis Robles"},
+{"year": 2016, "rank": 3, "name": "Luis Robles"},
+{"year": 2016, "rank": 4, "name": "Tyler Deric"},
+{"year": 2016, "rank": 5, "name": "Bill Hamid"},
 {"year": 2016, "rank": 6, "name": "Tim Melia"},
 {"year": 2016, "rank": 7, "name": "Jimmy Maurer"},
 {"year": 2016, "rank": 8, "name": "Nick Rimando"},
@@ -3758,7 +3758,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
      keyed by exact name. Used in the Yearbook when an entry has no "photo".
      ===================================================================== -->
 <script type="application/json" id="es-topgk-checked">
-{"men": {"2017": ["Brad Guzan", "Tim Howard", "Tim Melia"], "2018": ["Ethan Horvath", "Stefan Frei", "Tim Melia"], "2020": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2021": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2022": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2023": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2024": ["Brad Stuver", "Ethan Horvath", "Matt Turner"], "2025": ["Matt Turner", "Zack Steffen"], "2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "notes": {"men": {"2015": "Case for Robles over Howard at No. 2: Robles won 2015 MLS Goalkeeper of the Year and started all 34 games as the Red Bulls won the Supporters' Shield, while Howard was Everton's backup by early 2016 and had 2 USMNT starts; Guzan at No. 1 looks fair (13 USMNT starts, 2015 Gold Cup Golden Glove).", "2016": "Case for Robles (No. 5) over Deric at No. 3: Robles was a 2016 MLS Goalkeeper of the Year finalist and started all 34 Red Bulls games, while Deric made only 10 MLS appearances for Houston after injury; Guzan over Howard at No. 1 looks fair (11 USMNT starts, Copa America starter).", "2019": "Case for Guzan over Steffen at No. 1: Guzan played all 45 Atlanta matches, made the 2019 MLS All-Star team and won the U.S. Open Cup and Campeones Cup, while Steffen played just 13 MLS games before leaving for Manchester City. Steffen's case is starting every 2019 Gold Cup match as the USMNT reached the final."}, "women": {"2016": "Case for Harris over Naeher at No. 1: Harris won 2016 NWSL Goalkeeper of the Year and was the Best XI first-team keeper, while Naeher was on the Second XI; Naeher's case is a 1.00 GAA, a share of the league lead with 6 clean sheets, and 5 USWNT starts to Harris's 3.", "2017": "Case for Franch over Harris at No. 2: Franch won 2017 NWSL Goalkeeper of the Year and made the Best XI with a record 11 shutouts as Portland won the title, while Harris missed 8 weeks with a quad injury (14 games) and had only 3 USWNT starts; Naeher at No. 1 is backed by 13 USWNT starts."}}, "women": {"2018": ["Adrianna Franch", "Alyssa Naeher"], "2019": ["Adrianna Franch", "Alyssa Naeher", "Aubrey Kingsbury"], "2020": ["Alyssa Naeher", "Aubrey Kingsbury", "Jane Campbell"], "2021": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2022": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2023": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2024": ["Aubrey Kingsbury", "Casey Murphy", "Jane Campbell"], "2025": ["Aubrey Kingsbury", "Jane Campbell", "Mandy McGlynn"], "2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
+{"men": {"2015": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2016": ["Brad Guzan", "Luis Robles", "Tim Howard"], "2017": ["Brad Guzan", "Tim Howard", "Tim Melia"], "2018": ["Ethan Horvath", "Stefan Frei", "Tim Melia"], "2019": ["Brad Guzan", "Tim Melia", "Zack Steffen"], "2020": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2021": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2022": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2023": ["Ethan Horvath", "Matt Turner", "Zack Steffen"], "2024": ["Brad Stuver", "Ethan Horvath", "Matt Turner"], "2025": ["Matt Turner", "Zack Steffen"], "2026": ["Andrew Thomas", "Brad Stuver", "Brian Schwake", "Chris Brady", "Diego Kochen", "Drake Callender", "Ethan Horvath", "JT Marcinkowski", "John McCarthy", "John Pulskamp", "Josh Cohen", "Matt Freese", "Matt Turner", "Patrick Schulte", "Roman Celentano"]}, "notes": {"men": {"2011": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando started 33 MLS matches for Real Salt Lake, which reached the 2011 CONCACAF Champions League final, while Guzan was on loan at Hull City early in 2011 and played only 7 Premier League matches for Aston Villa in 2011-12 with no USMNT appearances; Howard at No. 1 looks fair (15 USMNT starts).", "2012": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando started 31 MLS matches for Real Salt Lake and had 1 USMNT start in 2012, while Guzan was released by Aston Villa in June 2012, though he returned in July and became Villa's starter; Howard at No. 1 looks fair (12 USMNT starts).", "2013": "Case for Nick Rimando (No. 4) over Brad Friedel at No. 3: Rimando was a 2013 MLS Goalkeeper of the Year finalist as Real Salt Lake reached the MLS Cup final and started 6 USMNT matches, while Friedel lost Tottenham's starting job to Hugo Lloris (11 Premier League appearances in 2012-13, 1 in 2013-14).", "2014": "Case for Nick Rimando (No. 4) over Brad Friedel at No. 3: Rimando started 24 MLS matches for Real Salt Lake and had 3 USMNT starts in 2014, while Friedel was Tottenham's backup and made no appearances in 2014-15; Howard at No. 1 looks fair (8 USMNT starts, World Cup record 15 saves vs. Belgium)."}, "women": {"2015": "Case for Hope Solo over Ashlyn Harris at No. 1: Solo started 22 USWNT matches in 2015, played every minute of the World Cup win and won the Golden Glove plus 2015 CONCACAF Women's Goalkeeper of the Year, while Harris made 9 NWSL appearances for Washington and had 3 USWNT starts."}}, "women": {"2016": ["Alyssa Naeher", "Ashlyn Harris"], "2017": ["Adrianna Franch", "Alyssa Naeher", "Ashlyn Harris"], "2018": ["Adrianna Franch", "Alyssa Naeher"], "2019": ["Adrianna Franch", "Alyssa Naeher", "Aubrey Kingsbury"], "2020": ["Alyssa Naeher", "Aubrey Kingsbury", "Jane Campbell"], "2021": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2022": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2023": ["Alyssa Naeher", "Aubrey Kingsbury", "Bella Bixby"], "2024": ["Aubrey Kingsbury", "Casey Murphy", "Jane Campbell"], "2025": ["Aubrey Kingsbury", "Jane Campbell", "Mandy McGlynn"], "2026": ["Abby Smith", "Angelina Anderson", "Bridgette Skiba", "Casey Murphy", "Cassie Miller", "Claudia Dickey", "Jane Campbell", "Jordan Silkowitz", "Jordyn Bloomer", "Katie Atkinson", "Laurel Ivory", "Mandy McGlynn", "Phallon Tullis-Joyce", "Samantha Murphy", "Shelby Hogan"]}}
 
 </script>
 <script type="application/json" id="es-topgk-ageteam">
@@ -4177,6 +4177,9 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .ck-list li.done .nm{color:#8a9096;font-weight:600;text-decoration:line-through;text-decoration-color:rgba(138,144,150,.6);text-decoration-thickness:1px}
 #es-topgk .ck-list li.done .ok{display:none}
 #es-topgk .ck-list .ok{margin-left:auto;color:#1a7f37;font-weight:700;flex:none}
+/* Dec 16: small "no photo" symbol right after a Check tab keeper's name. */
+#es-topgk .ck-list .ck-nophoto{display:inline-block;width:13px;height:13px;margin-left:4px;vertical-align:-2px;color:#9aa1a8;flex:none}
+#es-topgk .ck-list li.done .ck-nophoto{color:#b4b9be}
 @media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
 @container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
 /* Check notes (Round 8): brief note under each column on the 3 highest unchecked ranks */
@@ -4562,6 +4565,9 @@ function top100Index(){
 function top100For(name){ return top100Index()[ybNormName(name)] || null; }
 /* The Top 100 players data comes later in the page: refresh the Yearbook profile once the whole page has loaded. */
 function ybRefreshProfile(){ if(state.tab === "yearbook") renderYearbook(); }
+/* Same for the Check tab: its no-photo symbols depend on the Top 100 / Encyclopedia photos, so re-render once loaded. */
+function ckRefreshAfterLoad(){ if(state.tab === "check") renderCheck(); }
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ckRefreshAfterLoad); else setTimeout(ckRefreshAfterLoad, 0);
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ybRefreshProfile); else setTimeout(ybRefreshProfile, 0);
 function ageTeamOf(e, year){
   var g = (AGETEAM[GENDER] || {}), byYear = g[e.name] || {}, v = byYear[String(year)] || [null, null];
@@ -5110,6 +5116,30 @@ function checkNoteHtml(en){
     : (open.length === 1 ? "Rank " : "Ranks ") + open.join(", ");
   return '<div class="ck-note"><span class="ck-note-lbl">' + lbl + '</span><span class="ck-note-txt">' + esc(txt.trim()) + '</span></div>';
 }
+/* Dec 16: Check tab "no photo" symbol. A keeper counts as having a photo when the Yearbook profile panel would show one:
+   the Top 100 / Encyclopedia player's photo (matched by normalized name, incl. maiden-name aliases like Hope Solo ->
+   Hope Stevens (n\u00e9e Solo)), else the Year-by-Year portrait (entry photo or PORTRAITS). Many Encyclopedia keepers use a
+   shared generic crest/shield image instead of a portrait; those count as no photo. */
+var CK_NOPHOTO = '<svg class="ck-nophoto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="No photo"><title>No photo</title><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2l1.1-1.6a1 1 0 0 1 .8-.4h3"/><path d="M16.5 6h2A2.5 2.5 0 0 1 21 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V12"/><path d="M9.3 10.2a3.6 3.6 0 0 0 5 5"/><path d="M15.4 11.2A3.6 3.6 0 0 0 12.4 9"/><path d="M3 3l18 18"/></svg>';
+var CK_GENERIC = null;
+function ckGenericPhotos(){
+  if(CK_GENERIC && Object.keys(CK_GENERIC).length) return CK_GENERIC;
+  CK_GENERIC = { "https://picsum.photos/id/1015/800/800": 1 };
+  var P = [], counts = {};
+  try { if(typeof players !== "undefined" && players && players.length) P = players; } catch(e){ P = []; }
+  P.forEach(function(p){ var u = String(p.photo || "").trim(); if(u) counts[u] = (counts[u] || 0) + 1; });
+  Object.keys(counts).forEach(function(u){ if(counts[u] > 1) CK_GENERIC[u] = 1; });
+  if(!P.length) CK_GENERIC = null;   // players data not loaded yet: recompute next time
+  return CK_GENERIC || {};
+}
+function ckHasPhoto(en, e){
+  var M = MODELS[en.g], k = M && M.K[e.key];
+  var p = top100For(e.name);
+  var src = (p && p.photo) ? String(p.photo) : ((k && k.photo) || e.photo || "");
+  src = src.trim();
+  if(!src) return false;
+  return !ckGenericPhotos()[src];
+}
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
 function renderCheck(){
   var host = q('[data-ck="cols"]'); if(!host) return;
@@ -5122,7 +5152,7 @@ function renderCheck(){
       '<span class="f">' + fmtNum(en.tally) + ' &times; ' + fmtNum(en.factor) + '</span></button>' +
       '<ol class="ck-list">' + en.list.filter(function(e){ return e.rank <= 15; }).map(function(e){
         var isDone = en.done.indexOf(e.name) >= 0;
-        return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + esc(e.name) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
+        return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + esc(e.name) + (ckHasPhoto(en, e) ? '' : CK_NOPHOTO) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
       }).join("") + '</ol>' + checkNoteHtml(en) + '</div>';
   }).join("") + '</div>';
 }
