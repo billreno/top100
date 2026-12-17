@@ -59,7 +59,7 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2003): ['Brad Friedel', 'Kasey Keller', 'Tim Howard'],
            ('men', 2002): ['Brad Friedel', 'Kasey Keller', 'Tim Howard'],
            # Billy (Dec 17, 2026): "put keller over friedel in 2000"
-           ('men', 2000): ['Kasey Keller', 'Brad Friedel'],
+           ('men', 2000): ['Kasey Keller', 'Brad Friedel', 'Tony Meola'],  # Billy (Dec 17, 2026): "put meola at number 3 for 2000"
            # Billy (Dec 17, 2026): "put keller over friedel in 1999"
            ('men', 1999): ['Kasey Keller', 'Brad Friedel']}
 def _reorder(lst, order):
