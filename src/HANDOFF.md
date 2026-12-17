@@ -429,6 +429,21 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 28. Update: Dec 17, 2026, ~4:12 PM ET (supersedes sections 14–27 where they differ)
+
+Billy said: "clear scurry for 02 women as well" (after section 27).
+
+### Changes
+- **Check-offs:** #1 Briana Scurry checked off for 2002 Women. Total check-offs: 148 (was 147).
+- **Check tab:** 2002 Women dropped out of the top 5; its note was cleared. 2011 Women rolled in; note written. No column was auto-cleared.
+
+### Check tab columns now
+1. **2014 Women (997.5):** Naeher, Harris, Loyden (Solo checked).
+2. **2001 Women (984.0):** Scurry, Noonan, Mullinix.
+3. **2012 Women (976.5):** Naeher, Harris, Barnhart (Solo checked).
+4. **2000 Women (972.0):** Scurry, Mead, Noonan.
+5. **2011 Women (966.0):** Barnhart, Harris, Naeher (Solo checked).
+
 ## 27. Update: Dec 17, 2026, ~4:10 PM ET (supersedes sections 14–26 where they differ)
 
 Billy said: "clear the number one spot for the 05-03 women rankings".
