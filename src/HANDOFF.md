@@ -429,6 +429,26 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 25. Update: Dec 17, 2026, ~2:20 AM ET (supersedes sections 14–24 where they differ)
+
+Billy said: "bump barnhart over harris in 2013 and then clear those top 3" and then "clear solo from 2009-2013".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+
+### Changes
+- **2013 Women:** `REORDER` in `by-year/real-src/build_data.py` now has `('women', 2013): ['Hope Solo', 'Alyssa Naeher', 'Nicole Barnhart']`.
+  2013 Women is now Solo #1, Naeher #2, Barnhart #3, Harris #4; #5–#15 unchanged.
+- **Check-offs:** 2013 Women #1 Solo, #2 Naeher, #3 Barnhart checked off; Hope Solo (#1) checked off for 2009, 2010, 2011 and 2012 Women.
+  Total check-offs: 139 (was 132).
+- **Check tab:** 2013–2009 Women dropped out of the top 5; their notes were cleared. 2008–2004 Women rolled in; each got a note.
+  No column was auto-cleared, because each of 2008–2004 Women has a real case.
+
+### Check tab columns now
+1. **2008 Women (1068.0):** Solo, Barnhart, Branam.
+2. **2007 Women (1056.0):** Solo, Barnhart, Branam.
+3. **2006 Women (1044.0):** Solo, Barnhart, Branam.
+4. **2005 Women (1032.0):** Solo, Barnhart, Branam.
+5. **2004 Women (1020.0):** Solo, Scurry, Barnhart.
+
 ## 24. Update: Dec 17, 2026, ~2:15 AM ET (supersedes sections 14–23 where they differ)
 
 Push 2: Billy's four Yearbook card UI edits. Source: `by-year/real-src/template-real.html` only (UI; no ranking data changed).
