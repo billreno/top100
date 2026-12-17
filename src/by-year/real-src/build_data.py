@@ -1,5 +1,7 @@
 # Builds data-block-real.weighted.txt (yearly rankings, weighted-average method) from the Excel
-# 'yearly' sheet (men 1920-2012) and the published monthly CSVs (men 2013+, women 2015+).
+# 'm.yearly' sheet (men 1920-2012; the sheet was called 'yearly' before Dec 17, 2026), the Excel
+# 'w.historic.rank' sheet (women 1982-2014, December rank of each year) and the published monthly CSVs
+# (men 2013+, women 2015+).
 # Paths are relative to this file's folder (by-year/real-src). Data lives in ../data.
 # Needs: python3, openpyxl.
 import sys, json, csv, openpyxl, re, collections, os
@@ -16,7 +18,8 @@ def norm(s): return re.sub(r'\s+', ' ', str(s).replace('\xa0', ' ')).strip()
 
 # ---- 1. Excel yearly sheet (1920-2012), data_only ----
 wb = openpyxl.load_workbook(BASE + 'alltimegkrank.xlsx', data_only=True)
-rows = list(wb['yearly'].iter_rows(values_only=True))
+# Billy (Dec 17, 2026): the sheet was renamed 'yearly' -> 'm.yearly' (same content).
+rows = list(wb['m.yearly' if 'm.yearly' in wb.sheetnames else 'yearly'].iter_rows(values_only=True))
 years = rows[0]
 excel = []
 ws_changes = []
@@ -62,6 +65,10 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2000): ['Kasey Keller', 'Brad Friedel', 'Tony Meola'],  # Billy (Dec 17, 2026): "put meola at number 3 for 2000"
            # Billy (Dec 17, 2026): "put keller over friedel in 1999"
            ('men', 1999): ['Kasey Keller', 'Brad Friedel']}
+# Billy (Dec 17, 2026): "kasey keller should always be over friedel before 2000".
+# 1989-1998 Men had Friedel #1, Keller #2; Keller now #1, Friedel #2 (#3-#15 unchanged).
+for _y in range(1989, 1999):
+    REORDER[('men', _y)] = ['Kasey Keller', 'Brad Friedel']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
@@ -92,7 +99,40 @@ for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
 for y in sorted(men_recent):
     men += [{'year': y, 'rank': i + 1, 'name': s[2]} for i, s in enumerate(men_recent[y])]
+# ---- 4. women 1982-2014 from the Excel 'w.historic.rank' sheet (Billy, Dec 17, 2026) ----
+# Header row has 'goalkeeper', 'rating', 'b.mon', 'b.year', 'r.mon', 'r.year', then one column per
+# December (2015-12 back to 1982-12) holding that keeper's rank ('x' = not ranked). A second block of
+# columns (to the right) holds each keeper's rating at the same Decembers. The yearly list is the top 15
+# by December rank; a tied rank is broken by the higher December rating, then name (A-Z).
+# 2015+ stays computed from the monthly CSVs.
+import datetime
+wrows = [list(r) for r in wb['w.historic.rank'].iter_rows(values_only=True)]
+whi = [i for i, r in enumerate(wrows) if 'goalkeeper' in r][0]
+wh = wrows[whi]
+wgi = wh.index('goalkeeper')
+dec_cols = [(j, v.year) for j, v in enumerate(wh) if isinstance(v, datetime.datetime) and v.month == 12]
+# rating columns: same December labels further right, in the same order
+rating_col = {}
+for j, v in enumerate(wh):
+    if isinstance(v, datetime.datetime) and v.month == 12:
+        rating_col.setdefault(v.year, []).append(j)
+won_hist = {}
+for j, y in dec_cols:
+    if y > 2014 or j != rating_col[y][0]: continue
+    rc = rating_col[y][1] if len(rating_col[y]) > 1 else None
+    lst = []
+    for r in wrows[whi + 1:]:
+        if not r[wgi] or j >= len(r): continue
+        v = r[j]
+        if not isinstance(v, (int, float)): continue
+        rt = r[rc] if rc is not None and rc < len(r) and isinstance(r[rc], (int, float)) else 0
+        lst.append((v, -rt, norm(r[wgi])))
+    lst.sort()
+    won_hist[y] = [n for _, _, n in lst[:N_WOMEN(y)]]
+assert sorted(won_hist) == list(range(1982, 2015)), sorted(won_hist)
 women = []
+for y in sorted(won_hist):
+    women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
     women += [{'year': y, 'rank': i + 1, 'name': s[2]} for i, s in enumerate(won_recent[y])]
 

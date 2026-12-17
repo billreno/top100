@@ -69,7 +69,8 @@ Saved copies are in `by-year/data/pub/`:
 
 Excel files (**not in the GitHub repo; they are on Billy's Mac**, and in this bundle under `by-year/data/`):
 - `alltimegkrank.xlsx`
-  - Sheet `yearly` holds the men's yearly rankings for 1920–2012.
+  - Sheet `m.yearly` (called `yearly` before Dec 17, 2026) holds the men's yearly rankings for 1920–2012.
+  - Sheet `w.historic.rank` holds the women's December ranks for 1982–2015 (used for women 1982–2014).
   - Sheets `m.historic.rank` (`b.year`) and `top100` (`born`) are birth-year sources.
 - `goalkeepers.xlsx`: sheets `men.us` and `women.us` hold birth years.
 
@@ -90,7 +91,7 @@ Other data files:
   - Sort order: lowest weighted average first. **Tie-break:** more ranked months first, then name
     (A–Z). See `annual.py`: `elig.sort(key=lambda s: (s[0], -s[1], s[2]))`.
 - **15 keepers every year**, men and women. Billy decided this on Dec 16; earlier scaling was dropped.
-- **Women start in 2015.**
+- **Women start in 1982** (Dec 17, 2026): 1982–2014 come from `w.historic.rank` (December rank, top 15); 2015+ unchanged.
 - **2026 only, men and women:** the yearbook uses the **latest populated monthly column** of the
   published sheet, not the weighted average. That was `Sep.26` for men and `Nov.26` for women on
   Dec 16. It takes the top 15 in that column's order, skipping the unranked tokens, and the
@@ -427,6 +428,47 @@ Don't hand-edit the outputs.
   remove it, and it was removed in Round 6, together with the "Everybody Soccer · Top American
   Goalkeepers by Year" footer text.
 
+
+## 22. Update: Dec 17, 2026, ~1:45 AM ET (supersedes sections 14–21 where they differ)
+
+Billy said: "ignore m.yearly. i just re-titled it. i would like to get 1982-2014 women rankings in to get checked, yeah"
+and "kasey keller should always be over friedel before 2000".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+
+### Excel changes (Billy's Mac, copied into the bundle; never commit .xlsx)
+- `alltimegkrank.xlsx` sheet `yearly` was renamed `m.yearly` (identical content). `build_data.py` reads `m.yearly`,
+  falling back to `yearly`.
+- New sheet `w.historic.rank` (135 keepers). Columns: `goalkeeper`, `rating`, `b.mon`, `b.year`, `r.mon`, `r.year`, then
+  34 December rank columns (2015-12 back to 1982-12; values are `RANK()` of the rating, `x` = not ranked), then a
+  matching block of 34 December rating columns. The 2015 column is not used (2015+ stays on the monthly CSVs).
+
+### Women 1982–2014 (new)
+- `build_data.py` section 4: for each year 1982–2014, the top 15 by December rank. A tied rank is broken by the higher
+  December rating, then name A–Z. Every year has at least 19 ranked keepers, so every year has 15.
+- Only tie in the top 15: 2011, where Ashley Phillips and Robyn Jones share rank 11 with equal ratings, so Phillips is #11 and
+  Jones #12 (name order).
+- Women 2015–2026 are unchanged (monthly CSVs, 2015 Solo/Harris reorder, 2024 Burdett exclusion).
+- `build_age_team.py` now also uses `w.historic.rank` `b.year` as a birth-year vote. 476 of 495 women's 1982–2014
+  entries have an age, and 226 have a team. No existing age or team entry changed. No age is shown for:
+  - youth-age entries under 14 (Karen Richter 1982, Heather Taggart 1982–83, Briana Scurry 1983–84, Saskia Webber 1984,
+    Sue Wall 1984);
+  - conflicting birth years (Robyn Jones 1985 vs 1990; Allison Lipsher 1986 vs 1985).
+- Year bounds in the page (Yearbook slider, Rank River range, Check tab) come from the data, so women now run
+  1982–2026 with no code change. Only the data comment in `template-real.html` was updated.
+
+### Men: Keller over Friedel before 2000
+- `REORDER` now also has `('men', y): ['Kasey Keller', 'Brad Friedel']` for 1989–1998 (added in a loop). In those years
+  Friedel had been #1 and Keller #2. In 1999 Keller was already #1, and before 1989 Friedel is not ranked or is behind
+  Keller. No men's year from 2000 on changed.
+
+### Check tab
+- No check-offs changed (131). Notes for 1995–1999 Men were cleared. 2014–2010 Women are the new top 5, and each has a
+  note. Nothing was auto-cleared.
+1. **2014 Women (1140.0):** Naeher, Solo, Bardsley.
+2. **2013 Women (1128.0):** Solo, Naeher, Bardsley.
+3. **2012 Women (1116.0):** Solo, Naeher, Bardsley.
+4. **2011 Women (1104.0):** Solo, Bardsley, Barnhart.
+5. **2010 Women (1092.0):** Solo, Barnhart, Bardsley.
 
 ## 21. Update: Dec 17, 2026, ~12:35 AM ET (supersedes sections 14–20 where they differ)
 

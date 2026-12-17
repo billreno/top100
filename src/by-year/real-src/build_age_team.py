@@ -4,6 +4,7 @@ Output: age-team.json  ->  {gender: {name: {year: [age|null, team|null]}}}
 Age: year minus birth year. Birth-year sources, one vote each:
   - the top 100 player data embedded in the page (birthDate)
   - alltimegkrank.xlsx, sheet m.historic.rank (b.year)   [men]
+  - alltimegkrank.xlsx, sheet w.historic.rank (b.year)   [women, added Dec 17, 2026]
   - alltimegkrank.xlsx, sheet top100 (born)
   - goalkeepers.xlsx, sheets men.us / women.us (birth year)
 If the sources agree, or a majority agree, that birth year is used. If they split evenly, the age is n/a.
@@ -71,6 +72,13 @@ hi = [i for i, r in enumerate(rows) if 'goalkeeper' in r][0]
 gi = rows[hi].index('goalkeeper'); bi = rows[hi].index('b.year')
 for r in rows[hi+1:]:
     if r[gi]: add('historic.rank', r[gi], r[bi])
+# Dec 17, 2026: women's birth years from w.historic.rank (b.year), mirroring m.historic.rank for men.
+if 'w.historic.rank' in wb.sheetnames:
+    rows = list(wb['w.historic.rank'].iter_rows(values_only=True))
+    hi = [i for i, r in enumerate(rows) if 'goalkeeper' in r][0]
+    gi = rows[hi].index('goalkeeper'); bi = rows[hi].index('b.year')
+    for r in rows[hi+1:]:
+        if gi < len(r) and r[gi]: add('w.historic.rank', r[gi], r[bi] if bi < len(r) else None)
 for r in list(wb['top100'].iter_rows(values_only=True))[2:]:
     if r[1]: add('alltime top100', r[1], r[3])
 wb2 = openpyxl.load_workbook(RD + 'goalkeepers.xlsx', read_only=True, data_only=True)
