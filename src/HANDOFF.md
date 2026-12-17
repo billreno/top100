@@ -429,6 +429,39 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 29. Update: Dec 17, 2026, ~4:45 PM ET (supersedes sections 14–28 where they differ)
+
+Billy said: "clear top two 2014 women", "1995 justin bryant should be listed at 15. remove matt reis",
+"add Briana Scurry to the fifteen slot for 2008-2010 and remove whoever you think has the weakest case to be in there",
+and the new standing rule: "if the top goalkeeper that hasn't been cleared has such an obvious correct positioning, clear that gk and let's move on".
+
+### Standing rule added to 14.3
+- Besides auto-clearing a column's top 3 unchecked keepers when all 3 are clearly right, if the top unchecked keeper in an
+  active Check tab column is obviously correctly placed on verified stats (even if the keepers below have open questions),
+  auto-clear that one keeper on its own, then re-evaluate and move on. Keep each pass short.
+
+### Changes
+- **Check-offs (Bill):** 2014 Women #2 Alyssa Naeher and #3 Ashlyn Harris (Solo was already checked).
+- **Auto-clears under the new rule (top unchecked keeper only):** 2001 Women Scurry, 2011 Women Barnhart, 1999 Men Keller,
+  1999 Women Scurry, 1998 Men Keller, 2010 Women Barnhart, 1998 Women Scurry, 1997 Men Keller, 1997 Women Scurry,
+  1996 Men Keller, 1996 Women Scurry, 1995 Men Keller. Total check-offs: 162 (was 148).
+- **1995 Men:** @@REPLACE_MEN@@ in @@build_data.py@@ removes Matt Reis (#9); #10–#15 move up one and Justin Bryant is #15.
+  Bryant is not in the Excel @@m.yearly@@ 1995 list (he was #28–#29 in the 1995 monthly @@m.historic.rank@@ columns).
+  Age/team: Bryant 1995 shows age 29, team n/a.
+- **2008–2010 Women:** @@REPLACE_WOMEN@@ in @@build_data.py@@ puts Briana Scurry at #15:
+  2008 removed Michelle Betos (college senior at Georgia in 2008; first pro contract in 2009);
+  2009 removed Robyn Jones (New Jersey Wildcats, W-League; no WPS minutes in 2009);
+  2010 removed Kelsey Davis (Chicago Red Stars roster in 2010; no listed WPS appearances).
+  Scurry age/team: 2008 age 37 team n/a; 2009 age 38 Washington Freedom; 2010 age 39 Washington Freedom.
+- **Check tab:** notes cleared for columns that dropped out; notes written for 2009, 2007 and 1995 Women.
+
+### Check tab columns now
+1. **2012 Women (976.5):** Naeher, Harris, Barnhart.
+2. **2000 Women (972.0):** Scurry, Mead, Noonan.
+3. **2009 Women (945.0):** Barnhart, Branam, Harris.
+4. **2007 Women (924.0):** Barnhart, Branam, Scurry.
+5. **1995 Women (912.0):** Scurry, Webber, Harvey.
+
 ## 28. Update: Dec 17, 2026, ~4:12 PM ET (supersedes sections 14–27 where they differ)
 
 Billy said: "clear scurry for 02 women as well" (after section 27).
@@ -777,6 +810,7 @@ This section is the current picture. Where older sections disagree with it, this
 ### 14.3 Billy's standing rules
 1. For each of the 5 Check tab columns, write a **very brief note** on the ordering of the 3 highest unchecked keepers.
 2. **Auto-clear rule (going forward):** if you would say "all good" for a column's 3 highest unchecked keepers, clear those 3 yourself (\`check.py\`), then evaluate the column(s) that roll in, and continue until all 5 displayed columns have a real case note. **Do NOT clear a top 3 that has a real case unless Billy explicitly says clear/check.** In the 52e1e3b batch none were auto-cleared, because all 5 new columns had a real case.
+2b. **Top unchecked keeper rule (Billy, Dec 17, 2026):** "if the top goalkeeper that hasn't been cleared has such an obvious correct positioning, clear that gk and let's move on". If the top unchecked keeper in an active column is obviously correctly placed on verified stats, auto-clear that one keeper even if #2/#3 below have open questions, then re-evaluate.
 3. Unless Billy says clear/check, don't clear anything that isn't genuinely "all good".
 4. **Only Billy edits Squarespace** (everybodysoccer.com). Never edit or publish there.
 5. **Never commit Excel files** to the public repo \`billreno/top100\`; they live only on Billy's Mac.

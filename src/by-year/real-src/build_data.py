@@ -106,6 +106,18 @@ for (g, y), order in REORDER.items():
         lst = top + [r for r in lst if r['name'] not in order]
         for i, r in enumerate(lst): r['rank'] = i + 1
         by_year[y] = lst
+# Billy (Dec 17, 2026): "1995 justin bryant should be listed at 15. remove matt reis".
+# Remove the named keeper from that men's year; everyone below moves up one, and the named keeper goes in at the given rank.
+REPLACE_MEN = {(1995, 'Matt Reis'): (15, 'Justin Bryant')}
+for (y, gone), (rk, new) in REPLACE_MEN.items():
+    lst = sorted(by_year[y], key=lambda r: r['rank'])
+    names = [r['name'] for r in lst]
+    if gone in names:
+        lst = [r for r in lst if r['name'] != gone]
+        lst.insert(rk - 1, {'year': y, 'rank': rk, 'name': new})
+        for i, r in enumerate(lst): r['rank'] = i + 1
+        by_year[y] = lst
+
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
@@ -151,6 +163,18 @@ for (g, y), order in REORDER.items():
         names = won_hist[y]
         assert all(n in names for n in order), (y, order, names)
         won_hist[y] = order + [n for n in names if n not in order]
+# Billy (Dec 17, 2026): "add Briana Scurry to the fifteen slot for 2008-2010 and remove whoever you think has the weakest case".
+# Remove the named keeper from that women's year (1982-2014 Excel-sourced); everyone below moves up one, and the new keeper goes in at the given rank.
+REPLACE_WOMEN = {(2008, 'Michelle Betos'): (15, 'Briana Scurry'),
+                 (2009, 'Robyn Jones'): (15, 'Briana Scurry'),
+                 (2010, 'Kelsey Davis'): (15, 'Briana Scurry')}
+for (y, gone), (rk, new) in REPLACE_WOMEN.items():
+    lst = list(won_hist[y])
+    assert gone in lst and new not in lst, (y, gone, new, lst)
+    lst.remove(gone)
+    lst.insert(rk - 1, new)
+    won_hist[y] = lst
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
