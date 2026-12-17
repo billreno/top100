@@ -4703,22 +4703,22 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .yb-prof-meta .sep{display:none}
 #es-topgk .yb-prof-meta > span{display:block}
 #es-topgk .yb-hero .yb-photo .ph{top:12px}
-#es-topgk .yb-prof-dl{margin:10px 0 0;text-align:left;font-family:var(--sans);font-size:13.5px;line-height:1.45}
+#es-topgk .yb-prof-dl{margin:10px 0 0;text-align:center;font-family:var(--sans);font-size:13.5px;line-height:1.45}
 #es-topgk .yb-prof-dl dt{font-weight:700;color:#005689;margin-top:9px}
 #es-topgk .yb-prof-dl dt:first-child{margin-top:0}
 #es-topgk .yb-prof-dl dd{margin:2px 0 0;color:#333}
-#es-topgk .yb-prof-dl ul{margin:2px 0 0;padding-left:1.2rem;list-style:disc}
+#es-topgk .yb-prof-dl ul{margin:2px 0 0;padding-left:0;list-style:none}
 #es-topgk .yb-prof-dl li{margin:1px 0}
-#es-topgk .yb-prof-dl li.loan{list-style:none;margin-left:.75rem}
+#es-topgk .yb-prof-dl li.loan{list-style:none;margin-left:0}
 #es-topgk .yb-prof-dl .cur{font-weight:700;color:#111}
-#es-topgk .yb-prof-bio{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#333;text-align:left;margin:12px 0 0;border-top:1px solid #ddd;padding-top:8px}
+#es-topgk .yb-prof-bio{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#333;text-align:center;margin:12px 0 0;border-top:1px solid #ddd;padding-top:8px}
 #es-topgk .yb-prof-bio p{margin:0 0 6px}
 #es-topgk .yb-prof-bio h1{font-size:14px;margin:0 0 4px}
 #es-topgk .yb-prof-more{border:0;background:transparent;color:#005689;font-family:var(--sans);font-weight:700;font-size:13px;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 #es-topgk .yb-prof-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 #es-topgk .yb-prof-actions .tg-btn{font-size:13px;padding:6px 12px;min-height:36px}
 #es-topgk .yb-prof-note{font-family:var(--sans);font-size:12.5px;color:#666;text-align:center;margin:10px 0 0;font-style:italic}
-#es-topgk .yb-prof-years{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+#es-topgk .yb-prof-years{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:3px}
 #es-topgk .yb-ypill{border:1.5px solid #005689;border-radius:4px;background:#fff;color:#222;font-family:var(--sans);font-size:12px;padding:2px 6px;cursor:pointer;min-height:26px;line-height:1.2}
 #es-topgk .yb-ypill b{color:#005689}
 #es-topgk .yb-ypill:hover{background:#f3f7fa}
@@ -4926,6 +4926,18 @@ var WIN_MAX = 20;
 
 var SIL = '<svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="24" r="15" fill="currentColor"/><path fill="currentColor" d="M50 42c-14 0-25 7-28 18l-6 30c-.6 3 1.5 5.5 4.5 5.5s4.6-1.6 5.2-4.3l4.3-19.2v43c0 3 2.2 5 5 5s5-2 5-5V86h20v29c0 3 2.2 5 5 5s5-2 5-5V72l4.3 19.2c.6 2.7 2.3 4.3 5.2 4.3s5.1-2.5 4.5-5.5l-6-30C75 49 64 42 50 42z"/><circle cx="82" cy="98" r="9" fill="currentColor" opacity=".55"/></svg>';
 function portrait(k, cls){ return k.photo ? '<img src="'+esc(k.photo)+'" alt="'+esc(k.name)+'">' : SIL; }
+/* Dec 17: Yearbook cards on the right show the same photo as the Yearbook profile panel on the left
+   (Top 100 / Encyclopedia photo matched by name, incl. née aliases like Hope Solo -> Hope Stevens (née Solo)),
+   falling back to the Year-by-Year portrait; shared generic crest images and missing photos show the silhouette. */
+function ybCardPhotoHTML(k, name){
+  var p = (typeof top100For === "function") ? top100For(name) : null;
+  var src = (p && p.photo) ? String(p.photo).replace(/\+/g, "%2B") : ((k && k.photo) || "");
+  src = src.trim();
+  var gen = (typeof ckGenericPhotos === "function") ? ckGenericPhotos() : {};
+  if(!src || gen[src]) return SIL;
+  var pos = (p && p.photoObjectPosition) ? ' style="object-position:' + esc(p.photoObjectPosition) + '"' : '';
+  return '<img src="' + esc(src) + '" alt="' + esc(k.name) + '"' + pos + ' loading="lazy" referrerpolicy="no-referrer">';
+}
 
 /* ---------- URL hash (deep links) ---------- */
 var suppressHash = false;
@@ -5143,11 +5155,11 @@ function renderProfile(e, year){
   var k = K[e.key], p = top100For(e.name), at = ageTeamOf(e, year);
   var inTop = !!(p && p.rank <= 100);
   var ctx = '<div class="yb-prof-ctx"><span class="lbl">#' + e.rank + ' &middot; ' + year + ' ' + ybGenderLabel() + '</span>' +
-    (inTop ? '<span class="yb-prof-badge">Top 100 &middot; No. ' + p.rank + '</span>' : (p ? '<span class="yb-prof-badge">Encyclopedia</span>' : '')) + '</div>';
+    ((!inTop && p) ? '<span class="yb-prof-badge">Encyclopedia</span>' : '') + '</div>';
   var html = ctx + ybPhotoHTML(k, p);
   var actions = '';
   if(inTop){
-    html += '<div class="yb-prof-title">' + p.rank + '. ' + esc(p.fullName) + '</div>';
+    html += '<div class="yb-prof-title">' + esc(p.fullName) + '</div>';
     if(p.hallOfFame) html += '<div class="yb-prof-sub"><span class="yb-prof-badge hof">National Soccer Hall of Fame</span></div>';
     var meta = [];
     if(p.birthDate && /^\d{4}$/.test(String(p.birthDate))) meta.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + (at.age !== null ? ' (age ' + esc(at.age) + ' in ' + year + ')' : '') + '</span>');
@@ -5162,7 +5174,6 @@ function renderProfile(e, year){
     var tm = ybSplitTeams(p.teams);
     dl += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm.outdoor, year, true) + '</dd>';
     if(tm.indoor.length) dl += '<dt>Indoor</dt><dd>' + ybTeamsListHTML(tm.indoor, year, false) + '</dd>';
-    dl += '<dt>Year-by-Year</dt><dd>' + ybRankedSummary(k) + ybYearsPillsHTML(k, year) + '</dd>';
     html += '<dl class="yb-prof-dl">' + dl + '</dl>';
     if(p.bio && ybBioText(p.bio)){
       if(ybProfExpanded){
@@ -5191,8 +5202,7 @@ function renderProfile(e, year){
       var tm2 = ybSplitTeams(p.teams);
       if(tm2.outdoor.length) dl2 += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm2.outdoor, year, true) + '</dd>';
     }
-    dl2 += '<dt>Year-by-Year (' + ybGenderLabel() + ')</dt><dd>' + ybRankedSummary(k) + ybYearsPillsHTML(k, year) + '</dd>';
-    html += '<dl class="yb-prof-dl">' + dl2 + '</dl>';
+    if(dl2) html += '<dl class="yb-prof-dl">' + dl2 + '</dl>';
     if(!p) html += '<p class="yb-prof-note">Not in the Top 100 or Encyclopedia yet.</p>';
     if(p) actions += '<button type="button" class="tg-btn ghost" data-yb-full="' + p.rank + '">Full Encyclopedia profile &rarr;</button>';
   }
@@ -5234,7 +5244,7 @@ function renderYearbook(){
   q('[data-yb="cards"]').innerHTML = list.map(function(e){
     var kk = K[e.key], on = e.key === sel.key;
     return '<button type="button" class="yb-card' + (e.rank <= 3 ? " top3" : "") + (on ? " sel" : "") + '" data-yb-select="' + esc(e.key) + '" aria-pressed="' + (on ? "true" : "false") + '" title="Show ' + esc(e.name) + '\u2019s profile">' +
-      '<span class="rk">' + e.rank + '</span><div class="pic">' + portrait(kk) + '</div><div class="nm">' + esc(e.name) + '</div>' +
+      '<span class="rk">' + e.rank + '</span><div class="pic">' + ybCardPhotoHTML(kk, e.name) + '</div><div class="nm">' + esc(e.name) + '</div>' +
       '<div class="sm">' + ageTeamLines(e, year) + '</div></button>';
   }).join("");
   fillYearbookGrid();

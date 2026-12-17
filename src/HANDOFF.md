@@ -429,6 +429,34 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 24. Update: Dec 17, 2026, ~2:15 AM ET (supersedes sections 14–23 where they differ)
+
+Push 2: Billy's four Yearbook card UI edits. Source: `by-year/real-src/template-real.html` only (UI; no ranking data changed).
+The Yearbook profile panel on the left (`renderProfile`, `.yb-prof-*`) and the Yearbook cards on the right (`.yb-card`)
+are only used by the Yearbook view. The Top 100 tab has its own grid (`.gk-square`) and modal, which are unchanged
+(the Top 100 modal still shows e.g. "2. Hope Stevens (née Solo)").
+
+### Changes
+- **Name prefix and label:** the Yearbook profile title no longer starts with the Top 100 rank (it showed
+  "2. Hope Stevens (née Solo)"; now "Hope Stevens (née Solo)"). The "Top 100 · No. X" badge is removed from the panel's top row.
+  The "#N · YEAR Men/Women" label stays, and so does the "Encyclopedia" badge for Encyclopedia-only keepers.
+- **Centering:** all info on the left panel is centered: `.yb-prof-dl` (National Team Experience, Teams Played For, Indoor)
+  is `text-align:center`, its lists have no bullets or indent, and `.yb-prof-bio` is centered too. Title, meta and buttons
+  were already centered.
+- **Year-by-Year ranking removed** from the Yearbook profile panel, both for Top 100 keepers ("Year-by-Year") and for
+  others ("Year-by-Year (Men/Women)"). An empty list block is not rendered. `ybYearsPillsHTML` / `ybRankedSummary` are
+  kept in the source but no longer called from the panel.
+- **Photos on the right:** the right-side Yearbook cards used only the Year-by-Year portrait (entry photo or `PORTRAITS`),
+  so keepers like Hope Solo and Briana Scurry, whose photos live in the Top 100 / Encyclopedia data, showed a silhouette
+  there while the left panel showed their photo. The cards now use `ybCardPhotoHTML(k, name)`: the same source as the left
+  panel (Top 100 / Encyclopedia photo matched by name, including née aliases, then the Year-by-Year portrait).
+  Shared generic crest images and missing photos show the silhouette, as on the Check tab. Across 7 sample years
+  (105 cards), cards with photos went from 44 to 62, and no card lost a photo.
+
+### Checks
+- `bash rebuild.sh` OK; inline JS and embedded JSON parse with 0 errors; reference md5 `0b706717e2736118e974ad511e67444e`.
+- Headless Chrome: no page errors.
+
 ## 23. Update: Dec 17, 2026, ~1:55 AM ET (supersedes sections 14–22 where they differ)
 
 Billy said: "put solo number one for 2014" and "karen bardsley needs to be removed and a new name needs to be added".
