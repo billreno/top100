@@ -48,6 +48,11 @@
     ]
   },
   "women": {
+    "2020": [
+      "Alyssa Naeher",
+      "Aubrey Kingsbury",
+      "Jane Campbell"
+    ],
     "2021": [
       "Alyssa Naeher",
       "Aubrey Kingsbury",
@@ -93,13 +98,13 @@
   },
   "notes": {
     "men": {
+      "2017": "Case for Melia over Guzan at No. 1: Melia won 2017 MLS Goalkeeper of the Year and made the Best XI (league-best 0.78 GAA) and won the U.S. Open Cup, while Guzan started only 14 MLS games after joining Atlanta in July. Guzan's case is leading MLS in save percentage (79.2%) and starting the USMNT's first two 2017 Gold Cup games.",
       "2018": "Case for Frei over Melia at No. 1: Frei was a 2018 MLS Goalkeeper of the Year finalist, while Melia was not; Melia's case is 34 league starts as Sporting KC won the Western Conference and reached the conference final.",
       "2019": "Case for Guzan over Horvath at No. 1: Guzan played all 45 Atlanta matches in 2019, made the MLS All-Star team and won the U.S. Open Cup and Campeones Cup, while Horvath lost his Club Brugge starting job to Mignolet for 2019-20 (2 league apps) and had 1 USMNT cap."
     },
     "women": {
       "2018": "Case for Franch over Naeher at No. 1: Franch won 2018 NWSL Goalkeeper of the Year and made the Best XI as Portland reached the NWSL final, while Naeher missed the GK of the Year finalists. Naeher's case is 15 USWNT starts (9 shutouts), CONCACAF W Championship, and 2018 CONCACAF Goalkeeper of the Year.",
-      "2019": "Case for Kingsbury over Naeher at No. 1: Kingsbury (then Bledsoe) was 2019 NWSL Goalkeeper of the Year with 9 shutouts and made the Best XI, while Naeher was on the Second XI. Naeher's case is starting every minute of the USWNT's 2019 World Cup win.",
-      "2020": "Case for Campbell over Naeher at No. 2: Campbell played every minute of Houston's 11 matches in 2020 and won the Challenge Cup (4 clean sheets), beating Naeher's Red Stars 2-0 in the final. Kingsbury at No. 1 looks fair (Spirit 2nd in the Challenge Cup group and 2nd-best overall 2020 record)."
+      "2019": "Case for Kingsbury over Naeher at No. 1: Kingsbury (then Bledsoe) was 2019 NWSL Goalkeeper of the Year with 9 shutouts and made the Best XI, while Naeher was on the Second XI. Naeher's case is starting every minute of the USWNT's 2019 World Cup win."
     }
   }
 }
