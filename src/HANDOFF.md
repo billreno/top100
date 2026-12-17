@@ -429,6 +429,33 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 31. Update: Dec 17, 2026, ~5:05 PM ET (supersedes sections 14–30 where they differ)
+
+Billy asked for 10 Check tab columns instead of 5, and refined the auto-clear rule (t156u):
+"only do this if it's for the ten lists showing. if the list isn't going to be shown, you can hold off for now".
+
+### Changes
+- **Check tab shows 10 columns** (@@checkEntries().slice(0, 10)@@ in @@by-year/real-src/template-real.html@@, was 5).
+  The CSS grid stays at 5 columns per row, so the 10 columns show as 2 rows of 5 at the same column width.
+- **Scoped auto-clear rule** recorded in 14.3: auto-clear only within the 10 columns currently showing; hold off on lists
+  that are not shown until they surface into the top 10.
+- **One pass on the newly surfaced columns:** auto-cleared the top unchecked keeper in 2005 Women (Barnhart),
+  1994 Men (Keller), 1994 Women (Scurry) and 2004 Women (Scurry). Those four then dropped out, and 1993 Men, 1993 Women,
+  2016 Women and 2003 Women surfaced. No further auto-clears (one pass only). Total check-offs: 166 (was 162).
+- Notes written for 2018, 2016 and 2003 Women and for 1993 Men and 1993 Women. All 10 columns have notes.
+
+### Check tab columns now
+1. **2012 Women (976.5):** Naeher, Harris, Barnhart.
+2. **2000 Women (972.0):** Scurry, Webber, Mead.
+3. **2009 Women (945.0):** Barnhart, Branam, Harris.
+4. **2007 Women (924.0):** Barnhart, Branam, Scurry.
+5. **1995 Women (912.0):** Scurry, Webber, Harvey.
+6. **2018 Women (900.9):** Fraine, Kopmeyer, Harris.
+7. **1993 Men (888.0):** Keller, Friedel, Meola.
+8. **1993 Women (888.0):** Scurry, Harvey, Szpara.
+9. **2016 Women (882.7):** Cameron, Stout, Dalton.
+10. **2003 Women (882.0):** Solo, Mullinix, Barnhart.
+
 ## 30. Update: Dec 17, 2026, ~5:00 PM ET (supersedes sections 14–29 where they differ)
 
 Billy (t154u): "i'm going to tell you to add some gks at certain slots. i know this will bump someone out of the top 15.
@@ -838,6 +865,7 @@ This section is the current picture. Where older sections disagree with it, this
 1. For each of the 5 Check tab columns, write a **very brief note** on the ordering of the 3 highest unchecked keepers.
 2. **Auto-clear rule (going forward):** if you would say "all good" for a column's 3 highest unchecked keepers, clear those 3 yourself (\`check.py\`), then evaluate the column(s) that roll in, and continue until all 5 displayed columns have a real case note. **Do NOT clear a top 3 that has a real case unless Billy explicitly says clear/check.** In the 52e1e3b batch none were auto-cleared, because all 5 new columns had a real case.
 2b. **Top unchecked keeper rule (Billy, Dec 17, 2026):** "if the top goalkeeper that hasn't been cleared has such an obvious correct positioning, clear that gk and let's move on". If the top unchecked keeper in an active column is obviously correctly placed on verified stats, auto-clear that one keeper even if #2/#3 below have open questions, then re-evaluate.
+2c. **Check tab shows 10 columns (Billy, Dec 17, 2026).** Scope (t156u): "only do this if it's for the ten lists showing. if the list isn't going to be shown, you can hold off for now". Auto-clear only within the 10 columns currently showing; do not cascade into lists that are not shown.
 3. Unless Billy says clear/check, don't clear anything that isn't genuinely "all good".
 4. **Only Billy edits Squarespace** (everybodysoccer.com). Never edit or publish there.
 5. **Never commit Excel files** to the public repo \`billreno/top100\`; they live only on Billy's Mac.
