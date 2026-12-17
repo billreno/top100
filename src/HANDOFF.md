@@ -428,6 +428,25 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 18. Update: Dec 16, 2026, ~11:55 PM ET (supersedes sections 14–17 where they differ)
+
+Billy asked: "clear top two for 2005 men" and "clear top 2 (horvath/willis) for 2025 men".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+
+### Changes
+- No ranking changes this round.
+- **Check-offs (Billy's instruction):** 2005 Men #1 Brad Friedel and #2 Tim Howard; 2025 Men #3 Ethan Horvath and #4 Joe Willis
+  (the top 2 unchecked keepers in 2025 Men). Total check-offs: 123 (was 119).
+- 2005 Men and 2025 Men dropped out of the top 5; their notes were cleared. 1999 Men and 1998 Men rolled in; notes written for both.
+  No column was auto-cleared.
+
+### Check tab columns now
+1. **2004 Men (1020.0):** Friedel, Keller, Howard. Note written.
+2. **2003 Men (1008.0):** Friedel, Keller, Howard. Note written.
+3. **2000 Men (972.0):** Friedel, Keller, Howard. Note written.
+4. **1999 Men (960.0):** Friedel, Keller, Hahnemann. Note written.
+5. **1998 Men (948.0):** Friedel, Keller, Hahnemann. Note written.
+
 ## 17. Update: Dec 16, 2026, ~10:45 PM ET (supersedes sections 14–16 where they differ)
 
 Billy asked: "put friedel over howard in 2005 and put keller over howard from 2004 and before".
