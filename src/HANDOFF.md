@@ -428,6 +428,25 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 20. Update: Dec 17, 2026, ~12:20 AM ET (supersedes sections 14–19 where they differ)
+
+Billy asked: "remove top 3 for 2003 men".
+Reminder: Billy does not want the Check tab case reasonings listed in chat; they go only on the Check tab doc.
+
+### Changes
+- No ranking changes this round.
+- **Check-offs (Billy's instruction):** 2003 Men #1 Brad Friedel, #2 Kasey Keller and #3 Tim Howard.
+  Total check-offs: 128 (was 125).
+- 2003 Men dropped out of the top 5; its note was cleared. 1996 Men rolled in; note written for it.
+  No column was auto-cleared.
+
+### Check tab columns now
+1. **2000 Men (972.0):** Keller, Friedel, Howard. Note written.
+2. **1999 Men (960.0):** Keller, Friedel, Hahnemann. Note written.
+3. **1998 Men (948.0):** Friedel, Keller, Hahnemann. Note written.
+4. **1997 Men (936.0):** Friedel, Keller, Meola. Note written.
+5. **1996 Men (924.0):** Friedel, Keller, Meola. Note written.
+
 ## 19. Update: Dec 17, 2026, ~12:15 AM ET (supersedes sections 14–18 where they differ)
 
 Billy asked: "clear the top 2 2004 men.", "put keller over friedel in 2000" and "put keller over friedel in 1999".
