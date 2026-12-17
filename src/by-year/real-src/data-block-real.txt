@@ -1607,8 +1607,8 @@
 {"year": 2026, "rank": 15, "name": "John McCarthy"}
 ],
 "women": [
-{"year": 2015, "rank": 1, "name": "Ashlyn Harris"},
-{"year": 2015, "rank": 2, "name": "Hope Solo"},
+{"year": 2015, "rank": 1, "name": "Hope Solo"},
+{"year": 2015, "rank": 2, "name": "Ashlyn Harris"},
 {"year": 2015, "rank": 3, "name": "Alyssa Naeher"},
 {"year": 2015, "rank": 4, "name": "Libby Stout"},
 {"year": 2015, "rank": 5, "name": "Katie Fraine"},

@@ -13,7 +13,7 @@ Billy's Mac and GitHub.
   **https://billreno.github.io/top100/**
 - The Squarespace post where Billy embeds it:
   **https://everybodysoccer.com/even-the-goalkeepers-like-to/2026/1/26/americas-100-greatest-goalkeepers**
-- Current live commit: the Round 6 commit (see section 7). Before Round 6, the repo history was
+- Current live commit: see section 14 (it supersedes older sections). Before Round 6, the repo history was
   scrubbed on Dec 16, 2026 (see Round 6, "History scrub").
 
 ## 2. Billy's rules (please follow them)
@@ -428,6 +428,32 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 15. Update: Dec 16, 2026, ~10:15 PM ET (supersedes section 14 where they differ)
+
+Billy asked: "push solo over harris for 2015 women" and "clear top 2 for 2014-2011 men".
+
+### Changes
+- **2015 Women reorder** (permanent, in `by-year/real-src/build_data.py`): `REORDER` now also applies to women
+  (`('women', 2015): ['Hope Solo', 'Ashlyn Harris']`). 2015 Women is now Hope Solo #1, Ashlyn Harris #2,
+  Alyssa Naeher #3, Libby Stout #4; #3–#15 unchanged.
+- **Cleared top 2 for 2014, 2013, 2012 and 2011 Men** (Billy's instruction): Tim Howard #1 and Brad Guzan #2 in each year.
+- **Auto-cleared 2015 Women top 3** (Solo, Harris, Naeher), judged all good: Solo started 22 of 23 USWNT matches in 2015
+  and won the World Cup Golden Glove; Harris had 9 NWSL starts for Washington and 3 USWNT starts; Naeher had a 2.50 GAA
+  for Boston (2–9–1, 0 shutouts) and 3 USWNT appearances; #4 Libby Stout played for Liverpool and had no USWNT caps.
+- Check-offs: 101 keeper/year entries (was 90).
+- Removed the stale notes for 2015 Women and 2011–2014 Men; added notes for 2010–2006 Men.
+
+### Check tab columns now
+1. **2010 Men (1092.0):** Howard, Guzan, Rimando. Note: case for Rimando over Guzan at No. 2.
+2. **2009 Men (1080.0):** Howard, Guzan, Rimando. Note: case for Rimando over Guzan at No. 2.
+3. **2008 Men (1068.0):** Howard, Guzan, Friedel. Note: case for Friedel over Guzan at No. 2.
+4. **2007 Men (1056.0):** Howard, Friedel, Guzan. Note: case for Guzan over Friedel at No. 2.
+5. **2006 Men (1044.0):** Howard, Friedel, Cannon. Note: case for Friedel over Howard at No. 1.
+
+The box bundle from earlier rounds (`/workspace/mac-staging/handoff-bundle`) and the repo clone
+(`/workspace/check2026/repo`) were gone; this round worked in `/workspace/top100-work/` (`repo/` clone, `bundle/` = `src/`
+plus the two Excel files copied from Billy's Mac).
+
 ## 14. Latest state and handoff to the next bot (Dec 16, 2026, ~9:40 PM ET)
 
 This section is the current picture. Where older sections disagree with it, this section wins.
@@ -468,6 +494,7 @@ These are applied in code, so they survive rebuilds and \`--fetch\`:
   - 2020 Men: Matt Turner #1, Zack Steffen #2.
   - 2019 Men: Zack Steffen #1, Brad Guzan #2, Tim Melia #3, Ethan Horvath #4.
   - 2016 Men: Brad Guzan #1, Tim Howard #2, Luis Robles #3, Tyler Deric #4, Bill Hamid #5 (#6–#15 unchanged).
+  - 2015 Women: Hope Solo #1, Ashlyn Harris #2 (#3–#15 unchanged). (Billy, Dec 16, 2026: "push solo over harris for 2015 women".)
 
 ### 14.5 Checked-off state
 All check-offs and notes are in \`data/checked.json\` (repo: \`src/data/checked.json\`). Run \`python3 check.py --list\` and \`python3 check.py --notes\`. As of 52e1e3b, 90 keeper/year check-offs:

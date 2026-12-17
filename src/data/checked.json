@@ -1,5 +1,21 @@
 {
   "men": {
+    "2011": [
+      "Brad Guzan",
+      "Tim Howard"
+    ],
+    "2012": [
+      "Brad Guzan",
+      "Tim Howard"
+    ],
+    "2013": [
+      "Brad Guzan",
+      "Tim Howard"
+    ],
+    "2014": [
+      "Brad Guzan",
+      "Tim Howard"
+    ],
     "2015": [
       "Brad Guzan",
       "Luis Robles",
@@ -73,6 +89,11 @@
     ]
   },
   "women": {
+    "2015": [
+      "Alyssa Naeher",
+      "Ashlyn Harris",
+      "Hope Solo"
+    ],
     "2016": [
       "Alyssa Naeher",
       "Ashlyn Harris"
@@ -141,13 +162,12 @@
   },
   "notes": {
     "men": {
-      "2011": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando started 33 MLS matches for Real Salt Lake, which reached the 2011 CONCACAF Champions League final, while Guzan was on loan at Hull City early in 2011 and played only 7 Premier League matches for Aston Villa in 2011-12 with no USMNT appearances; Howard at No. 1 looks fair (15 USMNT starts).",
-      "2012": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando started 31 MLS matches for Real Salt Lake and had 1 USMNT start in 2012, while Guzan was released by Aston Villa in June 2012, though he returned in July and became Villa's starter; Howard at No. 1 looks fair (12 USMNT starts).",
-      "2013": "Case for Nick Rimando (No. 4) over Brad Friedel at No. 3: Rimando was a 2013 MLS Goalkeeper of the Year finalist as Real Salt Lake reached the MLS Cup final and started 6 USMNT matches, while Friedel lost Tottenham's starting job to Hugo Lloris (11 Premier League appearances in 2012-13, 1 in 2013-14).",
-      "2014": "Case for Nick Rimando (No. 4) over Brad Friedel at No. 3: Rimando started 24 MLS matches for Real Salt Lake and had 3 USMNT starts in 2014, while Friedel was Tottenham's backup and made no appearances in 2014-15; Howard at No. 1 looks fair (8 USMNT starts, World Cup record 15 saves vs. Belgium)."
+      "2006": "Case for Brad Friedel over Tim Howard at No. 1: Howard made only 2 USMNT appearances in 2006 and did not play at the World Cup, and was mostly Manchester United's backup in 2005-06 before joining Everton; Friedel started every Premier League match for Blackburn.",
+      "2007": "Case for Brad Guzan over Brad Friedel at No. 2: Guzan was 2007 MLS Goalkeeper of the Year (13 shutouts, 0.93 GAA) as Chivas USA won the Western Conference, while Friedel had retired from the USMNT in 2005; Friedel's case is starting every Premier League match for Blackburn. Howard at No. 1 looks fair (10 USMNT appearances).",
+      "2008": "Case for Brad Friedel over Brad Guzan at No. 2: Friedel started every Premier League match for Aston Villa, while Guzan left Chivas USA for Villa mid-2008 and played mostly in the UEFA Cup; Guzan's case is 5 USMNT starts to Friedel's none. Howard at No. 1 looks fair (9 USMNT starts).",
+      "2009": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando was MLS Cup MVP as Real Salt Lake won MLS Cup 2009 (26 starts, 1.14 GAA), while Guzan backed up Friedel at Aston Villa; Guzan's case is 4 USMNT appearances, including a Confederations Cup start. Howard at No. 1 looks fair (Confederations Cup Golden Glove).",
+      "2010": "Case for Nick Rimando over Brad Guzan at No. 2: Rimando started 27 MLS matches for Real Salt Lake, while Guzan was Brad Friedel's backup at Aston Villa with no Premier League appearances in 2009-10; Guzan's case is 3 USMNT starts to Rimando's 1. Howard at No. 1 looks fair (started all 4 World Cup games)."
     },
-    "women": {
-      "2015": "Case for Hope Solo over Ashlyn Harris at No. 1: Solo started 22 USWNT matches in 2015, played every minute of the World Cup win and won the Golden Glove plus 2015 CONCACAF Women's Goalkeeper of the Year, while Harris made 9 NWSL appearances for Washington and had 3 USWNT starts."
-    }
+    "women": {}
   }
 }
