@@ -204,7 +204,7 @@ for y, cfg in SLOT_WOMEN.items():
 # Applied after SLOT_WOMEN. 1989: also removes Briana Scurry (Bill's instruction).
 SLOT_WOMEN_2 = {
     # Billy (Dec 17, 2026, t159u): 1988 Women #11-15.
-    1988: {'slots': {11: 'Jen Starr', 12: 'Melissa Gambrell', 13: 'Wendy Johanson', 14: 'Kathy Carter', 15: 'Andrea Rippe'},
+    1988: {'slots': {11: 'Jen Starr', 12: 'Melissa Gambrell', 13: 'Wendy Johanson', 14: 'Kathy Carter', 15: 'Lindsay Brecher'},
            'drop': ['Sue Wall', 'Skye Eddy', 'Jen Mead', 'Shelley Finger', 'Tracy Noonan']},
     1991: {'slots': {9: 'Wendy Logan'}, 'drop': ['Jen Mead']},
     1990: {'slots': {12: 'Kathy Carter', 13: 'Andrea Rippe', 14: 'Deb Tripaldi', 15: 'Wendy Logan'},
