@@ -233,6 +233,16 @@ for y, cfg in SLOT_WOMEN_2.items():
     assert len(out) == 15 and len(set(out)) == 15 and None not in out, (y, out)
     won_hist[y] = out
 
+# Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
+REPLACE_LIST_WOMEN = {
+    1987: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Joan Schockow', 'Amy Griffin',
+           'Tracee Whitley', 'Janine Szpara', 'Anne Sherow', 'Noreen Paris', 'Linn Gassaway', 'Carla DeSantis',
+           'Lindsay Brecher', 'Melissa Gambrell'],
+}
+for y, lst in REPLACE_LIST_WOMEN.items():
+    assert len(lst) == 15 and len(set(lst)) == 15, (y, lst)
+    won_hist[y] = list(lst)
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]

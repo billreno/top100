@@ -429,6 +429,19 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 34. Update: Dec 17, 2026, ~5:10 PM ET (supersedes sections 14–33 where they differ)
+
+Billy (t161u) gave the full 1987 Women top 15.
+
+- **1987 Women** replaced via new @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
+  1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Joan Schockow, 7 Amy Griffin, 8 Tracee Whitley,
+  9 Janine Szpara, 10 Anne Sherow, 11 Noreen Paris, 12 Linn Gassaway, 13 Carla DeSantis, 14 Lindsay Brecher, 15 Melissa Gambrell.
+- Previous 1987 Women: Wyant, Maslin, Harvey, Griffin, Szpara, DeSantis, Richter, Taggart, Scurry, Webber, Wall, Eddy, Mead,
+  Finger, Noonan.
+- Spellings match goalkeepers.xlsx exactly; no duplicates. Ages filled automatically where birth years exist; Paris,
+  Gassaway and Gambrell have no birth year there.
+- No 1987 Women check-offs in checked.json. Check tab untouched.
+
 ## 33. Update: Dec 17, 2026, ~5:05 PM ET (supersedes sections 14–32 where they differ)
 
 Billy (t159u): "1988 11-15 should be: Jen Starr, Melissa Gambrell, Wendy Johanson, Kathy Carter, Andrea Rippe".
