@@ -429,6 +429,22 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 32. Update: Dec 17, 2026, ~5:10 PM ET (supersedes sections 14–31 where they differ)
+
+Billy (t157u/t158u) added more women's historical slots for 1989–1991 and said "drop from the top 15 who you think is best".
+
+### Changes (@@SLOT_WOMEN_2@@ in @@by-year/real-src/build_data.py@@, applied after @@SLOT_WOMEN@@)
+Unlike @@SLOT_WOMEN@@ (which compacts the list), this pass keeps every remaining keeper in its current slot; the requested
+keepers take their slots, and keepers they displace fill the gaps left by dropped keepers.
+- **1991 Women:** Wendy Logan #9. Dropped Jen Mead (was #9). Maslin #3 and Walker #11 unchanged.
+- **1990 Women:** Kathy Carter #12, Andrea Rippe #13, Deb Tripaldi #14, Wendy Logan #15. Dropped Jen Mead, Shelley Finger,
+  Tracy Noonan and Erin Fahey (the previous #12–#15). Gegg #4, Proost #8 and Brecher #9 unchanged.
+- **1989 Women:** removed Briana Scurry. Jen Starr #8, Melissa Gambrell #9, Wendy Johanson #10, Kathy Carter #13,
+  Andrea Rippe #14, Deb Tripaldi #15. Also dropped Sue Wall, Skye Eddy, Shelley Finger, Tracy Noonan and Erin Fahey.
+- Ages: only Jen Starr has a birth year in goalkeepers.xlsx (1967, age 22 in 1989). Logan, Carter, Rippe, Tripaldi,
+  Gambrell and Johanson have no birth year there, so their ages stay blank.
+- Check tab untouched (none of 1989–1991 Women are in the top 10 columns).
+
 ## 31. Update: Dec 17, 2026, ~5:05 PM ET (supersedes sections 14–30 where they differ)
 
 Billy asked for 10 Check tab columns instead of 5, and refined the auto-clear rule (t156u):

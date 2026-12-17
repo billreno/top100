@@ -200,6 +200,35 @@ for y, cfg in SLOT_WOMEN.items():
         out.append(cfg['slots'][i] if i in cfg['slots'] else rest.pop(0))
     assert len(out) == 15 and len(set(out)) == 15, (y, out)
     won_hist[y] = out
+# Billy (Dec 17, 2026, t157u/t158u): more women's slot additions; "drop from the top 15 who you think is best".
+# Applied after SLOT_WOMEN. 1989: also removes Briana Scurry (Bill's instruction).
+SLOT_WOMEN_2 = {
+    1991: {'slots': {9: 'Wendy Logan'}, 'drop': ['Jen Mead']},
+    1990: {'slots': {12: 'Kathy Carter', 13: 'Andrea Rippe', 14: 'Deb Tripaldi', 15: 'Wendy Logan'},
+           'drop': ['Jen Mead', 'Shelley Finger', 'Tracy Noonan', 'Erin Fahey']},
+    1989: {'slots': {8: 'Jen Starr', 9: 'Melissa Gambrell', 10: 'Wendy Johanson', 13: 'Kathy Carter', 14: 'Andrea Rippe', 15: 'Deb Tripaldi'},
+           'drop': ['Briana Scurry', 'Sue Wall', 'Skye Eddy', 'Shelley Finger', 'Tracy Noonan', 'Erin Fahey']},
+}
+for y, cfg in SLOT_WOMEN_2.items():
+    lst = list(won_hist[y])
+    placed = [cfg['slots'][k] for k in sorted(cfg['slots'])]
+    for n in cfg['drop']:
+        assert n in lst and n not in placed, (y, n, lst)
+        lst.remove(n)
+    # Keep every keeper already in the list in its current slot unless that slot is requested or the keeper is placed
+    # elsewhere; dropped keepers leave gaps that the requested keepers (then the displaced keepers) fill.
+    before = list(won_hist[y])
+    out = [None] * 15
+    for k, n in cfg['slots'].items(): out[k - 1] = n
+    pending = []
+    for i, n in enumerate(before):
+        if n in cfg['drop'] or n in placed: continue
+        if out[i] is None: out[i] = n
+        else: pending.append(n)
+    for i in range(15):
+        if out[i] is None: out[i] = pending.pop(0)
+    assert len(out) == 15 and len(set(out)) == 15 and None not in out, (y, out)
+    won_hist[y] = out
 
 women = []
 for y in sorted(won_hist):
