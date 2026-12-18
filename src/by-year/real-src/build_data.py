@@ -60,10 +60,12 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 2013): ['Hope Solo', 'Nicole Barnhart', 'Alyssa Naeher'],  # t172u: Barnhart #2
            # Billy (t171u/t179u): Naeher and Harris should be beneath Barnhart/Loyden for 2012 women
            ('women', 2012): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris'],
+           # Billy (t181u): 2000 women should have mullinix number one
+           ('women', 2000): ['Siri Mullinix'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
            ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
-           ('women', 2007): ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Briana Scurry'],
+           ('women', 2007): ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam'],  # t183u: Scurry #2
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
            ('men', 2011): ['Tim Howard', 'Brad Friedel'],
            ('men', 2010): ['Tim Howard', 'Brad Friedel'],
@@ -183,7 +185,8 @@ for (y, gone), (rk, new) in REPLACE_WOMEN.items():
 # keepers leave the list; everyone else keeps their relative order and fills the remaining slots.
 SLOT_WOMEN = {
     2006: {'slots': {10: 'Aly Winget'}, 'drop': ['Robyn Jones']},
-    2000: {'slots': {2: 'Saskia Webber', 8: 'Erin Fahey'}, 'drop': ['Emily Shaw', 'Danielle Dion']},
+    # t181u: Mullinix moved to #1, so Billy's Webber slot shifts from #2 to #3; Fahey stays #8.
+    2000: {'slots': {3: 'Saskia Webber', 8: 'Erin Fahey'}, 'drop': ['Emily Shaw', 'Danielle Dion']},
     1998: {'slots': {7: 'Karen Richter'}, 'drop': ['Danielle Dion']},
     1996: {'slots': {5: 'Mary Harvey', 11: 'Jen Grissinger'}, 'drop': ['Meredith Flaherty', 'Danielle Dion']},
     1995: {'slots': {10: 'Karen Romero', 12: 'Maja Hansen', 15: 'Melissa Carr'}, 'drop': ['Danielle Dion', 'Jaime Pagliarulo']},

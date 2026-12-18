@@ -429,6 +429,25 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 44. Update: Dec 17, 2026, ~8:00 PM ET (supersedes sections 14–43 where they differ)
+
+Billy: t180u "clear 2-4 for 2012 women"; t181u "2000 women should have mullinix number one and clear that.";
+t182u "clear barnhart for 2009 women"; t183u "scurry should be number 2 for 2007. clear her after that";
+t184u "clear top 3 for 1995 women".
+
+- **2012 Women:** checked off #2 Nicole Barnhart, #3 Jillian Loyden, #4 Alyssa Naeher (Solo stays checked).
+- **2000 Women:** `REORDER` ('women', 2000) = ['Siri Mullinix']; Billy's Webber slot moved from #2 to #3 so the
+  keepers above Mullinix shift down one; Fahey stays #8.
+  Before: 1 Scurry, 2 Webber, 3 Mead, 4 Noonan, 5 Pagliarulo, 6 Mullinix. After: 1 Siri Mullinix, 2 Briana Scurry,
+  3 Saskia Webber, 4 Jen Mead, 5 Tracy Noonan, 6 Jaime Pagliarulo, 7 Shelley Finger, 8 Erin Fahey. All 15 kept.
+  Mullinix checked off.
+- **2009 Women:** checked off #2 Nicole Barnhart (Solo stays checked).
+- **2007 Women:** `REORDER` now ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam']. Scurry checked off.
+- **1995 Women:** checked off #1-#3 Briana Scurry, Saskia Webber, Mary Harvey.
+- **Check tab (8 shown):** 2018 Women, 1993 Men, 1993 Women, 2016 Women, 2003 Women, 1992 Men, 1992 Women, 2002 Women.
+  2012, 2000, 2009, 2007 and 1995 Women dropped out. Wrote next-three notes for the newly surfaced 1992 Men,
+  1992 Women and 2002 Women; the other five shown notes were still accurate. No auto-clears.
+
 ## 43. Update: Dec 17, 2026, ~7:50 PM ET (supersedes sections 14–42 where they differ)
 
 Billy (t171u, follow-up t179u "think you missed this?"): "i am looking at 2012 women and naeher and harris should be beneath
