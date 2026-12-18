@@ -166,6 +166,20 @@ for (y, gone), (rk, new) in REPLACE_MEN.items():
         lst.insert(rk - 1, {'year': y, 'rank': rk, 'name': new})
         for i, r in enumerate(lst): r['rank'] = i + 1
         by_year[y] = lst
+# Billy (Dec 18, 2026): 2009 Men, "put marcus hahnemann at 5 ... zach thornton at 6 ... busch at 7 ... keller at 8"
+# and "remove dan kennedy from 2009 (injured)". Dan Kennedy leaves the list and Zach Thornton (not previously listed) comes in;
+# the list is then set to this order (others keep their relative order). Applied last for the Excel-sourced men's years.
+_lst = sorted([r for r in by_year[2009] if r['rank'] <= 15], key=lambda r: r['rank'])
+_lst = [r for r in _lst if r['name'] != 'Dan Kennedy']
+if 'Zach Thornton' not in [r['name'] for r in _lst]:
+    _lst.append({'year': 2009, 'rank': 16, 'name': 'Zach Thornton'})
+_order = ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'Marcus Hahnemann', 'Zach Thornton', 'Jon Busch', 'Kasey Keller']
+_names = [r['name'] for r in _lst]
+assert all(n in _names for n in _order), (_order, _names)
+_lst = [next(r for r in _lst if r['name'] == n) for n in _order] + [r for r in _lst if r['name'] not in _order]
+assert len(_lst) == 15 and len(set(r['name'] for r in _lst)) == 15, _lst
+for i, r in enumerate(_lst): r['rank'] = i + 1
+by_year[2009] = _lst
 
 men = []
 for y in sorted(by_year):
