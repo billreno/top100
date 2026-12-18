@@ -429,6 +429,57 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 61. Handoff to the next bot: Dec 17, 2026, ~11:40 PM ET (supersedes sections 14-60 where they differ)
+
+### Live state: commit `1ffcb8a` (Dec 17, 2026, 10:14 PM ET)
+All 8 updates from t96u-t103u are applied and live on https://billreno.github.io/top100/ (details in section 60):
+- **1989 Men:** cleared Meola (#1) and Vanole (#2).
+- **2011 Men:** cleared Guzan (#3).
+- **2002 Women:** cleared Beene (#2).
+- **2011 Women:** Loyden moved to #3 (Harris #4, Naeher #5), saved permanently, and cleared.
+- **1998 Men:** cleared Friedel (#2).
+- **1998 Women:** Noonan moved to #2 (Webber #3, Mead #4), saved permanently, and cleared.
+- **2010 Men:** Guzan #3 and Hartman #4 (Rimando #5, Busch #6), saved permanently, and both cleared.
+- **2010 Women:** Jenni Branam removed, Loyden moved to #3 (Harris #4, Naeher #5), saved permanently, and cleared;
+  Kristin Luckenbill added at #15 (age 31, Sky Blue FC; the highest-ranked American in the Excel 2010 column not already in the top 15).
+
+### Check tab columns now (8 columns, 2 rows of 4)
+1. **1988 Men (828.0)**
+2. **1988 Women (828.0)**
+3. **2025 Women (826.8)**
+4. **2024 Men (819.0)**
+5. **2024 Women (819.0)**
+6. **2009 Men (819.0)**
+7. **2009 Women (819.0)**
+8. **1997 Men (819.0)**
+
+All 8 have fresh notes in `data/checked.json`. Next in line: 1997 Women (819.0, no note yet).
+
+### Paused UI task (ready for the next bot): Rank River / Yearbook clicks (t95u, paused by t105u)
+- Clicking anywhere on Rank River (a keeper line, dot, label, or an already-selected keeper) must NEVER switch to Yearbook.
+- Clicking the **Yearbook** tab/button while a goalkeeper is selected in Rank River should open Yearbook at that keeper's
+  **best year** (lowest numerical rank; if several years tie, choose one of the tied best years at random), with that keeper
+  selected in the left profile panel.
+- A WIP patch of `src/by-year/real-src/template-real.html` from the earlier paused attempt is on the box at
+  `/workspace/rank-river-wip.patch`. It was made against template blob `16b2b4c`; `1ffcb8a` only changed the embedded
+  checked JSON line, and on Dec 17 the patch applied cleanly to a copy of the `1ffcb8a` template (`git apply --check`).
+  It has not been built, browser-tested, or committed. Inspect and verify it carefully before applying: today, dots, the
+  year labels and the year hit areas in `drawRiver()` still call `goToYear()`; the patch removes those and makes dot
+  clicks select the keeper, and makes the Yearbook tab call `openYearbookAtBest(state.keeper)` when coming from Rank River
+  with a keeper selected. Rebuild without Excel (below), test in a browser, then commit.
+
+### Build note (`alltimegkrank.xlsx` November headers)
+`rebuild.sh`'s Excel step (`build_data.py`) currently fails on Billy's updated `alltimegkrank.xlsx`, because the women's
+1982-2014 sheet header dates are November rather than December (`assert sorted(won_hist) == list(range(1982, 2015))` gets `[]`).
+Until `build_data.py` is updated to accept November dates too, either fix that date parser first, or patch
+`build_data.py` + `data-block-real.txt` + `data/checked.json` directly and run the non-Excel HTML/embed assembly
+(see section 59 for the commands; also run `embed-age-team.py` if `age-team.json` changed). Always check `git diff`
+afterwards so no historical data is lost.
+
+### Guardrails
+Never touch Squarespace, `ncaahistory`, `/workspace/top100-gh`, or `reference/100-best-goalkeepers.txt`
+(md5 `0b706717e2736118e974ad511e67444e`). Never commit Excel files to `billreno/top100` (`*.xlsx` is gitignored).
+
 ## 60. Update: Dec 17, 2026, ~10:30 PM ET (supersedes sections 14-59 where they differ)
 
 Billy's changes in this batch (t96u-t103u):
