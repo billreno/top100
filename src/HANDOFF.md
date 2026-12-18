@@ -429,6 +429,28 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 60. Update: Dec 17, 2026, ~10:30 PM ET (supersedes sections 14-59 where they differ)
+
+Billy's changes in this batch (t96u-t103u):
+- **1989 Men:** checked #1 Tony Meola and #2 David Vanole ("clear meola/vanole 1989"). Old note removed.
+- **2011 Men:** checked #3 Brad Guzan.
+- **2002 Women:** checked #2 LaKeysia Beene.
+- **2011 Women:** REORDER `('women', 2011): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden']` (Loyden #3, Harris #4,
+  Naeher #5); checked Loyden.
+- **1998 Men:** checked #2 Brad Friedel.
+- **1998 Women:** REORDER `('women', 1998): ['Briana Scurry', 'Tracy Noonan']` (Noonan #2, Webber #3, Mead #4); checked Noonan.
+- **2010 Men:** REORDER `('men', 2010): ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Kevin Hartman']` (Guzan #3, Hartman #4,
+  Rimando #5, Busch #6, ...); checked Guzan and Hartman.
+- **2010 Women:** Jenni Branam (then #5) removed completely; Kristin Luckenbill added at #15; Jillian Loyden moved to #3
+  (Harris #4, Naeher #5). Saved in `build_data.py` (block just before `women = []`) and in `data-block-real.txt`. Checked Loyden.
+  Luckenbill was picked because she is the highest-ranked American in the Excel 2010 column not already in the top 15 (Excel #8,
+  ahead of Meghann Burke #9), was #6 in 2009 Women, and played 5 WPS games for Sky Blue FC in 2010 before retiring in July 2010.
+  `age-team.json`: added Luckenbill 2010 = [31, "Sky Blue FC"].
+- All 8 previous Check tab columns dropped out. No auto-clears.
+- Check tab now (8 columns): 1988M, 1988W, 2025W, 2024M, 2024W, 2009M, 2009W, 1997M. Notes written for all 8.
+- Rank River / Yearbook click behavior (t95u) is paused for later (t105u); not changed here.
+- Built without Excel, as in section 59 (embed-age-team.py run as well because age-team.json changed).
+
 ## 59. Update: Dec 17, 2026, ~10:00 PM ET (supersedes sections 14-58 where they differ)
 
 Billy's changes in this batch:

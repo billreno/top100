@@ -64,8 +64,12 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 2013): ['Hope Solo', 'Nicole Barnhart', 'Alyssa Naeher'],  # t172u: Barnhart #2
            # Billy (t171u/t179u): Naeher and Harris should be beneath Barnhart/Loyden for 2012 women
            ('women', 2012): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris'],
+           # Billy (Dec 17, 2026): 2011 Women, put Jillian Loyden at #3 (Harris #4, Naeher #5; #1-#2 and #6-#15 unchanged)
+           ('women', 2011): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden'],
            # Billy (t181u): 2000 women should have mullinix number one
            ('women', 2000): ['Siri Mullinix'],
+           # Billy (Dec 17, 2026): 1998 Women, put Tracy Noonan at #2 (Webber #3, Mead #4; #1 and #5-#15 unchanged)
+           ('women', 1998): ['Briana Scurry', 'Tracy Noonan'],
            # Billy (Dec 17, 2026): 1999 Women, Saskia Webber #2 and Tracy Noonan #3 (Jen Mead moves to #4); #1 and #5-#15 unchanged
            ('women', 1999): ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan'],
            # Billy (t187u): 1993 women should be webber first then harvey
@@ -87,7 +91,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (Dec 17, 2026): 2012 Men, put Brad Friedel over Nick Rimando: Howard #1, Guzan #2, Friedel #3, Rimando #4 (#5-#15 unchanged)
            ('men', 2012): ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando'],
            ('men', 2011): ['Tim Howard', 'Brad Friedel'],
-           ('men', 2010): ['Tim Howard', 'Brad Friedel'],
+           # Billy (Dec 17, 2026): 2010 Men, Brad Guzan #3 and Kevin Hartman #4 (Rimando and the rest shift down in relative order)
+           ('men', 2010): ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Kevin Hartman'],
            ('men', 2009): ['Tim Howard', 'Brad Friedel'],
            ('men', 2008): ['Tim Howard', 'Brad Friedel'],
            ('men', 2007): ['Tim Howard', 'Brad Friedel'],
@@ -318,6 +323,17 @@ for y, (slot, drop) in WICKSTRAND_WOMEN.items():
     assert lst[slot - 1] == drop and 'Barb Wickstrand' not in lst, (y, lst)
     lst[slot - 1] = 'Barb Wickstrand'
     won_hist[y] = lst
+
+# Billy (Dec 17, 2026): 2010 Women, "remove Jenni Branam from 2010 completely and add another gk to the list.
+# put loyden at 3". Branam (then #5) is removed and everyone below moves up; Kristin Luckenbill is added at #15
+# (highest-ranked American in the Excel 2010 column not already in the top 15: Excel #8; 2009 Women #6; played 5 WPS
+# games for Sky Blue FC in 2010 before retiring in July 2010). Then Jillian Loyden moves to #3 (Harris #4, Naeher #5).
+assert 'Jenni Branam' in won_hist[2010] and 'Kristin Luckenbill' not in won_hist[2010], won_hist[2010]
+won_hist[2010] = [n for n in won_hist[2010] if n != 'Jenni Branam'] + ['Kristin Luckenbill']
+_o = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden']
+assert all(n in won_hist[2010] for n in _o), won_hist[2010]
+won_hist[2010] = _o + [n for n in won_hist[2010] if n not in _o]
+assert len(won_hist[2010]) == 15 and len(set(won_hist[2010])) == 15, won_hist[2010]
 
 women = []
 for y in sorted(won_hist):
