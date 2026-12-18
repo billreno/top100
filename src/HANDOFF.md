@@ -429,6 +429,18 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 48. Update: Dec 17, 2026, ~8:10 PM ET (supersedes sections 14–47 where they differ)
+
+Billy (t188u): "put betos at 3 for 2016 and clear".
+
+- **2016 Women:** `REORDER` ('women', 2016) = ['Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos'].
+  Before: 1 Alyssa Naeher, 2 Ashlyn Harris, 3 Brittany Cameron, 4 Libby Stout, 5 Michele Dalton, 6 Michelle Betos.
+  After: 1 Alyssa Naeher, 2 Ashlyn Harris, 3 Michelle Betos, 4 Brittany Cameron, 5 Libby Stout, 6 Michele Dalton.
+  #7-#15 unchanged. Betos checked off (Naeher and Harris stay checked).
+- **Check tab (8 shown):** 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women.
+  2016 Women dropped out. Wrote a next-three note for newly surfaced 2001 Women; the other seven shown notes were
+  still accurate. No auto-clears.
+
 ## 47. Update: Dec 17, 2026, ~8:15 PM ET (supersedes sections 14–46 where they differ)
 
 Billy (t187u): "1993 women should be webber first then harvey. clear those two".

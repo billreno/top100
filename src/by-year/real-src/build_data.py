@@ -54,6 +54,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath'],
            ('men', 2016): ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Tyler Deric', 'Bill Hamid'],
            ('women', 2015): ['Hope Solo', 'Ashlyn Harris'],
+           # Billy (t188u): put betos at 3 for 2016
+           ('women', 2016): ['Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos'],
            # Billy (t185u): put harris over franch for the number two spot (2018)
            ('women', 2018): ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch'],
            # Billy (Dec 17, 2026): "put solo number one for 2014"
