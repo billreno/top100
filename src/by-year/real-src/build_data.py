@@ -69,8 +69,9 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (t187u): 1993 women should be webber first then harvey
            ('women', 1993): ['Saskia Webber', 'Mary Harvey'],
            # Billy (t194u): 92 women should be harvey / griffin 1/2
-           # t197u: unclear scurry for 1992 and move her to 5
-           ('women', 1992): ['Mary Harvey', 'Amy Griffin', 'Kim Wyant', 'Janine Szpara', 'Briana Scurry'],
+           ('women', 1992): ['Mary Harvey', 'Amy Griffin'],
+           # t197u/t198u: unclear scurry and move her to 5 (Billy meant 2002, not 1992)
+           ('women', 2002): ['Hope Solo', 'Siri Mullinix', 'Jaime Pagliarulo', 'Tracy Noonan', 'Briana Scurry'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
            ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"

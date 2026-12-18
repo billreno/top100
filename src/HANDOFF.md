@@ -429,6 +429,20 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 53. Update: Dec 17, 2026, ~8:25 PM ET (supersedes sections 14–52 where they differ)
+
+Billy (t198u), replying to t197u: "i meant 2002".
+
+- **1992 Women:** undid the Scurry move. `REORDER` back to ['Mary Harvey', 'Amy Griffin'].
+  Top 5: 1 Mary Harvey (checked), 2 Amy Griffin (checked), 3 Briana Scurry, 4 Kim Wyant, 5 Janine Szpara. #6-#15 unchanged.
+- **2002 Women:** unchecked Briana Scurry and moved her from #1 to #5.
+  Before: 1 Briana Scurry (checked), 2 Hope Solo, 3 Siri Mullinix, 4 Jaime Pagliarulo, 5 Tracy Noonan.
+  After: 1 Hope Solo, 2 Siri Mullinix, 3 Jaime Pagliarulo, 4 Tracy Noonan, 5 Briana Scurry. #6-#15 unchanged.
+  2002 Women now has no check-offs.
+- **Check tab (8 shown):** 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women, 2013 Men, 1990 Men, 1990 Women.
+  2002 Women note rewritten for #1-#3 Solo, Mullinix, Pagliarulo; the other seven shown notes were still accurate.
+  No auto-clears.
+
 ## 52. Update: Dec 17, 2026, ~8:20 PM ET (supersedes sections 14–51 where they differ)
 
 Billy: t195u "clear 2/3 for 2003 women"; t196u "clear 1/2 for 1992 men"; t197u "unclear scurry for 1992 and move her to 5".
