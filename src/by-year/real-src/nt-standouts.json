@@ -1,0 +1,136 @@
+{
+  "1": [
+    "1992 Olympics",
+    "1994 World Cup",
+    "1998 World Cup",
+    "2000 Olympics",
+    "2002 World Cup"
+  ],
+  "2": [
+    "2008 Olympics",
+    "2011 World Cup",
+    "2012 Olympics",
+    "2015 World Cup",
+    "2016 Olympics"
+  ],
+  "3": [
+    "2000 Olympics",
+    "2006 World Cup",
+    "2009 Confederations Cup",
+    "2010 World Cup",
+    "2014 World Cup"
+  ],
+  "4": [
+    "1995 World Cup",
+    "1996 Olympics",
+    "1999 World Cup",
+    "2000 Olympics",
+    "2004 Olympics"
+  ],
+  "5": [
+    "1990 World Cup",
+    "1996 Olympics",
+    "1998 World Cup",
+    "2002 World Cup",
+    "2006 World Cup"
+  ],
+  "8": [
+    "1990 World Cup",
+    "1991 Gold Cup",
+    "1993 Gold Cup",
+    "1994 World Cup",
+    "2002 World Cup"
+  ],
+  "9": [
+    "2008 Olympics",
+    "2009 Confederations Cup",
+    "2010 World Cup",
+    "2014 World Cup",
+    "2021 Gold Cup"
+  ],
+  "10": [
+    "2015 World Cup",
+    "2016 Olympics",
+    "2019 World Cup",
+    "2023 World Cup",
+    "2024 Olympics"
+  ],
+  "16": [
+    "Senior Caps: 9 (1994-2011)",
+    "2003 Confederations Cup",
+    "2006 World Cup",
+    "2010 World Cup",
+    "2011 Gold Cup"
+  ],
+  "19": [
+    "Senior Caps: 25 (2013-2022)",
+    "2015 World Cup",
+    "2016 Olympics (Alternate)",
+    "2019 World Cup",
+    "2004 U19 World Cup"
+  ],
+  "20": [
+    "Senior Caps: 22 (2002-2017)",
+    "1999 U20 World Cup",
+    "2011 Gold Cup",
+    "2013 Gold Cup",
+    "2014 World Cup"
+  ],
+  "38": [
+    "Senior Caps: 8 (1994-1998)",
+    "1994 World Cup",
+    "1995 Copa America",
+    "1996 Gold Cup",
+    "1998 World Cup"
+  ],
+  "45": [
+    "Senior Caps: 13 (1986-1990)",
+    "1987 Pan-American Games",
+    "1988 Olympics",
+    "1990 World Cup Qualifying",
+    "1990 World Cup"
+  ],
+  "55": [
+    "Senior Caps: 13 (2011-2024)",
+    "2013 Gold Cup",
+    "2021-2024 CONCACAF Nations League",
+    "2021 Gold Cup",
+    "2022 World Cup"
+  ],
+  "58": [
+    "Senior Caps: 55 (2021-2026)",
+    "2021 Gold Cup",
+    "2022 World Cup",
+    "2025 Gold Cup",
+    "2026 World Cup"
+  ],
+  "60": [
+    "Senior Caps: 8 (2012-2020)",
+    "2013 Gold Cup",
+    "2017 Gold Cup",
+    "2018 World Cup Qualifying",
+    "2021 Gold Cup"
+  ],
+  "69": [
+    "Senior Caps: 4 (1979-1985)",
+    "1980 Olympic Qualifying",
+    "1984 Olympics",
+    "1986 World Cup Qualifying",
+    "1979 Pan-American Games Qualifying"
+  ],
+  "70": [
+    "Senior Caps: 10 (2016-2024)",
+    "2016 Copa America",
+    "2018 World Cup Qualifying",
+    "2021-2025 CONCACAF Nations League",
+    "2022 World Cup"
+  ],
+  "239": [
+    "2011 World Cup (England)",
+    "2012 Olympics (Great Britain)",
+    "2015 World Cup (England)",
+    "2017 Euro (England)",
+    "2019 World Cup (England)"
+  ],
+  "_comment": "National Team Experience: the 5 entries shown in the collapsed view (standout moments) for keepers with more than 5 entries. Keyed by player rank. Each string must match an entry exactly as shown on the card (the 'Senior Caps: N (years)' line counts as an entry). The chosen entries stay in their original order; the expanded view shows the complete list in original order. Keepers not listed here fall back to the first 5 entries."
+}
