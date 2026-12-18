@@ -429,6 +429,16 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 43. Update: Dec 17, 2026, ~7:50 PM ET (supersedes sections 14–42 where they differ)
+
+Billy (t171u, follow-up t179u "think you missed this?"): "i am looking at 2012 women and naeher and harris should be beneath
+barnhart/loyden".
+
+- **2012 Women:** `REORDER` entry added: ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris'].
+  Before: 1 Hope Solo, 2 Alyssa Naeher, 3 Ashlyn Harris, 4 Nicole Barnhart, 5 Jillian Loyden.
+  After: 1 Hope Solo, 2 Nicole Barnhart, 3 Jillian Loyden, 4 Alyssa Naeher, 5 Ashlyn Harris. #6–#15 unchanged.
+- Check tab note for 2012 Women updated to say the current order holds; check-offs unchanged (Solo only).
+
 ## 42. Update: Dec 17, 2026, ~7:40 PM ET (supersedes sections 14–41 where they differ)
 
 Billy (t173u): "just show me the top 8 years that need to be checked, not 10".
