@@ -2784,6 +2784,9 @@
 #es-topgk .yb-prof-dl dt:first-child{margin-top:0}
 #es-topgk .yb-prof-dl dd{margin:2px 0 0;color:#333}
 #es-topgk .yb-prof-dl ul{margin:2px 0 0;padding-left:0;list-style:none}
+#es-topgk .yb-prof-dl li.yb-nt-extra[hidden]{display:none}
+#es-topgk .yb-nt-toggle{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-style:italic;color:#005689}
+#es-topgk .yb-nt-toggle:hover,#es-topgk .yb-nt-toggle:focus-visible{text-decoration:underline}
 #es-topgk .yb-prof-dl li{margin:1px 0}
 #es-topgk .yb-prof-dl li.loan{list-style:none;margin-left:0}
 #es-topgk .yb-prof-dl .cur{font-weight:700;color:#111}
@@ -3207,6 +3210,7 @@ function ybHometownList(p){
   var h = p && p.hometown; if(!h) return [];
   return (Array.isArray(h) ? h : [h]).map(function(x){ return String(x).trim(); }).filter(Boolean);
 }
+var ybNTOpen = {}; /* Dec 18, 2026: NT list expand state per keeper rank */
 function ybNTItems(p){
   var items = [];
   var caps = parseFloat(p.caps);
@@ -3265,7 +3269,7 @@ function renderProfile(e, year){
     html += '<div class="yb-prof-meta"><span class="k">Club in ' + year + ':</span> ' + esc(at.team || "n/a") + '</div>';
     var dl = '';
     var nt = ybNTItems(p);
-    if(nt.length) dl += '<dt>National Team Experience</dt><dd><ul>' + nt.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></dd>';
+    if(nt.length) dl += '<dt>National Team Experience</dt><dd><ul>' + nt.map(function(x, i){ return '<li' + (nt.length > 5 && i >= 5 && !ybNTOpen[p.rank] ? ' class="yb-nt-extra" hidden' : (nt.length > 5 && i >= 5 ? ' class="yb-nt-extra"' : '')) + '>' + esc(x) + '</li>'; }).join("") + '</ul>' + (nt.length > 5 ? '<button type="button" class="yb-nt-toggle" data-yb-nt="' + p.rank + '" aria-expanded="' + (ybNTOpen[p.rank] ? 'true' : 'false') + '">' + (ybNTOpen[p.rank] ? 'Collapse' : 'Expand for Complete NT Listings') + '</button>' : '') + '</dd>';
     var tm = ybSplitTeams(p.teams);
     dl += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm.outdoor, year, true) + '</dd>';
     if(tm.indoor.length) dl += '<dt>Indoor</dt><dd>' + ybTeamsListHTML(tm.indoor, year, false) + '</dd>';
@@ -3356,6 +3360,8 @@ q('[data-yb="hero"]').addEventListener("click", function(ev){
     if(pl && typeof showModal === "function") showModal(pl);
     return;
   }
+  var ntb = ev.target.closest("[data-yb-nt]");
+  if(ntb){ var nr = ntb.getAttribute("data-yb-nt"); ybNTOpen[nr] = !ybNTOpen[nr]; renderYearbook(); var nb2 = q('[data-yb="hero"] [data-yb-nt]'); if(nb2) nb2.focus({ preventScroll: true }); return; }
   var bio = ev.target.closest("[data-yb-bio]");
   if(bio){ ybProfExpanded = bio.getAttribute("data-yb-bio") === "more"; renderYearbook(); var nb = q('[data-yb="hero"] [data-yb-bio]'); if(nb) nb.focus({ preventScroll: true }); return; }
   var yp = ev.target.closest("[data-yb-year]");

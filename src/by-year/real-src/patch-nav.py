@@ -321,6 +321,51 @@ function gkViewportH() {
 </script>
 """
 
+# ---------- Dec 18, 2026: National Team Experience list, show 5 + expand/collapse ----------
+# Keepers with more than 5 NT listings show the first 5 and an italic "Expand for Complete NT Listings"
+# toggle; clicking shows all and the toggle reads "Collapse"; clicking again collapses.
+_nt_old = """  const list = items.map(item => ("<li>" + (item) + "</li>")).join('');
+  return ("\\n          <dt>National Team Experience</dt>\\n          <dd><ul class=\\"gk-nt-exp-list\\">" + (list) + "</ul></dd>");"""
+assert s.count(_nt_old) == 1, s.count(_nt_old)
+_nt_new = """  const list = items.map((item, i) => ("<li" + (items.length > 5 && i >= 5 ? " class=\\"gk-nt-extra\\" hidden" : "") + ">" + (item) + "</li>")).join('');
+  const toggle = items.length > 5 ? "<button type=\\"button\\" class=\\"gk-nt-toggle\\" data-gk-nt-toggle aria-expanded=\\"false\\">Expand for Complete NT Listings</button>" : "";
+  return ("\\n          <dt>National Team Experience</dt>\\n          <dd><ul class=\\"gk-nt-exp-list\\">" + (list) + "</ul>" + toggle + "</dd>");"""
+s = s.replace(_nt_old, _nt_new)
+s += """
+<style>
+/* National Team Experience: expand/collapse toggle (keepers with more than 5 listings) */
+.gk-modal-stats .gk-nt-exp-list li.gk-nt-extra[hidden] { display: none; }
+.gk-modal-stats .gk-nt-toggle {
+  display: block; margin: 0.3rem 0 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: inherit; font-size: 0.9em; font-style: italic; font-weight: 400; color: var(--gk-accent, #005689);
+  text-align: left; -webkit-tap-highlight-color: transparent;
+}
+.gk-modal-stats .gk-nt-toggle:hover, .gk-modal-stats .gk-nt-toggle:focus-visible { text-decoration: underline; }
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest('[data-gk-nt-toggle]') : null;
+  if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  var dd = btn.parentElement;
+  var expand = btn.getAttribute('aria-expanded') !== 'true';
+  dd.querySelectorAll('li.gk-nt-extra').forEach(function (li) { li.hidden = !expand; });
+  btn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+  btn.textContent = expand ? 'Collapse' : 'Expand for Complete NT Listings';
+  window.__ntExpanded = window.__ntExpanded || {};
+  var mr = btn.closest('.gk-modal-backdrop');
+  var tt = mr ? mr.querySelector('.gk-modal-title') : null;
+  if (tt) window.__ntExpanded[tt.textContent.trim()] = expand;
+  var modal = btn.closest('.gk-modal-backdrop');
+  if (modal) {
+    try { if (typeof gkApplyInfoStatsScroll === 'function') gkApplyInfoStatsScroll(modal); } catch (err) {}
+    try { if (typeof gkFixMobileModalLayout === 'function' && typeof gkIsMobileModal === 'function' && gkIsMobileModal()) gkFixMobileModalLayout(modal, 'info'); } catch (err) {}
+  }
+}, true);
+</""" + """script>
+"""
+
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
 
