@@ -5733,7 +5733,23 @@ function ckHasPhoto(en, e){
   var src = (p && p.photo) ? String(p.photo) : ((k && k.photo) || e.photo || "");
   src = src.trim();
   if(!src) return false;
+  if(ckIsBadgePhoto(src)) return false;   // Dec 18, 2026 (Billy): a USSF badge/crest/seal is not a proper picture
   return !ckGenericPhotos()[src];
+}
+/* Dec 18, 2026 (Billy): "for the Highest-rated keepers without a picture, don't count gks with a USSF badge.
+   i want them to have a proper picture". Any photo that is a U.S. Soccer / USSF badge, crest, seal, wordmark or
+   national-team emblem counts as no picture, even if only one keeper uses it. Matched on the image file name. */
+var CK_BADGE_FILES = [
+  "2016-usa-shield-official.png", "us-shield-gold-border.png", "us-shield-blue-stripes.png",
+  "1967-1980-usa.png", "ussf-round-seal.png", "1924-olympic-rings.png", "1957-1966-usa-shield.png",
+  "1984-1986-flag-letters.png", "2015-2016-shield.png", "us-soccer-wordmark.png",
+  "team-america-1981-1983.png", "team-america-1983-1984.png", "2013-letterless-shield-maroon.png"
+];
+function ckIsBadgePhoto(src){
+  var f = String(src || "").split(/[?#]/)[0].split("/").pop().toLowerCase();
+  try { f = decodeURIComponent(f); } catch(e){}
+  if(CK_BADGE_FILES.indexOf(f) >= 0) return true;
+  return /(^|[-_+. ])(shield|badge|crest|seal|wordmark)([-_+. ]|$)/.test(f) || /ussf/.test(f);
 }
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
 function renderCheck(){
