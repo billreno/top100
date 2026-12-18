@@ -423,6 +423,11 @@ _o = ['Briana Scurry', 'Tracy Noonan', 'Saskia Webber', 'Jen Mead', 'Jaime Pagli
       'Melissa Moore', 'Meredith Flaherty']
 assert len(_o) == 15 and set(_o[:14]) <= set(won_hist[1997]), won_hist[1997]
 won_hist[1997] = list(_o)
+# Billy (Dec 18, 2026): 1987 Women #1-#15 = Griffin, Szpara, Wyant, Harvey, Maslin, Gegg, Whitley, Wickstrand, Sherow,
+# DeSantis, Gassaway, Brecher, Paris, Schockow, Kats. Applied after the 1987 full-list step and last for women's lists.
+_o = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 'Gretchen Gegg', 'Tracee Whitley', 'Barb Wickstrand', 'Anne Sherow', 'Carla DeSantis', 'Linn Gassaway', 'Lindsay Brecher', 'Noreen Paris', 'Joan Schockow', 'Lori Kats']
+assert sorted(_o) == sorted(won_hist[1987]), won_hist[1987]
+won_hist[1987] = list(_o)
 
 women = []
 for y in sorted(won_hist):
