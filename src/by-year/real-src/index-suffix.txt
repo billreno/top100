@@ -5,7 +5,11 @@
   if (window.parent === window) return;
   var last = 0;
   function send() {
-    var h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0));
+    /* Measure the body's own height, not documentElement.scrollHeight: the latter is at least the
+       iframe's viewport height, so once the iframe is taller than the content it can never shrink, and
+       the parent's '+2' padding made the iframe grow by 2px on every report (endless gap below the grid). */
+    var b = document.body;
+    var h = b ? Math.ceil(Math.max(b.scrollHeight, b.offsetHeight, b.getBoundingClientRect().bottom + (window.pageYOffset || 0))) : document.documentElement.scrollHeight;
     if (h !== last) { last = h; try { window.parent.postMessage({ type: 'top100-gk-height', height: h }, '*'); } catch (e) {} }
   }
   window.addEventListener('load', send);
