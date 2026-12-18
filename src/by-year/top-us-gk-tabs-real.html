@@ -3133,7 +3133,25 @@ function top100Index(){
   });
   return TOP100;
 }
-function top100For(name){ return top100Index()[ybNormName(name)] || null; }
+/* Dec 18, 2026: yearbook spellings that differ from the Top 100 / Encyclopedia entry for the same keeper. */
+var YB_NAME_ALIASES = {
+  "charley labarge": "Charley La Barge",
+  "earl edwards": "Earl Edwards Jr.",
+  "gary delong": "Gary de Long",
+  "heinz grett": "Heine Grett",
+  "vic ottoboni": "Victor Ottoboni",
+  "kim maslin": "Kim Maslin-Kammerdeiner",
+  "ted bondi": "Theodore Bondi",
+  "stephen fuchs": "Steve Fuchs",
+  "carlos dos santos": "CJ dos Santos",
+  "george davis": "George “Beef” Davis"
+};
+function top100For(name){
+  var idx = top100Index(), k = ybNormName(name);
+  if(idx[k]) return idx[k];
+  var a = YB_NAME_ALIASES[k];
+  return (a && idx[ybNormName(a)]) || null;
+}
 /* The Top 100 players data comes later in the page: refresh the Yearbook profile once the whole page has loaded. */
 function ybRefreshProfile(){ if(state.tab === "yearbook") renderYearbook(); }
 /* Same for the Check tab: its no-photo symbols depend on the Top 100 / Encyclopedia photos, so re-render once loaded. */
