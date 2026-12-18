@@ -4677,6 +4677,18 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .ck-list li.done .ck-nophoto{color:#b4b9be}
 @media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
 @container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
+/* Dec 18, 2026 (Billy): table under the Check columns: the 5 highest-rated keepers without a picture. */
+#es-topgk .ck-nophoto-top{margin-top:14px}
+#es-topgk .ck-nophoto-top h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:#111;margin:0 0 6px}
+#es-topgk .ck-nophoto-top .sub{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;margin:0 0 6px}
+#es-topgk table.ck-np{border-collapse:collapse;width:100%;max-width:640px;background:#fff;border:2px solid #222;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px}
+#es-topgk table.ck-np th{background:#f3f7fa;border-bottom:2px solid #222;text-align:left;padding:6px 8px;font-weight:700;color:#111}
+#es-topgk table.ck-np td{padding:5px 8px;border-bottom:1px solid #e3e3e3;vertical-align:middle}
+#es-topgk table.ck-np tr:last-child td{border-bottom:0}
+#es-topgk table.ck-np td.num,#es-topgk table.ck-np th.num{text-align:right;white-space:nowrap}
+#es-topgk table.ck-np .rk{display:inline-block;min-width:20px;text-align:center;background:#005689;color:#fff;font-size:11px;font-weight:700;padding:1px 3px;border-radius:2px;margin-right:6px}
+#es-topgk table.ck-np button.ck-np-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
+#es-topgk table.ck-np button.ck-np-name:hover{text-decoration:underline}
 /* Check notes (Round 8): brief note under each column on the 3 highest unchecked ranks */
 #es-topgk .ck-note{border-top:2px solid #222;background:#fafbfc;padding:6px 7px 7px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.35;color:#222;overflow-wrap:anywhere;contain:inline-size}
 #es-topgk .ck-note .ck-note-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;margin-bottom:2px}
@@ -4816,6 +4828,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
   <!-- ===================== CHECK (Round 7, hidden) ===================== -->
   <div class="tg-panel" role="tabpanel" id="es-topgk-panel-check" aria-labelledby="es-topgk-tab-check" hidden>
     <div class="ck-scroll" data-ck="cols"></div>
+    <div class="ck-nophoto-top" data-ck="nophoto"></div>
   </div>
 
   <!-- ===================== RANK RIVER ===================== -->
@@ -5683,7 +5696,59 @@ function renderCheck(){
         return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + esc(e.name) + (ckHasPhoto(en, e) ? '' : CK_NOPHOTO) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
       }).join("") + '</ol>' + checkNoteHtml(en) + '</div>';
   }).join("") + '</div>';
+  renderNoPhotoTop();
 }
+/* Dec 18, 2026 (Billy): "under the check tab, i want a table (below the columns) that lists the five highest rated gks
+   (based off their individual score for whatever rank they got the highest to, considering the year value as well) that
+   don't have a picture." A keeper's score for one year/rank is the Check tab's rank points (16 - rank) times that year's
+   value ((year - 1919) / 10); the keeper's rating is the best such score over all years/genders he or she is listed in.
+   "No picture" uses the same test as the Check tab's no-photo symbol (ckHasPhoto). Computed on every render. */
+function noPhotoTopRows(n){
+  var best = {};
+  ["men", "women"].forEach(function(g){
+    if(!(DATA[g] || []).length) return;
+    useModel(g);
+    YEARS.forEach(function(y){
+      var list = rankings[y]; if(!list) return;
+      var factor = (y - 1919) / 10;
+      list.forEach(function(e){
+        if(!(e.rank >= 1 && e.rank <= 15)) return;
+        var sc = (16 - e.rank) * factor, id = g + "|" + e.name;
+        if(!best[id] || sc > best[id].score) best[id] = { g: g, name: e.name, year: y, rank: e.rank, score: sc, e: e, key: e.key };
+      });
+    });
+  });
+  var rows = Object.keys(best).map(function(k){ return best[k]; }).filter(function(r){
+    return !ckHasPhoto({ g: r.g }, r.e);
+  });
+  rows.sort(function(a, b){ return b.score - a.score || b.year - a.year || (a.name < b.name ? -1 : 1); });
+  return rows.slice(0, n || 5);
+}
+function renderNoPhotoTop(){
+  var host = q('[data-ck="nophoto"]'); if(!host) return;
+  var saveG = GENDER;
+  var rows = noPhotoTopRows(5);
+  useModel(saveG);
+  host.innerHTML = '<h3>Highest-rated keepers without a picture</h3>' +
+    '<p class="sub">Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best year and rank.</p>' +
+    '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th></tr></thead><tbody>' +
+    rows.map(function(r, i){
+      return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
+        '<td><button type="button" class="ck-np-name" data-g="' + r.g + '" data-year="' + r.year + '" data-key="' + esc(r.key) + '" title="Open ' + esc(r.name) + ' in the ' + r.year + ' Yearbook">' + esc(r.name) + '</button></td>' +
+        '<td>' + (r.g === "women" ? "W" : "M") + '</td><td>' + r.year + '</td><td>#' + r.rank + '</td><td class="num">' + fmtNum(r.score) + '</td></tr>';
+    }).join("") + '</tbody></table>';
+}
+(function(){
+  var host = q('[data-ck="nophoto"]');
+  if(host) host.addEventListener("click", function(ev){
+    var b = ev.target.closest(".ck-np-name"); if(!b) return;
+    var g = b.getAttribute("data-g"), y = +b.getAttribute("data-year"), key = b.getAttribute("data-key");
+    if(g !== GENDER) switchGender(g, false);
+    goToYear(y);
+    ybSel = { gender: GENDER, year: y, key: key };
+    renderYearbook();
+  });
+})();
 /* Dec 18, 2026 (Billy): arriving in the Yearbook from a Check tab column header marks every keeper not yet cleared
    (not checked off in data/checked.json) for that year/gender with a faint red background. The mark applies only to the
    year/gender opened from the Check tab and clears once another year, gender or tab is shown. */
