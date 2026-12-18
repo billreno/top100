@@ -19516,7 +19516,7 @@ function gkApplyPortraitSideBySideLayout(modal, panel) {
     });
   }
 
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   if (photoH < 80) photoH = Math.min(cardCap, 360);
   const cardH = Math.min(cardCap, Math.max(photoH, 200));
 
@@ -19693,7 +19693,7 @@ function gkApplyUnifiedScroll(modal) {
   if (!card || !card.classList.contains('gk-unified-scroll')) return false;
   const isMobile = gkIsMobileModal();
 
-  const cardCap = Math.round(window.innerHeight * (isMobile ? 0.88 : 0.9));
+  const cardCap = Math.round(gkViewportH() * (isMobile ? 0.88 : 0.9));
   const layout = modal.querySelector('.gk-modal-layout');
   const infoWrap = modal.querySelector('.gk-modal-info-wrap');
   const flipper = modal.querySelector('.gk-modal-flipper');
@@ -19823,7 +19823,7 @@ function gkSetupInfoPanelFlexChain(modal, cardHeight) {
   if (!card) return;
 
   card.style.height = cardHeight + 'px';
-  card.style.maxHeight = Math.round(window.innerHeight * 0.9) + 'px';
+  card.style.maxHeight = Math.round(gkViewportH() * 0.9) + 'px';
   card.style.overflow = 'hidden';
 
   if (layout) {
@@ -19860,7 +19860,7 @@ function gkEstimatePhotoHeight(modal, isMobile) {
     ? '.gk-modal-mobile-photo'
     : '.gk-modal-desktop-only .gk-modal-photo');
   if (photoWrap && photoWrap.offsetHeight) return photoWrap.offsetHeight;
-  const vh = window.innerHeight;
+  const vh = gkViewportH();
   if (isMobile) return Math.round(vh * 0.32);
   const card = modal.querySelector('.gk-modal-card');
   if (card && card.classList.contains('gk-modal-portrait')) {
@@ -19943,7 +19943,7 @@ function gkApplyInfoStatsScroll(modal) {
   wrap.style.overflowY = '';
   wrap.classList.remove('gk-stats-scroll');
 
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   const overhead = gkGetInfoPanelOverhead(modal);
   const maxStatsH = Math.max(80, cardCap - overhead);
   const contentH = wrap.scrollHeight;
@@ -19974,10 +19974,10 @@ function gkApplyDesktopInfoStatsScroll(modal) {
 }
 
 function gkGetDesktopFlipperCap(modal) {
-  const cssCap = Math.min(Math.round(window.innerHeight * 0.52), 480);
+  const cssCap = Math.min(Math.round(gkViewportH() * 0.52), 480);
   const card = modal && modal.querySelector('.gk-modal-card');
   if (!card) return cssCap;
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   const photo = modal.querySelector('.gk-modal-desktop-only .gk-modal-photo');
   const title = modal.querySelector('.gk-modal-info-wrap .gk-modal-title');
   const actions = modal.querySelector('.gk-modal-actions-bar');
@@ -19992,7 +19992,7 @@ function gkGetDesktopFlipperCap(modal) {
 function gkSetupLandscapeCardFlex(modal) {
   const card = modal && modal.querySelector('.gk-modal-card');
   if (!card || !card.classList.contains('gk-modal-landscape') || gkIsMobileModal()) return false;
-  const cardH = Math.round(window.innerHeight * 0.9);
+  const cardH = Math.round(gkViewportH() * 0.9);
   card.style.height = cardH + 'px';
   card.style.maxHeight = cardH + 'px';
   card.style.overflow = 'hidden';
@@ -20018,7 +20018,7 @@ function gkFixMobileModalLayout(modal, panel) {
   const shell = modal.querySelector('.gk-modal-mobile-shell');
   const photo = modal.querySelector('.gk-modal-mobile-photo');
   const photoImg = photo ? photo.querySelector('img') : null;
-  const cardH = Math.round(window.innerHeight * 0.88);
+  const cardH = Math.round(gkViewportH() * 0.88);
   if (card) {
     card.classList.remove('gk-modal-portrait');
     card.classList.add('gk-modal-landscape');
@@ -20105,7 +20105,7 @@ function gkApplyDesktopPanelLayout(modal, panel, face, opts) {
       } else {
         const maxH = gkGetDesktopFlipperCap(modal);
         const measured = gkMeasurePanelHeight(face, panel);
-        const minH = Math.min(Math.max(280, Math.round(window.innerHeight * 0.42)), maxH);
+        const minH = Math.min(Math.max(280, Math.round(gkViewportH() * 0.42)), maxH);
         const h = Math.min(Math.max(measured, minH), maxH);
         flipper.style.flex = '';
         flipper.style.minHeight = minH + 'px';
@@ -21199,3 +21199,17 @@ gkBindEncyclopediaControl();
 })();
 </script>
 <!-- gk-build-end: 2026-07-01-mobile-v527 -->
+
+<script>
+/* Visible viewport height: inside the Squarespace iframe use the visible slice reported by the parent (--tg-vh). */
+function gkViewportH() {
+  try {
+    var d = document.documentElement;
+    if (d.classList.contains('tg-embedded')) {
+      var v = parseFloat(d.style.getPropertyValue('--tg-vh'));
+      if (v > 0) return v;
+    }
+  } catch (e) {}
+  return window.innerHeight;
+}
+</script>

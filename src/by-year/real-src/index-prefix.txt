@@ -16,5 +16,22 @@ body { padding: 12px 8px 32px; }
 /* When embedded in an auto-height iframe, fixed overlays are moved to the parent's visible window by script. */
 html.tg-embedded .gk-modal-backdrop, html.tg-embedded .gk-lightbox, html.tg-embedded .gk-media-viewer, html.tg-embedded .gk-video-prompt { inset: auto 0 auto 0; }
 </style>
+<style>
+/* Top 100 keeper pop-up card: the card is attached to <body>, outside #gk-top100, so it inherited the
+   browser default serif (Times New Roman) on this standalone page. Use the same sans as the Top 100 grid. */
+.gk-modal-backdrop { font-family: 'Helvetica Neue', Arial, sans-serif; }
+</style>
+<style>
+/* Inside the Squarespace auto-height iframe, vh/dvh mean the whole iframe height (the full page), not the
+   visible window. The embed helper stores the visible height in --tg-vh; use it for the card sizes. */
+html.tg-embedded .gk-modal-card { max-height: calc(var(--tg-vh, 100vh) * 0.9); }
+html.tg-embedded .gk-modal-card.gk-modal-landscape:not(.gk-unified-scroll),
+html.tg-embedded .gk-modal-card.gk-modal-landscape.gk-unified-scroll { height: auto; max-height: calc(var(--tg-vh, 100vh) * 0.9); }
+html.tg-embedded .gk-modal-flipper { max-height: min(calc(var(--tg-vh, 100vh) * 0.52), 480px); }
+@media (max-width: 768px) {
+  html.tg-embedded .gk-modal-card,
+  html.tg-embedded .gk-modal-card.gk-panel-info { height: calc(var(--tg-vh, 100vh) * 0.88) !important; max-height: calc(var(--tg-vh, 100vh) * 0.88) !important; }
+}
+</style>
 </head>
 <body>

@@ -298,5 +298,29 @@ if os.path.exists(_extra_path):
     if _blocks:
         s = s[:_pj] + ",\n" + ",\n".join(_blocks) + s[_pj:]
 
+# ---------- Dec 18, 2026: Top 100 pop-up card sizing inside the Squarespace auto-height iframe ----------
+# In the iframe, window.innerHeight is the full iframe (page) height, so the card was sized to ~88-90% of the
+# whole page: on phones it grew taller than the screen and kept growing. Use the visible height (--tg-vh, set by
+# the embed helper from the parent window) when embedded; unchanged on the standalone page.
+_ih_n = s.count("window.innerHeight")
+assert _ih_n == 10, _ih_n
+s = s.replace("window.innerHeight", "gkViewportH()")
+s += """
+<script>
+/* Visible viewport height: inside the Squarespace iframe use the visible slice reported by the parent (--tg-vh). */
+function gkViewportH() {
+  try {
+    var d = document.documentElement;
+    if (d.classList.contains('tg-embedded')) {
+      var v = parseFloat(d.style.getPropertyValue('--tg-vh'));
+      if (v > 0) return v;
+    }
+  } catch (e) {}
+  return window.innerHeight;
+}
+</script>
+"""
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
+

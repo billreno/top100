@@ -16,6 +16,23 @@ body { padding: 12px 8px 32px; }
 /* When embedded in an auto-height iframe, fixed overlays are moved to the parent's visible window by script. */
 html.tg-embedded .gk-modal-backdrop, html.tg-embedded .gk-lightbox, html.tg-embedded .gk-media-viewer, html.tg-embedded .gk-video-prompt { inset: auto 0 auto 0; }
 </style>
+<style>
+/* Top 100 keeper pop-up card: the card is attached to <body>, outside #gk-top100, so it inherited the
+   browser default serif (Times New Roman) on this standalone page. Use the same sans as the Top 100 grid. */
+.gk-modal-backdrop { font-family: 'Helvetica Neue', Arial, sans-serif; }
+</style>
+<style>
+/* Inside the Squarespace auto-height iframe, vh/dvh mean the whole iframe height (the full page), not the
+   visible window. The embed helper stores the visible height in --tg-vh; use it for the card sizes. */
+html.tg-embedded .gk-modal-card { max-height: calc(var(--tg-vh, 100vh) * 0.9); }
+html.tg-embedded .gk-modal-card.gk-modal-landscape:not(.gk-unified-scroll),
+html.tg-embedded .gk-modal-card.gk-modal-landscape.gk-unified-scroll { height: auto; max-height: calc(var(--tg-vh, 100vh) * 0.9); }
+html.tg-embedded .gk-modal-flipper { max-height: min(calc(var(--tg-vh, 100vh) * 0.52), 480px); }
+@media (max-width: 768px) {
+  html.tg-embedded .gk-modal-card,
+  html.tg-embedded .gk-modal-card.gk-panel-info { height: calc(var(--tg-vh, 100vh) * 0.88) !important; max-height: calc(var(--tg-vh, 100vh) * 0.88) !important; }
+}
+</style>
 </head>
 <body>
 <!-- Squarespace Code Block: paste this entire file (no DOCTYPE / html / head / body tags) -->
@@ -19536,7 +19553,7 @@ function gkApplyPortraitSideBySideLayout(modal, panel) {
     });
   }
 
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   if (photoH < 80) photoH = Math.min(cardCap, 360);
   const cardH = Math.min(cardCap, Math.max(photoH, 200));
 
@@ -19713,7 +19730,7 @@ function gkApplyUnifiedScroll(modal) {
   if (!card || !card.classList.contains('gk-unified-scroll')) return false;
   const isMobile = gkIsMobileModal();
 
-  const cardCap = Math.round(window.innerHeight * (isMobile ? 0.88 : 0.9));
+  const cardCap = Math.round(gkViewportH() * (isMobile ? 0.88 : 0.9));
   const layout = modal.querySelector('.gk-modal-layout');
   const infoWrap = modal.querySelector('.gk-modal-info-wrap');
   const flipper = modal.querySelector('.gk-modal-flipper');
@@ -19843,7 +19860,7 @@ function gkSetupInfoPanelFlexChain(modal, cardHeight) {
   if (!card) return;
 
   card.style.height = cardHeight + 'px';
-  card.style.maxHeight = Math.round(window.innerHeight * 0.9) + 'px';
+  card.style.maxHeight = Math.round(gkViewportH() * 0.9) + 'px';
   card.style.overflow = 'hidden';
 
   if (layout) {
@@ -19880,7 +19897,7 @@ function gkEstimatePhotoHeight(modal, isMobile) {
     ? '.gk-modal-mobile-photo'
     : '.gk-modal-desktop-only .gk-modal-photo');
   if (photoWrap && photoWrap.offsetHeight) return photoWrap.offsetHeight;
-  const vh = window.innerHeight;
+  const vh = gkViewportH();
   if (isMobile) return Math.round(vh * 0.32);
   const card = modal.querySelector('.gk-modal-card');
   if (card && card.classList.contains('gk-modal-portrait')) {
@@ -19963,7 +19980,7 @@ function gkApplyInfoStatsScroll(modal) {
   wrap.style.overflowY = '';
   wrap.classList.remove('gk-stats-scroll');
 
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   const overhead = gkGetInfoPanelOverhead(modal);
   const maxStatsH = Math.max(80, cardCap - overhead);
   const contentH = wrap.scrollHeight;
@@ -19994,10 +20011,10 @@ function gkApplyDesktopInfoStatsScroll(modal) {
 }
 
 function gkGetDesktopFlipperCap(modal) {
-  const cssCap = Math.min(Math.round(window.innerHeight * 0.52), 480);
+  const cssCap = Math.min(Math.round(gkViewportH() * 0.52), 480);
   const card = modal && modal.querySelector('.gk-modal-card');
   if (!card) return cssCap;
-  const cardCap = Math.round(window.innerHeight * 0.9);
+  const cardCap = Math.round(gkViewportH() * 0.9);
   const photo = modal.querySelector('.gk-modal-desktop-only .gk-modal-photo');
   const title = modal.querySelector('.gk-modal-info-wrap .gk-modal-title');
   const actions = modal.querySelector('.gk-modal-actions-bar');
@@ -20012,7 +20029,7 @@ function gkGetDesktopFlipperCap(modal) {
 function gkSetupLandscapeCardFlex(modal) {
   const card = modal && modal.querySelector('.gk-modal-card');
   if (!card || !card.classList.contains('gk-modal-landscape') || gkIsMobileModal()) return false;
-  const cardH = Math.round(window.innerHeight * 0.9);
+  const cardH = Math.round(gkViewportH() * 0.9);
   card.style.height = cardH + 'px';
   card.style.maxHeight = cardH + 'px';
   card.style.overflow = 'hidden';
@@ -20038,7 +20055,7 @@ function gkFixMobileModalLayout(modal, panel) {
   const shell = modal.querySelector('.gk-modal-mobile-shell');
   const photo = modal.querySelector('.gk-modal-mobile-photo');
   const photoImg = photo ? photo.querySelector('img') : null;
-  const cardH = Math.round(window.innerHeight * 0.88);
+  const cardH = Math.round(gkViewportH() * 0.88);
   if (card) {
     card.classList.remove('gk-modal-portrait');
     card.classList.add('gk-modal-landscape');
@@ -20125,7 +20142,7 @@ function gkApplyDesktopPanelLayout(modal, panel, face, opts) {
       } else {
         const maxH = gkGetDesktopFlipperCap(modal);
         const measured = gkMeasurePanelHeight(face, panel);
-        const minH = Math.min(Math.max(280, Math.round(window.innerHeight * 0.42)), maxH);
+        const minH = Math.min(Math.max(280, Math.round(gkViewportH() * 0.42)), maxH);
         const h = Math.min(Math.max(measured, minH), maxH);
         flipper.style.flex = '';
         flipper.style.minHeight = minH + 'px';
@@ -21221,6 +21238,20 @@ gkBindEncyclopediaControl();
 <!-- gk-build-end: 2026-07-01-mobile-v527 -->
 
 <script>
+/* Visible viewport height: inside the Squarespace iframe use the visible slice reported by the parent (--tg-vh). */
+function gkViewportH() {
+  try {
+    var d = document.documentElement;
+    if (d.classList.contains('tg-embedded')) {
+      var v = parseFloat(d.style.getPropertyValue('--tg-vh'));
+      if (v > 0) return v;
+    }
+  } catch (e) {}
+  return window.innerHeight;
+}
+</script>
+
+<script>
 /* Report page height to a parent frame (e.g. a Squarespace embed) so the iframe can size itself. */
 (function () {
   if (window.parent === window) return;
@@ -21258,6 +21289,7 @@ gkBindEncyclopediaControl();
   function placeFixed() {
     if (!parentInfo) return;
     document.documentElement.classList.add('tg-embedded');
+    document.documentElement.style.setProperty('--tg-vh', parentInfo.height + 'px');
     var vh = parentInfo.height, top = parentInfo.top;
     var els = document.querySelectorAll('.gk-modal-backdrop, .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
     for (var i = 0; i < els.length; i++) {
@@ -21271,6 +21303,19 @@ gkBindEncyclopediaControl();
     }
   }
   setInterval(placeFixed, 150);
+  /* Place a newly opened keeper card right away (before it is painted) instead of waiting for the
+     150 ms check, so it never shows for a frame at its unplaced spot in the tall iframe. */
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType === 1 && n.matches && n.matches('.gk-modal-backdrop, .gk-lightbox, .gk-media-viewer, .gk-video-prompt')) { placeFixed(); return; }
+        }
+      }
+    }).observe(document.body, { childList: true });
+  }
   /* Route programmatic scrolling (scrollIntoView / window.scrollTo) to the parent page. */
   function visible() { return parentInfo ? { top: parentInfo.top, height: parentInfo.height } : null; }
   function askScroll(y, smooth) {
