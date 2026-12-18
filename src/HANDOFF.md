@@ -429,6 +429,19 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 58. Update: Dec 17, 2026, ~8:45 PM ET (supersedes sections 14–57 where they differ)
+
+Billy (t206u): "reorganize 2002 women to what you think would be best but don't clear anyone". Billy (t207u): "1990 men meola should be 1 and clear him. vanole 2 and clear him. keller 3 and clear him".
+
+- **2002 Women:** REORDER now Luckenbill, Beene, Mullinix, Moore, Scurry, Pagliarulo, Greathouse, Noonan, Wilson, Solo, Barnhart,
+  Branam (#13-#15 Pells, Carson, Slater unchanged). Nothing checked (0 clears).
+  Before: Solo, Mullinix, Pagliarulo, Noonan, Scurry, Beene, Moore, Barnhart, Luckenbill, Branam, ...
+  Note rewritten for #1-#3.
+- **1990 Men:** REORDER override after the 1989-1998 Keller-over-Friedel rule: Meola, Vanole, Keller. All three were already listed.
+  Before: Keller, Friedel, Meola, Dodd, Vanole. After: Meola, Vanole, Keller, Friedel, Dodd, Duback, ...
+  Checked #1-#3.
+- **1989 Men** surfaced on the Check tab; note added for #1-#3: Meola, Vanole, Keller. No auto-clears.
+
 ## 57. Update: Dec 17, 2026, ~8:40 PM ET (supersedes sections 14–56 where they differ)
 
 Billy (t203u): "yeah beene at 1 and then clear her" (2001 Women). Billy (t204u): "clear 3-5 for men 2013".

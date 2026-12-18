@@ -71,7 +71,10 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (t194u): 92 women should be harvey / griffin 1/2
            ('women', 1992): ['Mary Harvey', 'Amy Griffin'],
            # t197u/t198u: unclear scurry and move her to 5 (Billy meant 2002, not 1992)
-           ('women', 2002): ['Hope Solo', 'Siri Mullinix', 'Jaime Pagliarulo', 'Tracy Noonan', 'Briana Scurry'],
+           # t206u: reorganize 2002 women (Luckenbill, Beene, Mullinix, Moore, Scurry); WUSA keepers ahead of college keepers
+           ('women', 2002): ['Kristin Luckenbill', 'LaKeysia Beene', 'Siri Mullinix', 'Melissa Moore', 'Briana Scurry',
+                             'Jaime Pagliarulo', 'Dawn Greathouse', 'Tracy Noonan', 'Melanie Wilson', 'Hope Solo',
+                             'Nicole Barnhart', 'Jenni Branam'],
            # Billy (t203u): "yeah beene at 1 and then clear her" (2001 women); rest keep relative order
            ('women', 2001): ['LaKeysia Beene'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
@@ -103,6 +106,8 @@ REORDER[('men', 1993)] = ['Tony Meola', 'Brad Friedel', 'Kasey Keller']
 REORDER[('men', 1992)] = ['Tony Meola', 'Mark Dodd', 'Brad Friedel', 'Kasey Keller']
 # Billy (t200u): "1991 top 3 should be meola/dodd/keller" (overrides the Keller-over-Friedel rule for 1991 Men only)
 REORDER[('men', 1991)] = ['Tony Meola', 'Mark Dodd', 'Kasey Keller']
+# Billy (t207u): "1990 men meola should be 1 ... vanole 2 ... keller 3" (overrides the Keller-over-Friedel rule for 1990 Men only)
+REORDER[('men', 1990)] = ['Tony Meola', 'David Vanole', 'Kasey Keller']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
