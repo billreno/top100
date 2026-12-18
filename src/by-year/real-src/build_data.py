@@ -397,6 +397,16 @@ assert sorted(_o) == sorted(r['name'] for r in _cur), _cur
 for i, n in enumerate(_o):
     next(r for r in _cur if r['name'] == n)['rank'] = i + 1
 by_year[1997] = sorted(_cur, key=lambda r: r['rank'])
+# Billy (Dec 18, 2026): 1997 Men revised, keep Keller #1 and Friedel #2, set #3-#15 to Sommer, Dodd, Meola, Ammann,
+# Hahnemann, Mark Dougherty, Scott Garlick, David Kramer, Feuer, Causey, Mark Simpson, Hartman, Oshoniyi.
+# Dougherty, Garlick, Kramer and Simpson were not in the 1997 top 15 and are added; Busch, Howard, Reis and Cannon
+# leave the top 15. Placed after the Keller-over-Friedel rule and the earlier 1997 steps.
+_o = ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann',
+      'Mark Dougherty', 'Scott Garlick', 'David Kramer', 'Ian Feuer', 'Jeff Causey', 'Mark Simpson', 'Kevin Hartman',
+      'Bo Oshoniyi']
+_prev = {r['name'] for r in by_year[1997] if r['rank'] <= 15}
+assert set(_o[:7]) | {'Ian Feuer', 'Jeff Causey', 'Kevin Hartman', 'Bo Oshoniyi'} <= _prev, _prev
+by_year[1997] = [{'year': 1997, 'rank': i + 1, 'name': n} for i, n in enumerate(_o)]
 
 # Billy (Dec 18, 2026): 2009 Women, "actually go 5-15 for 2009" and "clear all them". #1-#4 unchanged
 # (Solo, Barnhart, Branam, Luckenbill); #5-#15 set to this exact order. Applied last for the women's lists.
