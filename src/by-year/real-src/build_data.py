@@ -385,6 +385,13 @@ _o = ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Ash
 assert all(n in won_hist[2009] for n in _o), won_hist[2009]
 won_hist[2009] = _o + [n for n in won_hist[2009] if n not in _o]
 assert len(won_hist[2009]) == 15 and len(set(won_hist[2009])) == 15, won_hist[2009]
+# Billy (Dec 18, 2026): 2009 Women, "actually go 5-15 for 2009" and "clear all them". #1-#4 unchanged
+# (Solo, Barnhart, Branam, Luckenbill); #5-#15 set to this exact order. Applied last for the women's lists.
+_o = ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Valerie Henderson', 'Ashlyn Harris',
+      'Jillian Loyden', 'Briana Scurry', 'Alyssa Naeher', 'Allison Whitworth', 'Kati Jo Spisak', 'Brittany Cameron',
+      'Meghann Burke', 'Katie Fraine', 'Michelle Betos']
+assert sorted(_o) == sorted(won_hist[2009]), (_o, won_hist[2009])
+won_hist[2009] = list(_o)
 
 women = []
 for y in sorted(won_hist):
