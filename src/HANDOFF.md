@@ -429,6 +429,21 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 59. Update: Dec 17, 2026, ~9:55 PM ET (supersedes sections 14-58 where they differ)
+
+Billy (pt85u): "clear Kristin Luckenbill from 2002".
+
+- **2002 Women:** #1 Kristin Luckenbill checked. Score drops from 996.0 to 871.5; 2002 Women stays #1 on the Check tab.
+  Note rewritten for #2-#4: LaKeysia Beene, Siri Mullinix, Melissa Moore (case for Moore over Mullinix at #3). No auto-clears.
+- Check tab still shows 8 columns (2 rows of 4): 2002W, 2001W, 1990W, 2000W, 2012M, 1999M, 1999W, 1989M.
+- **Build caution:** `bash rebuild.sh` currently fails in `build_data.py` (`assert sorted(won_hist) == list(range(1982, 2015))`, got `[]`)
+  with the Dec 17 `alltimegkrank.xlsx` from Billy's Mac, because the `w.historic.rank` header dates are November, not December.
+  For check-off/note-only updates, rebuild without Excel instead:
+  `cd by-year/real-src && python3 embed-checked.py && python3 build-real.py && python3 patch-nav.py ../../reference/100-best-goalkeepers.txt ../../squarespace-code-block.txt integrate && cp ../../squarespace-code-block.txt ../../100-best-goalkeepers-with-year-by-year.txt && python3 build-index.py`
+  (in the repo the integrated output is `src/squarespace-code-block.txt`; remove the temporary `100-best-goalkeepers-with-year-by-year.txt` afterwards).
+  Verified this reproduces eb439ac byte-for-byte before the change.
+- Box bundle `/workspace/mac-staging/handoff-bundle/` synced to eb439ac sources; its `alltimegkrank.xlsx` refreshed from Billy's Mac.
+
 ## 58. Update: Dec 17, 2026, ~8:45 PM ET (supersedes sections 14–57 where they differ)
 
 Billy (t206u): "reorganize 2002 women to what you think would be best but don't clear anyone". Billy (t207u): "1990 men meola should be 1 and clear him. vanole 2 and clear him. keller 3 and clear him".
