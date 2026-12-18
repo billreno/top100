@@ -180,6 +180,15 @@ _lst = [next(r for r in _lst if r['name'] == n) for n in _order] + [r for r in _
 assert len(_lst) == 15 and len(set(r['name'] for r in _lst)) == 15, _lst
 for i, r in enumerate(_lst): r['rank'] = i + 1
 by_year[2009] = _lst
+# Billy (Dec 18, 2026): 1987 Men, "kasey keller needs to move to 15 for 1987" and "vanole is number one. clear him."
+# Kasey Keller moves to #15 and everyone else moves up one in the same relative order; David Vanole is #1.
+# Applied last for the Excel-sourced men's years.
+_lst = sorted([r for r in by_year[1987] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert 'Kasey Keller' in [r['name'] for r in _lst], _lst
+_lst = [r for r in _lst if r['name'] != 'Kasey Keller'] + [r for r in _lst if r['name'] == 'Kasey Keller']
+assert _lst[0]['name'] == 'David Vanole', _lst
+for i, r in enumerate(_lst): r['rank'] = i + 1
+by_year[1987] = _lst
 
 men = []
 for y in sorted(by_year):
