@@ -99,6 +99,8 @@ for _y in range(1989, 1999):
 REORDER[('men', 1993)] = ['Tony Meola', 'Brad Friedel', 'Kasey Keller']
 # Billy (t189u): "1992 should be meola / dodd. keller should be below friedel" (overrides the Keller-over-Friedel rule for 1992 Men only)
 REORDER[('men', 1992)] = ['Tony Meola', 'Mark Dodd', 'Brad Friedel', 'Kasey Keller']
+# Billy (t200u): "1991 top 3 should be meola/dodd/keller" (overrides the Keller-over-Friedel rule for 1991 Men only)
+REORDER[('men', 1991)] = ['Tony Meola', 'Mark Dodd', 'Kasey Keller']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
@@ -259,6 +261,12 @@ for y, cfg in SLOT_WOMEN_2.items():
         if out[i] is None: out[i] = pending.pop(0)
     assert len(out) == 15 and len(set(out)) == 15 and None not in out, (y, out)
     won_hist[y] = out
+
+# Billy (t201u): 1991 Women top 3 = Harvey / Maslin / Griffin. Applied after the 1991 slot steps, which add Kim Maslin.
+_o = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin']
+assert all(n in won_hist[1991] for n in _o), won_hist[1991]
+won_hist[1991] = _o + [n for n in won_hist[1991] if n not in _o]
+assert len(won_hist[1991]) == 15 and len(set(won_hist[1991])) == 15
 
 # Billy (Dec 17, 2026, t161u): full 1987 Women top 15.
 REPLACE_LIST_WOMEN = {

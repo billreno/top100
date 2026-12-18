@@ -1,5 +1,10 @@
 {
   "men": {
+    "1991": [
+      "Kasey Keller",
+      "Mark Dodd",
+      "Tony Meola"
+    ],
     "1992": [
       "Mark Dodd",
       "Tony Meola"
@@ -89,7 +94,10 @@
       "Tim Howard"
     ],
     "2014": [
+      "Brad Friedel",
       "Brad Guzan",
+      "Nick Rimando",
+      "Steve Clark",
       "Tim Howard"
     ],
     "2015": [
@@ -167,6 +175,11 @@
     ]
   },
   "women": {
+    "1991": [
+      "Amy Griffin",
+      "Kim Maslin",
+      "Mary Harvey"
+    ],
     "1992": [
       "Amy Griffin",
       "Mary Harvey"
@@ -197,9 +210,6 @@
     ],
     "2000": [
       "Siri Mullinix"
-    ],
-    "2001": [
-      "Briana Scurry"
     ],
     "2003": [
       "Briana Scurry",
@@ -333,6 +343,8 @@
       "1991": "#1-#3: Kasey Keller, Brad Friedel, Tony Meola. Current order holds. Keller is ranked over Friedel before 2000 (Billy's rule). Keller was at Portland and Friedel at UCLA in 1991. Meola, the USMNT's first-choice goalkeeper from 1990 through the 1994 World Cup, played for the Fort Lauderdale Strikers in 1991 and won the 1991 Gold Cup with the US.",
       "1992": "#1-#3: Tony Meola, Mark Dodd, Brad Friedel. Current order holds (Billy: Meola #1, Dodd #2, Keller below Friedel). Meola was the USMNT's first-choice goalkeeper from 1990 through the 1994 World Cup. Dodd played for the Colorado Foxes, APSL champions in 1992, and earned 15 USMNT caps. Friedel was at UCLA and earned his first USMNT cap in 1992; Keller, now #4, made his Millwall debut on May 2, 1992.",
       "1993": "#1-#3: Kasey Keller, Brad Friedel, Tony Meola. Current order holds. Keller is ranked over Friedel before 2000 (Billy's rule). Keller was at Millwall, Friedel at UCLA, and Meola follows.",
+      "1999": "#2-#4: Brad Friedel, Marcus Hahnemann, Tim Howard. Current order holds. Friedel was at Liverpool in 1999. Hahnemann played for the Colorado Rapids and signed with Fulham in June 1999. Howard was at the MetroStars in 1999.",
+      "2012": "#3-#5: Nick Rimando, Brad Friedel, Matt Pickens. Current order holds. Rimando was Real Salt Lake's goalkeeper in 2012. Friedel was at Tottenham Hotspur in 2012, where he became the club's oldest player in a competitive match on May 6, 2012. Pickens follows.",
       "2013": "#3-#5: Nick Rimando, Brad Friedel, Steve Clark. Rimando (currently #4) was a goalkeeper on the US roster for the 2013 CONCACAF Gold Cup, alongside Sean Johnson and Bill Hamid. Friedel, currently #3, was at Tottenham Hotspur in 2013. Clark started all 30 league games for Honefoss in Norway in 2013.",
       "2014": "#3-#5: Nick Rimando, Brad Friedel, Steve Clark. Rimando (currently #4) was the third goalkeeper on the 2014 World Cup roster behind Tim Howard and Brad Guzan (The Guardian, June 6, 2014) and became MLS's career shutouts leader in August 2014 with Real Salt Lake. Friedel, currently #3, was at Tottenham Hotspur in 2014 and was not on the World Cup roster. Clark started 34 MLS games for the Columbus Crew in 2014."
     },
@@ -342,8 +354,8 @@
       "1992": "#1-#3: Mary Harvey, Briana Scurry, Kim Wyant. Current order holds. Harvey was the starting goalkeeper for the US at the 1991 World Cup. Scurry was at UMass in 1992 and made her USWNT debut in March 1994. Wyant was a USWNT goalkeeper from 1985 to 1993.",
       "1993": "#1-#3: Briana Scurry, Mary Harvey, Janine Szpara. Current order holds. Scurry was the USWNT's established starter through the early 1990s and started at the 1995 World Cup. Harvey, the 1991 World Cup starting goalkeeper, played for Hammarby IF. Szpara follows.",
       "1995": "#1-#3: Briana Scurry, Saskia Webber, Mary Harvey. Current order holds. Scurry was the starting goalkeeper for the US at the 1995 World Cup (third place). Webber and Harvey (1991 World Cup starting goalkeeper) were USWNT goalkeepers; Harvey played for Tyresoe FF in Sweden in 1994.",
-      "2000": "#1-#3: Briana Scurry, Siri Mullinix, Saskia Webber. Scurry was the USWNT starting goalkeeper at the 2000 Olympics (silver). Mullinix (currently #6) was the other US goalkeeper at the 2000 Olympics and recorded two shutouts in the silver-medal run (Wikipedia). Webber was a USWNT goalkeeper (reserve at the 1996 Olympics, 1999 World Cup squad). Jen Mead, currently #3, was an assistant coach at Louisville in 2000.",
-      "2001": "#2-#4: Tracy Noonan, Siri Mullinix, Jaime Pagliarulo. Current order holds. Noonan (then Ducar), a member of the 1999 World Cup-winning US team, was the Boston Breakers goalkeeper in 2001 and won the Breakers' Shield Award that year. Mullinix was allocated to the Washington Freedom for the inaugural 2001 WUSA season and won 5 of her 18 starts. Pagliarulo played for the San Diego Spirit.",
+      "2000": "#2-#4: Briana Scurry, Saskia Webber, Jen Mead. Current order holds. Mullinix (#1, checked) started the 2000 Olympic silver-medal run. Scurry was the USWNT's established starter through the late 1990s and won the 1999 World Cup. Webber was a USWNT goalkeeper (reserve at the 1996 Olympics, 1999 World Cup squad). Jen Mead was an assistant coach at Louisville in 2000.",
+      "2001": "#1-#3: LaKeysia Beene, Briana Scurry, Siri Mullinix. Beene (currently #6) was the 2001 WUSA Goalkeeper of the Year, and her Bay Area CyberRays won the 2001 Founders Cup. Scurry (currently #1, now unchecked) started for the Atlanta Beat, the 2001 regular-season champion, which lost the Founders Cup final to the CyberRays on penalties. Mullinix (currently #3) won 5 of her 18 starts for the Washington Freedom in 2001. Tracy Noonan, currently #2, played for the Boston Breakers.",
       "2002": "#1-#3: Hope Solo, Siri Mullinix, Jaime Pagliarulo. Current order holds (Billy moved Briana Scurry to #5). Solo earned her first USWNT cap in 2000 and was at the University of Washington in 2002. Mullinix played for the Washington Freedom in 2002, leading the WUSA in save percentage (80.8%) and reaching the 2002 league championship game. Pagliarulo played for the San Diego Spirit. Scurry, now #5, was the Atlanta Beat starter and USWNT starter through this period.",
       "2003": "#2-#4: Siri Mullinix, LaKeysia Beene, Hope Solo. Current order holds (Billy: Scurry, Mullinix, Beene, Solo). Mullinix started 3 USWNT matches in 2003 and won the 2003 WUSA title with the Washington Freedom. Beene played for the San Jose CyberRays and earned 5 USWNT caps in 2003. Solo played 8 games for the Philadelphia Charge in her first pro season, mostly as a backup.",
       "2007": "#2-#4: Briana Scurry, Nicole Barnhart, Jenni Branam. Scurry started 8 USWNT matches in 2007 with 4 shutouts, including the 2007 World Cup semifinal against Brazil. Barnhart was the third US goalkeeper at the 2007 World Cup and started 1 USWNT match. Branam has no listed club for 2007 and no USWNT caps after 2006. Current order has Scurry #4 behind Barnhart and Branam.",

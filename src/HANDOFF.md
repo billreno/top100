@@ -429,6 +429,37 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 56. Update: Dec 17, 2026, ~8:30 PM ET (supersedes sections 14–55 where they differ)
+
+Billy (t202u): "unclear scurry for 2001. number one should probably be mullinix or beene? what do you think?"
+
+- **2001 Women:** unchecked #1 Briana Scurry. No reorder (Billy is deciding between Mullinix and Beene for #1).
+  Note rewritten: case for #1-#3 LaKeysia Beene, Briana Scurry, Siri Mullinix.
+
+## 55. Update: Dec 17, 2026, ~8:30 PM ET (supersedes sections 14–54 where they differ)
+
+Billy: t200u "1991 top 3 should be meola/dodd/keller and clear them"; t201u "1991 should be harvey / maslin / griffin
+for top 3 and clear them".
+
+- **1991 Men:** override added after the 1992/1993 overrides: `REORDER[('men', 1991)] = ['Tony Meola', 'Mark Dodd', 'Kasey Keller']`.
+  Before: 1 Kasey Keller, 2 Brad Friedel, 3 Tony Meola, 4 Mark Dodd, 5 Jeff Duback.
+  After: 1 Tony Meola, 2 Mark Dodd, 3 Kasey Keller, 4 Brad Friedel, 5 Jeff Duback. #6-#15 unchanged. Meola, Dodd, Keller checked off.
+- **1991 Women:** Harvey, Maslin and Griffin were all on the list. The normal REORDER runs before the 1991 slot step that
+  adds Kim Maslin, so the top-3 reorder is applied after SLOT_WOMEN_2 instead.
+  Before: 1 Mary Harvey, 2 Kim Wyant, 3 Kim Maslin, 4 Janine Szpara, 5 Amy Griffin.
+  After: 1 Mary Harvey, 2 Kim Maslin, 3 Amy Griffin, 4 Kim Wyant, 5 Janine Szpara. #6-#15 unchanged. Harvey, Maslin, Griffin checked off.
+- **Check tab (8 shown):** 2002 Women, 2001 Women, 2013 Men, 1990 Men, 1990 Women, 2000 Women, 2012 Men, 1999 Men.
+  Wrote next-three notes for newly surfaced 2012 Men and 1999 Men; the other six shown notes were still accurate. No auto-clears.
+
+## 54. Update: Dec 17, 2026, ~8:25 PM ET (supersedes sections 14–53 where they differ)
+
+Billy (t199u): "clear 3-5 for 2014 men".
+
+- **2014 Men:** checked off #3 Brad Friedel, #4 Nick Rimando, #5 Steve Clark (Howard and Guzan stay checked).
+- **Check tab (8 shown):** 2002 Women, 1991 Men, 1991 Women, 2001 Women, 2013 Men, 1990 Men, 1990 Women, 2000 Women.
+  2014 Men dropped out. 2000 Women rolled in; its old note still listed Mullinix (#1, now checked), so it was
+  rewritten for #2-#4 Scurry, Webber, Mead. The other six shown notes were still accurate. No auto-clears.
+
 ## 53. Update: Dec 17, 2026, ~8:25 PM ET (supersedes sections 14–52 where they differ)
 
 Billy (t198u), replying to t197u: "i meant 2002".
