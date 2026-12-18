@@ -415,6 +415,14 @@ _o = ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Val
       'Meghann Burke', 'Katie Fraine', 'Michelle Betos']
 assert sorted(_o) == sorted(won_hist[2009]), (_o, won_hist[2009])
 won_hist[2009] = list(_o)
+# Billy (Dec 18, 2026): 1997 Women #1-#15 = Scurry, Noonan, Webber, Mead, Pagliarulo, Szpara, Wyant, Finger, Fahey,
+# Mullinix, Beene, Dion, Hornbacher, Moore (Melissa Moore), Meredith Flaherty. Flaherty was not in the 1997 top 15 and is
+# added; Karen Richter leaves the top 15. Applied last for the women's lists.
+_o = ['Briana Scurry', 'Tracy Noonan', 'Saskia Webber', 'Jen Mead', 'Jaime Pagliarulo', 'Janine Szpara', 'Kim Wyant',
+      'Shelley Finger', 'Erin Fahey', 'Siri Mullinix', 'LaKeysia Beene', 'Danielle Dion', 'Rebecca Hornbacher',
+      'Melissa Moore', 'Meredith Flaherty']
+assert len(_o) == 15 and set(_o[:14]) <= set(won_hist[1997]), won_hist[1997]
+won_hist[1997] = list(_o)
 
 women = []
 for y in sorted(won_hist):
