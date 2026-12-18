@@ -388,6 +388,15 @@ assert len(won_hist[2009]) == 15 and len(set(won_hist[2009])) == 15, won_hist[20
 # Billy (Dec 18, 2026): 1997 Men, "clear friedel at 2, 1997". Brad Friedel is already #2 (Keller #1, Meola #3); pinned
 # here, after the 1989-1998 Keller-over-Friedel rule and every other men's step.
 assert [r['name'] for r in sorted(by_year[1997], key=lambda r: r['rank'])][:2] == ['Kasey Keller', 'Brad Friedel']
+# Billy (Dec 18, 2026): 1997 Men, keep Keller #1 and Friedel #2, set #3-#15 to Sommer, Dodd, Meola, Ammann, Hahnemann,
+# Feuer, Causey, Hartman, Oshoniyi, Busch, Howard, Reis, Cannon. Placed after the Keller-over-Friedel rule and the pin above.
+_o = ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann',
+      'Ian Feuer', 'Jeff Causey', 'Kevin Hartman', 'Bo Oshoniyi', 'Jon Busch', 'Tim Howard', 'Matt Reis', 'Joe Cannon']
+_cur = sorted([r for r in by_year[1997] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert sorted(_o) == sorted(r['name'] for r in _cur), _cur
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[1997] = sorted(_cur, key=lambda r: r['rank'])
 
 # Billy (Dec 18, 2026): 2009 Women, "actually go 5-15 for 2009" and "clear all them". #1-#4 unchanged
 # (Solo, Barnhart, Branam, Luckenbill); #5-#15 set to this exact order. Applied last for the women's lists.
