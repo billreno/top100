@@ -119,6 +119,17 @@ REORDER[('men', 1991)] = ['Tony Meola', 'Mark Dodd', 'Kasey Keller']
 REORDER[('men', 1990)] = ['Tony Meola', 'David Vanole', 'Kasey Keller']
 # Billy (Dec 17, 2026): 1989 Men, Tony Meola #1 and David Vanole #2 (Keller #3, Friedel #4; #5-#15 unchanged). Not cleared.
 REORDER[('men', 1989)] = ['Tony Meola', 'David Vanole']
+# Billy (Dec 17, 2026): "1988 should be meola then vanole 1/2. clear them" (1988 Men: Tony Meola #1, David Vanole #2; the rest keep relative order)
+REORDER[('men', 1988)] = ['Tony Meola', 'David Vanole']
+# Billy (Dec 17, 2026): "griffin should be number one for 1988. clear her" (1988 Women: Amy Griffin #1; the rest keep relative order)
+REORDER[('women', 1988)] = ['Amy Griffin']
+# Billy (Dec 17, 2026): "drop 2025 bixby to 12. clear tullis-joyce and dickey" (2025 Women: Bella Bixby #12; the rest keep relative order)
+REORDER[('women', 2025)] = ['Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell', 'Phallon Tullis-Joyce', 'Claudia Dickey',
+                           'Alyssa Naeher', 'Casey Murphy', 'Angelina Anderson', 'Jordan Silkowitz', 'Jordyn Bloomer',
+                           'Katie Atkinson', 'Bella Bixby']
+# Billy (Dec 17, 2026): "drop 2024 josh cohen to 12. clear willis/steffen/brady/celentano." (2024 Men: Josh Cohen #12; the rest keep relative order)
+REORDER[('men', 2024)] = ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady',
+                         'Roman Celentano', 'Tyler Miller', 'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)

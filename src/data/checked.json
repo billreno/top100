@@ -1,5 +1,9 @@
 {
   "men": {
+    "1988": [
+      "David Vanole",
+      "Tony Meola"
+    ],
     "1989": [
       "David Vanole",
       "Tony Meola"
@@ -166,8 +170,12 @@
     ],
     "2024": [
       "Brad Stuver",
+      "Chris Brady",
       "Ethan Horvath",
-      "Matt Turner"
+      "Joe Willis",
+      "Matt Turner",
+      "Roman Celentano",
+      "Zack Steffen"
     ],
     "2025": [
       "Ethan Horvath",
@@ -194,6 +202,9 @@
     ]
   },
   "women": {
+    "1988": [
+      "Amy Griffin"
+    ],
     "1989": [
       "Mary Harvey"
     ],
@@ -350,14 +361,22 @@
       "Bella Bixby"
     ],
     "2024": [
+      "Alyssa Naeher",
       "Aubrey Kingsbury",
       "Casey Murphy",
-      "Jane Campbell"
+      "Cassie Miller",
+      "Jane Campbell",
+      "Katelyn Rowland",
+      "Katie Atkinson",
+      "Mandy McGlynn",
+      "Phallon Tullis-Joyce"
     ],
     "2025": [
       "Aubrey Kingsbury",
+      "Claudia Dickey",
       "Jane Campbell",
-      "Mandy McGlynn"
+      "Mandy McGlynn",
+      "Phallon Tullis-Joyce"
     ],
     "2026": [
       "Abby Smith",
