@@ -429,20 +429,31 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
-## 59. Update: Dec 17, 2026, ~9:55 PM ET (supersedes sections 14-58 where they differ)
+## 59. Update: Dec 17, 2026, ~10:00 PM ET (supersedes sections 14-58 where they differ)
 
-Billy (pt85u): "clear Kristin Luckenbill from 2002".
-
-- **2002 Women:** #1 Kristin Luckenbill checked. Score drops from 996.0 to 871.5; 2002 Women stays #1 on the Check tab.
-  Note rewritten for #2-#4: LaKeysia Beene, Siri Mullinix, Melissa Moore (case for Moore over Mullinix at #3). No auto-clears.
-- Check tab still shows 8 columns (2 rows of 4): 2002W, 2001W, 1990W, 2000W, 2012M, 1999M, 1999W, 1989M.
+Billy's changes in this batch:
+- **2002 Women:** checked #1 Kristin Luckenbill ("clear Kristin Luckenbill from 2002"). Note rewritten for #2-#4 Beene, Mullinix, Moore.
+- **2000 Women:** checked #2 Briana Scurry and #3 Saskia Webber.
+- **1990 Women:** checked #1 Mary Harvey.
+- **2012 Men:** REORDER `('men', 2012): ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando']` (Friedel #3 over Rimando #4);
+  checked Friedel and Rimando.
+- **1999 Men:** checked #2 Brad Friedel.
+- **1999 Women:** REORDER `('women', 1999): ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan']` (Webber #2, Noonan #3, Jen Mead #4);
+  checked Webber and Noonan.
+- **1989 Men:** `REORDER[('men', 1989)] = ['Tony Meola', 'David Vanole']`, placed after the 1989-1998 Keller-over-Friedel rule.
+  Now Meola #1, Vanole #2, Keller #3, Friedel #4. Not cleared (Billy did not ask). Note updated for #1-#3.
+- **2001 Women:** Scurry stays #2 and is checked. 2001 Women dropped off the Check tab.
+- **Auto-clear:** 1989 Women #1 Mary Harvey. The USWNT played one match in 1989 (0-0 vs Poland, June 21), and Harvey started it
+  (2020 USWNT Media Guide); Wyant and Maslin had no 1989 caps. 1989 Women then dropped off the Check tab.
+- Notes added for newly shown columns: 2011 Men, 2011 Women, 1998 Men, 1998 Women, 2010 Men, 2010 Women.
+- Check tab now (8 columns): 2002W, 1989M, 2011M, 2011W, 1998M, 1998W, 2010M, 2010W.
 - **Build caution:** `bash rebuild.sh` currently fails in `build_data.py` (`assert sorted(won_hist) == list(range(1982, 2015))`, got `[]`)
   with the Dec 17 `alltimegkrank.xlsx` from Billy's Mac, because the `w.historic.rank` header dates are November, not December.
-  For check-off/note-only updates, rebuild without Excel instead:
+  For check-off/note/rank-patch updates, rebuild without Excel instead:
   `cd by-year/real-src && python3 embed-checked.py && python3 build-real.py && python3 patch-nav.py ../../reference/100-best-goalkeepers.txt ../../squarespace-code-block.txt integrate && cp ../../squarespace-code-block.txt ../../100-best-goalkeepers-with-year-by-year.txt && python3 build-index.py`
   (in the repo the integrated output is `src/squarespace-code-block.txt`; remove the temporary `100-best-goalkeepers-with-year-by-year.txt` afterwards).
-  Verified this reproduces eb439ac byte-for-byte before the change.
-- Box bundle `/workspace/mac-staging/handoff-bundle/` synced to eb439ac sources; its `alltimegkrank.xlsx` refreshed from Billy's Mac.
+  If a rank changes, patch `data-block-real.txt` by hand to match the REORDER. Verified this assembly reproduces eb439ac byte-for-byte before changes.
+- Box bundle `/workspace/mac-staging/handoff-bundle/` synced to repo sources; its `alltimegkrank.xlsx` refreshed from Billy's Mac.
 
 ## 58. Update: Dec 17, 2026, ~8:45 PM ET (supersedes sections 14–57 where they differ)
 

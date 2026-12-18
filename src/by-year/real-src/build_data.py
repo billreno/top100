@@ -66,6 +66,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 2012): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris'],
            # Billy (t181u): 2000 women should have mullinix number one
            ('women', 2000): ['Siri Mullinix'],
+           # Billy (Dec 17, 2026): 1999 Women, Saskia Webber #2 and Tracy Noonan #3 (Jen Mead moves to #4); #1 and #5-#15 unchanged
+           ('women', 1999): ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan'],
            # Billy (t187u): 1993 women should be webber first then harvey
            ('women', 1993): ['Saskia Webber', 'Mary Harvey'],
            # Billy (t194u): 92 women should be harvey / griffin 1/2
@@ -82,6 +84,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
            ('women', 2007): ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam'],  # t183u: Scurry #2
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
+           # Billy (Dec 17, 2026): 2012 Men, put Brad Friedel over Nick Rimando: Howard #1, Guzan #2, Friedel #3, Rimando #4 (#5-#15 unchanged)
+           ('men', 2012): ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando'],
            ('men', 2011): ['Tim Howard', 'Brad Friedel'],
            ('men', 2010): ['Tim Howard', 'Brad Friedel'],
            ('men', 2009): ['Tim Howard', 'Brad Friedel'],
@@ -108,6 +112,8 @@ REORDER[('men', 1992)] = ['Tony Meola', 'Mark Dodd', 'Brad Friedel', 'Kasey Kell
 REORDER[('men', 1991)] = ['Tony Meola', 'Mark Dodd', 'Kasey Keller']
 # Billy (t207u): "1990 men meola should be 1 ... vanole 2 ... keller 3" (overrides the Keller-over-Friedel rule for 1990 Men only)
 REORDER[('men', 1990)] = ['Tony Meola', 'David Vanole', 'Kasey Keller']
+# Billy (Dec 17, 2026): 1989 Men, Tony Meola #1 and David Vanole #2 (Keller #3, Friedel #4; #5-#15 unchanged). Not cleared.
+REORDER[('men', 1989)] = ['Tony Meola', 'David Vanole']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
