@@ -429,6 +429,17 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 49. Update: Dec 17, 2026, ~8:10 PM ET (supersedes sections 14–48 where they differ)
+
+Billy (t189u): "1992 should be meola / dodd. keller should be below friedel".
+
+- **1992 Men:** override added right after the 1989-1998 Keller-over-Friedel loop (like 1993):
+  `REORDER[('men', 1992)] = ['Tony Meola', 'Mark Dodd', 'Brad Friedel', 'Kasey Keller']`.
+  Before: 1 Kasey Keller, 2 Brad Friedel, 3 Tony Meola, 4 Mark Dodd.
+  After: 1 Tony Meola, 2 Mark Dodd, 3 Brad Friedel, 4 Kasey Keller. #5-#15 unchanged. No check-offs (Billy did not ask).
+- **Check tab (8 shown):** 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women.
+  1992 Men note rewritten for the new order; the other seven shown notes were still accurate. No auto-clears.
+
 ## 48. Update: Dec 17, 2026, ~8:10 PM ET (supersedes sections 14–47 where they differ)
 
 Billy (t188u): "put betos at 3 for 2016 and clear".

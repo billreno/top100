@@ -93,6 +93,8 @@ for _y in range(1989, 1999):
     REORDER[('men', _y)] = ['Kasey Keller', 'Brad Friedel']
 # Billy (t186u): "1993 should be meola then friedel for 1/2." (overrides the Keller-over-Friedel rule for 1993 Men only)
 REORDER[('men', 1993)] = ['Tony Meola', 'Brad Friedel', 'Kasey Keller']
+# Billy (t189u): "1992 should be meola / dodd. keller should be below friedel" (overrides the Keller-over-Friedel rule for 1992 Men only)
+REORDER[('men', 1992)] = ['Tony Meola', 'Mark Dodd', 'Brad Friedel', 'Kasey Keller']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
