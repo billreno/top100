@@ -429,6 +429,15 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 42. Update: Dec 17, 2026, ~7:40 PM ET (supersedes sections 14–41 where they differ)
+
+Billy (t173u): "just show me the top 8 years that need to be checked, not 10".
+
+- **Check tab:** now shows the top 8 year/gender lists (2 rows of 4) instead of 10 (2 rows of 5).
+  `template-real.html`: `.ck-cols` grid `repeat(5,…)` -> `repeat(4,…)` (desktop and both 820px rules);
+  `checkEntries().slice(0, 10)` -> `slice(0, 8)`. 14.3 (2c) updated to 8 shown columns.
+- No check-offs or Check tab notes changed; all notes from 6a7769b and the 2013 Women #2 Barnhart change (02fe8e3) kept.
+
 ## 41. Update: Dec 17, 2026, ~6:45 PM ET (supersedes sections 14–40 where they differ)
 
 Billy (t172u): "nicole barnhart should be number two for 2013".
@@ -1004,7 +1013,7 @@ This section is the current picture. Where older sections disagree with it, this
 1. For each of the 5 Check tab columns, write a **very brief note** on the ordering of the 3 highest unchecked keepers.
 2. **Auto-clear rule (going forward):** if you would say "all good" for a column's 3 highest unchecked keepers, clear those 3 yourself (\`check.py\`), then evaluate the column(s) that roll in, and continue until all 5 displayed columns have a real case note. **Do NOT clear a top 3 that has a real case unless Billy explicitly says clear/check.** In the 52e1e3b batch none were auto-cleared, because all 5 new columns had a real case.
 2b. **Top unchecked keeper rule (Billy, Dec 17, 2026):** "if the top goalkeeper that hasn't been cleared has such an obvious correct positioning, clear that gk and let's move on". If the top unchecked keeper in an active column is obviously correctly placed on verified stats, auto-clear that one keeper even if #2/#3 below have open questions, then re-evaluate.
-2c. **Check tab shows 10 columns (Billy, Dec 17, 2026).** Scope (t156u): "only do this if it's for the ten lists showing. if the list isn't going to be shown, you can hold off for now". Auto-clear only within the 10 columns currently showing; do not cascade into lists that are not shown.
+2c. **Check tab shows 8 columns, 2 rows of 4 (Billy, Dec 17, 2026, t173u: "just show me the top 8 years that need to be checked, not 10"; previously 10 columns, 2 rows of 5).** Scope (t156u): "only do this if it's for the ten lists showing. if the list isn't going to be shown, you can hold off for now". Auto-clear only within the 8 columns currently showing; do not cascade into lists that are not shown.
 3. Unless Billy says clear/check, don't clear anything that isn't genuinely "all good".
 4. **Only Billy edits Squarespace** (everybodysoccer.com). Never edit or publish there.
 5. **Never commit Excel files** to the public repo \`billreno/top100\`; they live only on Billy's Mac.

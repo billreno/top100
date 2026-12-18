@@ -4672,7 +4672,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 /* Round 7: hidden Check tab */
 #es-topgk .tg-tab[hidden]{display:none!important}
 #es-topgk .ck-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-#es-topgk .ck-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#es-topgk .ck-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #es-topgk .ck-col{background:#fff;border:2px solid #222;min-width:0}
 #es-topgk .ck-head{display:block;width:100%;text-align:center;border:0;border-bottom:2px solid #222;background:#f3f7fa;padding:8px 6px 7px;cursor:pointer;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#111}
 #es-topgk .ck-head:hover{background:#e6eef4}
@@ -4695,8 +4695,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 /* Dec 16: small "no photo" symbol right after a Check tab keeper's name. */
 #es-topgk .ck-list .ck-nophoto{display:inline-block;width:13px;height:13px;margin-left:4px;vertical-align:-2px;color:#9aa1a8;flex:none}
 #es-topgk .ck-list li.done .ck-nophoto{color:#b4b9be}
-@media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
-@container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(5,minmax(150px,1fr));width:max-content;min-width:100%} }
+@media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
+@container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
 /* Check notes (Round 8): brief note under each column on the 3 highest unchecked ranks */
 #es-topgk .ck-note{border-top:2px solid #222;background:#fafbfc;padding:6px 7px 7px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.35;color:#222;overflow-wrap:anywhere;contain:inline-size}
 #es-topgk .ck-note .ck-note-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;margin-bottom:2px}
@@ -5668,7 +5668,7 @@ function ckHasPhoto(en, e){
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
 function renderCheck(){
   var host = q('[data-ck="cols"]'); if(!host) return;
-  var top = checkEntries().slice(0, 10); /* Dec 17, 2026: Billy asked for 10 columns (was 5); CSS keeps 5 per row, so 10 shows as 2 rows */
+  var top = checkEntries().slice(0, 8); /* Dec 17, 2026 (t173u): Billy asked to show 8 years; CSS keeps 4 per row, so 8 shows as 2 rows */
   host.innerHTML = '<div class="ck-cols">' + top.map(function(en){
     var label = en.year + " &middot; " + (en.g === "women" ? "Women" : "Men");
     return '<div class="ck-col" data-g="' + en.g + '" data-year="' + en.year + '">' +
