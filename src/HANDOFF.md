@@ -429,6 +429,42 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 47. Update: Dec 17, 2026, ~8:15 PM ET (supersedes sections 14–46 where they differ)
+
+Billy (t187u): "1993 women should be webber first then harvey. clear those two".
+
+- **1993 Women:** `REORDER` ('women', 1993) = ['Saskia Webber', 'Mary Harvey']. Webber was already on the list (#5).
+  Before: 1 Briana Scurry, 2 Mary Harvey, 3 Janine Szpara, 4 Kim Wyant, 5 Saskia Webber.
+  After: 1 Saskia Webber, 2 Mary Harvey, 3 Briana Scurry, 4 Janine Szpara, 5 Kim Wyant. #6-#15 unchanged.
+  Webber and Harvey checked off.
+- **Check tab (8 shown):** 2016 Women, 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men, 1991 Men, 1991 Women.
+  1993 Women dropped out. Wrote a next-three note for newly surfaced 1991 Women; the other seven shown notes were
+  still accurate. No auto-clears.
+
+## 46. Update: Dec 17, 2026, ~8:10 PM ET (supersedes sections 14–45 where they differ)
+
+Billy (t186u): "1993 should be meola then friedel for 1/2. clear them".
+
+- **1993 Men:** the 1989-1998 loop sets `REORDER` ('men', y) = ['Kasey Keller', 'Brad Friedel']; a line right after it
+  now overrides 1993 only: `REORDER[('men', 1993)] = ['Tony Meola', 'Brad Friedel', 'Kasey Keller']`.
+  Before: 1 Kasey Keller, 2 Brad Friedel, 3 Tony Meola. After: 1 Tony Meola, 2 Brad Friedel, 3 Kasey Keller.
+  #4-#15 unchanged. Meola and Friedel checked off. Other 1989-1998 Men years unchanged.
+- **Check tab (8 shown):** 1993 Women, 2016 Women, 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men, 1991 Men.
+  1993 Men dropped out. Wrote a next-three note for newly surfaced 1991 Men; the other seven shown notes were still
+  accurate. No auto-clears.
+
+## 45. Update: Dec 17, 2026, ~8:05 PM ET (supersedes sections 14–44 where they differ)
+
+Billy (t185u): "put harris over franch for the number two spot and clear her (2018)".
+
+- **2018 Women:** `REORDER` ('women', 2018) = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch'].
+  Before: 1 Alyssa Naeher, 2 Adrianna Franch, 3 Katie Fraine, 4 Haley Kopmeyer, 5 Ashlyn Harris.
+  After: 1 Alyssa Naeher, 2 Ashlyn Harris, 3 Adrianna Franch, 4 Katie Fraine, 5 Haley Kopmeyer, 6 Aubrey Kingsbury.
+  #7-#15 unchanged. Harris checked off (Naeher and Franch stay checked).
+- **Check tab (8 shown):** 1993 Men, 1993 Women, 2016 Women, 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men.
+  2018 Women dropped out. Wrote a next-three note for newly surfaced 2014 Men; the other seven shown notes were
+  still accurate. No auto-clears.
+
 ## 44. Update: Dec 17, 2026, ~8:00 PM ET (supersedes sections 14–43 where they differ)
 
 Billy: t180u "clear 2-4 for 2012 women"; t181u "2000 women should have mullinix number one and clear that.";

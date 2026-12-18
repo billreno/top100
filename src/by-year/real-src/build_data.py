@@ -54,6 +54,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('men', 2019): ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath'],
            ('men', 2016): ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Tyler Deric', 'Bill Hamid'],
            ('women', 2015): ['Hope Solo', 'Ashlyn Harris'],
+           # Billy (t185u): put harris over franch for the number two spot (2018)
+           ('women', 2018): ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch'],
            # Billy (Dec 17, 2026): "put solo number one for 2014"
            ('women', 2014): ['Hope Solo', 'Alyssa Naeher'],
            # Billy (Dec 17, 2026): "bump barnhart over harris in 2013"
@@ -62,6 +64,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 2012): ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris'],
            # Billy (t181u): 2000 women should have mullinix number one
            ('women', 2000): ['Siri Mullinix'],
+           # Billy (t187u): 1993 women should be webber first then harvey
+           ('women', 1993): ['Saskia Webber', 'Mary Harvey'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
            ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
@@ -85,6 +89,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
 # 1989-1998 Men had Friedel #1, Keller #2; Keller now #1, Friedel #2 (#3-#15 unchanged).
 for _y in range(1989, 1999):
     REORDER[('men', _y)] = ['Kasey Keller', 'Brad Friedel']
+# Billy (t186u): "1993 should be meola then friedel for 1/2." (overrides the Keller-over-Friedel rule for 1993 Men only)
+REORDER[('men', 1993)] = ['Tony Meola', 'Brad Friedel', 'Kasey Keller']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
