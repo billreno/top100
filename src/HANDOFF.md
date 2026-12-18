@@ -429,6 +429,32 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 52. Update: Dec 17, 2026, ~8:20 PM ET (supersedes sections 14–51 where they differ)
+
+Billy: t195u "clear 2/3 for 2003 women"; t196u "clear 1/2 for 1992 men"; t197u "unclear scurry for 1992 and move her to 5".
+
+- **2003 Women:** checked off #2 Siri Mullinix and #3 LaKeysia Beene (Scurry stays checked).
+- **1992 Men:** checked off #1 Tony Meola and #2 Mark Dodd.
+- **1992 Women:** `REORDER` now ['Mary Harvey', 'Amy Griffin', 'Kim Wyant', 'Janine Szpara', 'Briana Scurry'].
+  Before: 1 Mary Harvey, 2 Amy Griffin, 3 Briana Scurry, 4 Kim Wyant, 5 Janine Szpara.
+  After: 1 Mary Harvey, 2 Amy Griffin, 3 Kim Wyant, 4 Janine Szpara, 5 Briana Scurry. #6-#15 unchanged.
+  Scurry was not checked off for 1992 Women, so nothing to uncheck; Harvey and Griffin stay checked.
+- **Check tab (8 shown):** 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women, 2013 Men, 1990 Men, 1990 Women.
+  Wrote next-three notes for newly surfaced 1990 Men and 1990 Women; the other six shown notes were still accurate.
+  No auto-clears.
+
+## 51. Update: Dec 17, 2026, ~8:20 PM ET (supersedes sections 14–50 where they differ)
+
+Billy (t194u): "92 women should be harvey / griffin 1/2 and clear them".
+
+- **1992 Women:** `REORDER` ('women', 1992) = ['Mary Harvey', 'Amy Griffin']. Both were already on the list.
+  Before: 1 Mary Harvey, 2 Briana Scurry, 3 Kim Wyant, 4 Janine Szpara, 5 Amy Griffin.
+  After: 1 Mary Harvey, 2 Amy Griffin, 3 Briana Scurry, 4 Kim Wyant, 5 Janine Szpara. #6-#15 unchanged.
+  Harvey and Griffin checked off.
+- **Check tab (8 shown):** 2003 Women, 1992 Men, 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women, 2013 Men.
+  1992 Women dropped out. Wrote a next-three note for newly surfaced 2013 Men; the other seven shown notes were
+  still accurate. No auto-clears.
+
 ## 50. Update: Dec 17, 2026, ~8:15 PM ET (supersedes sections 14–49 where they differ)
 
 Billy (t190u-t193u): 2003 Women top 4 = Scurry, Mullinix, Beene, Solo ("solo at 4").
