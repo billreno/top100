@@ -298,6 +298,31 @@ if os.path.exists(_extra_path):
     if _blocks:
         s = s[:_pj] + ",\n" + ",\n".join(_blocks) + s[_pj:]
 
+# ---------- Dec 18, 2026: field overrides for existing Encyclopedia entries (five no-photo GK cards) ----------
+# reference/100-best-goalkeepers.txt is never edited; encyclopedia-overrides.json lists {rank, fullName, <fields to replace>}.
+# Each override must match exactly one entry (by rank and fullName); only the listed fields are replaced.
+_ovr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "encyclopedia-overrides.json")
+if os.path.exists(_ovr_path):
+    import re as _re
+    for _o in _json.load(open(_ovr_path, encoding="utf-8")):
+        _pi = s.index("const players = [")
+        _pj = s.index("\n];", _pi)
+        _start = s.index("\n    rank: %d,\n" % _o["rank"], _pi, _pj)
+        _end = s.index("\n  }", _start)
+        _blk = s[_start:_end]
+        assert ('fullName: %s,' % _json.dumps(_o["fullName"], ensure_ascii=True)) in _blk, _o["fullName"]
+        for _k, _v in _o.items():
+            if _k in ("rank", "fullName"):
+                continue
+            _new = "\n    %s: %s," % (_k, _json.dumps(_v, ensure_ascii=True))
+            if isinstance(_v, list):
+                _pat = _re.compile(r"\n    " + _re.escape(_k) + r": (?:\[[^\]]*\]|\"(?:[^\"\\]|\\.)*\"),")
+            else:
+                _pat = _re.compile(r"\n    " + _re.escape(_k) + r": \"(?:[^\"\\]|\\.)*\",")
+            _blk, _n = _pat.subn(lambda m: _new, _blk, count=1)
+            assert _n == 1, (_o["fullName"], _k)
+        s = s[:_start] + _blk + s[_end:]
+
 # ---------- Dec 18, 2026: Top 100 pop-up card sizing inside the Squarespace auto-height iframe ----------
 # In the iframe, window.innerHeight is the full iframe (page) height, so the card was sized to ~88-90% of the
 # whole page: on phones it grew taller than the screen and kept growing. Use the visible height (--tg-vh, set by
