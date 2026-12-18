@@ -188,6 +188,14 @@ for (y, gone), (rk, new) in REPLACE_WOMEN.items():
     lst.remove(gone)
     lst.insert(rk - 1, new)
     won_hist[y] = lst
+# Billy (t190u-t193u): 2003 Women top 4 = Briana Scurry, Siri Mullinix, LaKeysia Beene, Hope Solo.
+# Beene was not in the 2003 top 15; add her and drop #15 Allison Whitworth (weakest case), then set the top 4.
+if 'LaKeysia Beene' not in won_hist[2003]:
+    assert won_hist[2003][-1] == 'Allison Whitworth', won_hist[2003]
+    won_hist[2003] = won_hist[2003][:-1] + ['LaKeysia Beene']
+_o = ['Briana Scurry', 'Siri Mullinix', 'LaKeysia Beene', 'Hope Solo']
+won_hist[2003] = _o + [n for n in won_hist[2003] if n not in _o]
+assert len(won_hist[2003]) == 15 and len(set(won_hist[2003])) == 15, won_hist[2003]
 
 # Billy (Dec 17, 2026): "i'm going to tell you to add some gks at certain slots. i know this will bump someone out of the
 # top 15. just remove whoever you think has the weakest case to be there." Drops chosen: bottom/borderline keepers with the

@@ -429,6 +429,18 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 50. Update: Dec 17, 2026, ~8:15 PM ET (supersedes sections 14–49 where they differ)
+
+Billy (t190u-t193u): 2003 Women top 4 = Scurry, Mullinix, Beene, Solo ("solo at 4").
+
+- **2003 Women:** LaKeysia Beene was not in the 2003 top 15; added her and dropped #15 Allison Whitworth.
+  Then set top 4 (code right after REPLACE_WOMEN in `build_data.py`).
+  Before: 1 Briana Scurry, 2 Hope Solo, 3 Siri Mullinix, 4 Nicole Barnhart, 5 Jenni Branam, ... 15 Allison Whitworth.
+  After: 1 Briana Scurry, 2 Siri Mullinix, 3 LaKeysia Beene, 4 Hope Solo, 5 Nicole Barnhart, ... 15 Cori Alexander.
+  Check-offs unchanged (Scurry only); #2-#4 not cleared.
+- **Check tab (8 shown):** 2003 Women, 1992 Men, 1992 Women, 2002 Women, 2014 Men, 1991 Men, 1991 Women, 2001 Women.
+  2003 Women note rewritten for #2-#4 Mullinix, Beene, Solo; the other seven shown notes were still accurate. No auto-clears.
+
 ## 49. Update: Dec 17, 2026, ~8:10 PM ET (supersedes sections 14–48 where they differ)
 
 Billy (t189u): "1992 should be meola / dodd. keller should be below friedel".
