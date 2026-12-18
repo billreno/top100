@@ -369,6 +369,11 @@ assert all(n in won_hist[2010] for n in _o), won_hist[2010]
 won_hist[2010] = _o + [n for n in won_hist[2010] if n not in _o]
 assert len(won_hist[2010]) == 15 and len(set(won_hist[2010])) == 15, won_hist[2010]
 
+# Billy (Dec 18, 2026): 2009 Women, "branam for 3, 2009. clear her". Jenni Branam is already #3 (Solo #1, Barnhart #2);
+# pinned here, after every other women's step, so nothing clobbers it.
+_o = ['Hope Solo', 'Nicole Barnhart', 'Jenni Branam']
+assert won_hist[2009][:3] == _o, won_hist[2009]
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
