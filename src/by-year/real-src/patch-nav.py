@@ -270,5 +270,33 @@ if mode == "integrate":
 """
     rep("""  <div class="gk-encyclopedia gk-tournaments" id="gk-encyclopedia" hidden>""", panel + """  <div class="gk-encyclopedia gk-tournaments" id="gk-encyclopedia" hidden>""")
 
+# ---------- extra Encyclopedia entries (Dec 17, 2026): yearbook goalkeepers missing from the Encyclopedia ----------
+# reference/100-best-goalkeepers.txt is never edited; extra entries live in encyclopedia-extra.json and are appended
+# to the end of the `players` array (ranks continue after 289). Entries are skipped if their rank already exists.
+import json as _json
+_extra_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "encyclopedia-extra.json")
+if os.path.exists(_extra_path):
+    _extra = _json.load(open(_extra_path, encoding="utf-8"))
+    _pi = s.index("const players = [")
+    _pj = s.index("\n];", _pi)
+    _existing = s[_pi:_pj]
+    _blocks = []
+    for _e in _extra:
+        if ("rank: %d," % _e["rank"]) in _existing:
+            continue
+        _lines = []
+        for _k, _v in _e.items():
+            if isinstance(_v, list):
+                _lines.append("    %s: [\n%s\n    ]," % (_k, ",\n".join("      " + _json.dumps(_x, ensure_ascii=True) for _x in _v)))
+            elif isinstance(_v, bool):
+                _lines.append("    %s: %s," % (_k, "true" if _v else "false"))
+            elif isinstance(_v, int):
+                _lines.append("    %s: %d," % (_k, _v))
+            else:
+                _lines.append("    %s: %s," % (_k, _json.dumps(_v, ensure_ascii=True)))
+        _blocks.append("  {\n" + "\n".join(_lines).rstrip(",") + "\n  }")
+    if _blocks:
+        s = s[:_pj] + ",\n" + ",\n".join(_blocks) + s[_pj:]
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))

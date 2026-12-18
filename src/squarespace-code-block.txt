@@ -13329,6 +13329,75 @@ const players = [
     videos: [
       "",
     ]
+  },
+  {
+    rank: 290,
+    lastName: "Stuver",
+    fullName: "Brad Stuver",
+    photo: "https://images.mlssoccer.com/image/private/t_editorial_squared_6_desktop_2x/f_png/mls-atx/ngziufe8w5abiprfdy71.png",
+    team: "",
+    country: "United States",
+    activeYears: "",
+    birthDate: "1991",
+    hometown: "Mayfield, Ohio",
+    hallOfFame: false,
+    caps: "0",
+    wct: "\u2014",
+    nationalTeamExperience: "",
+    teams: "Cleveland State Vikings (2009\u20132012)<br>Cleveland Internationals (2010)<br>Akron Summit Assault (2011)<br>Columbus Crew (2013\u20132017)<br>\u2192 Dayton Dutch Lions (loan) (2014)<br>\u2192 Wilmington Hammerheads (loan) (2014)<br>New York City FC (2018\u20132020)<br>Austin FC (2021\u2013present)",
+    bio: "",
+    clippings: [
+      ""
+    ],
+    videos: [
+      ""
+    ]
+  },
+  {
+    rank: 291,
+    lastName: "Celentano",
+    fullName: "Roman Celentano",
+    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Roman_Celentano_NYCFC_v_Cincinnati_22_Apr_26-39_%28cropped%29.jpg/960px-Roman_Celentano_NYCFC_v_Cincinnati_22_Apr_26-39_%28cropped%29.jpg",
+    team: "",
+    country: "United States",
+    activeYears: "",
+    birthDate: "2000",
+    hometown: "Naperville, Illinois",
+    hallOfFame: false,
+    caps: "0",
+    wct: "\u2014",
+    nationalTeamExperience: "",
+    teams: "Chicago Sockers (2016\u20132019)<br>Indiana Hoosiers (2019\u20132021)<br>FC Cincinnati (2022\u2013present)<br>\u2192 FC Cincinnati 2 (loan) (2022)",
+    bio: "",
+    clippings: [
+      ""
+    ],
+    videos: [
+      ""
+    ]
+  },
+  {
+    rank: 292,
+    lastName: "Atkinson",
+    fullName: "Katie Atkinson (n\u00e9e Lund)",
+    photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Katie_Atkinson_Gotham_v_Chicago_25_September_2026-002_%28cropped%29.jpg/960px-Katie_Atkinson_Gotham_v_Chicago_25_September_2026-002_%28cropped%29.jpg",
+    team: "",
+    country: "United States",
+    activeYears: "",
+    birthDate: "1996",
+    hometown: "Plano, Texas",
+    hallOfFame: false,
+    caps: "0",
+    wct: "\u2014",
+    nationalTeamExperience: "",
+    teams: "TCU Horned Frogs (2016\u20132018)<br>Arkansas Razorbacks (2019)<br>Washington Spirit (2020)<br>Racing Louisville (2021\u20132025)<br>Chicago Stars (2026\u2013present)",
+    bio: "",
+    clippings: [
+      ""
+    ],
+    videos: [
+      ""
+    ]
   }
 ];
 
