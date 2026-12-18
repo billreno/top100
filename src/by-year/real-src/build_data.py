@@ -72,6 +72,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            ('women', 1992): ['Mary Harvey', 'Amy Griffin'],
            # t197u/t198u: unclear scurry and move her to 5 (Billy meant 2002, not 1992)
            ('women', 2002): ['Hope Solo', 'Siri Mullinix', 'Jaime Pagliarulo', 'Tracy Noonan', 'Briana Scurry'],
+           # Billy (t203u): "yeah beene at 1 and then clear her" (2001 women); rest keep relative order
+           ('women', 2001): ['LaKeysia Beene'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
            ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"

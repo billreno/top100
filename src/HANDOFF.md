@@ -429,6 +429,17 @@ Don't hand-edit the outputs.
   Goalkeepers by Year" footer text.
 
 
+## 57. Update: Dec 17, 2026, ~8:40 PM ET (supersedes sections 14–56 where they differ)
+
+Billy (t203u): "yeah beene at 1 and then clear her" (2001 Women). Billy (t204u): "clear 3-5 for men 2013".
+
+- **2001 Women:** LaKeysia Beene moved from #6 to #1 via REORDER `('women', 2001): ['LaKeysia Beene']`; the rest keep relative order
+  (2 Scurry, 3 Noonan, 4 Mullinix, 5 Pagliarulo, 6 Solo). Beene checked at #1.
+  Note rewritten for #2-#4: Briana Scurry, Jaime Pagliarulo, Siri Mullinix (2001 WUSA stats from StatsCrew).
+- **2013 Men:** checked #3 Brad Friedel, #4 Nick Rimando, #5 Steve Clark. 2013 Men drops off the Check tab.
+- **1999 Women** surfaced on the Check tab (8th); note added for #2-#4: Saskia Webber, Tracy Noonan, Jen Mead.
+- No auto-clears.
+
 ## 56. Update: Dec 17, 2026, ~8:30 PM ET (supersedes sections 14–55 where they differ)
 
 Billy (t202u): "unclear scurry for 2001. number one should probably be mullinix or beene? what do you think?"
