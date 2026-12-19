@@ -248,6 +248,15 @@ _lst = [next(r for r in _lst if r['name'] == n) for n in _top] + [r for r in _ls
 for i, r in enumerate(_lst): r['rank'] = i + 1
 by_year[1982] = _lst
 
+# Billy (Dec 19, 2026, t225u): 2015 Men full 1-15: "1 guzan 2 howard 3 robles 4 rimando 5 yarbrough 6 friedel 7 frei
+# 8 clark 9 melia 10 deric 11 hamid 12 seitz 13 bush 14 rowe 15 shuttleworth", "clear all 15".
+# Tim Melia (in the 2015 Men Consider note) comes in; Joe Willis (was #15) leaves the list.
+_top = ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei',
+        'Steve Clark', 'Tim Melia', 'Tyler Deric', 'Bill Hamid', 'Chris Seitz', 'Evan Bush', 'Brian Rowe',
+        'Bobby Shuttleworth']
+_by = {s[2]: s for s in men_recent[2015]}
+men_recent[2015] = [_by.get(n, (None, None, n)) for n in _top]
+
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
