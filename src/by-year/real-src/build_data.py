@@ -470,6 +470,16 @@ assert won_hist[1996][0] == 'Briana Scurry' and all(n in won_hist[1996] for n in
 won_hist[1996] = _o + [n for n in won_hist[1996] if n not in _o]
 assert len(won_hist[1996]) == 15 and len(set(won_hist[1996])) == 15, won_hist[1996]
 
+# Billy (Dec 18, 2026): 1986 Men, "vanole at 1 for 1986. clear him." David Vanole (then #2) moves to #1;
+# Arnie Mausser (then #1) moves to #2; #3-#15 keep their order (Mausser/DuBose #2/#3 still undecided).
+_cur = sorted([r for r in by_year[1986] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur][:3] == ['Arnie Mausser', 'David Vanole', 'Winston DuBose'], [r['name'] for r in _cur]
+_o = ['David Vanole'] + [r['name'] for r in _cur if r['name'] != 'David Vanole']
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[1986] = sorted(_cur, key=lambda r: r['rank'])
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
