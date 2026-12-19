@@ -803,6 +803,14 @@ assert won_hist[1984] == ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burro
                           'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Gegg',
                           'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow'], won_hist[1984]
 
+# Billy (Dec 19, 2026, t245u): 1990 Women #1-#11 = Harvey, Maslin, Griffin, Szpara, Taggart, Wyant, Romero, Logan,
+# Webber, Rippe, Carter; "clear those 11". #12-#15 are the top 4 remaining keepers from the previous list in their
+# original relative order (Gegg, Scurry, Proost, Brecher). Heather Taggart (1990 Women Consider note) and
+# Karen Romero come in; Karen Richter (was #11) and Deb Tripaldi (was #14) leave the list.
+won_hist[1990] = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Heather Taggart', 'Kim Wyant',
+                  'Karen Romero', 'Wendy Logan', 'Saskia Webber', 'Andrea Rippe', 'Kathy Carter',
+                  'Gretchen Gegg', 'Briana Scurry', 'Merridee Proost', 'Lindsay Brecher']
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
