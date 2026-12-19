@@ -340,9 +340,11 @@ REPLACE_LIST_WOMEN = {
            'Joan Schockow', 'Barb Wickstrand', 'Kathleen O\u2019Dell', 'Kathy Kostic', 'Tracee Whitley', 'Janine Szpara',
            'Noreen Paris', 'Jan Holland'],
     # Billy (Dec 17, 2026, t162u): 1986 Women top 15, Barb Wickstrand picked for #15.
-    1986: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Kathleen O\u2019Dell', 'Joan Schockow',
-           'Kathy Kostic', 'Amy Griffin', 'Janine Szpara', 'Tracee Whitley', 'Carla DeSantis', 'Jen Starr', 'Anne Sherow',
-           'Barb Wickstrand'],
+    # Billy (Dec 18, 2026): 1986 Women, "1 szpara 2 wyant 3 gegg 4 harvey 5 maslin 6 wickstrand 7 desantis ...
+    # then just fill in 8-15 with the remaining names" (remaining keepers keep their relative order).
+    1986: ['Janine Szpara', 'Kim Wyant', 'Gretchen Gegg', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand', 'Carla DeSantis',
+           'Lori Kats', 'Kathleen O\u2019Dell', 'Joan Schockow', 'Kathy Kostic', 'Amy Griffin', 'Tracee Whitley', 'Jen Starr',
+           'Anne Sherow'],
     1987: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Joan Schockow', 'Amy Griffin',
            'Tracee Whitley', 'Janine Szpara', 'Anne Sherow', 'Noreen Paris', 'Linn Gassaway', 'Carla DeSantis',
            'Lindsay Brecher', 'Melissa Gambrell'],
