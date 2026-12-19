@@ -133,6 +133,10 @@ REORDER[('women', 2025)] = ['Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell'
 # Billy (Dec 17, 2026): "drop 2024 josh cohen to 12. clear willis/steffen/brady/celentano." (2024 Men: Josh Cohen #12; the rest keep relative order)
 REORDER[('men', 2024)] = ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady',
                          'Roman Celentano', 'Tyler Miller', 'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen']
+# Billy (t79u, Dec 18, 2026): "move slonina to 15 for 2025" (2025 Men: Gabriel Slonina #5 -> #15; the rest keep relative order). Not cleared.
+REORDER[('men', 2025)] = ['Matt Turner', 'Zack Steffen', 'Ethan Horvath', 'Joe Willis', 'Matt Freese', 'Chris Brady',
+                         'Roman Celentano', 'Brad Stuver', 'John McCarthy', 'Josh Cohen', 'Bill Hamid',
+                         'Jonathan Klinsmann', 'Stefan Frei', 'Carlos dos Santos', 'Gabriel Slonina']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
