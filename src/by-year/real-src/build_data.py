@@ -686,6 +686,19 @@ for i, n in enumerate(_o):
 by_year[1983] = sorted(_cur, key=lambda r: r['rank'])
 
 
+# Billy (t110u, Dec 18, 2026): 1983 Women, "1 schockow 2 lou breen 3 huber 4 wyant 5 frumhoff 6 corliss 7 harker
+# 8 hilberath 9 paul 10 o'hare 11 burrows; clear these 11". #1-#11 set to Joan Schockow, Mary Lou Breen, Beth Huber,
+# Kim Wyant, Lisa Frumhoff, Ellen Corliss, Ruth Harker, Linda Hilberath, Jeanne Paul, Sue O'Hare, Gina Burrows (all
+# already in the 1983 Women top 15); the remaining keepers (Lori Farber Taylor, Monica Hall, Robyn Waltz, Mary Harvey)
+# fill #12-#15 in their existing relative order. Applied last for the women's lists.
+assert won_hist[1983] == ['Mary Lou Breen', 'Lori Farber Taylor', 'Beth Huber', "Sue O'Hare", 'Joan Schockow',
+    'Gina Burrows', 'Ruth Harker', 'Kim Wyant', 'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff',
+    'Robyn Waltz', 'Ellen Corliss', 'Mary Harvey'], won_hist[1983]
+_top = ['Joan Schockow', 'Mary Lou Breen', 'Beth Huber', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss',
+    'Ruth Harker', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows']
+won_hist[1983] = _top + [n for n in won_hist[1983] if n not in _top]
+assert len(won_hist[1983]) == 15 and len(set(won_hist[1983])) == 15, won_hist[1983]
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
