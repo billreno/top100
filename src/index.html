@@ -5860,14 +5860,20 @@ function renderCheck(){
    "No picture" uses the same test as the Check tab's no-photo symbol (ckHasPhoto). Computed on every render. */
 function noPhotoTopRows(n){
   var best = {};
+  /* Dec 18, 2026 (Billy): "for Highest-rated keepers without a picture, only include gks/years that have been cleared".
+     Only (keeper, year) entries checked off in the embedded checked JSON (data/checked.json) count. */
+  var cdata = (function(){ var el = document.getElementById("es-topgk-checked"); try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {} }; } catch(e){ return { men: {}, women: {} }; } })();
   ["men", "women"].forEach(function(g){
     if(!(DATA[g] || []).length) return;
     useModel(g);
+    var done = cdata[g] || {};
     YEARS.forEach(function(y){
       var list = rankings[y]; if(!list) return;
+      var dn = done[String(y)] || [];
       var factor = (y - 1919) / 10;
       list.forEach(function(e){
         if(!(e.rank >= 1 && e.rank <= 15)) return;
+        if(dn.indexOf(e.name) < 0) return;   // not cleared for this year
         var sc = (16 - e.rank) * factor, id = g + "|" + e.name;
         if(!best[id] || sc > best[id].score) best[id] = { g: g, name: e.name, year: y, rank: e.rank, score: sc, e: e, key: e.key };
       });
@@ -5885,7 +5891,7 @@ function renderNoPhotoTop(){
   var rows = noPhotoTopRows(5);
   useModel(saveG);
   host.innerHTML = '<h3>Highest-rated keepers without a picture</h3>' +
-    '<p class="sub">Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best year and rank.</p>' +
+    '<p class="sub">Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank.</p>' +
     '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th></tr></thead><tbody>' +
     rows.map(function(r, i){
       return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
