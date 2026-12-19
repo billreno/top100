@@ -744,6 +744,13 @@ _known = set(s[2] for y in won_recent for s in won_recent[y]) | set(n for y in w
 assert all(n in _known or n == 'Kelsey Wys' for n in W2016), [n for n in W2016 if n not in _known]
 won_recent[2016] = [(None, None, n) for n in W2016]
 
+# Billy (Dec 19, 2026, t219u): 1985 Women, "add Lori Farber Taylor to 1985 women at the 11 spot but make sure holland is
+# listed as a possible gk to add on the year's notes". Lori Farber Taylor goes in at #11; Lori Kats, Joan Schockow,
+# Kathy Kostic and Noreen Paris move down one; #15 Jan Holland leaves the list (now in the 1985 Women Consider note).
+assert won_hist[1985][14] == 'Jan Holland' and 'Lori Farber Taylor' not in won_hist[1985], won_hist[1985]
+won_hist[1985] = won_hist[1985][:10] + ['Lori Farber Taylor'] + won_hist[1985][10:14]
+assert len(won_hist[1985]) == 15 and len(set(won_hist[1985])) == 15, won_hist[1985]
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
