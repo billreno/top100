@@ -3468,9 +3468,7 @@ function checkNoteHtml(en){
   var open = en.list.filter(function(e){ return e.rank >= 1 && e.rank <= 15 && en.done.indexOf(e.name) < 0; })
     .map(function(e){ return e.rank; }).sort(function(a, b){ return a - b; }).slice(0, 3);
   if(!open.length) return "";
-  var lbl = open.length > 1 && open[open.length - 1] - open[0] === open.length - 1
-    ? "Ranks " + open[0] + "\u2013" + open[open.length - 1]
-    : (open.length === 1 ? "Rank " : "Ranks ") + open.join(", ");
+  var lbl = "Consider"; /* Dec 18, 2026 (Billy): notes are about the whole top 15, not specific ranks */
   return '<div class="ck-note"><span class="ck-note-lbl">' + lbl + '</span><span class="ck-note-txt">' + esc(txt.trim()) + '</span></div>';
 }
 /* Dec 16: Check tab "no photo" symbol. A keeper counts as having a photo when the Yearbook profile panel would show one:
