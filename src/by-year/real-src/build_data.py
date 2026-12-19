@@ -88,6 +88,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
                              'Valerie Henderson', 'Alyssa Naeher', 'Ashlyn Harris'],  # Billy (Dec 18, 2026): Henderson #5, Naeher #6, Harris #7
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
            ('women', 2007): ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam'],  # t183u: Scurry #2
+           # Billy (Dec 18, 2026): 2007 Women, Barnhart #3, Branam #4, Luckenbill #5, Henderson #6, Naeher #7, Loyden #8 (Solo #1, Scurry #2; the rest keep relative order)
+           ('women', 2007): ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Valerie Henderson', 'Alyssa Naeher', 'Jillian Loyden'],
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
            # Billy (Dec 17, 2026): 2012 Men, put Brad Friedel over Nick Rimando: Howard #1, Guzan #2, Friedel #3, Rimando #4 (#5-#15 unchanged)
            ('men', 2012): ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando'],
