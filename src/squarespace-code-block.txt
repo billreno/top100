@@ -2767,6 +2767,7 @@ function rrBestYear(k){
 }
 qa(".tg-tab").forEach(function(b){ b.addEventListener("click", function(){
   var tab = b.getAttribute("data-tab");
+  if(tab === "check") ckRandom = null;   // Dec 19, 2026: clicking the Check tab goes back to the normal scored Check view
   if(tab === "yearbook" && state.tab === "river" && state.keeper && K[state.keeper]){
     var k = K[state.keeper], by = rrBestYear(k);
     if(by !== null){ state.year = by; ybSel = { gender: GENDER, year: by, key: k.key }; ybProfExpanded = false; }
@@ -3188,6 +3189,47 @@ function randomYear(){
   showTab("yearbook");
 }
 q('[data-yb="random"]').addEventListener("click", randomYear);
+/* Dec 19, 2026 (Billy): the Random button depends on the tab that is showing.
+   Yearbook: random year (unchanged, above). Rank River: highlight a random keeper shown on the current Rank River,
+   weighted by how many years of the shown window that keeper is ranked in (never the keeper already highlighted when
+   there is another choice). Check: show 8 totally random year + gender Top 15s (no duplicates), a fresh set each click. */
+function rrRandomKeeper(){
+  if(state.riverStart === null || state.riverEnd === null || state.riverStart === undefined) defaultRiverWindow();
+  var a = clampN(state.riverStart, Y0, Y1), b = clampN(state.riverEnd, Y0, Y1);
+  if(b < a){ var t = a; a = b; b = t; }
+  var cands = [];
+  keepers.forEach(function(k){
+    var w = 0;
+    for(var y = a; y <= b; y++) if(k.ranks[y]) w++;
+    if(!w && k.ranks[a - 1]) w = 1;   // the year just before the window is drawn at the chart's left edge
+    if(w > 0) cands.push({ k: k, w: w });
+  });
+  if(!cands.length) return;
+  var pool = cands.filter(function(c){ return c.k.key !== state.keeper; });
+  if(!pool.length) pool = cands;
+  var total = 0; pool.forEach(function(c){ total += c.w; });
+  var x = Math.random() * total, pick = pool[pool.length - 1];
+  for(var i = 0; i < pool.length; i++){ x -= pool[i].w; if(x < 0){ pick = pool[i]; break; } }
+  state.keeper = pick.k.key; rrHover = null; drawRiver(); writeHash();
+}
+var ckRandom = null;   // array of {g, year} while the Check tab shows a random set; null = normal scored view
+function ckRandomPick(){
+  var all = checkEntries(), out = [], used = {};
+  while(out.length < 8 && out.length < all.length){
+    var i = Math.floor(Math.random() * all.length), en = all[i], id = en.g + "/" + en.year;
+    if(used[id]) continue;
+    used[id] = 1; out.push(en);
+  }
+  ckRandom = out.map(function(en){ return { g: en.g, year: en.year }; });
+  renderCheck();
+}
+function randomButton(){
+  if(state.tab === "river"){ rrRandomKeeper(); return; }
+  if(state.tab === "check"){ ckRandomPick(); return; }
+  randomYear();
+}
+q('[data-yb="random"]').removeEventListener("click", randomYear);
+q('[data-yb="random"]').addEventListener("click", randomButton);
 
 /* ======================= RANK RIVER ======================= */
 var rrStart, rrHover = null;
@@ -3558,7 +3600,12 @@ function ckIsBadgePhoto(src){
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
 function renderCheck(){
   var host = q('[data-ck="cols"]'); if(!host) return;
-  var top = checkEntries().slice(0, 8); /* Dec 17, 2026 (t173u): Billy asked to show 8 years; CSS keeps 4 per row, so 8 shows as 2 rows */
+  var allEn = checkEntries();
+  var top;
+  if(ckRandom && ckRandom.length){   /* Dec 19, 2026 (Billy): Random on the Check tab shows 8 random Top 15s, whatever their notes or checked status */
+    top = ckRandom.map(function(r){ for(var i = 0; i < allEn.length; i++) if(allEn[i].g === r.g && allEn[i].year === r.year) return allEn[i]; return null; }).filter(Boolean);
+  }
+  if(!top || !top.length) top = allEn.slice(0, 8); /* Dec 17, 2026 (t173u): Billy asked to show 8 years; CSS keeps 4 per row, so 8 shows as 2 rows */
   host.innerHTML = '<div class="ck-cols">' + top.map(function(en, idx){
     var label = en.year + " &middot; " + (en.g === "women" ? "Women" : "Men");
     return '<div class="ck-col" data-g="' + en.g + '" data-year="' + en.year + '">' +
