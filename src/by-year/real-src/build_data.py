@@ -763,6 +763,13 @@ won_hist[1982] = _top + _rest[:1]
 assert won_hist[1982][14] == 'Lori Farber Taylor', won_hist[1982]
 assert len(won_hist[1982]) == 15 and len(set(won_hist[1982])) == 15, won_hist[1982]
 
+# Billy (Dec 19, 2026, t222u): 2002 Women full 1-15: "1 luckenbill 2 mullinix 3 scurry 4 beene 5 moore 6 pagliarulo
+# 7 noonan 8 webber 9 solo 10 branam 11 barnhart 12 greathouse 13 wilson 14 slater 15 pells", "clear all of them".
+# Saskia Webber (in the 2002 Women Consider note) comes in; Katie Carson (was #14) leaves the list.
+won_hist[2002] = ['Kristin Luckenbill', 'Siri Mullinix', 'Briana Scurry', 'LaKeysia Beene', 'Melissa Moore',
+                  'Jaime Pagliarulo', 'Tracy Noonan', 'Saskia Webber', 'Hope Solo', 'Jenni Branam', 'Nicole Barnhart',
+                  'Dawn Greathouse', 'Melanie Wilson', 'Kristin Slater', 'Laurie Pells']
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
