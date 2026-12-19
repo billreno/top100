@@ -833,6 +833,15 @@ for y, names in sorted(WOMEN_1980_1981.items()):
 won_hist[1981] = ['Mary Lou Breen', 'Marianne Johnson', 'Joan Schockow', 'Robyn Waltz', "Kelly O'Dell",
                   'Cindy Hickel', 'Barb Mahon', 'Patti Cox', 'Roxann Donatini', 'Alex Smith', 'Terry Perrault',
                   'Estey Ticknor', 'Melanie Moreau', 'Grace Cucchissi', 'Janet Judge']
+# Billy (Dec 19, 2026): 2014 Women #1-#3 stay Hope Solo, Alyssa Naeher, Ashlyn Harris; #4-#11 = Nicole Barnhart,
+# Jillian Loyden, Libby Stout, Katie Fraine, Brittany Cameron, Haley Kopmeyer, Michelle Betos, Chantel Jones;
+# "clear" #1-#11. #12-#15 (unchecked) = Adrianna Franch, Robyn Jones, Allison Lipsher, Aubrey Kingsbury.
+# Same 15 keepers as before; 2014 Women Consider note unchanged.
+_w2014 = ['Hope Solo', 'Alyssa Naeher', 'Ashlyn Harris', 'Nicole Barnhart', 'Jillian Loyden', 'Libby Stout',
+          'Katie Fraine', 'Brittany Cameron', 'Haley Kopmeyer', 'Michelle Betos', 'Chantel Jones',
+          'Adrianna Franch', 'Robyn Jones', 'Allison Lipsher', 'Aubrey Kingsbury']
+assert sorted(_w2014) == sorted(won_hist[2014]), won_hist[2014]
+won_hist[2014] = _w2014
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
