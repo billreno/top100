@@ -413,6 +413,7 @@
 #es-topgk .tg-search-list .nm{display:block;font-weight:700;color:#111}
 #es-topgk .tg-search-list .sm{display:block;font-size:12.5px;color:#555}
 #es-topgk .tg-search-list li.none{cursor:default;color:#555}
+#es-topgk .tg-search-g{display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;border:1px solid #005689;border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px}
 #es-topgk .tg-search-result{margin-top:8px;border:2px solid #222;border-radius:4px;background:#fff;padding:8px 10px}
 #es-topgk .tg-search-result .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 #es-topgk .tg-search-result .hd .nm{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px}
@@ -488,8 +489,8 @@
 
 #es-topgk .yb-card.sel{background:#eef4f9;outline:3px solid #005689;outline-offset:-3px}
 #es-topgk .yb-card.sel .nm{color:#005689}
-#es-topgk .yb-card.ck-open{background:#e6e6e6} /* Dec 18: not yet cleared -> light gray, always (also when selected) */
-#es-topgk .yb-card.ck-open:hover{background:#dcdcdc} /* hover feedback on uncleared gray squares */
+#es-topgk .yb-card.ck-open{background:#cfcfcf} /* Dec 18: not yet cleared -> gray, always (also when selected). Dec 19 (Billy): darker gray, was #e6e6e6 */
+#es-topgk .yb-card.ck-open:hover{background:#c4c4c4} /* hover feedback on uncleared gray squares (Dec 19: was #dcdcdc) */
 #es-topgk .yb-card.sel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#005689}
 #es-topgk .yb-hero.yb-profile{align-items:stretch;text-align:left;padding-top:0}
 #es-topgk .yb-prof-ctx{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;position:relative} /* Dec 18: center the '#1 · 2007 Men' label (Billy) */
@@ -513,13 +514,24 @@
 #es-topgk .yb-prof-dl ul{margin:2px 0 0;padding-left:0;list-style:none}
 #es-topgk .yb-prof-dl li.yb-nt-extra[hidden]{display:none}
 #es-topgk .yb-prof-dl li.yb-team-extra[hidden]{display:none}
-#es-topgk .yb-nt-toggle{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-style:italic;color:#005689}
+#es-topgk .yb-nt-toggle{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-style:italic;color:#005689;text-decoration:underline;text-underline-offset:2px}
 #es-topgk .yb-nt-toggle:hover,#es-topgk .yb-nt-toggle:focus-visible{text-decoration:underline}
 /* Dec 18, 2026 (Billy): "Expand for All Teams" (and its "Collapse" state) is blue and underlined. */
 #es-topgk button.yb-teams-toggle{color:#005689;text-decoration:underline}
+/* Dec 19, 2026 (Billy): "Expand for Complete NT Listings" (and its "Collapse" state) is blue and underlined too. */
+#es-topgk button.yb-nt-toggle{color:#005689;text-decoration:underline;text-underline-offset:2px}
 #es-topgk .yb-prof-dl li{margin:1px 0}
 #es-topgk .yb-prof-dl li.loan{list-style:none;margin-left:0}
 #es-topgk .yb-prof-dl .cur{font-weight:700;color:#111}
+/* Dec 19, 2026 (Billy): no separate "Teams Played For" section; the club of the shown year sits under "Club in <year>:",
+   with "Expand for all teams" right under it. Collapsed shows only that year's club(s); expanded lists every club. */
+#es-topgk .yb-club-now{margin:0 0 6px}
+#es-topgk .yb-club-now .yb-club-yr, #es-topgk .yb-club-now .yb-club-all{margin:2px 0 0;padding:0;list-style:none;color:#333}
+#es-topgk .yb-club-now .yb-club-all{margin-top:4px}
+#es-topgk .yb-club-now li{margin:1px 0}
+#es-topgk .yb-club-now li.yb-club-lbl{margin-bottom:2px}
+#es-topgk .yb-club-now .yb-club-cur{font-weight:700;color:#111}
+#es-topgk .yb-club-now .yb-teams-toggle{display:inline-block;margin:2px 0 0;text-underline-offset:2px}
 #es-topgk .yb-prof-bio{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#333;text-align:center;margin:12px 0 0;border-top:1px solid #ddd;padding-top:8px}
 #es-topgk .yb-prof-bio p{margin:0 0 6px}
 #es-topgk .yb-prof-bio h1{font-size:14px;margin:0 0 4px}
@@ -615,7 +627,6 @@
       <div class="yb-grid"><div class="yb-cards" data-yb="cards"></div></div>
     </div>
     <div class="yb-decades" data-yb="decades"></div>
-    <p class="tg-hint">Click any keeper to see their profile on the left. Use <b>View career in Rank River</b> to follow them over the years.</p>
   </div>
 
   <!-- ===================== CHECK (Round 7, hidden) ===================== -->
@@ -807,7 +818,21 @@ function showTab(tab, updateHash){
   if(tab === "check") renderCheck();
   if(updateHash !== false) writeHash();
 }
-qa(".tg-tab").forEach(function(b){ b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); }); });
+/* Dec 19, 2026 (Billy): a keeper highlighted on the Rank River stays highlighted when the Yearbook tab is clicked:
+   the Yearbook opens that keeper's highest-ranked year (best #; ties -> the most recent of those years) with them selected. */
+function rrBestYear(k){
+  var best = null;
+  Object.keys(k.ranks).map(Number).sort(function(a, b){ return a - b; }).forEach(function(y){ if(k.ranks[y] === k.peak && rankings[y]) best = y; });
+  return best;
+}
+qa(".tg-tab").forEach(function(b){ b.addEventListener("click", function(){
+  var tab = b.getAttribute("data-tab");
+  if(tab === "yearbook" && state.tab === "river" && state.keeper && K[state.keeper]){
+    var k = K[state.keeper], by = rrBestYear(k);
+    if(by !== null){ state.year = by; ybSel = { gender: GENDER, year: by, key: k.key }; ybProfExpanded = false; }
+  }
+  showTab(tab);
+}); });
 window.addEventListener("hashchange", function(){ if(suppressHash){ suppressHash = false; return; } if(readHash()) showTab(state.tab, false); });
 
 function goToRiver(key){
@@ -1054,6 +1079,34 @@ function ybYearsPillsHTML(k, year){
 function ybRankedSummary(k){
   return "Ranked " + k.first + (k.last !== k.first ? "&ndash;" + k.last : "") + " &middot; " + k.n + (k.n === 1 ? " year" : " years") + " &middot; best #" + k.peak;
 }
+/* Dec 19, 2026 (Billy): "Club in <year>" block. Collapsed: only the club(s) of the shown year (the age/team lookup's
+   club for that year, else the teams-list entries dated to that year), with "Expand for all teams" right underneath.
+   Expanded: every club from the keeper's teams list (outdoor, plus any indoor clubs). Only one club in total: no toggle. */
+function ybClubBlockHTML(p, year, at){
+  var tm = p ? ybSplitTeams(p.teams) : { outdoor: [], indoor: [] };
+  var all = tm.outdoor.concat(tm.indoor.map(function(t){ return t + " (indoor)"; }));
+  var hint = at.team ? String(at.team) : "";
+  var yrClubs = hint ? hint.split(/\s+\/\s+/).map(function(x){ return x.trim(); }).filter(Boolean) : [];
+  if(!yrClubs.length){
+    tm.outdoor.forEach(function(t){ if(ybTeamCovers(t, year)) yrClubs.push(t.replace(/^\s*\u2192\s*/, "")); });
+  }
+  var html = '<div class="yb-prof-meta yb-club-now"><div><span class="k">Club in ' + year + ':</span>' + (yrClubs.length ? '' : ' n/a') + '</div>';
+  if(yrClubs.length){
+    html += '<ul class="yb-club-yr">' + yrClubs.map(function(t){ return '<li class="yb-club-cur">' + esc(t) + '</li>'; }).join("") + '</ul>';
+  }
+  var yrKeys = yrClubs.map(ybTeamNameKey).filter(Boolean);
+  var extra = all.filter(function(t){ var k = ybTeamNameKey(t); return !k || yrKeys.indexOf(k) < 0; });
+  var canExpand = all.length > 1 && extra.length > 0;
+  var open = canExpand && !!ybTeamsOpen.outdoor;
+  if(open){
+    html += '<ul class="yb-club-all"><li class="yb-club-lbl"><span class="k">All teams:</span></li>' + all.map(function(t){
+      var k = ybTeamNameKey(t), cur = (!!k && yrKeys.indexOf(k) >= 0) || ybTeamCovers(t, year);
+      return '<li' + (/^\s*\u2192/.test(t) ? ' class="loan"' : '') + '>' + (cur ? '<span class="cur">' + esc(t) + '</span>' : esc(t)) + '</li>';
+    }).join("") + '</ul>';
+  }
+  if(canExpand) html += '<button type="button" class="yb-nt-toggle yb-teams-toggle" data-yb-teams="outdoor" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'Collapse' : 'Expand for all teams') + '</button>';
+  return html + '</div>';
+}
 function renderProfile(e, year){
   var k = K[e.key], p = top100For(e.name), at = ageTeamOf(e, year);
   var tsig = GENDER + "|" + year + "|" + e.key;
@@ -1072,13 +1125,10 @@ function renderProfile(e, year){
     if(ht.length) meta.push('<span><span class="k">Hometown:</span> ' + ht.map(esc).join("; ") + '</span>');
     if(p.deceased && String(p.deceased).trim()) meta.push('<span><span class="k">Deceased:</span> ' + esc(p.deceased) + '</span>');
     if(meta.length) html += '<div class="yb-prof-meta">' + meta.join('<span class="sep">&middot;</span>') + '</div>';
-    html += '<div class="yb-prof-meta"><span class="k">Club in ' + year + ':</span> ' + esc(at.team || "n/a") + '</div>';
+    html += ybClubBlockHTML(p, year, at);
     var dl = '';
     var nt = ybNTItems(p);
     if(nt.length) dl += '<dt>National Team Experience</dt><dd><ul>' + nt.map(function(x, i){ return '<li' + (nt.length > 5 && !ybNtShown(p, nt).has(i) && !ybNTOpen[p.rank] ? ' class="yb-nt-extra" hidden' : (nt.length > 5 && !ybNtShown(p, nt).has(i) ? ' class="yb-nt-extra"' : '')) + '>' + esc(x) + '</li>'; }).join("") + '</ul>' + (nt.length > 5 ? '<button type="button" class="yb-nt-toggle" data-yb-nt="' + p.rank + '" aria-expanded="' + (ybNTOpen[p.rank] ? 'true' : 'false') + '">' + (ybNTOpen[p.rank] ? 'Collapse' : 'Expand for Complete NT Listings') + '</button>' : '') + '</dd>';
-    var tm = ybSplitTeams(p.teams);
-    dl += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm.outdoor, year, true, "outdoor", at.team) + '</dd>';
-    if(tm.indoor.length) dl += '<dt>Indoor</dt><dd>' + ybTeamsListHTML(tm.indoor, year, false, "indoor", at.team) + '</dd>';
     html += '<dl class="yb-prof-dl">' + dl + '</dl>';
     if(p.bio && ybBioText(p.bio)){
       if(ybProfExpanded){
@@ -1093,21 +1143,15 @@ function renderProfile(e, year){
     html += '<div class="yb-prof-title">' + esc(k.name) + '</div>';
     if(p && p.hallOfFame) html += '<div class="yb-prof-sub"><span class="yb-prof-badge hof">National Soccer Hall of Fame</span></div>';
     var m2 = [];
-    m2.push('<span><span class="k">Club in ' + year + ':</span> ' + esc(at.team || "n/a") + '</span>');
     m2.push('<span><span class="k">Age:</span> ' + esc(at.age !== null ? at.age : "n/a") + '</span>');
     html += '<div class="yb-prof-meta">' + m2.join('<span class="sep">&middot;</span>') + '</div>';
+    html += ybClubBlockHTML(p, year, at);
     if(p){
       var meta3 = [], ht2 = ybHometownList(p);
       if(p.birthDate && /^\d{4}$/.test(String(p.birthDate))) meta3.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + '</span>');
       if(ht2.length) meta3.push('<span><span class="k">Hometown:</span> ' + ht2.map(esc).join("; ") + '</span>');
       if(meta3.length) html += '<div class="yb-prof-meta">' + meta3.join('<span class="sep">&middot;</span>') + '</div>';
     }
-    var dl2 = '';
-    if(p){
-      var tm2 = ybSplitTeams(p.teams);
-      if(tm2.outdoor.length) dl2 += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm2.outdoor, year, true, "outdoor", at.team) + '</dd>';
-    }
-    if(dl2) html += '<dl class="yb-prof-dl">' + dl2 + '</dl>';
     if(!p) html += '<p class="yb-prof-note">Not in the Top 100 or Encyclopedia yet.</p>';
     if(p) actions += '<button type="button" class="tg-btn ghost" data-yb-full="' + p.rank + '">Full Encyclopedia profile &rarr;</button>';
   }
@@ -1712,12 +1756,22 @@ function renderPctDone(){
     if(t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     return t;
   }
+  /* Dec 19, 2026 (Billy): search lists Men and Women keepers whatever gender is toggled; each match carries its gender. */
   var indexCache = {};
-  function index(){
-    if(!indexCache[GENDER]) indexCache[GENDER] = keepers.map(function(k){ return { k: k, n: norm(k.name) }; });
-    return indexCache[GENDER];
+  function indexOf(g){
+    if(!indexCache[g]){
+      if(!MODELS[g]) MODELS[g] = buildModel(g);
+      indexCache[g] = MODELS[g].keepers.map(function(k){ return { k: k, g: g, n: norm(k.name) }; });
+    }
+    return indexCache[g];
   }
-  function summary(k){ return "Ranked " + k.first + "&ndash;" + k.last + " &middot; best #" + k.peak; }
+  function index(){
+    var other = GENDER === "women" ? "men" : "women";
+    var a = indexOf(GENDER);
+    return (DATA[other] || []).length ? a.concat(indexOf(other)) : a;
+  }
+  function gLabel(g){ return g === "women" ? "Women" : "Men"; }
+  function summary(k, g){ return (g ? gLabel(g) + ' &middot; ' : '') + "Ranked " + k.first + "&ndash;" + k.last + " &middot; best #" + k.peak; }
   function closeList(){ list.hidden = true; inp.setAttribute("aria-expanded", "false"); activeIdx = -1; inp.removeAttribute("aria-activedescendant"); }
   function renderList(){
     var query = norm(inp.value.trim());
@@ -1726,14 +1780,14 @@ function renderPctDone(){
     var starts = [], contains = [];
     index().forEach(function(e){
       var i = e.n.indexOf(query);
-      if(i === 0) starts.push(e.k); else if(i > 0) contains.push(e.k);
+      if(i === 0) starts.push(e); else if(i > 0) contains.push(e);
     });
-    var byName = function(a, b){ return a.name.localeCompare(b.name); };
-    matches = starts.sort(byName).concat(contains.sort(byName)).slice(0, 8);
+    var byName = function(a, b){ return a.k.name.localeCompare(b.k.name) || (a.g === GENDER ? -1 : 1); };
+    matches = starts.sort(byName).concat(contains.sort(byName)).slice(0, 10);
     activeIdx = matches.length ? 0 : -1;
     if(!matches.length) list.innerHTML = '<li class="none" role="option" aria-disabled="true">No goalkeepers found</li>';
-    else list.innerHTML = matches.map(function(k, i){
-      return '<li role="option" id="es-topgk-search-opt-' + i + '" data-i="' + i + '" aria-selected="' + (i === activeIdx ? "true" : "false") + '"><span class="nm">' + esc(k.name) + '</span><span class="sm">' + summary(k) + '</span></li>';
+    else list.innerHTML = matches.map(function(m, i){
+      return '<li role="option" id="es-topgk-search-opt-' + i + '" data-i="' + i + '" data-g="' + m.g + '" aria-selected="' + (i === activeIdx ? "true" : "false") + '"><span class="nm">' + esc(m.k.name) + (m.g !== GENDER ? ' <span class="tg-search-g">' + gLabel(m.g) + '</span>' : '') + '</span><span class="sm">' + summary(m.k, m.g) + '</span></li>';
     }).join("");
     list.hidden = false; inp.setAttribute("aria-expanded", "true");
     if(activeIdx >= 0) inp.setAttribute("aria-activedescendant", "es-topgk-search-opt-" + activeIdx);
@@ -1749,16 +1803,25 @@ function renderPctDone(){
     if(!chosen || chosenGender !== GENDER || !K[chosen]){ res.hidden = true; res.innerHTML = ""; return; }
     var k = K[chosen];
     var ys = Object.keys(k.ranks).map(Number).sort(function(a, b){ return a - b; });
-    res.innerHTML = '<div class="hd"><span class="nm">' + esc(k.name) + '</span><span class="sm">' + summary(k) + '</span><button type="button" data-tg="result-close" aria-label="Close search result">&times;</button></div>' +
+    res.innerHTML = '<div class="hd"><span class="nm">' + esc(k.name) + '</span><span class="sm">' + summary(k, GENDER) + '</span><button type="button" data-tg="result-close" aria-label="Close search result">&times;</button></div>' +
       '<div class="tg-chips">' + ys.map(function(y){ return '<button type="button" class="tg-chip" data-year="' + y + '" title="Open ' + y + ' in the Yearbook">' + y + ' <b>#' + k.ranks[y] + '</b></button>'; }).join("") + '</div>';
     res.hidden = false;
   }
-  function choose(k){
+  function choose(m){
+    var g = m.g || GENDER;
+    if(g !== GENDER) switchGender(g, false);   /* opposite-gender match: switch the Men/Women toggle first */
+    var k = K[m.k.key] || m.k;
     chosen = k.key; chosenGender = GENDER;
     inp.value = k.name; clr.hidden = false;
     closeList();
+    /* On the Yearbook, open the keeper's highest-ranked year with them selected (profile on the left). */
+    if(state.tab === "yearbook"){
+      var by = rrBestYear(k);
+      if(by !== null){ state.year = by; ybSel = { gender: GENDER, year: by, key: k.key }; ybProfExpanded = false; renderYearbook(); }
+    }
     renderResult();
-    if(state.tab === "river"){ state.keeper = k.key; drawRiver(); writeHash(); }
+    if(state.tab === "river"){ state.keeper = k.key; centerOn(k); drawRiver(); }
+    writeHash();
   }
   function clearAll(){ inp.value = ""; chosen = null; renderResult(); closeList(); clr.hidden = true; }
   inp.addEventListener("input", function(){
@@ -1778,7 +1841,7 @@ function renderPctDone(){
   clr.addEventListener("click", function(){ clearAll(); inp.focus(); });
   res.addEventListener("click", function(ev){
     if(ev.target.closest('[data-tg="result-close"]')){ clearAll(); return; }
-    var c = ev.target.closest(".tg-chip"); if(c) goToYear(+c.getAttribute("data-year"));
+    var c = ev.target.closest(".tg-chip"); if(c){ var cy = +c.getAttribute("data-year"); goToYear(cy); if(chosen && chosenGender === GENDER && K[chosen]){ ybSel = { gender: GENDER, year: cy, key: chosen }; renderYearbook(); } }
   });
   qa(".tg-gbtn").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ closeList(); renderResult(); clr.hidden = !inp.value; }, 0); }); });
 })();
