@@ -626,6 +626,22 @@ for i, n in enumerate(_o):
 by_year[1984] = sorted(_cur, key=lambda r: r['rank'])
 
 
+# Billy (t104u, Dec 18, 2026): 2004 Men, "clear the top 5 for 2004 men. put busch at 6, clear him." #1-#5 stay
+# Friedel, Keller, Howard, Hahnemann, Cannon; Jon Busch moves from #9 to #6; the remaining keepers (Reis, Rimando,
+# Hartman, Guzan, Meola, Thornton, Garlick, Oshoniyi, Walker) fill #7-#15 in their existing relative order.
+# Applied last for the men's lists.
+_cur = sorted([r for r in by_year[2004] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur] == ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Marcus Hahnemann', 'Joe Cannon',
+    'Matt Reis', 'Nick Rimando', 'Kevin Hartman', 'Jon Busch', 'Brad Guzan', 'Tony Meola', 'Zach Thornton',
+    'Scott Garlick', 'Bo Oshoniyi', 'Jonny Walker'], [r['name'] for r in _cur]
+_top = ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Marcus Hahnemann', 'Joe Cannon', 'Jon Busch']
+_o = _top + [r['name'] for r in _cur if r['name'] not in _top]
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[2004] = sorted(_cur, key=lambda r: r['rank'])
+
+
 # Billy (t102u, Dec 18, 2026): 1984 Women, "1 wyant 2 harker 3 hall 4 burrows 5 whitley 6 o'dell 7 maslin 8 harvey
 # 9 paul 10 waltz; clear the top 5". #1-#10 set to Wyant, Harker, Monica Hall, Burrows, Tracee Whitley (new to 1984),
 # Kathleen O’Dell, Maslin, Harvey, Jeanne Paul, Robyn Waltz; the remaining keepers (Huber, O'Hare, Gegg,
