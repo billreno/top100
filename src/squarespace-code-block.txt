@@ -3332,13 +3332,13 @@ function drawRiver(){
       el("line", {x1: rrX(a[0]), y1: rrY(a[1]), x2: rrX(b2[0]), y2: rrY(b2[1]), stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6)}, g);
     }
   });
-  // dots on top: click opens the year (Round 6: hovering no longer highlights the keeper; only a click selects a line)
+  // dots on top: click selects/toggles that keeper's line, same as clicking the line (Dec 19, 2026 Billy: clicking a line never jumps to the Yearbook)
   var dg = el("g", {"clip-path": "url(#es-topgk-clip)"}, svg);
   dots.forEach(function(dt){
     if(dt.y < rrStart || dt.y > end) return;
     var c = el("circle", {cx: rrX(dt.y), cy: rrY(dt.r), r: 8, fill: "transparent", style: "cursor:pointer"}, dg);
-    var ti = el("title", {}, c); ti.textContent = K[dt.k.key].name + ": #" + dt.r + " in " + dt.y + " (click to open " + dt.y + " in the Yearbook)";
-    c.addEventListener("click", function(ev){ ev.stopPropagation(); goToYear(dt.y); });
+    var ti = el("title", {}, c); ti.textContent = K[dt.k.key].name + ": #" + dt.r + " in " + dt.y;
+    c.addEventListener("click", function(ev){ ev.stopPropagation(); state.keeper = (state.keeper === dt.k.key ? null : dt.k.key); rrHover = null; drawRiver(); writeHash(); });
   });
   // labels for highlighted keeper
   if(active && K[active]){
