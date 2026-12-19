@@ -669,6 +669,23 @@ _top = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Ash
 won_hist[2004] = _top + [n for n in won_hist[2004] if n not in _top]
 assert len(won_hist[2004]) == 15 and len(set(won_hist[2004])) == 15, won_hist[2004]
 
+# Billy (t108u, Dec 18, 2026): 1983 Men, "1 dubose 2 mausser 3 mayer 4 brcic 5 nogueira 6 rigby 7 radovich;
+# clear the top 4". #1-#7 set to DuBose, Mausser, Mayer, Brcic, Nogueira, Rigby, Radovich (all already in the
+# 1983 Men top 15); the remaining keepers (Gorsek, Cioffi, Coffee, Vanole, Harris, Johns, May, Gettemeier) fill
+# #8-#15 in their existing relative order. Applied last for the men's lists.
+_cur = sorted([r for r in by_year[1983] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur] == ['Arnie Mausser', 'Winston DuBose', 'Alan Mayer', 'David Brcic', 'Jim Gorsek',
+    'Bob Rigby', 'Dragan Radovich', 'Lou Cioffi', 'Victor Nogueira', 'Paul Coffee', 'David Vanole', 'Tim Harris',
+    'P.J. Johns', 'Jim May', 'Ed Gettemeier'], [r['name'] for r in _cur]
+_top = ['Winston DuBose', 'Arnie Mausser', 'Alan Mayer', 'David Brcic', 'Victor Nogueira', 'Bob Rigby',
+    'Dragan Radovich']
+_o = _top + [r['name'] for r in _cur if r['name'] not in _top]
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[1983] = sorted(_cur, key=lambda r: r['rank'])
+
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
