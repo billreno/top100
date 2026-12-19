@@ -531,6 +531,23 @@ for i, n in enumerate(_o):
 by_year[2006] = sorted(_cur, key=lambda r: r['rank'])
 
 
+# Billy (t94u, Dec 18, 2026): 1994 Men, "1 meola 2 friedel 3 sommer 4 keller 5 ammann 6 dodd 7 feuer 8 hahnemann;
+# clear all of them". #1-#8 set to Meola, Friedel, Sommer, Keller, Ammann, Dodd, Feuer, Hahnemann; the remaining seven
+# (Cannon, Duback, Hartman, Reis, Johnston, Simpson, Swanner) fill #9-#15 in their existing relative order.
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step, so Keller does not get forced over Friedel.
+_cur = sorted([r for r in by_year[1994] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur] == ['Kasey Keller', 'Brad Friedel', 'Tony Meola', 'Marcus Hahnemann', 'Mark Dodd',
+    'Juergen Sommer', 'Joe Cannon', 'Jeff Duback', 'Kevin Hartman', 'Matt Reis', 'Ian Feuer', 'Pat Johnston',
+    'Mark Simpson', 'Jamie Swanner', 'Mike Ammann'], [r['name'] for r in _cur]
+_top = ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mike Ammann', 'Mark Dodd', 'Ian Feuer',
+    'Marcus Hahnemann']
+_o = _top + [r['name'] for r in _cur if r['name'] not in _top]
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[1994] = sorted(_cur, key=lambda r: r['rank'])
+
+
 # Billy (t85u, Dec 18, 2026): 2006 Women, "3 scurry 4 branam 5 luckenbill 6 henderson 7 alexander 8 loyden; clear all of them".
 # Hope Solo #1 and Nicole Barnhart #2 stay; #3-#8 set to Scurry, Branam, Luckenbill, Henderson, Alexander, Loyden; the
 # remaining seven (Burke, Harris, Naeher, Winget, Spisak, Whitworth, Fraine) fill #9-#15 in their existing relative order.
