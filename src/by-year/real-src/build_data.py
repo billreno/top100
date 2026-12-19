@@ -423,6 +423,19 @@ for r in _cur: r['name'] = _o[r['rank'] - 1]
 _o = ['Matt Turner', 'Ethan Horvath', 'Zack Steffen', 'Josh Cohen', 'Brad Stuver', 'Tyler Miller', 'JT Marcinkowski',
       'Joe Willis', 'Stefan Frei', 'Roman Celentano', 'Drake Callender', 'John McCarthy', 'Zac MacMath',
       'William Yarbrough', 'Earl Edwards']
+# Billy (Dec 18, 2026): 1996 Men, Meola #3, Mark Dodd #4, Marcus Hahnemann #15. Tony Meola stays #3 and Mark Dodd
+# (then #6) moves to #4; Marcus Hahnemann (then #4) moves to #15; everyone else keeps relative order. Keller #1, Friedel #2.
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_cur = sorted([r for r in by_year[1996] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur] == ['Kasey Keller', 'Brad Friedel', 'Tony Meola', 'Marcus Hahnemann', 'Joe Cannon', 'Mark Dodd',
+    'Juergen Sommer', 'Kevin Hartman', 'Matt Reis', 'Tim Howard', 'Ian Feuer', 'Jon Busch', 'Bo Oshoniyi', 'Mike Ammann',
+    'Jeff Causey'], [r['name'] for r in _cur]
+_o = ['Kasey Keller', 'Brad Friedel', 'Tony Meola', 'Mark Dodd', 'Joe Cannon', 'Juergen Sommer', 'Kevin Hartman',
+      'Matt Reis', 'Tim Howard', 'Ian Feuer', 'Jon Busch', 'Bo Oshoniyi', 'Mike Ammann', 'Jeff Causey', 'Marcus Hahnemann']
+assert sorted(_o) == sorted(r['name'] for r in _cur)
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[1996] = sorted(_cur, key=lambda r: r['rank'])
 assert len(_o) == 15 and len(set(_o)) == 15
 _cur = sorted([r for r in men if r['year'] == 2023 and r['rank'] <= 15], key=lambda r: r['rank'])
 assert len(_cur) == 15, _cur
