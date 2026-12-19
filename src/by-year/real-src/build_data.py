@@ -655,6 +655,18 @@ _top = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitl
 won_hist[1984] = _top + [n for n in won_hist[1984] if n not in _top and n != 'Kathy Kostic']
 assert len(won_hist[1984]) == 15 and len(set(won_hist[1984])) == 15, won_hist[1984]
 
+# Billy (t105u, Dec 18, 2026): 2004 Women, "1 scurry 2 luckenbill 3 solo 4 branam 5 harris 6 barnhart 7 spisak
+# 8 henderson 9 winget 10 alexander 11 loyden 12 jones; clear top 9". #1-#12 set to Scurry, Luckenbill, Solo, Branam,
+# Ashlyn Harris, Barnhart, Spisak, Valerie Henderson, Winget, Alexander, Loyden, Robyn Jones; the remaining three
+# (Burke, Whitworth, Rodenbough) fill #13-#15 in their existing relative order. Applied last for the women's lists.
+assert won_hist[2004] == ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill',
+    'Meghann Burke', 'Ashlyn Harris', 'Jillian Loyden', 'Aly Winget', 'Kati Jo Spisak', 'Cori Alexander',
+    'Allison Whitworth', 'Robyn Jones', 'Anna Rodenbough', 'Valerie Henderson'], won_hist[2004]
+_top = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Ashlyn Harris', 'Nicole Barnhart',
+    'Kati Jo Spisak', 'Valerie Henderson', 'Aly Winget', 'Cori Alexander', 'Jillian Loyden', 'Robyn Jones']
+won_hist[2004] = _top + [n for n in won_hist[2004] if n not in _top]
+assert len(won_hist[2004]) == 15 and len(set(won_hist[2004])) == 15, won_hist[2004]
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
