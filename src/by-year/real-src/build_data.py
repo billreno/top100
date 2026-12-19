@@ -257,6 +257,16 @@ _top = ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarb
 _by = {s[2]: s for s in men_recent[2015]}
 men_recent[2015] = [_by.get(n, (None, None, n)) for n in _top]
 
+# Billy (Dec 19, 2026, t246u): 1981 Men, "1 mausser 2 dubose 3 messing 4 brcic 5 mayer 6 rigby 7 gorsek", "clear the 7".
+# #1-#7 set to this order; #8-#15 = Jim May, Tad DeLorm, Dragan Radovich, Bill Mishalow, Lou Cioffi, Gary Allison,
+# Marine Cano, Paul Coffee (unchanged). All seven were already listed.
+_top = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Jim Gorsek']
+_lst = sorted([r for r in by_year[1981] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert all(n in [r['name'] for r in _lst] for n in _top), _lst
+_lst = [next(r for r in _lst if r['name'] == n) for n in _top] + [r for r in _lst if r['name'] not in _top]
+for i, r in enumerate(_lst): r['rank'] = i + 1
+by_year[1981] = _lst
+
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
