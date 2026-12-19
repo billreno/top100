@@ -785,6 +785,15 @@ won_hist[2002] = ['Kristin Luckenbill', 'Siri Mullinix', 'Briana Scurry', 'LaKey
                   'Jaime Pagliarulo', 'Tracy Noonan', 'Saskia Webber', 'Hope Solo', 'Jenni Branam', 'Nicole Barnhart',
                   'Dawn Greathouse', 'Melanie Wilson', 'Kristin Slater', 'Laurie Pells']
 
+# Billy (Dec 19, 2026, t233u): 2015 Women #4-#15: "4 betos 5 barnhart 6 stout 7 cameron 8 kopmeyer 9 fraine 10 franch
+# 11 dalton 12 wys 13 maron 14 kingsbury 15 chantel jones", "clear that 15". #1-#3 (Solo, Harris, Naeher) unchanged.
+# Haley Kopmeyer, Kelsey Wys and Aubrey Kingsbury (2015 Women Consider note) come in; Ashley Thompson (was #8),
+# Adelaide Gay (was #12) and Allysa Clark (was #15) leave the list.
+W2015 = ['Hope Solo', 'Ashlyn Harris', 'Alyssa Naeher', 'Michelle Betos', 'Nicole Barnhart', 'Libby Stout',
+         'Brittany Cameron', 'Haley Kopmeyer', 'Katie Fraine', 'Adrianna Franch', 'Michele Dalton', 'Kelsey Wys',
+         'Brett Maron', 'Aubrey Kingsbury', 'Chantel Jones']
+won_recent[2015] = [(None, None, n) for n in W2015]
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
