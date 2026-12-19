@@ -84,7 +84,8 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (t203u): "yeah beene at 1 and then clear her" (2001 women); rest keep relative order
            ('women', 2001): ['LaKeysia Beene'],
            # Billy (Dec 17, 2026): "can bump branam under luckebill for 2008"
-           ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam'],
+           ('women', 2008): ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam',
+                             'Valerie Henderson', 'Alyssa Naeher', 'Ashlyn Harris'],  # Billy (Dec 18, 2026): Henderson #5, Naeher #6, Harris #7
            # Billy (Dec 17, 2026): "move surry up to 4 for 2007"
            ('women', 2007): ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam'],  # t183u: Scurry #2
            # Billy (Dec 16, 2026): "i want friedel to be the number two from 2007-2011" (Excel-sourced years)
