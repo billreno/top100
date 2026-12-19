@@ -794,6 +794,15 @@ W2015 = ['Hope Solo', 'Ashlyn Harris', 'Alyssa Naeher', 'Michelle Betos', 'Nicol
          'Brett Maron', 'Aubrey Kingsbury', 'Chantel Jones']
 won_recent[2015] = [(None, None, n) for n in W2015]
 
+# Billy (Dec 19, 2026, t231u): "joan schockow should be somewhere in 1984. remove whoever has the weakest case to be there".
+# Kim Maslin (was #7) leaves the list: she played her first two seasons at George Mason (1983-84) as a field player while
+# Linda Hilberath was Mason's 1984 GK. #8-#15 move up to #7-#14; Joan Schockow goes in at #15.
+assert won_hist[1984][6] == 'Kim Maslin', won_hist[1984]
+won_hist[1984] = won_hist[1984][:6] + won_hist[1984][7:] + ['Joan Schockow']
+assert won_hist[1984] == ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Kathleen ’Dell',
+                          'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Gegg',
+                          'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow'], won_hist[1984]
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
