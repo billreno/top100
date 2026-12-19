@@ -2643,7 +2643,7 @@ function targetN(g, year){
 var PORTRAITS = {};
 try { var pEl = document.getElementById("es-topgk-portraits"); if(pEl) PORTRAITS = JSON.parse(pEl.textContent) || {}; } catch(e){ PORTRAITS = {}; }
 var INPROG = {};
-(DATA.inProgress || [2026]).forEach(function(y){ INPROG[+y] = true; });
+(DATA.inProgress || []).forEach(function(y){ INPROG[+y] = true; });
 
 function q(sel){ return root.querySelector(sel); }
 function qa(sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
@@ -8587,7 +8587,7 @@ const players = [
     rank: 171,
     lastName: "Marcinkowski",
     fullName: "JT Marcinkowski",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/416ca0c7-cdeb-4b9c-aad6-ce0db5eccdda/dba0a3289192bdf2ce75c1711cb97ffccb0da833b54f0397dda9e60c2fda6543.jpg?content-type=image%2Fjpeg",
     team: "",
     country: "United States",
     activeYears: "",
@@ -10804,7 +10804,7 @@ const players = [
     rank: 267,
     lastName: "Harker",
     fullName: "Ruth Harker",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/49186e42-b2c6-4f0d-8a14-866b4ba20d16/1984-1986-flag-letters.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/89a67bbf-1162-4d24-a7fc-310f279f194e/ee8ec42c6767d14a787e70dadc4c06324728ce87a8a2d27b9ed48b4486ebf102.jpg?content-type=image%2Fjpeg",
     team: "",
     country: "United States",
     activeYears: "",
@@ -16124,7 +16124,7 @@ const players = [
     rank: 498,
     lastName: "Miller",
     fullName: "Tyler Miller",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/c7128141-e1e6-4210-a511-f9a9a3051a45/3d18f255ecc825cb4a7019982dcf6297ec7b6eb8cf33f0428634a5477705d5e1.jpg?content-type=image%2Fjpeg",
     team: "",
     country: "United States",
     activeYears: "",

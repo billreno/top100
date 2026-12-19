@@ -666,7 +666,7 @@ function targetN(g, year){
 var PORTRAITS = {};
 try { var pEl = document.getElementById("es-topgk-portraits"); if(pEl) PORTRAITS = JSON.parse(pEl.textContent) || {}; } catch(e){ PORTRAITS = {}; }
 var INPROG = {};
-(DATA.inProgress || [2026]).forEach(function(y){ INPROG[+y] = true; });
+(DATA.inProgress || []).forEach(function(y){ INPROG[+y] = true; });
 
 function q(sel){ return root.querySelector(sel); }
 function qa(sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
