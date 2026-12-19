@@ -4762,6 +4762,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .yb-prof-dl dd{margin:2px 0 0;color:#333}
 #es-topgk .yb-prof-dl ul{margin:2px 0 0;padding-left:0;list-style:none}
 #es-topgk .yb-prof-dl li.yb-nt-extra[hidden]{display:none}
+#es-topgk .yb-prof-dl li.yb-team-extra[hidden]{display:none}
 #es-topgk .yb-nt-toggle{display:inline-block;margin:4px 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-style:italic;color:#005689}
 #es-topgk .yb-nt-toggle:hover,#es-topgk .yb-nt-toggle:focus-visible{text-decoration:underline}
 #es-topgk .yb-prof-dl li{margin:1px 0}
@@ -5175,13 +5176,75 @@ function ybTeamCovers(entry, year){
   }
   return false;
 }
-function ybTeamsListHTML(list, year, markCurrent){
+/* Dec 18, 2026 (Billy): Yearbook profile "Teams Played For" / "Indoor" lists with more than 3 entries show a 3-team window
+   around the team of the year shown (team before, current team, team after; shifted at the start/end of the career),
+   plus an italic "Expand for All Teams" toggle that reveals the full list and becomes "Collapse".
+   Collapsed again whenever a different keeper, year or gender is shown. */
+var ybTeamsOpen = { outdoor: false, indoor: false, sig: null };
+function ybTeamSpan(entry){
+  var m = String(entry).match(/\(([^()]*\d{4}[^()]*)\)\s*$/); if(!m) return null;
+  var lo = null, hi = null;
+  m[1].split(/\s*,\s*/).forEach(function(seg){
+    var mm = seg.trim().match(/^(\d{4})\s*(?:[\u2013-]\s*(\d{4}|present))?$/); if(!mm) return;
+    var y0 = +mm[1], y1 = !mm[2] ? y0 : (mm[2] === "present" ? 9999 : +mm[2]);
+    lo = lo === null ? y0 : Math.min(lo, y0); hi = hi === null ? y1 : Math.max(hi, y1);
+  });
+  return lo === null ? null : [lo, hi];
+}
+function ybTeamIsLoan(entry){ return /^\s*\u2192/.test(entry) || /\((?:emergency )?loan\)/i.test(entry); }
+function ybTeamNameKey(s){
+  return String(s || "").toLowerCase().replace(/^\s*\u2192\s*/, "").replace(/\(([^()]*\d{4}[^()]*)\)\s*$/, "")
+    .replace(/\((?:indoor|loan|emergency loan|trial|club|drafted|redshirted)\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+/* Index of the entry that best represents the shown year, or -1. clubHint = the Yearbook card's "club in <year>" text. */
+function ybTeamAnchor(list, year, clubHint){
+  var n = list.length, i, spans = list.map(ybTeamSpan);
+  var hints = String(clubHint || "").split(/\s+\/\s+/).map(ybTeamNameKey).filter(Boolean);
+  function hinted(i){ var k = ybTeamNameKey(list[i]); return !!k && hints.indexOf(k) >= 0; }
+  var cov = [];
+  for(i = 0; i < n; i++){ if(ybTeamCovers(list[i], year)) cov.push(i); }
+  if(cov.length){
+    var direct = cov.filter(function(i){ return !ybTeamIsLoan(list[i]); });
+    var pool = direct.length ? direct : cov;
+    var h = pool.filter(hinted);
+    if(h.length) return h[0];
+    h = cov.filter(hinted);
+    if(h.length) return h[0];
+    return pool[0];
+  }
+  /* No dated entry covers the year: an undated entry named as the club of that year wins. */
+  for(i = 0; i < n; i++){ if(!spans[i] && hinted(i)) return i; }
+  /* Otherwise the dated entry whose years are closest to the shown year (ties: the earlier entry). */
+  var best = -1, bd = Infinity;
+  for(i = 0; i < n; i++){
+    if(!spans[i]) continue;
+    var d = year < spans[i][0] ? spans[i][0] - year : (year > spans[i][1] ? year - spans[i][1] : 0);
+    if(d < bd){ bd = d; best = i; }
+  }
+  if(best >= 0) return best;
+  for(i = 0; i < n; i++){ if(hinted(i)) return i; }
+  return -1;
+}
+/* [start, end] inclusive of the 3-entry window centred on the anchor (shifted at the ends of the list). */
+function ybTeamWindow(list, year, clubHint){
+  var n = list.length, idx = ybTeamAnchor(list, year, clubHint);
+  if(idx < 0) idx = 0;
+  var start = Math.max(0, Math.min(idx - 1, n - 3));
+  return [start, start + 2];
+}
+function ybTeamsListHTML(list, year, markCurrent, which, clubHint){
   if(!list.length) return "&mdash;";
-  return '<ul>' + list.map(function(t){
+  var collapse = !!which && list.length > 3;
+  var open = collapse && !!ybTeamsOpen[which];
+  var win = collapse ? ybTeamWindow(list, year, clubHint) : null;
+  var html = '<ul>' + list.map(function(t, i){
     var loan = /^\s*\u2192/.test(t);
     var cur = markCurrent && ybTeamCovers(t, year);
-    return '<li' + (loan ? ' class="loan"' : '') + '>' + (cur ? '<span class="cur">' + esc(t) + '</span>' : esc(t)) + '</li>';
+    var extra = collapse && (i < win[0] || i > win[1]);
+    return '<li' + (loan ? ' class="loan' + (extra ? ' yb-team-extra' : '') + '"' : (extra ? ' class="yb-team-extra"' : '')) + (extra && !open ? ' hidden' : '') + '>' + (cur ? '<span class="cur">' + esc(t) + '</span>' : esc(t)) + '</li>';
   }).join("") + '</ul>';
+  if(collapse) html += '<button type="button" class="yb-nt-toggle yb-teams-toggle" data-yb-teams="' + which + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'Collapse' : 'Expand for All Teams') + '</button>';
+  return html;
 }
 function ybHometownList(p){
   var h = p && p.hometown; if(!h) return [];
@@ -5240,6 +5303,8 @@ function ybRankedSummary(k){
 }
 function renderProfile(e, year){
   var k = K[e.key], p = top100For(e.name), at = ageTeamOf(e, year);
+  var tsig = GENDER + "|" + year + "|" + e.key;
+  if(ybTeamsOpen.sig !== tsig) ybTeamsOpen = { outdoor: false, indoor: false, sig: tsig };
   var inTop = !!(p && p.rank <= 100);
   var ctx = '<div class="yb-prof-ctx"><span class="lbl">#' + e.rank + ' &middot; ' + year + ' ' + ybGenderLabel() + '</span>' +
     ((!inTop && p) ? '<span class="yb-prof-badge">Encyclopedia</span>' : '') + '</div>';
@@ -5259,8 +5324,8 @@ function renderProfile(e, year){
     var nt = ybNTItems(p);
     if(nt.length) dl += '<dt>National Team Experience</dt><dd><ul>' + nt.map(function(x, i){ return '<li' + (nt.length > 5 && !ybNtShown(p, nt).has(i) && !ybNTOpen[p.rank] ? ' class="yb-nt-extra" hidden' : (nt.length > 5 && !ybNtShown(p, nt).has(i) ? ' class="yb-nt-extra"' : '')) + '>' + esc(x) + '</li>'; }).join("") + '</ul>' + (nt.length > 5 ? '<button type="button" class="yb-nt-toggle" data-yb-nt="' + p.rank + '" aria-expanded="' + (ybNTOpen[p.rank] ? 'true' : 'false') + '">' + (ybNTOpen[p.rank] ? 'Collapse' : 'Expand for Complete NT Listings') + '</button>' : '') + '</dd>';
     var tm = ybSplitTeams(p.teams);
-    dl += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm.outdoor, year, true) + '</dd>';
-    if(tm.indoor.length) dl += '<dt>Indoor</dt><dd>' + ybTeamsListHTML(tm.indoor, year, false) + '</dd>';
+    dl += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm.outdoor, year, true, "outdoor", at.team) + '</dd>';
+    if(tm.indoor.length) dl += '<dt>Indoor</dt><dd>' + ybTeamsListHTML(tm.indoor, year, false, "indoor", at.team) + '</dd>';
     html += '<dl class="yb-prof-dl">' + dl + '</dl>';
     if(p.bio && ybBioText(p.bio)){
       if(ybProfExpanded){
@@ -5287,7 +5352,7 @@ function renderProfile(e, year){
     var dl2 = '';
     if(p){
       var tm2 = ybSplitTeams(p.teams);
-      if(tm2.outdoor.length) dl2 += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm2.outdoor, year, true) + '</dd>';
+      if(tm2.outdoor.length) dl2 += '<dt>Teams Played For</dt><dd>' + ybTeamsListHTML(tm2.outdoor, year, true, "outdoor", at.team) + '</dd>';
     }
     if(dl2) html += '<dl class="yb-prof-dl">' + dl2 + '</dl>';
     if(!p) html += '<p class="yb-prof-note">Not in the Top 100 or Encyclopedia yet.</p>';
@@ -5350,6 +5415,8 @@ q('[data-yb="hero"]').addEventListener("click", function(ev){
   }
   var ntb = ev.target.closest("[data-yb-nt]");
   if(ntb){ var nr = ntb.getAttribute("data-yb-nt"); ybNTOpen[nr] = !ybNTOpen[nr]; renderYearbook(); var nb2 = q('[data-yb="hero"] [data-yb-nt]'); if(nb2) nb2.focus({ preventScroll: true }); return; }
+  var tmb = ev.target.closest("[data-yb-teams]");
+  if(tmb){ var tw = tmb.getAttribute("data-yb-teams"); ybTeamsOpen[tw] = !ybTeamsOpen[tw]; renderYearbook(); var tb2 = q('[data-yb="hero"] [data-yb-teams="' + tw + '"]'); if(tb2) tb2.focus({ preventScroll: true }); return; }
   var bio = ev.target.closest("[data-yb-bio]");
   if(bio){ ybProfExpanded = bio.getAttribute("data-yb-bio") === "more"; renderYearbook(); var nb = q('[data-yb="hero"] [data-yb-bio]'); if(nb) nb.focus({ preventScroll: true }); return; }
   var yp = ev.target.closest("[data-yb-year]");
