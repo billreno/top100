@@ -57,7 +57,9 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Billy (t188u): put betos at 3 for 2016
            ('women', 2016): ['Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos'],
            # Billy (t185u): put harris over franch for the number two spot (2018)
-           ('women', 2018): ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch'],
+           # Billy (Dec 18, 2026): "move kingsbury to 4 for 2018 and clear her".
+           # 2018 Women: Aubrey Kingsbury (then #6) to #4; Katie Fraine (#4) to #5, Haley Kopmeyer (#5) to #6; #1-#3 and #7-#15 unchanged
+           ('women', 2018): ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Aubrey Kingsbury'],
            # Billy (Dec 18, 2026): "put franch at 4 for 2020 and clear her." and "move betos to 8 for 2020".
            # 2020 Women: Adrianna Franch (then #5) to #4; Michelle Betos (then #4) to #8; Heaberlin, Lindsey Harris and
            # Eckerstrom each move up one (#5-#7); #1-#3 and #9-#15 unchanged
