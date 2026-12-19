@@ -4702,7 +4702,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 
 #es-topgk .yb-card.sel{background:#eef4f9;outline:3px solid #005689;outline-offset:-3px}
 #es-topgk .yb-card.sel .nm{color:#005689}
-#es-topgk .yb-card.ck-open{background:#fbe4e2} /* Dec 18: not yet cleared, when opened from the Check tab (also when selected) */
+#es-topgk .yb-card.ck-open{background:#e6e6e6} /* Dec 18: not yet cleared -> light gray, always (also when selected) */
+#es-topgk .yb-card.ck-open:hover{background:#dcdcdc} /* hover feedback on uncleared gray squares */
 #es-topgk .yb-card.sel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#005689}
 #es-topgk .yb-hero.yb-profile{align-items:stretch;text-align:left;padding-top:0}
 #es-topgk .yb-prof-ctx{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;position:relative} /* Dec 18: center the '#1 · 2007 Men' label (Billy) */
@@ -5351,6 +5352,7 @@ function selectYearbookKeeper(key){
     }
   }
 }
+function ybCheckedFromDom(){ var el = document.getElementById("es-topgk-checked"); try { return (el ? JSON.parse(el.textContent) : {}) || {}; } catch(e){ return {}; } }
 function renderYearbook(){
   var year = state.year;
   ybSlider.value = year;
@@ -5360,7 +5362,8 @@ function renderYearbook(){
   renderProfile(sel, year);
   q('[data-yb="cards"]').innerHTML = list.map(function(e){
     var kk = K[e.key], on = e.key === sel.key;
-    var hint = !!(ckHint && ckHint.g === GENDER && ckHint.y === year && ((CHECKED[GENDER] || {})[String(year)] || []).indexOf(e.name) < 0);
+    var ckAll = (typeof CHECKED !== "undefined" && CHECKED) ? CHECKED : ybCheckedFromDom(); /* CHECKED may not be assigned yet on the initial load */
+    var hint = (((ckAll[GENDER] || {})[String(year)] || []).indexOf(e.name) < 0); /* Dec 18 (Billy): uncleared squares are always gray, however the Yearbook was opened */
     return '<button type="button" class="yb-card' + (e.rank <= 3 ? " top3" : "") + (on ? " sel" : "") + (hint ? " ck-open" : "") + '" data-yb-select="' + esc(e.key) + '" aria-pressed="' + (on ? "true" : "false") + '" title="Show ' + esc(e.name) + '\u2019s profile">' +
       '<span class="rk">' + e.rank + '</span><div class="pic">' + ybCardPhotoHTML(kk, e.name) + '</div><div class="nm">' + esc(e.name) + '</div>' +
       '<div class="sm">' + ageTeamLines(e, year) + '</div></button>';
@@ -5851,17 +5854,15 @@ function renderNoPhotoTop(){
     renderYearbook();
   });
 })();
-/* Dec 18, 2026 (Billy): arriving in the Yearbook from a Check tab column header marks every keeper not yet cleared
-   (not checked off in data/checked.json) for that year/gender with a faint red background. The mark applies only to the
-   year/gender opened from the Check tab and clears once another year, gender or tab is shown. */
-var ckHint = null;
+/* Dec 18, 2026 (Billy): Yearbook keeper squares not yet cleared (not checked off in data/checked.json) always get a
+   light gray background, for every year/gender and however the Yearbook was opened. Check tab column headers just open
+   that year in the Yearbook. */
 (function(){
   var host = q('[data-ck="cols"]');
   if(host) host.addEventListener("click", function(ev){
     var h = ev.target.closest(".ck-head"); if(!h) return;
     var g = h.getAttribute("data-g"), y = +h.getAttribute("data-year");
     if(g !== GENDER) switchGender(g, false);
-    ckHint = { g: g, y: y };
     goToYear(y);
   });
   applyCheckReveal();
