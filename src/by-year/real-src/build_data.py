@@ -221,6 +221,9 @@ for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
 for y in sorted(men_recent):
     men += [{'year': y, 'rank': i + 1, 'name': s[2]} for i, s in enumerate(men_recent[y])]
+# ---- 3b. women 1980-1981 (researched AIAW/collegiate top-15 lists, Dec 18, 2026) ----
+WOMEN_1980_1981 = {1980: ['Lori Kats', 'Joan Schockow', 'Mary Lou Breen', "Kelly O'Dell", 'Molly Current', 'Patti Cox', 'Kelly Tuller', 'Ann Diamond', 'Alex Smith', 'Robyn Waltz', 'Roxann Donatini', 'Priscilla Duffy', 'Janet Judge', 'Nancy Choate', 'Susan Dempf'], 1981: ['Mary Lou Breen', 'Marianne Johnson', 'Joan Schockow', 'Robyn Waltz', "Kelly O'Dell", 'Patti Cox', 'Cindy Hickel', 'Barb Mahon', 'Roxann Donatini', 'Alex Smith', 'Grace Cucchissi', 'Terry Perrault', 'Molly Current', 'Estey Ticknor', 'Melanie Moreau']}
+
 # ---- 4. women 1982-2014 from the Excel 'w.historic.rank' sheet (Billy, Dec 17, 2026) ----
 # Header row has 'goalkeeper', 'rating', 'b.mon', 'b.year', 'r.mon', 'r.year', then one column per
 # December (2015-12 back to 1982-12) holding that keeper's rank ('x' = not ranked). A second block of
@@ -700,6 +703,8 @@ won_hist[1983] = _top + [n for n in won_hist[1983] if n not in _top]
 assert len(won_hist[1983]) == 15 and len(set(won_hist[1983])) == 15, won_hist[1983]
 
 women = []
+for y, names in sorted(WOMEN_1980_1981.items()):
+    won_hist[y] = list(names)
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
