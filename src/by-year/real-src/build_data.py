@@ -751,6 +751,18 @@ assert won_hist[1985][14] == 'Jan Holland' and 'Lori Farber Taylor' not in won_h
 won_hist[1985] = won_hist[1985][:10] + ['Lori Farber Taylor'] + won_hist[1985][10:14]
 assert len(won_hist[1985]) == 15 and len(set(won_hist[1985])) == 15, won_hist[1985]
 
+# Billy (Dec 19, 2026, t220u/t221u): 1982 Women #1-#14 = Schockow, Marianne Johnson, O'Dell, Wyant, Breen, Huber, O'Hare,
+# Harker, Paul, Waltz, Hilberath, Frumhoff, Burrows, Hall; "you can clear these top 14". #15 is undecided (Bill asked for a
+# suggestion), so #15 holds the highest-ranked remaining keeper from the previous list, Lori Farber Taylor (was #3);
+# Lori Kats (was #15) leaves the list. "o'dell" is taken as Kelly O'Dell (Princeton 1980-1983, named in the 1982 Women
+# Consider note), not Kathleen O'Dell (listed only 1984-1986).
+_top = ['Joan Schockow', 'Marianne Johnson', "Kelly O'Dell", 'Kim Wyant', 'Mary Lou Breen', 'Beth Huber', "Sue O'Hare",
+        'Ruth Harker', 'Jeanne Paul', 'Robyn Waltz', 'Linda Hilberath', 'Lisa Frumhoff', 'Gina Burrows', 'Monica Hall']
+_rest = [n for n in won_hist[1982] if n not in _top]
+won_hist[1982] = _top + _rest[:1]
+assert won_hist[1982][14] == 'Lori Farber Taylor', won_hist[1982]
+assert len(won_hist[1982]) == 15 and len(set(won_hist[1982])) == 15, won_hist[1982]
+
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
