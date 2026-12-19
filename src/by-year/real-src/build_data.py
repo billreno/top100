@@ -510,6 +510,21 @@ for i, n in enumerate(_o):
     next(r for r in _cur if r['name'] == n)['rank'] = i + 1
 by_year[1995] = sorted(_cur, key=lambda r: r['rank'])
 
+# Billy (t84u, Dec 18, 2026): 2006 Men, "#3 keller 4 hahnemann 5 guzan 6 perkins 7 reis 8 cannon 9 pickens 10 hartman
+# 11 meola; clear the top 10". Tim Howard #1 and Brad Friedel #2 stay; #3-#11 set to this order; the remaining four
+# (Rimando, Busch, Gruenebaum, Kennedy) fill #12-#15 in their existing relative order. Applied last for the men's lists.
+_cur = sorted([r for r in by_year[2006] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert [r['name'] for r in _cur] == ['Tim Howard', 'Brad Friedel', 'Joe Cannon', 'Nick Rimando', 'Matt Reis',
+    'Brad Guzan', 'Kevin Hartman', 'Marcus Hahnemann', 'Jon Busch', 'Kasey Keller', 'Tony Meola', 'Matt Pickens',
+    'Andy Gruenebaum', 'Troy Perkins', 'Dan Kennedy'], [r['name'] for r in _cur]
+_top = ['Tim Howard', 'Brad Friedel', 'Kasey Keller', 'Marcus Hahnemann', 'Brad Guzan', 'Troy Perkins', 'Matt Reis',
+    'Joe Cannon', 'Matt Pickens', 'Kevin Hartman', 'Tony Meola']
+_o = _top + [r['name'] for r in _cur if r['name'] not in _top]
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for i, n in enumerate(_o):
+    next(r for r in _cur if r['name'] == n)['rank'] = i + 1
+by_year[2006] = sorted(_cur, key=lambda r: r['rank'])
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
