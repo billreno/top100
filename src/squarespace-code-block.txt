@@ -4689,6 +4689,17 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk table.ck-np .rk{display:inline-block;min-width:20px;text-align:center;background:#005689;color:#fff;font-size:11px;font-weight:700;padding:1px 3px;border-radius:2px;margin-right:6px}
 #es-topgk table.ck-np button.ck-np-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
 #es-topgk table.ck-np button.ck-np-name:hover{text-decoration:underline}
+/* Dec 18, 2026 (Billy): "at the bottom of check tab i want a simple table showing percent done for all years ... then by decades
+   with the columns being men/women and then a total on the final column." */
+#es-topgk .ck-pct{margin-top:18px}
+#es-topgk .ck-pct h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:#111;margin:0 0 6px}
+#es-topgk table.ck-pct-tbl{border-collapse:collapse;width:100%;max-width:420px;background:#fff;border:2px solid #222;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px}
+#es-topgk table.ck-pct-tbl th{background:#f3f7fa;border-bottom:2px solid #222;text-align:left;padding:6px 8px;font-weight:700;color:#111}
+#es-topgk table.ck-pct-tbl td{padding:5px 8px;border-bottom:1px solid #e3e3e3;vertical-align:middle;font-variant-numeric:tabular-nums}
+#es-topgk table.ck-pct-tbl tr:last-child td{border-bottom:0}
+#es-topgk table.ck-pct-tbl td.num,#es-topgk table.ck-pct-tbl th.num{text-align:right;white-space:nowrap}
+#es-topgk table.ck-pct-tbl td.per{font-weight:700;color:#111}
+#es-topgk table.ck-pct-tbl tr.all td{background:#fafbfc;font-weight:700;border-bottom:2px solid #222}
 /* Check notes (Round 8): brief note under each column on the 3 highest unchecked ranks */
 #es-topgk .ck-note{border-top:2px solid #222;background:#fafbfc;padding:6px 7px 7px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.35;color:#222;overflow-wrap:anywhere;contain:inline-size}
 #es-topgk .ck-note .ck-note-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;margin-bottom:2px}
@@ -4836,6 +4847,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
   <div class="tg-panel" role="tabpanel" id="es-topgk-panel-check" aria-labelledby="es-topgk-tab-check" hidden>
     <div class="ck-scroll" data-ck="cols"></div>
     <div class="ck-nophoto-top" data-ck="nophoto"></div>
+    <div class="ck-pct" data-ck="pct"></div>
   </div>
 
   <!-- ===================== RANK RIVER ===================== -->
@@ -5802,6 +5814,7 @@ function renderCheck(){
       }).join("") + '</ol>' + (idx < 4 ? checkNoteHtml(en) : '') + '</div>'; /* Dec 18, 2026 (Billy): "have notes for the first four but not the fifth to eighth" - notes only under columns 1-4 */
   }).join("") + '</div>';
   renderNoPhotoTop();
+  renderPctDone();
 }
 /* Dec 18, 2026 (Billy): "under the check tab, i want a table (below the columns) that lists the five highest rated gks
    (based off their individual score for whatever rank they got the highest to, considering the year value as well) that
@@ -5854,6 +5867,47 @@ function renderNoPhotoTop(){
     renderYearbook();
   });
 })();
+/* Dec 18, 2026 (Billy): percent cleared (checked off in data/checked.json) for all years and by decade, men / women / total.
+   Counts every ranked slot (ranks 1-15) in the Yearbook lists. Read from the embedded checked JSON and the Yearbook data on
+   every render, so it updates automatically on future builds. Decades with no women's rankings show an em dash for Women. */
+function pctDoneRows(){
+  var cdata = (function(){ var el = document.getElementById("es-topgk-checked"); try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {} }; } catch(e){ return { men: {}, women: {} }; } })();
+  var saveG = GENDER, groups = {}, order = [];
+  function bucket(k, label){ if(!groups[k]){ groups[k] = { label: label, men: [0, 0], women: [0, 0] }; if(k !== "all") order.push(k); } return groups[k]; }
+  bucket("all", "All Years");
+  ["men", "women"].forEach(function(g){
+    if(!(DATA[g] || []).length) return;
+    useModel(g);
+    var done = cdata[g] || {};
+    YEARS.forEach(function(y){
+      var list = rankings[y]; if(!list) return;
+      var dn = done[String(y)] || [], dec = Math.floor(y / 10) * 10;
+      var b = bucket(dec, dec + "s"), a = groups.all;
+      list.forEach(function(e){
+        if(!(e.rank >= 1 && e.rank <= 15)) return;
+        var ok = dn.indexOf(e.name) >= 0 ? 1 : 0;
+        b[g][0] += ok; b[g][1]++;
+        a[g][0] += ok; a[g][1]++;
+      });
+    });
+  });
+  useModel(saveG);
+  order.sort(function(x, y){ return y - x; });   // newest decade first
+  return [groups.all].concat(order.map(function(k){ return groups[k]; }));
+}
+function pctCell(pair){
+  if(!pair[1]) return '<td class="num">&mdash;</td>';
+  return '<td class="num">' + (100 * pair[0] / pair[1]).toFixed(1) + '%</td>';
+}
+function renderPctDone(){
+  var host = q('[data-ck="pct"]'); if(!host) return;
+  var rows = pctDoneRows();
+  host.innerHTML = '<h3>Percent done</h3><table class="ck-pct-tbl"><thead><tr><th></th><th class="num">Men</th><th class="num">Women</th><th class="num">Total</th></tr></thead><tbody>' +
+    rows.map(function(r, i){
+      var tot = [r.men[0] + r.women[0], r.men[1] + r.women[1]];
+      return '<tr' + (i === 0 ? ' class="all"' : '') + '><td class="per">' + r.label + '</td>' + pctCell(r.men) + pctCell(r.women) + pctCell(tot) + '</tr>';
+    }).join("") + '</tbody></table>';
+}
 /* Dec 18, 2026 (Billy): Yearbook keeper squares not yet cleared (not checked off in data/checked.json) always get a
    light gray background, for every year/gender and however the Yearbook was opened. Check tab column headers just open
    that year in the Yearbook. */
