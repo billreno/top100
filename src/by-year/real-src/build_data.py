@@ -347,9 +347,11 @@ REPLACE_LIST_WOMEN = {
            'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',
            'Kathleen O\u2019Dell', 'Kathy Kostic'],
     # Billy (Dec 17, 2026, t164u): 1985 Women #1-14; #15 Jan Holland (UMass) chosen as strongest verified Fall 1985 keeper not listed.
-    1985: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Lori Kats', 'Gina Burrows', 'Ruth Harker', 'Mary Harvey',
-           'Joan Schockow', 'Barb Wickstrand', 'Kathleen O\u2019Dell', 'Kathy Kostic', 'Tracee Whitley', 'Janine Szpara',
-           'Noreen Paris', 'Jan Holland'],
+    # Billy (Dec 18, 2026, t83u): 1985 Women "1 wyant 2 harker 3 szpara 4 burrows 5 whitley 6 maslin 7 o'dell 8 wickstrand
+    # 9 harvey", "clear the first 9"; #10-#15 = remaining keepers in their existing relative order.
+    1985: ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin',
+           'Kathleen O\u2019Dell', 'Barb Wickstrand', 'Mary Harvey', 'Gretchen Gegg', 'Lori Kats', 'Joan Schockow',
+           'Kathy Kostic', 'Noreen Paris', 'Jan Holland'],
     # Billy (Dec 17, 2026, t162u): 1986 Women top 15, Barb Wickstrand picked for #15.
     # Billy (Dec 18, 2026): 1986 Women, "1 szpara 2 wyant 3 gegg 4 harvey 5 maslin 6 wickstrand 7 desantis ...
     # then just fill in 8-15 with the remaining names" (remaining keepers keep their relative order).
