@@ -3190,27 +3190,23 @@ function randomYear(){
 }
 q('[data-yb="random"]').addEventListener("click", randomYear);
 /* Dec 19, 2026 (Billy): the Random button depends on the tab that is showing.
-   Yearbook: random year (unchanged, above). Rank River: highlight a random keeper shown on the current Rank River,
-   weighted by how many years of the shown window that keeper is ranked in (never the keeper already highlighted when
-   there is another choice). Check: show 8 totally random year + gender Top 15s (no duplicates), a fresh set each click. */
+   Yearbook: random year (unchanged, above). Rank River: highlight a random keeper from the current gender's entire Rank River,
+   weighted by total appearances across the full dataset (never the keeper already highlighted when there is another
+   choice), and shift the year window to that keeper's first year - 1 through last year + 1 (clamped to the dataset). Check: show 8 totally random year + gender Top 15s (no duplicates), a fresh set each click. */
 function rrRandomKeeper(){
-  if(state.riverStart === null || state.riverEnd === null || state.riverStart === undefined) defaultRiverWindow();
-  var a = clampN(state.riverStart, Y0, Y1), b = clampN(state.riverEnd, Y0, Y1);
-  if(b < a){ var t = a; a = b; b = t; }
-  var cands = [];
-  keepers.forEach(function(k){
-    var w = 0;
-    for(var y = a; y <= b; y++) if(k.ranks[y]) w++;
-    if(!w && k.ranks[a - 1]) w = 1;   // the year just before the window is drawn at the chart's left edge
-    if(w > 0) cands.push({ k: k, w: w });
-  });
+  /* Pick from the current gender's entire Rank River (every keeper in the dataset), weighted by total appearances. */
+  var cands = keepers.filter(function(k){ return k.n > 0; }).map(function(k){ return { k: k, w: k.n }; });
   if(!cands.length) return;
   var pool = cands.filter(function(c){ return c.k.key !== state.keeper; });
   if(!pool.length) pool = cands;
   var total = 0; pool.forEach(function(c){ total += c.w; });
   var x = Math.random() * total, pick = pool[pool.length - 1];
   for(var i = 0; i < pool.length; i++){ x -= pool[i].w; if(x < 0){ pick = pool[i]; break; } }
-  state.keeper = pick.k.key; rrHover = null; drawRiver(); writeHash();
+  var k = pick.k;
+  /* Shift the year window to firstYear - 1 .. lastYear + 1, clamped to this gender's dataset range. */
+  state.riverStart = clampN(k.first - 1, Y0, Y1);
+  state.riverEnd = clampN(k.last + 1, Y0, Y1);
+  state.keeper = k.key; rrHover = null; drawRiver(); writeHash();
 }
 var ckRandom = null;   // array of {g, year} while the Check tab shows a random set; null = normal scored view
 function ckRandomPick(){
