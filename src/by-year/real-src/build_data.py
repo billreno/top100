@@ -462,6 +462,14 @@ _o = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 
 assert sorted(_o) == sorted(won_hist[1987]), won_hist[1987]
 won_hist[1987] = list(_o)
 
+# Billy (Dec 18, 2026): 1996 Women, "harvey at 2 for 1996. clear her. noonan at 3 and webber at 4. clear all of them."
+# Scurry stays #1; Mary Harvey (then #5) to #2, Tracy Noonan (then #8) to #3, Saskia Webber (then #2) to #4;
+# everyone else keeps relative order. Applied last for the women's lists.
+_o = ['Briana Scurry', 'Mary Harvey', 'Tracy Noonan', 'Saskia Webber']
+assert won_hist[1996][0] == 'Briana Scurry' and all(n in won_hist[1996] for n in _o), won_hist[1996]
+won_hist[1996] = _o + [n for n in won_hist[1996] if n not in _o]
+assert len(won_hist[1996]) == 15 and len(set(won_hist[1996])) == 15, won_hist[1996]
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
