@@ -63,6 +63,13 @@ REORDER = {('men', 2021): ['Matt Turner', 'Zack Steffen', 'Ethan Horvath'],
            # Eckerstrom each move up one (#5-#7); #1-#3 and #9-#15 unchanged
            ('women', 2020): ['Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Adrianna Franch',
                              'Bryane Heaberlin', 'Lindsey Harris', 'Britt Eckerstrom', 'Michelle Betos'],
+           # Billy (Dec 18, 2026): "move fraine on 2019 to 15" and "harris should be 4 for 2019. clear her."
+           # 2019 Women: Ashlyn Harris (then #6) to #4; Katie Fraine (then #4) to #15; Betos, Eckerstrom, Dorsey,
+           # Campbell, Lindsey Harris, Baldwin, Kopmeyer, Dolan, Heaberlin, Barnhart fill #5-#14 in relative order
+           ('women', 2019): ['Alyssa Naeher', 'Aubrey Kingsbury', 'Adrianna Franch', 'Ashlyn Harris',
+                             'Michelle Betos', 'Britt Eckerstrom', 'Megan Dorsey', 'Jane Campbell',
+                             'Lindsey Harris', 'Audrey Baldwin', 'Haley Kopmeyer', 'Emily Dolan',
+                             'Bryane Heaberlin', 'Nicole Barnhart', 'Katie Fraine'],
            # Billy (Dec 17, 2026): "put solo number one for 2014"
            ('women', 2014): ['Hope Solo', 'Alyssa Naeher'],
            # Billy (Dec 17, 2026): "bump barnhart over harris in 2013"
