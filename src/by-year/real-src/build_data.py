@@ -560,6 +560,20 @@ _top = ['Hope Solo', 'Nicole Barnhart', 'Briana Scurry', 'Jenni Branam', 'Kristi
 won_hist[2006] = _top + [n for n in won_hist[2006] if n not in _top]
 assert len(won_hist[2006]) == 15 and len(set(won_hist[2006])) == 15, won_hist[2006]
 
+
+# Billy (t95u, Dec 18, 2026): 1994 Women, "1 scurry 2 webber 3 harvey 4 wyant 5 noonan 6 mead 7 finger 8 fahey
+# 9 grissinger 10 hornbecker; clear the top 9". #1-#10 set to Scurry, Webber, Harvey, Wyant, Noonan, Mead, Finger,
+# Fahey, Grissinger, Hornbacher (Billy's "hornbecker" = Rebecca Hornbacher, the dataset spelling); the remaining five
+# (Szpara, Richter, Hansen, Moore, Pagliarulo) fill #11-#15 in their existing relative order.
+# Applied last for the women's lists.
+assert won_hist[1994] == ['Briana Scurry', 'Mary Harvey', 'Janine Szpara', 'Saskia Webber', 'Kim Wyant', 'Jen Mead',
+    'Karen Richter', 'Tracy Noonan', 'Shelley Finger', 'Erin Fahey', 'Maja Hansen', 'Rebecca Hornbacher',
+    'Jen Grissinger', 'Melissa Moore', 'Jaime Pagliarulo'], won_hist[1994]
+_top = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Tracy Noonan', 'Jen Mead', 'Shelley Finger',
+    'Erin Fahey', 'Jen Grissinger', 'Rebecca Hornbacher']
+won_hist[1994] = _top + [n for n in won_hist[1994] if n not in _top]
+assert len(won_hist[1994]) == 15 and len(set(won_hist[1994])) == 15, won_hist[1994]
+
 women = []
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
