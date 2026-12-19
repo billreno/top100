@@ -494,7 +494,6 @@ __PORTRAITS__
 #es-topgk .yb-card.sel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#005689}
 #es-topgk .yb-hero.yb-profile{align-items:stretch;text-align:left;padding-top:0}
 #es-topgk .yb-prof-ctx{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;position:relative} /* Dec 18: center the '#1 · 2007 Men' label (Billy) */
-#es-topgk .yb-prof-ctx .yb-prof-badge{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 #es-topgk .yb-prof-ctx .lbl{text-align:center}
 #es-topgk .yb-prof-ctx .lbl{font-family:var(--sans);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#005689;font-size:13px}
 #es-topgk .yb-prof-badge{display:inline-block;background:#005689;color:#fff;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.04em;padding:3px 8px;border-radius:3px;white-space:nowrap}
@@ -1113,8 +1112,7 @@ function renderProfile(e, year){
   var tsig = GENDER + "|" + year + "|" + e.key;
   if(ybTeamsOpen.sig !== tsig) ybTeamsOpen = { outdoor: false, indoor: false, sig: tsig };
   var inTop = !!(p && p.rank <= 100);
-  var ctx = '<div class="yb-prof-ctx"><span class="lbl">#' + e.rank + ' &middot; ' + year + ' ' + ybGenderLabel() + '</span>' +
-    ((!inTop && p) ? '<span class="yb-prof-badge">Encyclopedia</span>' : '') + '</div>';
+  var ctx = '<div class="yb-prof-ctx"><span class="lbl">#' + e.rank + ' &middot; ' + year + ' ' + ybGenderLabel() + '</span></div>'; /* Dec 19: Yearbook "Encyclopedia" badge removed (Billy) */
   var html = ctx + ybPhotoHTML(k, p);
   var actions = '';
   if(inTop){
