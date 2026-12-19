@@ -239,6 +239,15 @@ assert [s[2] for s in men_recent[2016]] == ['Brad Guzan', 'Tim Howard', 'Luis Ro
     'David Bingham', 'Nick Rimando', 'Bill Hamid', 'Tim Melia', 'Jimmy Maurer', 'Joe Willis', 'Steve Clark', 'Alex Horwath',
     'Evan Bush', 'Brian Rowe'], men_recent[2016]
 
+# Billy (Dec 19, 2026, t218u): 1982 Men, "1 dubose 2 brcic 3 mausser 4 nogueira 5 rigby 6 mayer 7 messing", "clear those 7".
+# #1-#7 set to this order; #8-#15 = the remaining keepers in their existing relative order. All seven were already listed.
+_top = ['Winston DuBose', 'David Brcic', 'Arnie Mausser', 'Victor Nogueira', 'Bob Rigby', 'Alan Mayer', 'Shep Messing']
+_lst = sorted([r for r in by_year[1982] if r['rank'] <= 15], key=lambda r: r['rank'])
+assert all(n in [r['name'] for r in _lst] for n in _top), _lst
+_lst = [next(r for r in _lst if r['name'] == n) for n in _top] + [r for r in _lst if r['name'] not in _top]
+for i, r in enumerate(_lst): r['rank'] = i + 1
+by_year[1982] = _lst
+
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
