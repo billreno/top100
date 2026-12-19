@@ -415,6 +415,17 @@ assert _names[6] == 'Stefan Cleveland' and _names[9] == 'Pablo Sisniega', _names
 _o = [n for n in _names if n not in ('Stefan Cleveland', 'Pablo Sisniega')] + ['Pablo Sisniega', 'Stefan Cleveland']
 assert len(_o) == 15 and len(set(_o)) == 15, _o
 for r in _cur: r['name'] = _o[r['rank'] - 1]
+# Billy (Dec 18, 2026, revised): 2023 Men #1-#15 exactly Matt Turner, Ethan Horvath, Zack Steffen, Josh Cohen,
+# Brad Stuver, Tyler Miller, JT Marcinkowski, Joe Willis, Stefan Frei, Roman Celentano, Drake Callender, John McCarthy,
+# Zac MacMath, William Yarbrough, Earl Edwards. Stefan Frei and Roman Celentano were not in the 2023 top 15 and are
+# added; Pablo Sisniega and Stefan Cleveland leave the top 15. Supersedes the Sisniega #14 / Cleveland #15 step above.
+_o = ['Matt Turner', 'Ethan Horvath', 'Zack Steffen', 'Josh Cohen', 'Brad Stuver', 'Tyler Miller', 'JT Marcinkowski',
+      'Joe Willis', 'Stefan Frei', 'Roman Celentano', 'Drake Callender', 'John McCarthy', 'Zac MacMath',
+      'William Yarbrough', 'Earl Edwards']
+assert len(_o) == 15 and len(set(_o)) == 15
+_cur = sorted([r for r in men if r['year'] == 2023 and r['rank'] <= 15], key=lambda r: r['rank'])
+assert len(_cur) == 15, _cur
+for r in _cur: r['name'] = _o[r['rank'] - 1]
 
 # Billy (Dec 18, 2026): 2009 Women, "actually go 5-15 for 2009" and "clear all them". #1-#4 unchanged
 # (Solo, Barnhart, Branam, Luckenbill); #5-#15 set to this exact order. Applied last for the women's lists.
