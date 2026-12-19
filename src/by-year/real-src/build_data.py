@@ -763,6 +763,12 @@ won_hist[1982] = _top + _rest[:1]
 assert won_hist[1982][14] == 'Lori Farber Taylor', won_hist[1982]
 assert len(won_hist[1982]) == 15 and len(set(won_hist[1982])) == 15, won_hist[1982]
 
+# Billy (Dec 19, 2026, t223u): 1982 Women, "let's put kats at 13, push burrows/hall down to 14/15. clear them all."
+# Lori Kats (in the 1982 Women Consider note) comes in at #13; Lori Farber Taylor (was #15) leaves the list.
+won_hist[1982] = ['Joan Schockow', 'Marianne Johnson', "Kelly O'Dell", 'Kim Wyant', 'Mary Lou Breen', 'Beth Huber',
+                 "Sue O'Hare", 'Ruth Harker', 'Jeanne Paul', 'Robyn Waltz', 'Linda Hilberath', 'Lisa Frumhoff',
+                 'Lori Kats', 'Gina Burrows', 'Monica Hall']
+
 # Billy (Dec 19, 2026, t222u): 2002 Women full 1-15: "1 luckenbill 2 mullinix 3 scurry 4 beene 5 moore 6 pagliarulo
 # 7 noonan 8 webber 9 solo 10 branam 11 barnhart 12 greathouse 13 wilson 14 slater 15 pells", "clear all of them".
 # Saskia Webber (in the 2002 Women Consider note) comes in; Katie Carson (was #14) leaves the list.
