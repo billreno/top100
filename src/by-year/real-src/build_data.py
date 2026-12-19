@@ -824,6 +824,15 @@ won_hist[1990] = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', '
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
     won_hist[y] = list(names)
+
+# Billy (Dec 19, 2026): 1981 Women #1-#9 = Breen, Marianne Johnson, Schockow, Waltz, Kelly O'Dell, Hickel, Mahon,
+# Patti Cox, Donatini; "clear" #1-#9. #10-#14 = Alex Smith, Terry Perrault, Estey Ticknor, Melanie Moreau,
+# Grace Cucchissi. Molly Current (was #13) leaves the list: UNC's 1981 final stats list her as a back (B), not a
+# goalie (UNC goalies in 1981: Marianne Johnson 18 starts, Beth Huber 5 starts). Janet Judge (Harvard's 1981
+# starting goalkeeper; 1981 Women Consider note) goes in at #15, and the 1981 Women Consider note is removed.
+won_hist[1981] = ['Mary Lou Breen', 'Marianne Johnson', 'Joan Schockow', 'Robyn Waltz', "Kelly O'Dell",
+                  'Cindy Hickel', 'Barb Mahon', 'Patti Cox', 'Roxann Donatini', 'Alex Smith', 'Terry Perrault',
+                  'Estey Ticknor', 'Melanie Moreau', 'Grace Cucchissi', 'Janet Judge']
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
