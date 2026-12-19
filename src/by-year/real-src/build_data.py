@@ -137,6 +137,11 @@ REORDER[('men', 2024)] = ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Wi
 REORDER[('men', 2025)] = ['Matt Turner', 'Zack Steffen', 'Ethan Horvath', 'Joe Willis', 'Matt Freese', 'Chris Brady',
                          'Roman Celentano', 'Brad Stuver', 'John McCarthy', 'Josh Cohen', 'Bill Hamid',
                          'Jonathan Klinsmann', 'Stefan Frei', 'Carlos dos Santos', 'Gabriel Slonina']
+# Billy (t80u, Dec 18, 2026): 1985 Men 1-15 = Mausser, DuBose, Brcic, Gorsek, Harris, Nogueira, Mayer, Gettemeier, Johns,
+# Cioffi, Vanole, Swanner, Duback, Radovich, Dodd. Cleared the first 9.
+REORDER[('men', 1985)] = ['Arnie Mausser', 'Winston DuBose', 'David Brcic', 'Jim Gorsek', 'Tim Harris', 'Victor Nogueira',
+                         'Alan Mayer', 'Ed Gettemeier', 'P.J. Johns', 'Lou Cioffi', 'David Vanole', 'Jamie Swanner',
+                         'Jeff Duback', 'Dragan Radovich', 'Mark Dodd']
 def _reorder(lst, order):
     names = [s[2] for s in lst]
     assert all(n in names[:len(order)] or n in names for n in order), (order, names)
