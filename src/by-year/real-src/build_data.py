@@ -407,6 +407,14 @@ _o = ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola
 _prev = {r['name'] for r in by_year[1997] if r['rank'] <= 15}
 assert set(_o[:7]) | {'Ian Feuer', 'Jeff Causey', 'Kevin Hartman', 'Bo Oshoniyi'} <= _prev, _prev
 by_year[1997] = [{'year': 1997, 'rank': i + 1, 'name': n} for i, n in enumerate(_o)]
+# Billy (Dec 18, 2026): 2023 Men, "put cleveland down to 15. sisniega down to 14." Stefan Cleveland (then #7) moves to
+# #15 and Pablo Sisniega (then #10) to #14; everyone else keeps their relative order and moves up.
+_cur = sorted([r for r in men if r['year'] == 2023 and r['rank'] <= 15], key=lambda r: r['rank'])
+_names = [r['name'] for r in _cur]
+assert _names[6] == 'Stefan Cleveland' and _names[9] == 'Pablo Sisniega', _names
+_o = [n for n in _names if n not in ('Stefan Cleveland', 'Pablo Sisniega')] + ['Pablo Sisniega', 'Stefan Cleveland']
+assert len(_o) == 15 and len(set(_o)) == 15, _o
+for r in _cur: r['name'] = _o[r['rank'] - 1]
 
 # Billy (Dec 18, 2026): 2009 Women, "actually go 5-15 for 2009" and "clear all them". #1-#4 unchanged
 # (Solo, Barnhart, Branam, Luckenbill); #5-#15 set to this exact order. Applied last for the women's lists.
