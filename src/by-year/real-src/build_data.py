@@ -221,6 +221,24 @@ assert _lst[0]['name'] == 'David Vanole', _lst
 for i, r in enumerate(_lst): r['rank'] = i + 1
 by_year[1987] = _lst
 
+# Billy (Dec 19, 2026, t211u): 2016 Men, "remove deric/dykstra. move everyone up accordingly. add evan bush and brian rowe".
+# Tyler Deric and Andrew Dykstra leave the list; everyone else keeps their relative order and moves up; Evan Bush and
+# Brian Rowe go in at the bottom.
+# Billy (t212u-t214u): "move frei to 4. clear him. yarbrough at 5. clear him. bingham at 6. clear him.", "rimano 7. clear him.",
+# "hamid/melia at 8/9. clear them." Final 2016 Men: Guzan, Howard, Robles, Frei, Yarbrough, Bingham, Rimando, Hamid, Melia,
+# then the remaining keepers (Maurer, Willis, Clark, Horwath) in their existing relative order, then Bush #14, Rowe #15.
+# Applied after the 2016 Men REORDER.
+_lst = [s for s in men_recent[2016] if s[2] not in ('Tyler Deric', 'Andrew Dykstra')]
+assert len(_lst) == 13 and not any(s[2] in ('Evan Bush', 'Brian Rowe') for s in _lst), men_recent[2016]
+_lst = _lst + [(None, None, 'Evan Bush'), (None, None, 'Brian Rowe')]
+_top = ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Stefan Frei', 'William Yarbrough', 'David Bingham', 'Nick Rimando',
+        'Bill Hamid', 'Tim Melia']
+assert all(n in [s[2] for s in _lst] for n in _top), _lst
+men_recent[2016] = [next(s for s in _lst if s[2] == n) for n in _top] + [s for s in _lst if s[2] not in _top]
+assert [s[2] for s in men_recent[2016]] == ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Stefan Frei', 'William Yarbrough',
+    'David Bingham', 'Nick Rimando', 'Bill Hamid', 'Tim Melia', 'Jimmy Maurer', 'Joe Willis', 'Steve Clark', 'Alex Horwath',
+    'Evan Bush', 'Brian Rowe'], men_recent[2016]
+
 men = []
 for y in sorted(by_year):
     men += [dict(r) for r in by_year[y] if r['rank'] <= N_MEN(y)]
@@ -706,6 +724,16 @@ _top = ['Joan Schockow', 'Mary Lou Breen', 'Beth Huber', 'Kim Wyant', 'Lisa Frum
     'Ruth Harker', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows']
 won_hist[1983] = _top + [n for n in won_hist[1983] if n not in _top]
 assert len(won_hist[1983]) == 15 and len(set(won_hist[1983])) == 15, won_hist[1983]
+
+# Billy (Dec 19, 2026, t217u): 2016 Women full 1-15: "1 solo 2 harris 3 naeher 4 franch 5 betos 6 stout 7 barnhart
+# 8 kopmeyer 9 fraine 10 maron 11 wys 12 cameron 13 gay 14 dalton 15 kingsbury", "clear everyone on this list".
+# Kelsey Wys and Aubrey Kingsbury come in; Ashley Thompson and Arianna Criscione leave the 2016 Women top 15.
+W2016 = ['Hope Solo', 'Ashlyn Harris', 'Alyssa Naeher', 'Adrianna Franch', 'Michelle Betos', 'Libby Stout',
+         'Nicole Barnhart', 'Haley Kopmeyer', 'Katie Fraine', 'Brett Maron', 'Kelsey Wys', 'Brittany Cameron',
+         'Adelaide Gay', 'Michele Dalton', 'Aubrey Kingsbury']
+_known = set(s[2] for y in won_recent for s in won_recent[y]) | set(n for y in won_hist for n in won_hist[y])
+assert all(n in _known or n == 'Kelsey Wys' for n in W2016), [n for n in W2016 if n not in _known]
+won_recent[2016] = [(None, None, n) for n in W2016]
 
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
