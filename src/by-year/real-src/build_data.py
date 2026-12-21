@@ -1044,6 +1044,22 @@ _i2025 = [i for i, r in enumerate(men) if r['year'] == 2025]
 assert _i2025 == list(range(_i2025[0], _i2025[-1] + 1)) and len(_i2025) == 15, _i2025
 men[_i2025[0]:_i2025[-1] + 1] = by_year[2025]
 
+# Billy (Dec 21, 2026, t288u): 2010 Women "1 solo 2 barnhart 3 loyden 4 branam 5 naeher 6 harris
+# 7 whitworth 8 cameron 9 henderson 10 philips 11 spisak 12 luckenbill 13 maron 14 r jones 15 fraine",
+# "clear top top 14". #1-#15 = Hope Solo, Nicole Barnhart, Jillian Loyden, Jenni Branam, Alyssa Naeher,
+# Ashlyn Harris, Allison Whitworth, Brittany Cameron, Valerie Henderson, Ashley Phillips, Kati Jo Spisak,
+# Kristin Luckenbill, Brett Maron, Robyn Jones, Katie Fraine. Jenni Branam and Brett Maron (2010 Women
+# Consider note) come in; Michelle Betos (was #10) and Briana Scurry (was #14) leave. #1-#14 cleared;
+# 2010 Women Consider note removed.
+_w2010 = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Jenni Branam', 'Alyssa Naeher',
+          'Ashlyn Harris', 'Allison Whitworth', 'Brittany Cameron', 'Valerie Henderson', 'Ashley Phillips',
+          'Kati Jo Spisak', 'Kristin Luckenbill', 'Brett Maron', 'Robyn Jones', 'Katie Fraine']
+assert len(_w2010) == 15 and len(set(_w2010)) == 15
+assert sorted(won_hist[2010]) == sorted(
+    [n for n in _w2010 if n not in ('Jenni Branam', 'Brett Maron')]
+    + ['Michelle Betos', 'Briana Scurry']), won_hist[2010]
+won_hist[2010] = _w2010
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
