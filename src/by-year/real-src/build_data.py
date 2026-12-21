@@ -1096,23 +1096,40 @@ _i1986 = [i for i, r in enumerate(men) if r['year'] == 1986]
 assert _i1986 == list(range(_i1986[0], _i1986[-1] + 1)) and len(_i1986) == 15, _i1986
 men[_i1986[0]:_i1986[-1] + 1] = by_year[1986]
 
-+# Billy (Dec 21, 2026, t293u): 1977 Men "1 mausser 2 mayer 3 messing 4 rigby 5 jokerst 6 mishalow
-+# 7 dubose 8 stetler 9 gorsek 10 may 11 arnautoff 12 duchateau 13 allison 14 kuykendall 15 radovich",
-+# "Clear all 15". #1-#15 = Arnie Mausser, Alan Mayer, Shep Messing, Bob Rigby, Dave Jokerst,
-+# Bill Mishalow, Winston DuBose, Bob Stetler, Jim Gorsek, Jim May, Peter Arnautoff, Gene DuChateau,
-+# Gary Allison, Kurt Kuykendall, Dragan Radovich. Dragan Radovich (1977 Men Consider note) comes in;
-+# Mike Ivanow (was #6) leaves. All 15 cleared; 1977 Men Consider note removed.
-+_m1977 = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst',
-+          'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Jim Gorsek', 'Jim May',
-+          'Peter Arnautoff', 'Gene DuChateau', 'Gary Allison', 'Kurt Kuykendall', 'Dragan Radovich']
-+assert len(_m1977) == 15 and len(set(_m1977)) == 15
-+assert sorted(r['name'] for r in by_year[1977] if r['rank'] <= 15) == sorted(
-+    [n for n in _m1977 if n != 'Dragan Radovich'] + ['Mike Ivanow']), by_year[1977]
-+by_year[1977] = [{'year': 1977, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1977)]
-+_i1977 = [i for i, r in enumerate(men) if r['year'] == 1977]
-+assert _i1977 == list(range(_i1977[0], _i1977[-1] + 1)) and len(_i1977) == 15, _i1977
-+men[_i1977[0]:_i1977[-1] + 1] = by_year[1977]
-+
+# Billy (Dec 21, 2026, t293u): 1977 Men "1 mausser 2 mayer 3 messing 4 rigby 5 jokerst 6 mishalow
+# 7 dubose 8 stetler 9 gorsek 10 may 11 arnautoff 12 duchateau 13 allison 14 kuykendall 15 radovich",
+# "Clear all 15". #1-#15 = Arnie Mausser, Alan Mayer, Shep Messing, Bob Rigby, Dave Jokerst,
+# Bill Mishalow, Winston DuBose, Bob Stetler, Jim Gorsek, Jim May, Peter Arnautoff, Gene DuChateau,
+# Gary Allison, Kurt Kuykendall, Dragan Radovich. Dragan Radovich (1977 Men Consider note) comes in;
+# Mike Ivanow (was #6) leaves. All 15 cleared; 1977 Men Consider note removed.
+_m1977 = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst',
+          'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Jim Gorsek', 'Jim May',
+          'Peter Arnautoff', 'Gene DuChateau', 'Gary Allison', 'Kurt Kuykendall', 'Dragan Radovich']
+assert len(_m1977) == 15 and len(set(_m1977)) == 15
+assert sorted(r['name'] for r in by_year[1977] if r['rank'] <= 15) == sorted(
+    [n for n in _m1977 if n != 'Dragan Radovich'] + ['Mike Ivanow']), by_year[1977]
+by_year[1977] = [{'year': 1977, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1977)]
+_i1977 = [i for i, r in enumerate(men) if r['year'] == 1977]
+assert _i1977 == list(range(_i1977[0], _i1977[-1] + 1)) and len(_i1977) == 15, _i1977
+men[_i1977[0]:_i1977[-1] + 1] = by_year[1977]
+
+# Billy (Dec 21, 2026, t294u): 2008 Men "1 howard 2 friedel 3 guzan 4 hahnemann 5 busch 6 reis
+# 7 hesmer 8 conway 9 rimando 10 hartman 11 perkins 12 cannon 13 wells 14 kennedy 15 pickens",
+# "clear the top 5". #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Marcus Hahnemann, Jon Busch,
+# Matt Reis, Will Hesmer, Jon Conway, Nick Rimando, Kevin Hartman, Troy Perkins, Joe Cannon,
+# Zach Wells, Dan Kennedy, Matt Pickens. Jon Conway and Zach Wells (2008 Men Consider note) come in;
+# Kasey Keller (was #10) and Andy Gruenebaum (was #12) leave. #1-#5 cleared; 2008 Men Consider note removed.
+_m2008 = ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Jon Busch',
+          'Matt Reis', 'Will Hesmer', 'Jon Conway', 'Nick Rimando', 'Kevin Hartman',
+          'Troy Perkins', 'Joe Cannon', 'Zach Wells', 'Dan Kennedy', 'Matt Pickens']
+assert len(_m2008) == 15 and len(set(_m2008)) == 15
+assert sorted(r['name'] for r in by_year[2008] if r['rank'] <= 15) == sorted(
+    [n for n in _m2008 if n not in ('Jon Conway', 'Zach Wells')] + ['Kasey Keller', 'Andy Gruenebaum']), by_year[2008]
+by_year[2008] = [{'year': 2008, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2008)]
+_i2008 = [i for i, r in enumerate(men) if r['year'] == 2008]
+assert _i2008 == list(range(_i2008[0], _i2008[-1] + 1)) and len(_i2008) == 15, _i2008
+men[_i2008[0]:_i2008[-1] + 1] = by_year[2008]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
