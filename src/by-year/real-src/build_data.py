@@ -853,6 +853,13 @@ _w2001 = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'E
           'Jenni Branam', 'Melanie Wilson', 'Dawn Greathouse']
 assert sorted(_w2001) == sorted([n for n in won_hist[2001] if n != 'Laurie Pells'] + ['Saskia Webber']), won_hist[2001]
 won_hist[2001] = _w2001
+
+# Billy (Dec 20, 2026, t261u): 1989 Women "1 harvey 2 maslin 3 griffin", "clear those three".
+# #1-#3 = Mary Harvey, Kim Maslin, Amy Griffin. #4-#15 (unchecked) = the remaining keepers in their previous
+# relative order (Kim Wyant moves from #2 to #4; #5-#15 unchanged). Same 15 keepers; 1989 Women Consider note unchanged.
+_w1989 = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin'] + [n for n in won_hist[1989] if n not in ('Mary Harvey', 'Kim Maslin', 'Amy Griffin')]
+assert len(_w1989) == 15 and len(set(_w1989)) == 15 and sorted(_w1989) == sorted(won_hist[1989]), won_hist[1989]
+won_hist[1989] = _w1989
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
