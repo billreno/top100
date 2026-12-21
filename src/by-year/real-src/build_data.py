@@ -936,6 +936,24 @@ assert sorted(won_hist[1988]) == sorted(
     [n for n in _w1988 if n not in ('Heather Taggart', 'Gretchen Gegg', 'Anne Sherow')]
     + ['Briana Scurry', 'Saskia Webber', 'Barb Wickstrand']), won_hist[1988]
 won_hist[1988] = _w1988
+
+# Billy (Dec 21, 2026, t272u): 1979 Men "1 mausser 2 dubose 3 messing 4 ivanow 5 rigby 6 mayer 7 nogueira
+# 8 gorsek 9 radovich 10 arnautoff 11 stetler 12 delorm 13 brcic 14 duchateau 15 mishalow", "clear the top 6".
+# #1-#15 = Arnie Mausser, Winston DuBose, Shep Messing, Mike Ivanow, Bob Rigby, Alan Mayer, Victor Nogueira,
+# Jim Gorsek, Dragan Radovich, Peter Arnautoff, Bob Stetler, Tad DeLorm, David Brcic, Gene DuChateau, Bill Mishalow.
+# Victor Nogueira, Dragan Radovich and Tad DeLorm (1979 Men Consider note) come in; Jim May (was #10),
+# Dave Jokerst (was #13) and Gary Allison (was #14) leave. #1-#6 cleared; #7-#15 unchecked.
+# 1979 Men Consider note removed.
+_m1979 = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'Mike Ivanow', 'Bob Rigby', 'Alan Mayer',
+          'Victor Nogueira', 'Jim Gorsek', 'Dragan Radovich', 'Peter Arnautoff', 'Bob Stetler', 'Tad DeLorm',
+          'David Brcic', 'Gene DuChateau', 'Bill Mishalow']
+_prev1979 = sorted([r for r in men if r['year'] == 1979], key=lambda r: r['rank'])
+assert len(_prev1979) == 15 and sorted(r['name'] for r in _prev1979) == sorted(
+    [n for n in _m1979 if n not in ('Victor Nogueira', 'Dragan Radovich', 'Tad DeLorm')]
+    + ['Jim May', 'Dave Jokerst', 'Gary Allison']), _prev1979
+assert len(set(_m1979)) == 15
+for r, n in zip(_prev1979, _m1979):
+    r['name'] = n
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

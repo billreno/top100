@@ -1,5 +1,13 @@
 {
   "men": {
+    "1979": [
+      "Alan Mayer",
+      "Arnie Mausser",
+      "Bob Rigby",
+      "Mike Ivanow",
+      "Shep Messing",
+      "Winston DuBose"
+    ],
     "1980": [
       "Alan Mayer",
       "Arnie Mausser",
@@ -862,7 +870,6 @@
   },
   "notes": {
     "men": {
-      "1979": "Victor Nogueira, Dragan Radovich, Tad DeLorm",
       "1981": "Bob Stetler, Gene DuChateau, P.J. Johns",
       "1982": "Ed Gettemeier, Tim Harris, Jamie Swanner",
       "1983": "Jamie Swanner, Shep Messing",
