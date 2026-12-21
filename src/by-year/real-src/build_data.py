@@ -984,6 +984,22 @@ assert sorted(won_hist[1998]) == sorted(
     [n for n in _w1998 if n not in ('Dawn Greathouse', 'Emily Shaw')]
     + ['Janine Szpara', 'Rebecca Hornbacher']), won_hist[1998]
 won_hist[1998] = _w1998
+# Billy (Dec 21, 2026, t275u): 2011 Men "1 howard 2 friedel 3 guzan 4 keller 5 rimando 6 hall 7 hartman
+# 8 pickens 9 hesmer 10 hamid 11 kennedy 12 busch 13 perkins 14 reis 15 cannon", "clear all 15".
+# #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Kasey Keller, Nick Rimando, Tally Hall, Kevin Hartman,
+# Matt Pickens, Will Hesmer, Bill Hamid, Dan Kennedy, Jon Busch, Troy Perkins, Matt Reis, Joe Cannon.
+# Kasey Keller, Tally Hall and Bill Hamid (2011 Men Consider note) come in; Andy Gruenebaum (was #8),
+# Steve Clark (was #11) and Joe Bendik (was #13) leave. All 15 cleared; 2011 Men Consider note removed.
+_m2011 = ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Kasey Keller', 'Nick Rimando', 'Tally Hall',
+          'Kevin Hartman', 'Matt Pickens', 'Will Hesmer', 'Bill Hamid', 'Dan Kennedy', 'Jon Busch',
+          'Troy Perkins', 'Matt Reis', 'Joe Cannon']
+_prev2011 = sorted([r for r in men if r['year'] == 2011], key=lambda r: r['rank'])
+assert len(_prev2011) == 15 and sorted(r['name'] for r in _prev2011) == sorted(
+    [n for n in _m2011 if n not in ('Kasey Keller', 'Tally Hall', 'Bill Hamid')]
+    + ['Andy Gruenebaum', 'Steve Clark', 'Joe Bendik']), _prev2011
+assert len(set(_m2011)) == 15
+for r, n in zip(_prev2011, _m2011):
+    r['name'] = n
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
