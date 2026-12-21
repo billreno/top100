@@ -1031,6 +1031,19 @@ _i1987 = [i for i, r in enumerate(men) if r['year'] == 1987]
 assert _i1987 == list(range(_i1987[0], _i1987[-1] + 1)) and len(_i1987) == 15, _i1987
 men[_i1987[0]:_i1987[-1] + 1] = by_year[1987]
 
+# Billy (Dec 21, 2026, t283u): 2025 Men #1-#15 = Turner, Freese, Steffen, Horvath, Willis, Brady, Stuver,
+# Celentano, dos Santos, Klinsmann, Frei, McCarthy, Slonina, Cohen, Hamid. Same 15 goalkeepers, reordered;
+# #1-#11 cleared. 2025 Men Consider note: Patrick Schulte, Sean Johnson, John Pulskamp.
+_m2025 = ['Matt Turner', 'Matt Freese', 'Zack Steffen', 'Ethan Horvath', 'Joe Willis', 'Chris Brady',
+          'Brad Stuver', 'Roman Celentano', 'Carlos dos Santos', 'Jonathan Klinsmann', 'Stefan Frei',
+          'John McCarthy', 'Gabriel Slonina', 'Josh Cohen', 'Bill Hamid']
+assert len(_m2025) == 15 and len(set(_m2025)) == 15
+assert sorted(r['name'] for r in by_year[2025]) == sorted(_m2025), by_year[2025]
+by_year[2025] = [{'year': 2025, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2025)]
+_i2025 = [i for i, r in enumerate(men) if r['year'] == 2025]
+assert _i2025 == list(range(_i2025[0], _i2025[-1] + 1)) and len(_i2025) == 15, _i2025
+men[_i2025[0]:_i2025[-1] + 1] = by_year[2025]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
