@@ -1096,6 +1096,23 @@ _i1986 = [i for i, r in enumerate(men) if r['year'] == 1986]
 assert _i1986 == list(range(_i1986[0], _i1986[-1] + 1)) and len(_i1986) == 15, _i1986
 men[_i1986[0]:_i1986[-1] + 1] = by_year[1986]
 
++# Billy (Dec 21, 2026, t293u): 1977 Men "1 mausser 2 mayer 3 messing 4 rigby 5 jokerst 6 mishalow
++# 7 dubose 8 stetler 9 gorsek 10 may 11 arnautoff 12 duchateau 13 allison 14 kuykendall 15 radovich",
++# "Clear all 15". #1-#15 = Arnie Mausser, Alan Mayer, Shep Messing, Bob Rigby, Dave Jokerst,
++# Bill Mishalow, Winston DuBose, Bob Stetler, Jim Gorsek, Jim May, Peter Arnautoff, Gene DuChateau,
++# Gary Allison, Kurt Kuykendall, Dragan Radovich. Dragan Radovich (1977 Men Consider note) comes in;
++# Mike Ivanow (was #6) leaves. All 15 cleared; 1977 Men Consider note removed.
++_m1977 = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst',
++          'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Jim Gorsek', 'Jim May',
++          'Peter Arnautoff', 'Gene DuChateau', 'Gary Allison', 'Kurt Kuykendall', 'Dragan Radovich']
++assert len(_m1977) == 15 and len(set(_m1977)) == 15
++assert sorted(r['name'] for r in by_year[1977] if r['rank'] <= 15) == sorted(
++    [n for n in _m1977 if n != 'Dragan Radovich'] + ['Mike Ivanow']), by_year[1977]
++by_year[1977] = [{'year': 1977, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1977)]
++_i1977 = [i for i, r in enumerate(men) if r['year'] == 1977]
++assert _i1977 == list(range(_i1977[0], _i1977[-1] + 1)) and len(_i1977) == 15, _i1977
++men[_i1977[0]:_i1977[-1] + 1] = by_year[1977]
++
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
