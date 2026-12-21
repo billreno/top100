@@ -1147,6 +1147,22 @@ _i2007 = [i for i, r in enumerate(men) if r['year'] == 2007]
 assert _i2007 == list(range(_i2007[0], _i2007[-1] + 1)) and len(_i2007) == 15, _i2007
 men[_i2007[0]:_i2007[-1] + 1] = by_year[2007]
 
+# Billy (Dec 21, 2026, t300u): 1976 Men "1 mausser 2 mayer 3 messing 4 rigby 5 jokerst 6 ivanow
+# 7 stetler 8 may 9 mishalow 10 cohen", "clear the top 5". #1-#15 = Arnie Mausser, Alan Mayer,
+# Shep Messing, Bob Rigby, Dave Jokerst, Mike Ivanow, Bob Stetler, Jim May, Bill Mishalow,
+# Mickey Cohen; #11-#15 = the remaining 5 in their existing relative order: Winston DuBose,
+# Gene DuChateau, Kurt Kuykendall, Gary Allison, Peter Arnautoff. Same 15 goalkeepers, reordered.
+# #1-#5 cleared.
+_m1976 = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst',
+          'Mike Ivanow', 'Bob Stetler', 'Jim May', 'Bill Mishalow', 'Mickey Cohen',
+          'Winston DuBose', 'Gene DuChateau', 'Kurt Kuykendall', 'Gary Allison', 'Peter Arnautoff']
+assert len(_m1976) == 15 and len(set(_m1976)) == 15
+assert sorted(r['name'] for r in by_year[1976] if r['rank'] <= 15) == sorted(_m1976), by_year[1976]
+by_year[1976] = [{'year': 1976, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1976)]
+_i1976 = [i for i, r in enumerate(men) if r['year'] == 1976]
+assert _i1976 == list(range(_i1976[0], _i1976[-1] + 1)) and len(_i1976) == 15, _i1976
+men[_i1976[0]:_i1976[-1] + 1] = by_year[1976]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
