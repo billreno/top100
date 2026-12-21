@@ -860,6 +860,19 @@ won_hist[2001] = _w2001
 _w1989 = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin'] + [n for n in won_hist[1989] if n not in ('Mary Harvey', 'Kim Maslin', 'Amy Griffin')]
 assert len(_w1989) == 15 and len(set(_w1989)) == 15 and sorted(_w1989) == sorted(won_hist[1989]), won_hist[1989]
 won_hist[1989] = _w1989
+
+# Billy (Dec 20, 2026, t262u; #5 "france" confirmed as Adrianna Franch, t262s1020): 2013 Women
+# "1 solo 2 barnhart 3 loyden 4 harris 5 france 6 cameron 7 naeher 8 betos", "clear those 8".
+# #1-#8 = Hope Solo, Nicole Barnhart, Jillian Loyden, Ashlyn Harris, Adrianna Franch, Brittany Cameron,
+# Alyssa Naeher, Michelle Betos. #9-#15 (unchecked) = the remaining keepers in their previous relative order
+# (Katie Fraine, Robyn Jones, Allison Lipsher, Chantel Jones, Libby Stout, Haley Kopmeyer, Aubrey Kingsbury).
+# Same 15 keepers; 2013 Women Consider note unchanged.
+_w2013 = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Ashlyn Harris', 'Adrianna Franch', 'Brittany Cameron',
+          'Alyssa Naeher', 'Michelle Betos'] + [n for n in won_hist[2013] if n not in (
+          'Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Ashlyn Harris', 'Adrianna Franch', 'Brittany Cameron',
+          'Alyssa Naeher', 'Michelle Betos')]
+assert len(_w2013) == 15 and len(set(_w2013)) == 15 and sorted(_w2013) == sorted(won_hist[2013]), won_hist[2013]
+won_hist[2013] = _w2013
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
