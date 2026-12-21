@@ -1163,6 +1163,18 @@ _i1976 = [i for i, r in enumerate(men) if r['year'] == 1976]
 assert _i1976 == list(range(_i1976[0], _i1976[-1] + 1)) and len(_i1976) == 15, _i1976
 men[_i1976[0]:_i1976[-1] + 1] = by_year[1976]
 
+# Billy (Dec 21, 2026, t301u): 2022 Women "1 bixby 2 kingsbury 3 naeher 4 campbell 5 murphy 6 franch
+# 7 tullis-joyce 8 betos 9 mcglynn 10 harris 11 fraine 12 gay 13 boyd 14 rowland 15 miller",
+# "clear all 15". #1-#15 = Bella Bixby, Aubrey Kingsbury, Alyssa Naeher, Jane Campbell, Casey Murphy,
+# Adrianna Franch, Phallon Tullis-Joyce, Michelle Betos, Mandy McGlynn, Ashlyn Harris, Katie Fraine,
+# Adelaide Gay, Emily Boyd, Katelyn Rowland, Cassie Miller. Same 15 goalkeepers, reordered. All 15 cleared.
+_w2022 = ['Bella Bixby', 'Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Casey Murphy',
+          'Adrianna Franch', 'Phallon Tullis-Joyce', 'Michelle Betos', 'Mandy McGlynn', 'Ashlyn Harris',
+          'Katie Fraine', 'Adelaide Gay', 'Emily Boyd', 'Katelyn Rowland', 'Cassie Miller']
+assert len(_w2022) == 15 and len(set(_w2022)) == 15
+assert sorted(s[2] for s in won_recent[2022]) == sorted(_w2022), won_recent[2022]
+won_recent[2022] = [(None, None, n) for n in _w2022]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
