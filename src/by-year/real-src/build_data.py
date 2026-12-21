@@ -970,6 +970,20 @@ assert len(_prev1998) == 15 and sorted(r['name'] for r in _prev1998) == sorted(
 assert len(set(_m1998)) == 15
 for r, n in zip(_prev1998, _m1998):
     r['name'] = n
+# Billy (Dec 21, 2026, t274u): 1998 Women "1 scurry 2 noonan 3 webber 4 mead 5 wyant 6 fahey 7 finger
+# 8 moore 9 richter 10 luckenbill 11 pagliarulo 12 mullinix 13 greathouse 14 beene 15 shaw", "clear them all".
+# #1-#15 = Briana Scurry, Tracy Noonan, Saskia Webber, Jen Mead, Kim Wyant, Erin Fahey, Shelley Finger,
+# Melissa Moore, Karen Richter, Kristin Luckenbill, Jaime Pagliarulo, Siri Mullinix, Dawn Greathouse,
+# LaKeysia Beene, Emily Shaw. Dawn Greathouse and Emily Shaw (1998 Women Consider note) come in;
+# Janine Szpara (was #5) and Rebecca Hornbacher (was #11) leave. All 15 cleared; 1998 Women Consider note removed.
+_w1998 = ['Briana Scurry', 'Tracy Noonan', 'Saskia Webber', 'Jen Mead', 'Kim Wyant', 'Erin Fahey',
+          'Shelley Finger', 'Melissa Moore', 'Karen Richter', 'Kristin Luckenbill', 'Jaime Pagliarulo',
+          'Siri Mullinix', 'Dawn Greathouse', 'LaKeysia Beene', 'Emily Shaw']
+assert len(_w1998) == 15 and len(set(_w1998)) == 15
+assert sorted(won_hist[1998]) == sorted(
+    [n for n in _w1998 if n not in ('Dawn Greathouse', 'Emily Shaw')]
+    + ['Janine Szpara', 'Rebecca Hornbacher']), won_hist[1998]
+won_hist[1998] = _w1998
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
