@@ -1060,6 +1060,25 @@ assert sorted(won_hist[2010]) == sorted(
     + ['Michelle Betos', 'Briana Scurry']), won_hist[2010]
 won_hist[2010] = _w2010
 
+# Billy (Dec 21, 2026, t291u): 1978 Men "1 mausser 2 mayer 3 rigby 4 ivanow 5 dubose 6 messing
+# 7 radovich 8 kukendall 9 jokerst 10 arnautoff 11 stetler 12 duchateau 13 delorm 14 mishalow 15 may",
+# "clear the top 10". #1-#15 = Arnie Mausser, Alan Mayer, Bob Rigby, Mike Ivanow, Winston DuBose,
+# Shep Messing, Dragan Radovich, Kurt Kuykendall, Dave Jokerst, Peter Arnautoff, Bob Stetler,
+# Gene DuChateau, Tad DeLorm, Bill Mishalow, Jim May. Dragan Radovich and Tad DeLorm (1978 Men
+# Consider note) come in; Jim Gorsek (was #13) and Gary Allison (was #15) leave. #1-#10 cleared;
+# 1978 Men Consider note removed.
+_m1978 = ['Arnie Mausser', 'Alan Mayer', 'Bob Rigby', 'Mike Ivanow', 'Winston DuBose',
+          'Shep Messing', 'Dragan Radovich', 'Kurt Kuykendall', 'Dave Jokerst', 'Peter Arnautoff',
+          'Bob Stetler', 'Gene DuChateau', 'Tad DeLorm', 'Bill Mishalow', 'Jim May']
+assert len(_m1978) == 15 and len(set(_m1978)) == 15
+assert sorted(r['name'] for r in by_year[1978] if r['rank'] <= 15) == sorted(
+    [n for n in _m1978 if n not in ('Dragan Radovich', 'Tad DeLorm')]
+    + ['Jim Gorsek', 'Gary Allison']), by_year[1978]
+by_year[1978] = [{'year': 1978, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1978)]
+_i1978 = [i for i, r in enumerate(men) if r['year'] == 1978]
+assert _i1978 == list(range(_i1978[0], _i1978[-1] + 1)) and len(_i1978) == 15, _i1978
+men[_i1978[0]:_i1978[-1] + 1] = by_year[1978]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
