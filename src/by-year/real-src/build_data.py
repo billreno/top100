@@ -904,6 +904,23 @@ _w1980 = ['Lori Kats', 'Joan Schockow', "Kelly O'Dell", 'Mary Lou Breen', 'Molly
 assert len(_w1980) == 15 and len(set(_w1980)) == 15
 assert sorted(won_hist[1980]) == sorted([n for n in _w1980 if n != 'Sue Abkowitz'] + ['Susan Dempf']), won_hist[1980]
 won_hist[1980] = _w1980
+
+# Billy (Dec 21, 2026, t267u): 1999 Men "1 keller 2 friedel 3 thornton 4 hartman 5 hahnemann 6 presthus 7 meola
+# 8 dougherty 9 garlick 10 cannon 11 ammann 12 howard 13 feuer 14 reis 15 busch", "clear all 15".
+# #1-#15 = Kasey Keller, Brad Friedel, Zach Thornton, Kevin Hartman, Marcus Hahnemann, Tom Presthus, Tony Meola,
+# Mark Dougherty, Scott Garlick, Joe Cannon, Mike Ammann, Tim Howard, Ian Feuer, Matt Reis, Jon Busch.
+# Zach Thornton, Mark Dougherty and Mike Ammann (1999 Men Consider note) come in; Juergen Sommer (was #9),
+# Nick Rimando (was #11) and Bo Oshoniyi (was #13) leave. All 15 cleared; 1999 Men Consider note removed.
+_m1999 = ['Kasey Keller', 'Brad Friedel', 'Zach Thornton', 'Kevin Hartman', 'Marcus Hahnemann', 'Tom Presthus',
+          'Tony Meola', 'Mark Dougherty', 'Scott Garlick', 'Joe Cannon', 'Mike Ammann', 'Tim Howard', 'Ian Feuer',
+          'Matt Reis', 'Jon Busch']
+_prev1999 = sorted([r for r in men if r['year'] == 1999], key=lambda r: r['rank'])
+assert len(_prev1999) == 15 and sorted(r['name'] for r in _prev1999) == sorted(
+    [n for n in _m1999 if n not in ('Zach Thornton', 'Mark Dougherty', 'Mike Ammann')]
+    + ['Juergen Sommer', 'Nick Rimando', 'Bo Oshoniyi']), _prev1999
+assert len(set(_m1999)) == 15
+for r, n in zip(_prev1999, _m1999):
+    r['name'] = n
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
