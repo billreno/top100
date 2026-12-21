@@ -1016,6 +1016,21 @@ assert sorted(won_hist[2011]) == sorted(
     [n for n in _w2011 if n not in ('Allison Whitworth', 'Brett Maron', 'Kati Jo Spisak')]
     + ['Adrianna Franch', 'Chantel Jones', 'Jillian Mastroianni']), won_hist[2011]
 won_hist[2011] = _w2011
+# Billy (Dec 21, 2026, t280u): 1987 Men #1-#15 = Vanole, Duback, Brcic, Nogueira, Swanner, DuBose, Mausser,
+# Gorsek, Johns, Gettemeier, Harris, Cioffi, Radovich, Meola, Dodd. Ed Gettemeier (1987 Men Consider note) and
+# Lou Cioffi (1987 Men Consider note) come in; Stephen Fuchs (was #10) and Kasey Keller (was #15) leave.
+# #1-#4 cleared.
+_m1987 = ['David Vanole', 'Jeff Duback', 'David Brcic', 'Victor Nogueira', 'Jamie Swanner', 'Winston DuBose',
+          'Arnie Mausser', 'Jim Gorsek', 'P.J. Johns', 'Ed Gettemeier', 'Tim Harris', 'Lou Cioffi',
+          'Dragan Radovich', 'Tony Meola', 'Mark Dodd']
+assert len(_m1987) == 15 and len(set(_m1987)) == 15
+assert sorted(r['name'] for r in by_year[1987]) == sorted(
+    [n for n in _m1987 if n not in ('Ed Gettemeier', 'Lou Cioffi')] + ['Stephen Fuchs', 'Kasey Keller']), by_year[1987]
+by_year[1987] = [{'year': 1987, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1987)]
+_i1987 = [i for i, r in enumerate(men) if r['year'] == 1987]
+assert _i1987 == list(range(_i1987[0], _i1987[-1] + 1)) and len(_i1987) == 15, _i1987
+men[_i1987[0]:_i1987[-1] + 1] = by_year[1987]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
