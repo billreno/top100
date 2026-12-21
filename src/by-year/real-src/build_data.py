@@ -921,6 +921,21 @@ assert len(_prev1999) == 15 and sorted(r['name'] for r in _prev1999) == sorted(
 assert len(set(_m1999)) == 15
 for r, n in zip(_prev1999, _m1999):
     r['name'] = n
+
+# Billy (Dec 21, 2026, t270u/t271u): 1988 Women "1 griffin 2 maslin 3 harvey 4 szpara 5 desantis 6 brecher 7 taggart
+# 8 wyant 9 gegg 10 sherow 11 richter 12 carter 13 gambrell 14 starr 15 johanson", "clear them".
+# #1-#15 = Amy Griffin, Kim Maslin, Mary Harvey, Janine Szpara, Carla DeSantis, Lindsay Brecher, Heather Taggart,
+# Kim Wyant, Gretchen Gegg, Anne Sherow, Karen Richter, Kathy Carter, Melissa Gambrell, Jen Starr, Wendy Johanson.
+# Heather Taggart, Gretchen Gegg and Anne Sherow (1988 Women Consider note) come in; Briana Scurry (was #8),
+# Saskia Webber (was #9) and Barb Wickstrand (was #10) leave. All 15 cleared; 1988 Women Consider note removed.
+_w1988 = ['Amy Griffin', 'Kim Maslin', 'Mary Harvey', 'Janine Szpara', 'Carla DeSantis', 'Lindsay Brecher',
+          'Heather Taggart', 'Kim Wyant', 'Gretchen Gegg', 'Anne Sherow', 'Karen Richter', 'Kathy Carter',
+          'Melissa Gambrell', 'Jen Starr', 'Wendy Johanson']
+assert len(_w1988) == 15 and len(set(_w1988)) == 15
+assert sorted(won_hist[1988]) == sorted(
+    [n for n in _w1988 if n not in ('Heather Taggart', 'Gretchen Gegg', 'Anne Sherow')]
+    + ['Briana Scurry', 'Saskia Webber', 'Barb Wickstrand']), won_hist[1988]
+won_hist[1988] = _w1988
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
