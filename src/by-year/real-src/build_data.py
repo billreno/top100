@@ -842,6 +842,17 @@ _w2014 = ['Hope Solo', 'Alyssa Naeher', 'Ashlyn Harris', 'Nicole Barnhart', 'Jil
           'Adrianna Franch', 'Robyn Jones', 'Allison Lipsher', 'Aubrey Kingsbury']
 assert sorted(_w2014) == sorted(won_hist[2014]), won_hist[2014]
 won_hist[2014] = _w2014
+
+# Billy (Dec 20, 2026, t260u): 2001 Women "1 beene 2 mullinix 3 scurry 4 noonan 5 shaw 6 pagliarulo 7 webber",
+# "clear them". #1-#7 = LaKeysia Beene, Siri Mullinix, Briana Scurry, Tracy Noonan, Emily Shaw, Jaime Pagliarulo,
+# Saskia Webber. #8-#15 (unchecked) = the remaining keepers from the previous list in their relative order
+# (Hope Solo, Melissa Moore, Shelley Finger, Nicole Barnhart, Kristin Luckenbill, Jenni Branam, Melanie Wilson,
+# Dawn Greathouse). Saskia Webber (2001 Women Consider note) comes in; Laurie Pells (was #15) leaves the list.
+_w2001 = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Emily Shaw', 'Jaime Pagliarulo',
+          'Saskia Webber', 'Hope Solo', 'Melissa Moore', 'Shelley Finger', 'Nicole Barnhart', 'Kristin Luckenbill',
+          'Jenni Branam', 'Melanie Wilson', 'Dawn Greathouse']
+assert sorted(_w2001) == sorted([n for n in won_hist[2001] if n != 'Laurie Pells'] + ['Saskia Webber']), won_hist[2001]
+won_hist[2001] = _w2001
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
