@@ -1000,6 +1000,22 @@ assert len(_prev2011) == 15 and sorted(r['name'] for r in _prev2011) == sorted(
 assert len(set(_m2011)) == 15
 for r, n in zip(_prev2011, _m2011):
     r['name'] = n
+# Billy (Dec 21, 2026, t279u): 2011 Women "1 solo 2 barnhart 3 loyden 4 harris 5 naeher 6 henderson
+# 7 whitworth 8 lipsher 9 cameron 10 jones 11 maron 12 phillips 13 spisak 14 fraine 15 betos",
+# "clear those 15" (t279s1066: #10 = Robyn Jones).
+# #1-#15 = Hope Solo, Nicole Barnhart, Jillian Loyden, Ashlyn Harris, Alyssa Naeher, Valerie Henderson,
+# Allison Whitworth, Allison Lipsher, Brittany Cameron, Robyn Jones, Brett Maron, Ashley Phillips,
+# Kati Jo Spisak, Katie Fraine, Michelle Betos. Allison Whitworth, Brett Maron and Kati Jo Spisak
+# (2011 Women Consider note) come in; Adrianna Franch (was #13), Chantel Jones (was #14) and
+# Jillian Mastroianni (was #15) leave. All 15 cleared; 2011 Women Consider note removed.
+_w2011 = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Ashlyn Harris', 'Alyssa Naeher',
+          'Valerie Henderson', 'Allison Whitworth', 'Allison Lipsher', 'Brittany Cameron', 'Robyn Jones',
+          'Brett Maron', 'Ashley Phillips', 'Kati Jo Spisak', 'Katie Fraine', 'Michelle Betos']
+assert len(_w2011) == 15 and len(set(_w2011)) == 15
+assert sorted(won_hist[2011]) == sorted(
+    [n for n in _w2011 if n not in ('Allison Whitworth', 'Brett Maron', 'Kati Jo Spisak')]
+    + ['Adrianna Franch', 'Chantel Jones', 'Jillian Mastroianni']), won_hist[2011]
+won_hist[2011] = _w2011
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
