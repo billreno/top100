@@ -889,6 +889,21 @@ assert len(_prev1980) == 15 and sorted(r['name'] for r in _prev1980) == sorted(
 assert len(set(_m1980)) == 15
 for r, n in zip(_prev1980, _m1980):
     r['name'] = n
+
+# Billy (Dec 20, 2026, t266u): 1980 Women "1 kats 2 schockow 3 o'dell 4 breen 5 current 6 tuller 7 waltz 8 abkowitz",
+# "clear those", "look into more options to check as we have some gks on the same teams".
+# #1-#8 = Lori Kats, Joan Schockow, Kelly O'Dell, Mary Lou Breen, Molly Current, Kelly Tuller, Robyn Waltz, Sue Abkowitz.
+# #9-#15 = remaining keepers in previous relative order: Patti Cox, Ann Diamond, Alex Smith, Roxann Donatini,
+# Priscilla Duffy, Janet Judge, Nancy Choate. Sue Abkowitz (1980 Women Consider note; Penn goalkeeper, 1980
+# second-team All-Ivy) comes in; Susan Dempf (was #15) leaves the list. #1-#8 cleared; #9-#15 unchecked.
+# 1980 Women Consider note now lists verified unlisted 1980 goalkeepers Terry Perrault (Rochester, goalie
+# 1980-81, 83) and Susan Dempf (William Smith, GK on the 1980 roster).
+_w1980 = ['Lori Kats', 'Joan Schockow', "Kelly O'Dell", 'Mary Lou Breen', 'Molly Current', 'Kelly Tuller',
+          'Robyn Waltz', 'Sue Abkowitz', 'Patti Cox', 'Ann Diamond', 'Alex Smith', 'Roxann Donatini',
+          'Priscilla Duffy', 'Janet Judge', 'Nancy Choate']
+assert len(_w1980) == 15 and len(set(_w1980)) == 15
+assert sorted(won_hist[1980]) == sorted([n for n in _w1980 if n != 'Sue Abkowitz'] + ['Susan Dempf']), won_hist[1980]
+won_hist[1980] = _w1980
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
