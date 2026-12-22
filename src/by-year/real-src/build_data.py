@@ -1505,6 +1505,24 @@ _i2012 = [i for i, r in enumerate(men) if r['year'] == 2012]
 assert _i2012 == list(range(_i2012[0], _i2012[-1] + 1)) and len(_i2012) == 15, _i2012
 men[_i2012[0]:_i2012[-1] + 1] = by_year[2012]
 
+# Billy (Dec 22, 2026): 2012 Women "1 solo 2 barnhart 3 loyden 4 naeher 5 harris 6 betos 7 cameron 8 c jones
+# 9 philips 10 r jones 11 maron 12 henderson 13 fraine 14 lipsher 15 stout", "clear the top 6".
+# #1-#15 = Hope Solo, Nicole Barnhart, Jillian Loyden, Alyssa Naeher, Ashlyn Harris, Michelle Betos,
+# Brittany Cameron, Chantel Jones, Ashley Phillips, Robyn Jones, Brett Maron, Valerie Henderson, Katie Fraine,
+# Allison Lipsher, Libby Stout. Brett Maron and Libby Stout (both in the 2012 Women Consider note) come in;
+# Adrianna Franch (was #13) and Emily Oliver (was #15) leave the list. #1-#6 cleared.
+_w2012 = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos',
+          'Brittany Cameron', 'Chantel Jones', 'Ashley Phillips', 'Robyn Jones', 'Brett Maron',
+          'Valerie Henderson', 'Katie Fraine', 'Allison Lipsher', 'Libby Stout']
+assert len(_w2012) == 15 and len(set(_w2012)) == 15
+_w2012_prev = [n for n in _w2012 if n not in ('Brett Maron', 'Libby Stout')] + ['Adrianna Franch', 'Emily Oliver']
+if 2012 in won_recent:
+    assert sorted(s_[2] for s_ in won_recent[2012]) == sorted(_w2012_prev), won_recent[2012]
+    won_recent[2012] = [(None, None, n) for n in _w2012]
+else:
+    assert sorted(won_hist[2012]) == sorted(_w2012_prev), won_hist[2012]
+    won_hist[2012] = list(_w2012)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
