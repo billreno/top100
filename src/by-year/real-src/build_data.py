@@ -1624,6 +1624,22 @@ assert sorted(men[i]['name'] for i in _i1969) == sorted(
 by_year[1969] = [{'year': 1969, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1969)]
 men[_i1969[0]:_i1969[-1] + 1] = by_year[1969]
 
+# Billy (Dec 22, 2026): 1984 Men top 15, "clear top 9": 1. Winston DuBose 2. Arnie Mausser 3. David Brcic
+# 4. Paul Coffee 5. Alan Mayer 6. Victor Nogueira 7. Jamie Swanner 8. Lou Cioffi 9. Jim Gorsek
+# 10. Dragan Radovich 11. Bob Rigby 12. P.J. Johns 13. Ed Gettemeier 14. Tim Harris 15. Jim May.
+# Paul Coffee (in the 1984 Men Consider note) comes in; David Vanole (was #15) leaves the list.
+# #1-#9 cleared; #10-#15 unchecked; 1984 Men Consider note -> Jeff Duback, Mark Dodd, David Vanole.
+_m1984 = ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Paul Coffee', 'Alan Mayer', 'Victor Nogueira',
+          'Jamie Swanner', 'Lou Cioffi', 'Jim Gorsek', 'Dragan Radovich', 'Bob Rigby', 'P.J. Johns',
+          'Ed Gettemeier', 'Tim Harris', 'Jim May']
+assert len(_m1984) == 15 and len(set(_m1984)) == 15
+_i1984 = [i for i, r in enumerate(men) if r['year'] == 1984]
+assert _i1984 == list(range(_i1984[0], _i1984[-1] + 1)) and len(_i1984) == 15, _i1984
+assert sorted(men[i]['name'] for i in _i1984) == sorted(
+    [n for n in _m1984 if n != 'Paul Coffee'] + ['David Vanole']), [men[i] for i in _i1984]
+by_year[1984] = [{'year': 1984, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1984)]
+men[_i1984[0]:_i1984[-1] + 1] = by_year[1984]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
