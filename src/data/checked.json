@@ -939,10 +939,13 @@
       "Jane Campbell"
     ],
     "2021": [
+      "Adrianna Franch",
       "Alyssa Naeher",
       "Aubrey Kingsbury",
       "Bella Bixby",
-      "Jane Campbell"
+      "Casey Murphy",
+      "Jane Campbell",
+      "Michelle Betos"
     ],
     "2022": [
       "Adelaide Gay",
@@ -1018,12 +1021,10 @@
   },
   "notes": {
     "men": {
-      "1975": "Shep Messing, Bob Rigby, Arnie Mausser",
       "1981": "Bob Stetler, Gene DuChateau, P.J. Johns",
       "1982": "Ed Gettemeier, Tim Harris, Jamie Swanner",
       "1983": "Jamie Swanner, Shep Messing",
       "1986": "Keith Van Eron",
-      "1992": "Brad Friedel, Kasey Keller, Marcus Hahnemann",
       "2016": "Joe Bendik",
       "2017": "David Bingham",
       "2025": "Patrick Schulte, Sean Johnson, John Pulskamp"
@@ -1032,13 +1033,10 @@
       "1980": "Terry Perrault, Susan Dempf",
       "1985": "Jan Holland",
       "1989": "Briana Scurry, Heather Taggart, Gretchen Gegg",
-      "1993": "Janine Szpara",
       "2001": "Jen Mead, Erin Fahey",
       "2013": "Brett Maron, Michele Dalton, Kelsey Wys",
       "2014": "Michele Dalton, Kelsey Wys, Brett Maron",
-      "2017": "Lindsey Harris",
-      "2020": "Britt Eckerstrom, Michelle Betos, Bryane Heaberlin",
-      "2021": "Casey Murphy, Adrianna Franch, Michelle Betos"
+      "2017": "Lindsey Harris"
     }
   }
 }
