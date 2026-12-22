@@ -1523,6 +1523,26 @@ else:
     assert sorted(won_hist[2012]) == sorted(_w2012_prev), won_hist[2012]
     won_hist[2012] = list(_w2012)
 
+# Billy (Dec 22, 2026): 2010 Men "1 howard 2 friedel 3 guzan 4 hahnemann 5 rimando 6 perkins 7 hartman
+# 8 busch 9 perkins 10 hesmer 11 keller 12 thornton 13 s johnson 14 hamid 15 clark", "clear those 15";
+# "9 should be pickens, sorry".
+# #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Marcus Hahnemann, Nick Rimando, Troy Perkins, Kevin Hartman,
+# Jon Busch, Matt Pickens, Will Hesmer, Kasey Keller, Zach Thornton, Sean Johnson, Bill Hamid, Steve Clark.
+# Will Hesmer, Zach Thornton, Sean Johnson and Bill Hamid (all in the 2010 Men Consider note) come in;
+# Joe Cannon (was #7), Matt Reis (was #8), Andy Gruenebaum (was #10) and Dan Kennedy (was #11) leave the list.
+# All 15 cleared; 2010 Men Consider note removed.
+_m2010 = ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Nick Rimando', 'Troy Perkins',
+          'Kevin Hartman', 'Jon Busch', 'Matt Pickens', 'Will Hesmer', 'Kasey Keller', 'Zach Thornton',
+          'Sean Johnson', 'Bill Hamid', 'Steve Clark']
+assert len(_m2010) == 15 and len(set(_m2010)) == 15
+assert sorted(r['name'] for r in by_year[2010] if r['rank'] <= 15) == sorted(
+    [n for n in _m2010 if n not in ('Will Hesmer', 'Zach Thornton', 'Sean Johnson', 'Bill Hamid')]
+    + ['Joe Cannon', 'Matt Reis', 'Andy Gruenebaum', 'Dan Kennedy']), by_year[2010]
+by_year[2010] = [{'year': 2010, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2010)]
+_i2010 = [i for i, r in enumerate(men) if r['year'] == 2010]
+assert _i2010 == list(range(_i2010[0], _i2010[-1] + 1)) and len(_i2010) == 15, _i2010
+men[_i2010[0]:_i2010[-1] + 1] = by_year[2010]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
