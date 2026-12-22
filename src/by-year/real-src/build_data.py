@@ -1574,6 +1574,21 @@ assert 1995 in won_hist, sorted(won_recent)
 assert sorted(won_hist[1995]) == sorted(_w1995_prev), won_hist[1995]
 won_hist[1995] = list(_w1995)
 
+# Billy (Dec 22, 2026): 2025 Women "1 dickey 2 kingsbury 3 mcglynn 4 campbell 5 tullis-joyce 6 bloomer
+# 7 anderson 8 c murphy 9 silkowitz 10 naeher 11 atkinson 12 s murphy 13 beall 14 gay 15 hogan"; clear all 15.
+# #1-#15 = Claudia Dickey, Aubrey Kingsbury, Mandy McGlynn, Jane Campbell, Phallon Tullis-Joyce, Jordyn Bloomer,
+# Angelina Anderson, Casey Murphy, Jordan Silkowitz, Alyssa Naeher, Katie Atkinson, Samantha Murphy,
+# Hillary Beall, Adelaide Gay, Shelby Hogan. Adelaide Gay and Shelby Hogan (both in the 2025 Women Consider note)
+# come in; Bella Bixby (was #12) and Cassie Miller (was #14) leave the list. All 15 cleared; 2025 Women Consider note removed.
+_w2025 = ['Claudia Dickey', 'Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell', 'Phallon Tullis-Joyce',
+          'Jordyn Bloomer', 'Angelina Anderson', 'Casey Murphy', 'Jordan Silkowitz', 'Alyssa Naeher',
+          'Katie Atkinson', 'Samantha Murphy', 'Hillary Beall', 'Adelaide Gay', 'Shelby Hogan']
+assert len(_w2025) == 15 and len(set(_w2025)) == 15
+_w2025_prev = [n for n in _w2025 if n not in ('Adelaide Gay', 'Shelby Hogan')] + ['Bella Bixby', 'Cassie Miller']
+assert 2025 in won_recent, sorted(won_recent)
+assert sorted(s[2] for s in won_recent[2025]) == sorted(_w2025_prev), won_recent[2025]
+won_recent[2025] = [(None, None, n) for n in _w2025]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
