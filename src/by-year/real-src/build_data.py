@@ -1318,6 +1318,23 @@ _i2003 = [i for i, r in enumerate(men) if r['year'] == 2003]
 assert _i2003 == list(range(_i2003[0], _i2003[-1] + 1)) and len(_i2003) == 15, _i2003
 men[_i2003[0]:_i2003[-1] + 1] = by_year[2003]
 
+# Billy (Dec 21, 2026): 1973 Men "1 rigby 2 winter 3 ivanow 4 jokerst 5 wingert 6 messing
+# 7 cohen 8 nuttall 9 arena 10 zorumski", "clear the top 3". #1-#10 = Bob Rigby, Mike Winter, Mike Ivanow,
+# Dave Jokerst, Norm Wingert, Shep Messing, Mickey Cohen, Bill Nuttall, Bruce Arena, Chuck Zorumski;
+# #11-#15 = the remaining keepers in their existing relative order: Alan Mayer, Arnie Mausser, Bill Mishalow,
+# Bob Stetler, Jim May. Chuck Zorumski (1973 Men Consider note) comes in; Kurt Kuykendall (was #15) leaves.
+# #1-#3 cleared; 1973 Men Consider note now Frank Tusinski, Gary Allison, Gene DuChateau.
+_m1973 = ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Dave Jokerst', 'Norm Wingert',
+          'Shep Messing', 'Mickey Cohen', 'Bill Nuttall', 'Bruce Arena', 'Chuck Zorumski',
+          'Alan Mayer', 'Arnie Mausser', 'Bill Mishalow', 'Bob Stetler', 'Jim May']
+assert len(_m1973) == 15 and len(set(_m1973)) == 15
+assert sorted(r['name'] for r in by_year[1973] if r['rank'] <= 15) == sorted(
+    [n for n in _m1973 if n != 'Chuck Zorumski'] + ['Kurt Kuykendall']), by_year[1973]
+by_year[1973] = [{'year': 1973, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1973)]
+_i1973 = [i for i, r in enumerate(men) if r['year'] == 1973]
+assert _i1973 == list(range(_i1973[0], _i1973[-1] + 1)) and len(_i1973) == 15, _i1973
+men[_i1973[0]:_i1973[-1] + 1] = by_year[1973]
+
 # Billy (Dec 21, 2026): 2003 Women "1 scurry 2 mullinix 3 beene 4 luckenbill 5 branam 6 solo",
 # "clear the top 5". #1-#6 = Briana Scurry, Siri Mullinix, LaKeysia Beene, Kristin Luckenbill, Jenni Branam,
 # Hope Solo; #7-#15 = the remaining 9 in their existing relative order: Nicole Barnhart, Meghann Burke,
