@@ -1364,6 +1364,23 @@ assert _prev2018 == ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Aubre
     'Britt Eckerstrom', 'Audrey Baldwin', 'Nicole Barnhart', 'Abby Smith'], _prev2018
 won_recent[2018] = [(None, None, n) for n in _w2018]
 
+# Billy (Dec 21, 2026): 2002 Men "1 friedel 2 keller 3 howard 4 cannon 5 hartman 6 hahnemann 7 meola
+# 8 rimando 9 busch 10 garlick 11 thornton 12 walker 13 sommer 14 presthus 15 reis", "clear top 9".
+# #1-#15 = Brad Friedel, Kasey Keller, Tim Howard, Joe Cannon, Kevin Hartman, Marcus Hahnemann, Tony Meola,
+# Nick Rimando, Jon Busch, Scott Garlick, Zach Thornton, Jonny Walker, Juergen Sommer, Tom Presthus, Matt Reis.
+# Jonny Walker and Juergen Sommer (both in the 2002 Men Consider note) come in; Brad Guzan (was #12) and
+# Bo Oshoniyi (was #14) leave the list and join the Consider note. #1-#9 cleared.
+_m2002 = ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Joe Cannon', 'Kevin Hartman', 'Marcus Hahnemann',
+          'Tony Meola', 'Nick Rimando', 'Jon Busch', 'Scott Garlick', 'Zach Thornton', 'Jonny Walker',
+          'Juergen Sommer', 'Tom Presthus', 'Matt Reis']
+assert len(_m2002) == 15 and len(set(_m2002)) == 15
+assert sorted(r['name'] for r in by_year[2002] if r['rank'] <= 15) == sorted(
+    [n for n in _m2002 if n not in ('Jonny Walker', 'Juergen Sommer')] + ['Brad Guzan', 'Bo Oshoniyi']), by_year[2002]
+by_year[2002] = [{'year': 2002, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2002)]
+_i2002 = [i for i, r in enumerate(men) if r['year'] == 2002]
+assert _i2002 == list(range(_i2002[0], _i2002[-1] + 1)) and len(_i2002) == 15, _i2002
+men[_i2002[0]:_i2002[-1] + 1] = by_year[2002]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
