@@ -1396,6 +1396,22 @@ _i2001 = [i for i, r in enumerate(men) if r['year'] == 2001]
 assert _i2001 == list(range(_i2001[0], _i2001[-1] + 1)) and len(_i2001) == 15, _i2001
 men[_i2001[0]:_i2001[-1] + 1] = by_year[2001]
 
+# Billy (Dec 21, 2026): 1989 Men "1 meola 2 vanole 3 duback 4 dubose 5 white 6 nogueira 7 swanner
+# 8 johns 9 brcic 10 dodd", "clear top 4".
+# #1-#10 = Tony Meola, David Vanole, Jeff Duback, Winston DuBose, Mark White, Victor Nogueira,
+# Jamie Swanner, P.J. Johns, David Brcic, Mark Dodd; #11-#15 = the remaining 5 in their existing relative
+# order: Kasey Keller, Brad Friedel, Juergen Sommer, Pat Johnston, Dragan Radovich. Same 15 goalkeepers,
+# reordered. #1-#4 cleared. Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_m1989 = ['Tony Meola', 'David Vanole', 'Jeff Duback', 'Winston DuBose', 'Mark White', 'Victor Nogueira',
+          'Jamie Swanner', 'P.J. Johns', 'David Brcic', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel',
+          'Juergen Sommer', 'Pat Johnston', 'Dragan Radovich']
+assert len(_m1989) == 15 and len(set(_m1989)) == 15
+assert sorted(r['name'] for r in by_year[1989] if r['rank'] <= 15) == sorted(_m1989), by_year[1989]
+by_year[1989] = [{'year': 1989, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1989)]
+_i1989 = [i for i, r in enumerate(men) if r['year'] == 1989]
+assert _i1989 == list(range(_i1989[0], _i1989[-1] + 1)) and len(_i1989) == 15, _i1989
+men[_i1989[0]:_i1989[-1] + 1] = by_year[1989]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
