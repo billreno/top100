@@ -1192,6 +1192,20 @@ _i1993 = [i for i, r in enumerate(men) if r['year'] == 1993]
 assert _i1993 == list(range(_i1993[0], _i1993[-1] + 1)) and len(_i1993) == 15, _i1993
 men[_i1993[0]:_i1993[-1] + 1] = by_year[1993]
 
+# Billy (Dec 21, 2026, t52u): 1993 Women "1 webber 2 harvey 3 wyant 4 griffin 5 richter 6 scurry
+# 7 mead 8 finger 9 fahey 10 noonan 11 grissinger 12 hansen", "clear the top 11".
+# #1-#12 = Saskia Webber, Mary Harvey, Kim Wyant, Amy Griffin, Karen Richter, Briana Scurry, Jen Mead,
+# Shelley Finger, Erin Fahey, Tracy Noonan, Jen Grissinger, Maja Hansen;
+# #13-#15 = the remaining 3 in their existing relative order: Janine Szpara, Rebecca Hornbacher, Melissa Moore.
+# Same 15 goalkeepers, reordered. #1-#11 cleared. 1993 Women Consider note now Janine Szpara
+# (Kim Wyant and Jen Mead are now on the list).
+_w1993 = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter',
+          'Briana Scurry', 'Jen Mead', 'Shelley Finger', 'Erin Fahey', 'Tracy Noonan',
+          'Jen Grissinger', 'Maja Hansen', 'Janine Szpara', 'Rebecca Hornbacher', 'Melissa Moore']
+assert len(_w1993) == 15 and len(set(_w1993)) == 15
+assert sorted(won_hist[1993]) == sorted(_w1993), won_hist[1993]
+won_hist[1993] = list(_w1993)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
