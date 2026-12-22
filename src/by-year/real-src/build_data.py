@@ -1275,6 +1275,19 @@ assert len(_w1992) == 15 and len(set(_w1992)) == 15
 assert sorted(won_hist[1992]) == sorted(_w1992), won_hist[1992]
 won_hist[1992] = list(_w1992)
 
+# Billy (Dec 21, 2026): 2019 Women "1 naher 2 kingsbury 3 harris 4 campbell 5 franch 6 betos
+# 7 heaberlin 8 harris", "clear top 5". #3 = Ashlyn Harris, #8 = Lindsey Harris.
+# #1-#8 = Alyssa Naeher, Aubrey Kingsbury, Ashlyn Harris, Jane Campbell, Adrianna Franch, Michelle Betos,
+# Bryane Heaberlin, Lindsey Harris; #9-#15 = the remaining 7 in their existing relative order:
+# Britt Eckerstrom, Megan Dorsey, Audrey Baldwin, Haley Kopmeyer, Emily Dolan, Nicole Barnhart, Katie Fraine.
+# Same 15 goalkeepers, reordered. #1-#5 cleared.
+_w2019 = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch',
+          'Michelle Betos', 'Bryane Heaberlin', 'Lindsey Harris', 'Britt Eckerstrom', 'Megan Dorsey',
+          'Audrey Baldwin', 'Haley Kopmeyer', 'Emily Dolan', 'Nicole Barnhart', 'Katie Fraine']
+assert len(_w2019) == 15 and len(set(_w2019)) == 15
+assert sorted(s[2] for s in won_recent[2019]) == sorted(_w2019), won_recent[2019]
+won_recent[2019] = [(None, None, n) for n in _w2019]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
