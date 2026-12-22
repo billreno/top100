@@ -1175,6 +1175,23 @@ assert len(_w2022) == 15 and len(set(_w2022)) == 15
 assert sorted(s[2] for s in won_recent[2022]) == sorted(_w2022), won_recent[2022]
 won_recent[2022] = [(None, None, n) for n in _w2022]
 
+# Billy (Dec 21, 2026, t50u): 1993 Men "1 meola 2 friedel 3 dodd 4 keller 5 sommer 6 feuer
+# 7 johnston 8 nogueira 9 swanner 10 simpson 11 duback 12 cannon 13 hahnemann", "clear the top 6".
+# #1-#13 = Tony Meola, Brad Friedel, Mark Dodd, Kasey Keller, Juergen Sommer, Ian Feuer, Pat Johnston,
+# Victor Nogueira, Jamie Swanner, Mark Simpson, Jeff Duback, Joe Cannon, Marcus Hahnemann;
+# #14-#15 = the remaining 2 in their existing relative order: Kevin Hartman, Matt Reis.
+# Same 15 goalkeepers, reordered. #1-#6 cleared; 1993 Men Consider note removed (all three now on the list).
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_m1993 = ['Tony Meola', 'Brad Friedel', 'Mark Dodd', 'Kasey Keller', 'Juergen Sommer',
+          'Ian Feuer', 'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson',
+          'Jeff Duback', 'Joe Cannon', 'Marcus Hahnemann', 'Kevin Hartman', 'Matt Reis']
+assert len(_m1993) == 15 and len(set(_m1993)) == 15
+assert sorted(r['name'] for r in by_year[1993] if r['rank'] <= 15) == sorted(_m1993), by_year[1993]
+by_year[1993] = [{'year': 1993, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1993)]
+_i1993 = [i for i, r in enumerate(men) if r['year'] == 1993]
+assert _i1993 == list(range(_i1993[0], _i1993[-1] + 1)) and len(_i1993) == 15, _i1993
+men[_i1993[0]:_i1993[-1] + 1] = by_year[1993]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
