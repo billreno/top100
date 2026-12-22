@@ -1543,6 +1543,22 @@ _i2010 = [i for i, r in enumerate(men) if r['year'] == 2010]
 assert _i2010 == list(range(_i2010[0], _i2010[-1] + 1)) and len(_i2010) == 15, _i2010
 men[_i2010[0]:_i2010[-1] + 1] = by_year[2010]
 
+# Billy (Dec 22, 2026): 1970 Men "1-15 in order. clear these all": Orest Banach, Joe Right, Dave Jokerst,
+# Sandy Feher (up from Consider), Mike Ivanow, Victor Gerley (up from Consider), Gary DeLong, Shep Messing,
+# Ron Mella, Bill Nuttall, Cal Kern, Norm Wingert, Joe Baum, Mickey Cohen, Bob Rigby.
+# Sandy Feher and Victor Gerley (both in the 1970 Men Consider note) come in; Alan Mayer (was #13) and
+# Dave Robben (was #15) leave the list. All 15 cleared; 1970 Men Consider note removed.
+_m1970 = ['Orest Banach', 'Joe Right', 'Dave Jokerst', 'Sandy Feher', 'Mike Ivanow', 'Victor Gerley',
+          'Gary DeLong', 'Shep Messing', 'Ron Mella', 'Bill Nuttall', 'Cal Kern', 'Norm Wingert',
+          'Joe Baum', 'Mickey Cohen', 'Bob Rigby']
+assert len(_m1970) == 15 and len(set(_m1970)) == 15
+assert sorted(r['name'] for r in by_year[1970] if r['rank'] <= 15) == sorted(
+    [n for n in _m1970 if n not in ('Sandy Feher', 'Victor Gerley')] + ['Alan Mayer', 'Dave Robben']), by_year[1970]
+by_year[1970] = [{'year': 1970, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1970)]
+_i1970 = [i for i, r in enumerate(men) if r['year'] == 1970]
+assert _i1970 == list(range(_i1970[0], _i1970[-1] + 1)) and len(_i1970) == 15, _i1970
+men[_i1970[0]:_i1970[-1] + 1] = by_year[1970]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
