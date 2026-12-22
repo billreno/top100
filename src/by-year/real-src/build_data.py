@@ -1455,6 +1455,21 @@ assert len(_w2000) == 15 and len(set(_w2000)) == 15
 assert sorted(s[2] for s in won_recent[2000]) == sorted(_w2000), won_recent[2000]
 won_recent[2000] = [(None, None, n) for n in _w2000]
 
+# Billy (Dec 21, 2026): 1988 Men "1 vanole 2 meola 3 duback 4 dubose 5 forsek 6 nogeira 7 johns
+# 8 brcic", "clear top 4". "forsek" = Jim Gorsek; "nogeira" = Victor Nogueira.
+# #1-#8 = David Vanole, Tony Meola, Jeff Duback, Winston DuBose, Jim Gorsek, Victor Nogueira, P.J. Johns,
+# David Brcic; #9-#15 = the remaining 7 in their existing relative order: Kasey Keller, Brad Friedel, Mark Dodd,
+# Tim Harris, Jamie Swanner, Arnie Mausser, Dragan Radovich. Same 15 goalkeepers, reordered. #1-#4 cleared.
+_m1988 = ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jim Gorsek', 'Victor Nogueira',
+          'P.J. Johns', 'David Brcic', 'Kasey Keller', 'Brad Friedel', 'Mark Dodd', 'Tim Harris',
+          'Jamie Swanner', 'Arnie Mausser', 'Dragan Radovich']
+assert len(_m1988) == 15 and len(set(_m1988)) == 15
+assert sorted(r['name'] for r in by_year[1988] if r['rank'] <= 15) == sorted(_m1988), by_year[1988]
+by_year[1988] = [{'year': 1988, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1988)]
+_i1988 = [i for i, r in enumerate(men) if r['year'] == 1988]
+assert _i1988 == list(range(_i1988[0], _i1988[-1] + 1)) and len(_i1988) == 15, _i1988
+men[_i1988[0]:_i1988[-1] + 1] = by_year[1988]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
