@@ -1318,6 +1318,18 @@ _i2003 = [i for i, r in enumerate(men) if r['year'] == 2003]
 assert _i2003 == list(range(_i2003[0], _i2003[-1] + 1)) and len(_i2003) == 15, _i2003
 men[_i2003[0]:_i2003[-1] + 1] = by_year[2003]
 
+# Billy (Dec 21, 2026): 2003 Women "1 scurry 2 mullinix 3 beene 4 luckenbill 5 branam 6 solo",
+# "clear the top 5". #1-#6 = Briana Scurry, Siri Mullinix, LaKeysia Beene, Kristin Luckenbill, Jenni Branam,
+# Hope Solo; #7-#15 = the remaining 9 in their existing relative order: Nicole Barnhart, Meghann Burke,
+# Maite Zabala, Ruth Montgomery, Ashlyn Harris, Jillian Loyden, Kati Jo Spisak, Aly Winget, Cori Alexander.
+# Same 15 goalkeepers, reordered. #1-#5 cleared.
+_w2003 = ['Briana Scurry', 'Siri Mullinix', 'LaKeysia Beene', 'Kristin Luckenbill', 'Jenni Branam',
+          'Hope Solo', 'Nicole Barnhart', 'Meghann Burke', 'Maite Zabala', 'Ruth Montgomery', 'Ashlyn Harris',
+          'Jillian Loyden', 'Kati Jo Spisak', 'Aly Winget', 'Cori Alexander']
+assert len(_w2003) == 15 and len(set(_w2003)) == 15
+assert sorted(won_hist[2003]) == sorted(_w2003), won_hist[2003]
+won_hist[2003] = list(_w2003)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
