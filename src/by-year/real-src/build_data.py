@@ -1442,6 +1442,19 @@ _i2000 = [i for i, r in enumerate(men) if r['year'] == 2000]
 assert _i2000 == list(range(_i2000[0], _i2000[-1] + 1)) and len(_i2000) == 15, _i2000
 men[_i2000[0]:_i2000[-1] + 1] = by_year[2000]
 
+# Billy (Dec 21, 2026): 2000 Women "1 mullinix 2 scurry 3 beene 4 solo 5 branam 6 webber 7 noonan
+# 8 pagliarulo 9 mead 10 fahey 11 finger", "clear top 9".
+# #1-#11 = Siri Mullinix, Briana Scurry, LaKeysia Beene, Hope Solo, Jenni Branam, Saskia Webber, Tracy Noonan,
+# Jaime Pagliarulo, Jen Mead, Erin Fahey, Shelley Finger; #12-#15 = the remaining 4 in their existing relative
+# order: Melissa Moore, Rebecca Hornbacher, Janine Szpara, Kristin Luckenbill. Same 15 goalkeepers, reordered.
+# #1-#9 cleared.
+_w2000 = ['Siri Mullinix', 'Briana Scurry', 'LaKeysia Beene', 'Hope Solo', 'Jenni Branam', 'Saskia Webber',
+          'Tracy Noonan', 'Jaime Pagliarulo', 'Jen Mead', 'Erin Fahey', 'Shelley Finger', 'Melissa Moore',
+          'Rebecca Hornbacher', 'Janine Szpara', 'Kristin Luckenbill']
+assert len(_w2000) == 15 and len(set(_w2000)) == 15
+assert sorted(s[2] for s in won_recent[2000]) == sorted(_w2000), won_recent[2000]
+won_recent[2000] = [(None, None, n) for n in _w2000]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
