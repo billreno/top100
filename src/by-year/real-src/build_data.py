@@ -1608,6 +1608,22 @@ assert sorted(men[i]['name'] for i in _i2022) == sorted(
 by_year[2022] = [{'year': 2022, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2022)]
 men[_i2022[0]:_i2022[-1] + 1] = by_year[2022]
 
+# Billy (Dec 22, 2026): 1969 Men "clear all": 1. Gary DeLong 2. Sandy Feher 3. Victor Gerley 4. Orest Banach
+# 5. Dave Jokerst 6. Mike Ivanow 7. Bruce Parkhill 8. Mario Jelencovich (from Consider) 9. Shep Messing
+# 10. Bill Nuttall 11. Ron Mella 12. Cal Kern 13. Joe Baum 14. Mickey Cohen 15. Craig Hannas.
+# Mario Jelencovich (in the 1969 Men Consider note) comes in; Bob Rigby (was #11) leaves the list.
+# All 15 cleared; 1969 Men Consider note removed.
+_m1969 = ['Gary DeLong', 'Sandy Feher', 'Victor Gerley', 'Orest Banach', 'Dave Jokerst', 'Mike Ivanow',
+          'Bruce Parkhill', 'Mario Jelencovich', 'Shep Messing', 'Bill Nuttall', 'Ron Mella', 'Cal Kern',
+          'Joe Baum', 'Mickey Cohen', 'Craig Hannas']
+assert len(_m1969) == 15 and len(set(_m1969)) == 15
+_i1969 = [i for i, r in enumerate(men) if r['year'] == 1969]
+assert _i1969 == list(range(_i1969[0], _i1969[-1] + 1)) and len(_i1969) == 15, _i1969
+assert sorted(men[i]['name'] for i in _i1969) == sorted(
+    [n for n in _m1969 if n != 'Mario Jelencovich'] + ['Bob Rigby']), [men[i] for i in _i1969]
+by_year[1969] = [{'year': 1969, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1969)]
+men[_i1969[0]:_i1969[-1] + 1] = by_year[1969]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
