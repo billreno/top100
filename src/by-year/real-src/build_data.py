@@ -1589,6 +1589,25 @@ assert 2025 in won_recent, sorted(won_recent)
 assert sorted(s[2] for s in won_recent[2025]) == sorted(_w2025_prev), won_recent[2025]
 won_recent[2025] = [(None, None, n) for n in _w2025]
 
+# Billy (Dec 22, 2026): 2022 Men "1 turner 2 horvath 3 steffen 4 cohen 5 stuver 6 s johnson 7 frei 8 clark
+# 9 slonina 10 willis 11 t miller 12 macmath 13 yarbrough 14 morton 15 s lewis", "clear the 15".
+# #1-#15 = Matt Turner, Ethan Horvath, Zack Steffen, Josh Cohen, Brad Stuver, Sean Johnson, Stefan Frei,
+# Steve Clark, Gabriel Slonina, Joe Willis, Tyler Miller, Zac MacMath, William Yarbrough, Kyle Morton,
+# Sean Lewis. Gabriel Slonina, Joe Willis and William Yarbrough (all in the 2022 Men Consider note) come in;
+# Stefan Cleveland (was #8), Bill Hamid (was #12) and Jimmy Maurer (was #13) leave the list.
+# All 15 cleared; 2022 Men Consider note removed.
+_m2022 = ['Matt Turner', 'Ethan Horvath', 'Zack Steffen', 'Josh Cohen', 'Brad Stuver', 'Sean Johnson',
+          'Stefan Frei', 'Steve Clark', 'Gabriel Slonina', 'Joe Willis', 'Tyler Miller', 'Zac MacMath',
+          'William Yarbrough', 'Kyle Morton', 'Sean Lewis']
+assert len(_m2022) == 15 and len(set(_m2022)) == 15
+_i2022 = [i for i, r in enumerate(men) if r['year'] == 2022]
+assert _i2022 == list(range(_i2022[0], _i2022[-1] + 1)) and len(_i2022) == 15, _i2022
+assert sorted(men[i]['name'] for i in _i2022) == sorted(
+    [n for n in _m2022 if n not in ('Gabriel Slonina', 'Joe Willis', 'William Yarbrough')]
+    + ['Stefan Cleveland', 'Bill Hamid', 'Jimmy Maurer']), [men[i] for i in _i2022]
+by_year[2022] = [{'year': 2022, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2022)]
+men[_i2022[0]:_i2022[-1] + 1] = by_year[2022]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
