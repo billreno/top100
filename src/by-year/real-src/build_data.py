@@ -1303,6 +1303,21 @@ _i1974 = [i for i, r in enumerate(men) if r['year'] == 1974]
 assert _i1974 == list(range(_i1974[0], _i1974[-1] + 1)) and len(_i1974) == 15, _i1974
 men[_i1974[0]:_i1974[-1] + 1] = by_year[1974]
 
+# Billy (Dec 21, 2026): 2003 Men "1 friedel 2 keller 3 howard 4 hahnemann 5 cannon 6 hartman 7 busch
+# 8 thornton 9 rimando 10 meola 11 walker 12 garlick", "clear the top 11".
+# #1-#12 = Brad Friedel, Kasey Keller, Tim Howard, Marcus Hahnemann, Joe Cannon, Kevin Hartman, Jon Busch,
+# Zach Thornton, Nick Rimando, Tony Meola, Jonny Walker, Scott Garlick; #13-#15 = the remaining 3 in their
+# existing relative order: Matt Reis, Brad Guzan, Bo Oshoniyi. Same 15 goalkeepers, reordered. #1-#11 cleared.
+_m2003 = ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Marcus Hahnemann', 'Joe Cannon', 'Kevin Hartman',
+          'Jon Busch', 'Zach Thornton', 'Nick Rimando', 'Tony Meola', 'Jonny Walker', 'Scott Garlick',
+          'Matt Reis', 'Brad Guzan', 'Bo Oshoniyi']
+assert len(_m2003) == 15 and len(set(_m2003)) == 15
+assert sorted(r['name'] for r in by_year[2003] if r['rank'] <= 15) == sorted(_m2003), by_year[2003]
+by_year[2003] = [{'year': 2003, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2003)]
+_i2003 = [i for i, r in enumerate(men) if r['year'] == 2003]
+assert _i2003 == list(range(_i2003[0], _i2003[-1] + 1)) and len(_i2003) == 15, _i2003
+men[_i2003[0]:_i2003[-1] + 1] = by_year[2003]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
