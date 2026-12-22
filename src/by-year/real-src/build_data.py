@@ -1470,6 +1470,23 @@ _i1988 = [i for i, r in enumerate(men) if r['year'] == 1988]
 assert _i1988 == list(range(_i1988[0], _i1988[-1] + 1)) and len(_i1988) == 15, _i1988
 men[_i1988[0]:_i1988[-1] + 1] = by_year[1988]
 
+# Billy (Dec 22, 2026): 1999 Women "1 scurry 2 webber 3 nooan 4 mullinix 5 mead 6 fahey 7 pagliarulo
+# 8 finger 9 moore 10 beene", "clear top 4". "nooan" = Tracy Noonan.
+# #1-#10 = Briana Scurry, Saskia Webber, Tracy Noonan, Siri Mullinix, Jen Mead, Erin Fahey, Jaime Pagliarulo,
+# Shelley Finger, Melissa Moore, LaKeysia Beene; #11-#15 = the remaining 5 in their existing relative order:
+# Janine Szpara, Rebecca Hornbacher, Hope Solo, Danielle Dion, Kristin Luckenbill. Same 15 goalkeepers, reordered.
+# #1-#4 cleared.
+_w1999 = ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan', 'Siri Mullinix', 'Jen Mead', 'Erin Fahey',
+          'Jaime Pagliarulo', 'Shelley Finger', 'Melissa Moore', 'LaKeysia Beene', 'Janine Szpara',
+          'Rebecca Hornbacher', 'Hope Solo', 'Danielle Dion', 'Kristin Luckenbill']
+assert len(_w1999) == 15 and len(set(_w1999)) == 15
+if 1999 in won_recent:
+    assert sorted(s[2] for s in won_recent[1999]) == sorted(_w1999), won_recent[1999]
+    won_recent[1999] = [(None, None, n) for n in _w1999]
+else:
+    assert sorted(won_hist[1999]) == sorted(_w1999), won_hist[1999]
+    won_hist[1999] = list(_w1999)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
