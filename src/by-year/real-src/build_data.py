@@ -1640,6 +1640,24 @@ assert sorted(men[i]['name'] for i in _i1984) == sorted(
 by_year[1984] = [{'year': 1984, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1984)]
 men[_i1984[0]:_i1984[-1] + 1] = by_year[1984]
 
+# Billy (Dec 22, 2026): 1991 Men "1 meola 2 dodd 3 keller 4 friedel 5 broujos 6 duback 7 johnston 8 vanole
+# 9 nogueira 10 swanner 11 gorsek 12 johns 13 simpson 14 pierce 15 sommer", "clear those 15".
+# #1-#15 = Tony Meola, Mark Dodd, Kasey Keller, Brad Friedel, Nicky Broujos, Jeff Duback, Pat Johnston,
+# David Vanole, Victor Nogueira, Jamie Swanner, Jim Gorsek, P.J. Johns, Mark Simpson, Tony Pierce,
+# Juergen Sommer. David Vanole and Jim Gorsek (both in the 1991 Men Consider note) come in;
+# Marcus Hahnemann (was #6) and Matthew Olson (was #14) leave the list. All 15 cleared; 1991 Men Consider note removed.
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_m1991 = ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Nicky Broujos', 'Jeff Duback',
+          'Pat Johnston', 'David Vanole', 'Victor Nogueira', 'Jamie Swanner', 'Jim Gorsek', 'P.J. Johns',
+          'Mark Simpson', 'Tony Pierce', 'Juergen Sommer']
+assert len(_m1991) == 15 and len(set(_m1991)) == 15
+_i1991 = [i for i, r in enumerate(men) if r['year'] == 1991]
+assert _i1991 == list(range(_i1991[0], _i1991[-1] + 1)) and len(_i1991) == 15, _i1991
+assert sorted(men[i]['name'] for i in _i1991) == sorted(
+    [n for n in _m1991 if n not in ('David Vanole', 'Jim Gorsek')] + ['Marcus Hahnemann', 'Matthew Olson']), [men[i] for i in _i1991]
+by_year[1991] = [{'year': 1991, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1991)]
+men[_i1991[0]:_i1991[-1] + 1] = by_year[1991]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
