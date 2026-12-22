@@ -1330,6 +1330,23 @@ assert len(_w2003) == 15 and len(set(_w2003)) == 15
 assert sorted(won_hist[2003]) == sorted(_w2003), won_hist[2003]
 won_hist[2003] = list(_w2003)
 
+# Billy (Dec 21, 2026): 2018 Women "1 naeher 2 A harris 3 campbell 4 franch 5 kingsbury 6 smith 7 betos
+# 8 fraine 9 heaberlin 10 kopmeyer 11 L harris 12 eckerstrom 13 barnhart", "clear the top 13".
+# #1-#13 = Alyssa Naeher, Ashlyn Harris, Jane Campbell, Adrianna Franch, Aubrey Kingsbury, Abby Smith,
+# Michelle Betos, Katie Fraine, Bryane Heaberlin, Haley Kopmeyer, Lindsey Harris, Britt Eckerstrom, Nicole Barnhart;
+# #14-#15 = the remaining keepers in their existing relative order: Adelaide Gay, Didi Haracic.
+# Jane Campbell and Bryane Heaberlin (both in the 2018 Women Consider note) come in; the two lowest-ranked
+# unlisted keepers, Megan Dorsey (was #11) and Audrey Baldwin (was #13), leave the list and join the Consider note.
+_w2018 = ['Alyssa Naeher', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Aubrey Kingsbury', 'Abby Smith',
+          'Michelle Betos', 'Katie Fraine', 'Bryane Heaberlin', 'Haley Kopmeyer', 'Lindsey Harris',
+          'Britt Eckerstrom', 'Nicole Barnhart', 'Adelaide Gay', 'Didi Haracic']
+assert len(_w2018) == 15 and len(set(_w2018)) == 15
+_prev2018 = [s[2] for s in won_recent[2018]]
+assert _prev2018 == ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Aubrey Kingsbury', 'Katie Fraine',
+    'Haley Kopmeyer', 'Michelle Betos', 'Adelaide Gay', 'Didi Haracic', 'Lindsey Harris', 'Megan Dorsey',
+    'Britt Eckerstrom', 'Audrey Baldwin', 'Nicole Barnhart', 'Abby Smith'], _prev2018
+won_recent[2018] = [(None, None, n) for n in _w2018]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
