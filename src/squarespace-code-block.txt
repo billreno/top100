@@ -3745,9 +3745,10 @@ function renderPctDone(){
    sort them by the same formula as w/o a picture does. i will tell you when to remove them. this is so i can check your work"
    Lists every keeper in the embedded bio-review list (by-year/real-src/bio-review.json: Encyclopedia ranks of the AI-written bios).
    Same formula and order as "Highest-rated keepers without a picture": best (16 - rank) x (year - 1919) / 10 over the keeper's cleared
-   top-15 year entries, sorted by score desc, then year desc, then name. Keepers with no cleared top-15 year have no score and follow,
-   A-Z. A name opens the keeper in the Yearbook at that best year (as in the no-picture table); a keeper with no Yearbook entry opens
-   his or her Encyclopedia card, where the bio is. */
+   top-15 year entries, sorted by score desc, then year desc, then name.
+   Dec 21, 2026 (Billy): "for AI bios to check (210), don't show anyone without a score. only show top 5. when i click on their name,
+   pull up their card so i can check it out". Only keepers with a cleared-year score are listed, and only the top 5 are shown; the
+   heading count is the number of scored keepers still on the list. Clicking a name opens that keeper's Encyclopedia card (showModal). */
 function bioReviewList(){
   var el = document.getElementById("es-topgk-bioreview");
   try { var d = el ? JSON.parse(el.textContent) : []; return (d && d.keepers) || (Array.isArray(d) ? d : []); } catch(e){ return []; }
@@ -3798,15 +3799,14 @@ function bioReviewRows(){
 function renderBioReview(){
   var host = q('[data-ck="bioreview"]'); if(!host) return;
   var saveG = GENDER;
-  var rows = bioReviewRows();
+  var rows = bioReviewRows().filter(function(r){ return r.scored; });   // Dec 21, 2026: only keepers with a score
   useModel(saveG);
   host.innerHTML = '<h3>AI bios to check (' + rows.length + ')</h3>' +
-    '<p class="sub">Every keeper with an AI-written bio. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank; keepers with no cleared year are listed A\u2013Z at the end.</p>' +
+    '<p class="sub">Top 5 AI-written bios by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank. Click a name to open the card.</p>' +
     '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th></tr></thead><tbody>' +
-    rows.map(function(r, i){
-      var attrs = ' data-rank="' + r.rk + '"' + (r.g ? ' data-g="' + r.g + '" data-year="' + r.year + '" data-key="' + esc(r.key) + '"' : '');
+    rows.slice(0, 5).map(function(r, i){   // Dec 21, 2026: only the top 5
       return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
-        '<td><button type="button" class="ck-np-name ck-bio-name"' + attrs + ' title="' + (r.g ? 'Open ' + esc(r.name) + ' in the ' + r.year + ' Yearbook' : 'Open the ' + esc(r.name) + ' Encyclopedia card') + '">' + esc(r.name) + '</button></td>' +
+        '<td><button type="button" class="ck-np-name ck-bio-name" data-rank="' + r.rk + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button></td>' +
         '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + (r.scored ? fmtNum(r.score) : "&mdash;") + '</td></tr>';
     }).join("") + '</tbody></table>';
 }
@@ -3814,15 +3814,7 @@ function renderBioReview(){
   var host = q('[data-ck="bioreview"]');
   if(host) host.addEventListener("click", function(ev){
     var b = ev.target.closest(".ck-bio-name"); if(!b) return;
-    var g = b.getAttribute("data-g");
-    if(g){
-      var y = +b.getAttribute("data-year"), key = b.getAttribute("data-key");
-      if(g !== GENDER) switchGender(g, false);
-      goToYear(y);
-      ybSel = { gender: GENDER, year: y, key: key };
-      renderYearbook();
-      return;
-    }
+    /* Dec 21, 2026 (Billy): "when i click on their name, pull up their card so i can check it out" - open the Encyclopedia card, stay on Check */
     var rk = +b.getAttribute("data-rank"), P = [];
     try { if(typeof players !== "undefined") P = players; } catch(e){}
     for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
