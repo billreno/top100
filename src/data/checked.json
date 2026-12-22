@@ -107,7 +107,12 @@
       "Tony Meola"
     ],
     "1992": [
+      "Brad Friedel",
+      "Ian Feuer",
+      "Juergen Sommer",
+      "Kasey Keller",
       "Mark Dodd",
+      "Nicky Broujos",
       "Tony Meola"
     ],
     "1993": [
@@ -511,6 +516,13 @@
       "Bob Rigby",
       "Dave Jokerst",
       "Shep Messing"
+    ],
+    "1975": [
+      "Alan Mayer",
+      "Arnie Mausser",
+      "Bob Rigby",
+      "Mike Ivanow",
+      "Shep Messing"
     ]
   },
   "women": {
@@ -639,7 +651,15 @@
     ],
     "1992": [
       "Amy Griffin",
-      "Mary Harvey"
+      "Briana Scurry",
+      "Jen Mead",
+      "Karen Richter",
+      "Kim Wyant",
+      "Mary Harvey",
+      "Saskia Webber",
+      "Shelley Finger",
+      "Sue Wall",
+      "Tracy Noonan"
     ],
     "1993": [
       "Amy Griffin",
@@ -935,8 +955,11 @@
     "2020": [
       "Adrianna Franch",
       "Alyssa Naeher",
+      "Ashlyn Harris",
       "Aubrey Kingsbury",
-      "Jane Campbell"
+      "Britt Eckerstrom",
+      "Jane Campbell",
+      "Michelle Betos"
     ],
     "2021": [
       "Adrianna Franch",
@@ -1027,7 +1050,9 @@
       "1986": "Keith Van Eron",
       "2016": "Joe Bendik",
       "2017": "David Bingham",
-      "2025": "Patrick Schulte, Sean Johnson, John Pulskamp"
+      "2025": "Patrick Schulte, Sean Johnson, John Pulskamp",
+      "1974": "Kurt Kuykendall, Gary Allison, Gene DuChateau",
+      "2003": "Tom Presthus, Jon Conway, Matt Pickens, Troy Perkins"
     },
     "women": {
       "1980": "Terry Perrault, Susan Dempf",
@@ -1036,7 +1061,10 @@
       "2001": "Jen Mead, Erin Fahey",
       "2013": "Brett Maron, Michele Dalton, Kelsey Wys",
       "2014": "Michele Dalton, Kelsey Wys, Brett Maron",
-      "2017": "Lindsey Harris"
+      "2017": "Lindsey Harris",
+      "1992": "Heather Taggart, Karen Romero, Jen Grissinger, Melissa Moore",
+      "2019": "Adelaide Gay, Abby Smith, Emily Armstrong, Katelyn Rowland",
+      "2003": "Jaime Pagliarulo, Tracy Noonan, Melissa Moore, Melanie Wilson"
     }
   }
 }

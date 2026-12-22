@@ -1219,6 +1219,62 @@ assert len(_w2021) == 15 and len(set(_w2021)) == 15
 assert sorted(s[2] for s in won_recent[2021]) == sorted(_w2021), won_recent[2021]
 won_recent[2021] = [(None, None, n) for n in _w2021]
 
+# Billy (Dec 21, 2026): 1975 Men "1 rigby 2 mausser 3 ivanow 4 messing 5 mayer 6 nuttall 7 may",
+# "clear the top 5". #1-#7 = Bob Rigby, Arnie Mausser, Mike Ivanow, Shep Messing, Alan Mayer, Bill Nuttall,
+# Jim May; #8-#15 = the remaining 8 in their existing relative order: Dave Jokerst, Bill Mishalow,
+# Winston DuBose, Bob Stetler, Norm Wingert, Mickey Cohen, Gene DuChateau, Bruce Arena.
+# Same 15 goalkeepers, reordered. #1-#5 cleared.
+_m1975 = ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Jim May',
+          'Dave Jokerst', 'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Norm Wingert', 'Mickey Cohen',
+          'Gene DuChateau', 'Bruce Arena']
+assert len(_m1975) == 15 and len(set(_m1975)) == 15
+assert sorted(r['name'] for r in by_year[1975] if r['rank'] <= 15) == sorted(_m1975), by_year[1975]
+by_year[1975] = [{'year': 1975, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1975)]
+_i1975 = [i for i, r in enumerate(men) if r['year'] == 1975]
+assert _i1975 == list(range(_i1975[0], _i1975[-1] + 1)) and len(_i1975) == 15, _i1975
+men[_i1975[0]:_i1975[-1] + 1] = by_year[1975]
+
+# Billy (Dec 21, 2026): 2020 Women "1 kingsbury 2 naeher 3 harris 4 campbell 5 franch 6 eckerstrom
+# 7 betos 8 heaberlin 9 harris", "clear top 7". #3 = Ashlyn Harris, #9 = Lindsey Harris.
+# #1-#9 = Aubrey Kingsbury, Alyssa Naeher, Ashlyn Harris, Jane Campbell, Adrianna Franch, Britt Eckerstrom,
+# Michelle Betos, Bryane Heaberlin, Lindsey Harris; #10-#15 = the remaining 6 in their existing relative order:
+# Katie Fraine, Audrey Baldwin, Katelyn Rowland, Emily Armstrong, Megan Dorsey, Jennifer Pelley.
+# Same 15 goalkeepers, reordered. #1-#7 cleared.
+_w2020 = ['Aubrey Kingsbury', 'Alyssa Naeher', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch',
+          'Britt Eckerstrom', 'Michelle Betos', 'Bryane Heaberlin', 'Lindsey Harris', 'Katie Fraine',
+          'Audrey Baldwin', 'Katelyn Rowland', 'Emily Armstrong', 'Megan Dorsey', 'Jennifer Pelley']
+assert len(_w2020) == 15 and len(set(_w2020)) == 15
+assert sorted(s[2] for s in won_recent[2020]) == sorted(_w2020), won_recent[2020]
+won_recent[2020] = [(None, None, n) for n in _w2020]
+
+# Billy (Dec 21, 2026): 1992 Men "1 meola 2 dodd 3 keller 4 friedel 5 feuer 6 broujos 7 sommer 8 nogueira",
+# "clear top 7". #1-#8 = Tony Meola, Mark Dodd, Kasey Keller, Brad Friedel, Ian Feuer, Nicky Broujos,
+# Juergen Sommer, Victor Nogueira; #9-#15 = the remaining 7 in their existing relative order:
+# Marcus Hahnemann, Jeff Duback, Jamie Swanner, Pat Johnston, Mark Simpson, Kevin Hartman, Joe Cannon.
+# Same 15 goalkeepers, reordered. #1-#7 cleared.
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_m1992 = ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Ian Feuer', 'Nicky Broujos',
+          'Juergen Sommer', 'Victor Nogueira', 'Marcus Hahnemann', 'Jeff Duback', 'Jamie Swanner',
+          'Pat Johnston', 'Mark Simpson', 'Kevin Hartman', 'Joe Cannon']
+assert len(_m1992) == 15 and len(set(_m1992)) == 15
+assert sorted(r['name'] for r in by_year[1992] if r['rank'] <= 15) == sorted(_m1992), by_year[1992]
+by_year[1992] = [{'year': 1992, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1992)]
+_i1992 = [i for i, r in enumerate(men) if r['year'] == 1992]
+assert _i1992 == list(range(_i1992[0], _i1992[-1] + 1)) and len(_i1992) == 15, _i1992
+men[_i1992[0]:_i1992[-1] + 1] = by_year[1992]
+
+# Billy (Dec 21, 2026): 1992 Women "1 webber 2 harvey 3 wyant 4 griffin 5 richter 6 wall 7 scurry
+# 8 mead 9 finger 10 noonan 11 fahey", "clear top 10". #1-#11 = Saskia Webber, Mary Harvey, Kim Wyant,
+# Amy Griffin, Karen Richter, Sue Wall, Briana Scurry, Jen Mead, Shelley Finger, Tracy Noonan, Erin Fahey;
+# #12-#15 = the remaining 4 in their existing relative order: Janine Szpara, Skye Eddy, Maja Hansen,
+# Rebecca Hornbacher. Same 15 goalkeepers, reordered. #1-#10 cleared.
+_w1992 = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Sue Wall',
+          'Briana Scurry', 'Jen Mead', 'Shelley Finger', 'Tracy Noonan', 'Erin Fahey', 'Janine Szpara',
+          'Skye Eddy', 'Maja Hansen', 'Rebecca Hornbacher']
+assert len(_w1992) == 15 and len(set(_w1992)) == 15
+assert sorted(won_hist[1992]) == sorted(_w1992), won_hist[1992]
+won_hist[1992] = list(_w1992)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
