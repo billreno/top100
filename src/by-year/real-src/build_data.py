@@ -1487,6 +1487,24 @@ else:
     assert sorted(won_hist[1999]) == sorted(_w1999), won_hist[1999]
     won_hist[1999] = list(_w1999)
 
+# Billy (Dec 22, 2026): 2012 Men "1 howard 2 guzan 3 friedel 4 rimando 5 hamid 6 Sean johnson 7 kennedy
+# 8 busch 9 gruenebaum 10 cannon 11 hartman 12 pickens 13 hall 14 perkins 15 s clark", "clear those 15".
+# #1-#15 = Tim Howard, Brad Guzan, Brad Friedel, Nick Rimando, Bill Hamid, Sean Johnson, Dan Kennedy, Jon Busch,
+# Andy Gruenebaum, Joe Cannon, Kevin Hartman, Matt Pickens, Tally Hall, Troy Perkins, Steve Clark.
+# Bill Hamid, Sean Johnson and Kevin Hartman (all in the 2012 Men Consider note) come in; Joe Bendik (was #9),
+# Matt Reis (was #13) and Clint Irwin (was #14) leave the list. All 15 cleared; 2012 Men Consider note removed.
+_m2012 = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Bill Hamid', 'Sean Johnson',
+          'Dan Kennedy', 'Jon Busch', 'Andy Gruenebaum', 'Joe Cannon', 'Kevin Hartman', 'Matt Pickens',
+          'Tally Hall', 'Troy Perkins', 'Steve Clark']
+assert len(_m2012) == 15 and len(set(_m2012)) == 15
+assert sorted(r['name'] for r in by_year[2012] if r['rank'] <= 15) == sorted(
+    [n for n in _m2012 if n not in ('Bill Hamid', 'Sean Johnson', 'Kevin Hartman')]
+    + ['Joe Bendik', 'Matt Reis', 'Clint Irwin']), by_year[2012]
+by_year[2012] = [{'year': 2012, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2012)]
+_i2012 = [i for i, r in enumerate(men) if r['year'] == 2012]
+assert _i2012 == list(range(_i2012[0], _i2012[-1] + 1)) and len(_i2012) == 15, _i2012
+men[_i2012[0]:_i2012[-1] + 1] = by_year[2012]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
