@@ -1658,6 +1658,20 @@ assert sorted(men[i]['name'] for i in _i1991) == sorted(
 by_year[1991] = [{'year': 1991, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1991)]
 men[_i1991[0]:_i1991[-1] + 1] = by_year[1991]
 
+# Billy (Dec 22, 2026): 1991 Women "1 harvey 2 maslin 3 griffin 4 szpara 5 wyant 6 richter 7 taggart 8 webber
+# 9 scurry 10 finger 11 walker 12 logan 13 fahey 14 mead 15 hansen", "clear those 15".
+# #1-#15 = Mary Harvey, Kim Maslin, Amy Griffin, Janine Szpara, Kim Wyant, Karen Richter, Heather Taggart,
+# Saskia Webber, Briana Scurry, Shelley Finger, Lori Walker, Wendy Logan, Erin Fahey, Jen Mead, Maja Hansen.
+# Jen Mead (in the 1991 Women Consider note) comes in; Tracy Noonan (was #13) leaves the list.
+# All 15 cleared; 1991 Women Consider note removed. Applied after every other 1991 women's step.
+_w1991 = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Karen Richter',
+          'Heather Taggart', 'Saskia Webber', 'Briana Scurry', 'Shelley Finger', 'Lori Walker', 'Wendy Logan',
+          'Erin Fahey', 'Jen Mead', 'Maja Hansen']
+assert len(_w1991) == 15 and len(set(_w1991)) == 15
+assert 1991 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1991]) == sorted([n for n in _w1991 if n != 'Jen Mead'] + ['Tracy Noonan']), won_hist[1991]
+won_hist[1991] = list(_w1991)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
