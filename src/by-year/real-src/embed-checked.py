@@ -1,4 +1,5 @@
 # Round 7: writes ../../data/checked.json into template-real.html, replacing the contents of
+# Dec 21, 2026: also writes bio-review.json (AI bios to check list) into <script ... id="es-topgk-bioreview">.
 # <script type="application/json" id="es-topgk-checked">...<\/script>. Idempotent.
 import json, os
 here = os.path.dirname(os.path.abspath(__file__))
@@ -16,3 +17,15 @@ b = m.start()
 s = s[:a] + "\n" + lut + "\n" + s[b:]
 open(p, "w", encoding="utf-8").write(s)
 print("ok checked embedded")
+
+# Dec 21, 2026: embed bio-review.json (keepers with AI-written bios, for the Check tab "AI bios to check" table)
+br = os.path.join(here, "bio-review.json")
+if os.path.exists(br) and 'id="es-topgk-bioreview"' in open(p, encoding="utf-8").read():
+    bd = json.load(open(br, encoding="utf-8"))
+    blut = json.dumps(bd, ensure_ascii=False).replace("<", "\\u003c")
+    s = open(p, encoding="utf-8").read()
+    a = s.index('id="es-topgk-bioreview"'); a = s.index(">", a) + 1
+    b = re.compile(r"\n?<\\?/script>").search(s, a).start()
+    s = s[:a] + "\n" + blut + "\n" + s[b:]
+    open(p, "w", encoding="utf-8").write(s)
+    print("ok bio-review embedded", len(bd.get("keepers", [])))

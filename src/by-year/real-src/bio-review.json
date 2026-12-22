@@ -1,0 +1,845 @@
+{
+ "_comment": "Check tab 'AI bios to check' table (Dec 21, 2026): Encyclopedia ranks of the goalkeepers whose bio was written by AI (bio carries the 'Written by AI' note). Remove a keeper here when Bill says so; embed-checked.py writes this list into template-real.html at build. Bill's own bios (the 34 Top 100 bios with <p ... white-space:pre-wrap>) are not listed.",
+ "keepers": [
+  {
+   "rank": 10,
+   "name": "Alyssa Naeher"
+  },
+  {
+   "rank": 19,
+   "name": "Ashlyn Harris"
+  },
+  {
+   "rank": 24,
+   "name": "Jane Campbell"
+  },
+  {
+   "rank": 42,
+   "name": "Aubrey Kingsbury"
+  },
+  {
+   "rank": 57,
+   "name": "Casey Murphy"
+  },
+  {
+   "rank": 66,
+   "name": "Phallon Tullis-Joyce"
+  },
+  {
+   "rank": 71,
+   "name": "Michelle Betos"
+  },
+  {
+   "rank": 101,
+   "name": "Aaron Cervantes"
+  },
+  {
+   "rank": 102,
+   "name": "Abby Smith"
+  },
+  {
+   "rank": 103,
+   "name": "Abigail Gundry"
+  },
+  {
+   "rank": 104,
+   "name": "Adam Beaudry"
+  },
+  {
+   "rank": 105,
+   "name": "Adam Schuerman"
+  },
+  {
+   "rank": 106,
+   "name": "Aidan Stokes"
+  },
+  {
+   "rank": 107,
+   "name": "Albert Cooper"
+  },
+  {
+   "rank": 108,
+   "name": "Alex Borto"
+  },
+  {
+   "rank": 109,
+   "name": "Alexa Gaul"
+  },
+  {
+   "rank": 110,
+   "name": "Alexander Budnik"
+  },
+  {
+   "rank": 111,
+   "name": "Alexis Fischer"
+  },
+  {
+   "rank": 112,
+   "name": "Andrew Kartunen"
+  },
+  {
+   "rank": 113,
+   "name": "Andy Kirk"
+  },
+  {
+   "rank": 114,
+   "name": "Angelina Anderson"
+  },
+  {
+   "rank": 115,
+   "name": "Antonio Carrera"
+  },
+  {
+   "rank": 116,
+   "name": "Archie Strimel"
+  },
+  {
+   "rank": 117,
+   "name": "Avellina Saunders"
+  },
+  {
+   "rank": 118,
+   "name": "Bianca Henninger"
+  },
+  {
+   "rank": 119,
+   "name": "Brady Scott"
+  },
+  {
+   "rank": 120,
+   "name": "Brian Bailey"
+  },
+  {
+   "rank": 121,
+   "name": "Brian Perk"
+  },
+  {
+   "rank": 122,
+   "name": "Brooke Heinsohn"
+  },
+  {
+   "rank": 123,
+   "name": "Bryane Heaberlin"
+  },
+  {
+   "rank": 124,
+   "name": "Bryant Rueckner"
+  },
+  {
+   "rank": 125,
+   "name": "Bryheem Hancock"
+  },
+  {
+   "rank": 126,
+   "name": "Caroline Birkel"
+  },
+  {
+   "rank": 127,
+   "name": "Caroline Stanley"
+  },
+  {
+   "rank": 128,
+   "name": "Cassie Miller"
+  },
+  {
+   "rank": 129,
+   "name": "Cat Parkhill"
+  },
+  {
+   "rank": 130,
+   "name": "Chantel Jones"
+  },
+  {
+   "rank": 131,
+   "name": "Charlie Horton"
+  },
+  {
+   "rank": 132,
+   "name": "Chituru Odunze"
+  },
+  {
+   "rank": 133,
+   "name": "Chris Brady"
+  },
+  {
+   "rank": 134,
+   "name": "Chris Hightower"
+  },
+  {
+   "rank": 135,
+   "name": "Chris Seitz"
+  },
+  {
+   "rank": 136,
+   "name": "Chris Snitko"
+  },
+  {
+   "rank": 137,
+   "name": "CJ dos Santos"
+  },
+  {
+   "rank": 138,
+   "name": "Cody Cropper"
+  },
+  {
+   "rank": 139,
+   "name": "Craig Scarpelli"
+  },
+  {
+   "rank": 140,
+   "name": "D.J. Countess"
+  },
+  {
+   "rank": 141,
+   "name": "Damian Las"
+  },
+  {
+   "rank": 142,
+   "name": "David Ochoa"
+  },
+  {
+   "rank": 143,
+   "name": "Diego Restrepo"
+  },
+  {
+   "rank": 144,
+   "name": "Doug Warren"
+  },
+  {
+   "rank": 145,
+   "name": "Drew Burwash"
+  },
+  {
+   "rank": 146,
+   "name": "Duran Ferree"
+  },
+  {
+   "rank": 147,
+   "name": "Earl Edwards Jr."
+  },
+  {
+   "rank": 148,
+   "name": "Ella McNeal"
+  },
+  {
+   "rank": 149,
+   "name": "Eric Lopez"
+  },
+  {
+   "rank": 150,
+   "name": "Evan Louro"
+  },
+  {
+   "rank": 151,
+   "name": "Evan O'Steen"
+  },
+  {
+   "rank": 152,
+   "name": "Fernando Piña"
+  },
+  {
+   "rank": 153,
+   "name": "Ford Williams"
+  },
+  {
+   "rank": 154,
+   "name": "Frank Bartkus"
+  },
+  {
+   "rank": 155,
+   "name": "Gabriel Slonina"
+  },
+  {
+   "rank": 156,
+   "name": "Gary de Long"
+  },
+  {
+   "rank": 157,
+   "name": "Gavin Beavers"
+  },
+  {
+   "rank": 158,
+   "name": "Grant Naylor"
+  },
+  {
+   "rank": 159,
+   "name": "Hillary Beall"
+  },
+  {
+   "rank": 160,
+   "name": "Jack Kortkamp"
+  },
+  {
+   "rank": 161,
+   "name": "Jami Kranich"
+  },
+  {
+   "rank": 162,
+   "name": "Jamie Swanner"
+  },
+  {
+   "rank": 163,
+   "name": "Jeff Caldwell"
+  },
+  {
+   "rank": 164,
+   "name": "Jeff Cassar"
+  },
+  {
+   "rank": 165,
+   "name": "Jennifer Pettigrew"
+  },
+  {
+   "rank": 166,
+   "name": "Jim Tietjens"
+  },
+  {
+   "rank": 167,
+   "name": "Joanna Haig"
+  },
+  {
+   "rank": 168,
+   "name": "John Pulskamp"
+  },
+  {
+   "rank": 169,
+   "name": "Jonathan Klinsmann"
+  },
+  {
+   "rank": 170,
+   "name": "Josh Lambo"
+  },
+  {
+   "rank": 171,
+   "name": "JT Marcinkowski"
+  },
+  {
+   "rank": 172,
+   "name": "Julia Dohle"
+  },
+  {
+   "rank": 173,
+   "name": "Justin Garces"
+  },
+  {
+   "rank": 174,
+   "name": "Justin Hughes"
+  },
+  {
+   "rank": 175,
+   "name": "Kat Hess"
+  },
+  {
+   "rank": 176,
+   "name": "Katelyn Rowland"
+  },
+  {
+   "rank": 177,
+   "name": "Kathy Long Capell"
+  },
+  {
+   "rank": 178,
+   "name": "Kealey Titmuss"
+  },
+  {
+   "rank": 179,
+   "name": "Keith Cardona"
+  },
+  {
+   "rank": 180,
+   "name": "Kelsey Davis"
+  },
+  {
+   "rank": 181,
+   "name": "Kendall McIntosh"
+  },
+  {
+   "rank": 182,
+   "name": "Kevin Silva"
+  },
+  {
+   "rank": 183,
+   "name": "Kris Peat"
+  },
+  {
+   "rank": 184,
+   "name": "Kyle Campbell"
+  },
+  {
+   "rank": 185,
+   "name": "Kyle Singer"
+  },
+  {
+   "rank": 186,
+   "name": "Larry Jackson"
+  },
+  {
+   "rank": 187,
+   "name": "Laura Comeau"
+  },
+  {
+   "rank": 188,
+   "name": "Laurel Ivory"
+  },
+  {
+   "rank": 189,
+   "name": "Lauren Rood"
+  },
+  {
+   "rank": 190,
+   "name": "Leroy Franks"
+  },
+  {
+   "rank": 191,
+   "name": "Lindsey Romig"
+  },
+  {
+   "rank": 192,
+   "name": "Mackenzie Gress"
+  },
+  {
+   "rank": 193,
+   "name": "Mark Dulle"
+  },
+  {
+   "rank": 194,
+   "name": "Mark White"
+  },
+  {
+   "rank": 195,
+   "name": "Markus Roy"
+  },
+  {
+   "rank": 196,
+   "name": "Matt Jordan"
+  },
+  {
+   "rank": 197,
+   "name": "Matt Napoleon"
+  },
+  {
+   "rank": 198,
+   "name": "Meagan McClelland"
+  },
+  {
+   "rank": 199,
+   "name": "Megan Rivera"
+  },
+  {
+   "rank": 200,
+   "name": "Mia Justus"
+  },
+  {
+   "rank": 201,
+   "name": "Mike Gaub"
+  },
+  {
+   "rank": 202,
+   "name": "Mike Winter"
+  },
+  {
+   "rank": 203,
+   "name": "Molly Vapensky"
+  },
+  {
+   "rank": 204,
+   "name": "Morgan Stearns"
+  },
+  {
+   "rank": 205,
+   "name": "Neeku Purcell"
+  },
+  {
+   "rank": 206,
+   "name": "Orest Banach"
+  },
+  {
+   "rank": 207,
+   "name": "Patrick Schulte"
+  },
+  {
+   "rank": 208,
+   "name": "Peyton Trayer"
+  },
+  {
+   "rank": 209,
+   "name": "Phil Marfuggi"
+  },
+  {
+   "rank": 210,
+   "name": "Quentin Westberg"
+  },
+  {
+   "rank": 211,
+   "name": "Richard Koczak"
+  },
+  {
+   "rank": 212,
+   "name": "Ronald Coder"
+  },
+  {
+   "rank": 213,
+   "name": "Rosemary Chandler"
+  },
+  {
+   "rank": 214,
+   "name": "Sandy Feher"
+  },
+  {
+   "rank": 215,
+   "name": "Scott Budnick"
+  },
+  {
+   "rank": 216,
+   "name": "Spencer Richey"
+  },
+  {
+   "rank": 217,
+   "name": "Stephen Sandbo"
+  },
+  {
+   "rank": 218,
+   "name": "Steve Cronin"
+  },
+  {
+   "rank": 219,
+   "name": "Svend Engedal"
+  },
+  {
+   "rank": 220,
+   "name": "Taylor Vancil"
+  },
+  {
+   "rank": 221,
+   "name": "Teagan Wy"
+  },
+  {
+   "rank": 222,
+   "name": "Thomas Olsen"
+  },
+  {
+   "rank": 223,
+   "name": "Tom Foley"
+  },
+  {
+   "rank": 224,
+   "name": "Valentina Amaral"
+  },
+  {
+   "rank": 225,
+   "name": "Victoria Safradin"
+  },
+  {
+   "rank": 226,
+   "name": "Wade Hamilton"
+  },
+  {
+   "rank": 227,
+   "name": "Wicki Dunlap"
+  },
+  {
+   "rank": 228,
+   "name": "Will Pulisic"
+  },
+  {
+   "rank": 229,
+   "name": "William Lodmell"
+  },
+  {
+   "rank": 230,
+   "name": "Zac MacMath"
+  },
+  {
+   "rank": 231,
+   "name": "Zackory Campagnolo"
+  },
+  {
+   "rank": 232,
+   "name": "Sal Fontana"
+  },
+  {
+   "rank": 233,
+   "name": "Carlos Peña"
+  },
+  {
+   "rank": 234,
+   "name": "Chris Happ"
+  },
+  {
+   "rank": 235,
+   "name": "Victor Ottoboni"
+  },
+  {
+   "rank": 236,
+   "name": "Yuriy George Kulishenko"
+  },
+  {
+   "rank": 237,
+   "name": "Heine Grett"
+  },
+  {
+   "rank": 238,
+   "name": "Peter Arnautoff"
+  },
+  {
+   "rank": 239,
+   "name": "Karen Bardsley"
+  },
+  {
+   "rank": 240,
+   "name": "Bella Bixby"
+  },
+  {
+   "rank": 241,
+   "name": "Adin Brown"
+  },
+  {
+   "rank": 242,
+   "name": "John Bryndza"
+  },
+  {
+   "rank": 243,
+   "name": "Paul Coffee"
+  },
+  {
+   "rank": 244,
+   "name": "J. Crossan Cooper"
+  },
+  {
+   "rank": 245,
+   "name": "George “Beef” Davis"
+  },
+  {
+   "rank": 246,
+   "name": "Scott Garlick"
+  },
+  {
+   "rank": 247,
+   "name": "Paul Hammond"
+  },
+  {
+   "rank": 248,
+   "name": "Patrick Hughes"
+  },
+  {
+   "rank": 249,
+   "name": "Orlando Jorge"
+  },
+  {
+   "rank": 250,
+   "name": "Lori Kats"
+  },
+  {
+   "rank": 251,
+   "name": "Katie Meyer"
+  },
+  {
+   "rank": 252,
+   "name": "Melissa Moore"
+  },
+  {
+   "rank": 253,
+   "name": "Victor Nogueira"
+  },
+  {
+   "rank": 254,
+   "name": "Randy Phillips"
+  },
+  {
+   "rank": 255,
+   "name": "Karen Richter"
+  },
+  {
+   "rank": 256,
+   "name": "Steve Rozbora"
+  },
+  {
+   "rank": 257,
+   "name": "Jordan Silkowitz"
+  },
+  {
+   "rank": 258,
+   "name": "Heather Taggart"
+  },
+  {
+   "rank": 259,
+   "name": "Chuck Tengler"
+  },
+  {
+   "rank": 260,
+   "name": "Jonny Walker"
+  },
+  {
+   "rank": 261,
+   "name": "Bruce Arena"
+  },
+  {
+   "rank": 262,
+   "name": "David Bingham"
+  },
+  {
+   "rank": 263,
+   "name": "Alex Bono"
+  },
+  {
+   "rank": 264,
+   "name": "Tony DiCicco"
+  },
+  {
+   "rank": 265,
+   "name": "Steve Fuchs"
+  },
+  {
+   "rank": 266,
+   "name": "Jim Gorsek"
+  },
+  {
+   "rank": 267,
+   "name": "Ruth Harker"
+  },
+  {
+   "rank": 268,
+   "name": "Tim Harris"
+  },
+  {
+   "rank": 269,
+   "name": "Diego Kochen"
+  },
+  {
+   "rank": 270,
+   "name": "Helmut Michel"
+  },
+  {
+   "rank": 271,
+   "name": "Cecil Moore"
+  },
+  {
+   "rank": 272,
+   "name": "Brian Schwake"
+  },
+  {
+   "rank": 273,
+   "name": "Uwe Schwart"
+  },
+  {
+   "rank": 274,
+   "name": "Scoop Stanisic"
+  },
+  {
+   "rank": 275,
+   "name": "Tommy Steel"
+  },
+  {
+   "rank": 276,
+   "name": "Zach Wells"
+  },
+  {
+   "rank": 277,
+   "name": "David Yelldell"
+  },
+  {
+   "rank": 278,
+   "name": "Gretchen Zigante (née Gegg)"
+  },
+  {
+   "rank": 279,
+   "name": "Kurt Kuykendall"
+  },
+  {
+   "rank": 280,
+   "name": "Gary St. Clair"
+  },
+  {
+   "rank": 281,
+   "name": "Donald Bell"
+  },
+  {
+   "rank": 282,
+   "name": "John Bell"
+  },
+  {
+   "rank": 283,
+   "name": "Stephen Daar"
+  },
+  {
+   "rank": 284,
+   "name": "John Grasser"
+  },
+  {
+   "rank": 285,
+   "name": "Roland Sikinger"
+  },
+  {
+   "rank": 286,
+   "name": "Lauren Whitt"
+  },
+  {
+   "rank": 287,
+   "name": "Warren Gross"
+  },
+  {
+   "rank": 288,
+   "name": "Kevin Klasila"
+  },
+  {
+   "rank": 289,
+   "name": "Sonoma Kasica"
+  },
+  {
+   "rank": 290,
+   "name": "Brad Stuver"
+  },
+  {
+   "rank": 291,
+   "name": "Roman Celentano"
+  },
+  {
+   "rank": 292,
+   "name": "Katie Atkinson (née Lund)"
+  },
+  {
+   "rank": 293,
+   "name": "Adelaide Gay"
+  },
+  {
+   "rank": 331,
+   "name": "Brittany Cameron"
+  },
+  {
+   "rank": 358,
+   "name": "Emily Boyd"
+  },
+  {
+   "rank": 374,
+   "name": "Haley Kopmeyer"
+  },
+  {
+   "rank": 388,
+   "name": "Jimmy Maurer"
+  },
+  {
+   "rank": 390,
+   "name": "Joe Bendik"
+  },
+  {
+   "rank": 403,
+   "name": "Jordyn Bloomer"
+  },
+  {
+   "rank": 404,
+   "name": "Josh Cohen"
+  },
+  {
+   "rank": 437,
+   "name": "Mary Lou Breen"
+  },
+  {
+   "rank": 498,
+   "name": "Tyler Miller"
+  },
+  {
+   "rank": 525,
+   "name": "Jon Conway"
+  }
+ ]
+}
