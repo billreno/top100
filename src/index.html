@@ -2520,7 +2520,10 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .yb-club-now .yb-club-all{margin-top:4px}
 #es-topgk .yb-club-now li{margin:1px 0}
 #es-topgk .yb-club-now li.yb-club-lbl{margin-bottom:2px}
-#es-topgk .yb-club-now .yb-club-cur{font-weight:700;color:#111}
+#es-topgk .yb-club-now .yb-club-cur{font-weight:400;color:#111} /* Dec 23, 2026 (Billy): Yearbook club not bolded */
+/* Dec 23, 2026 (Billy): a "(loan: ...)" section of a Yearbook club goes on its own line below the club */
+#es-topgk .yb-club-loan, #es-topgk .yb-club-loan-after{display:block}
+#es-topgk .yb-card .sm .team{font-weight:400}
 #es-topgk .yb-club-now .yb-teams-toggle{display:inline-block;margin:2px 0 0;text-underline-offset:2px}
 #es-topgk .yb-prof-bio{font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#333;text-align:center;margin:12px 0 0;border-top:1px solid #ddd;padding-top:8px}
 #es-topgk .yb-prof-bio p{margin:0 0 6px}
@@ -2865,11 +2868,26 @@ function setYear(y){
 }
 /* Age and team for ranks 2-15 (see real-src/build-age-team.py). Lookup: AGETEAM [gender][name][year] = [age|null, team|null]. */
 var AGETEAM = (function(){ var el = document.getElementById("es-topgk-ageteam"); try { return el ? JSON.parse(el.textContent) : {}; } catch(e){ return {}; } })();
+/* Dec 23, 2026 (Billy): when a Yearbook club is on loan, e.g. "Manchester United (loan: Everton)", the "(loan: ...)"
+   section renders on its own line below the club. Every text piece is escaped. Nested parentheses, e.g. "(loan: PSG (trial))",
+   and a bare "(loan)" are handled; any text after the loan section (e.g. " / Bay FC") follows on its own line. */
+function ybClubLoanHTML(team){
+  var s = String(team), m = /\(\s*loan\s*[:)]/i.exec(s);
+  if(!m) return esc(s);
+  var start = m.index, depth = 0, end = -1;
+  for(var i = start; i < s.length; i++){
+    if(s.charAt(i) === "(") depth++;
+    else if(s.charAt(i) === ")"){ depth--; if(depth === 0){ end = i; break; } }
+  }
+  if(end < 0) return esc(s);
+  var before = s.slice(0, start).replace(/\s+$/, ""), loan = s.slice(start, end + 1), after = s.slice(end + 1).replace(/^\s+/, "");
+  return (before ? esc(before) : "") + '<span class="yb-club-loan">' + esc(loan) + '</span>' + (after ? '<span class="yb-club-loan-after">' + esc(after) + '</span>' : "");
+}
 function ageTeamLines(e, year){
   var g = (AGETEAM[GENDER] || {}), byYear = g[e.name] || {}, v = byYear[String(year)] || [null, null];
   var age = (v[0] === null || v[0] === undefined) ? "n/a" : String(v[0]);
   var team = v[1] ? String(v[1]) : "n/a";
-  return '<span class="age">Age: ' + esc(age) + '</span><span class="team">' + esc(team) + '</span>';
+  return '<span class="age">Age: ' + esc(age) + '</span><span class="team">' + ybClubLoanHTML(team) + '</span>';
 }
 function careerLine(k){ return "Ranked " + k.first + "&ndash;" + k.last + " &middot; best #" + k.peak; }
 /* ===== Dec 16: Yearbook profile panel (left) + 3x5 grid of ranks 1-15 (right). =====
@@ -3084,7 +3102,7 @@ function ybClubBlockHTML(p, year, at){
   }
   var html = '<div class="yb-prof-meta yb-club-now"><div><span class="k">Club in ' + year + ':</span>' + (yrClubs.length ? '' : ' n/a') + '</div>';
   if(yrClubs.length){
-    html += '<ul class="yb-club-yr">' + yrClubs.map(function(t){ return '<li class="yb-club-cur">' + esc(t) + '</li>'; }).join("") + '</ul>';
+    html += '<ul class="yb-club-yr">' + yrClubs.map(function(t){ return '<li class="yb-club-cur">' + ybClubLoanHTML(t) + '</li>'; }).join("") + '</ul>';
   }
   var yrKeys = yrClubs.map(ybTeamNameKey).filter(Boolean);
   var extra = all.filter(function(t){ var k = ybTeamNameKey(t); return !k || yrKeys.indexOf(k) < 0; });
