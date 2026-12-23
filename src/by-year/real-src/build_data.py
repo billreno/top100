@@ -1880,6 +1880,23 @@ assert sorted(men[i]['name'] for i in _i2019) == sorted(
 by_year[2019] = [{'year': 2019, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2019b)]
 men[_i2019[0]:_i2019[-1] + 1] = by_year[2019]
 
+# Billy (Dec 23, 2026, t127u): 2023 Women keep top 6, "7 abby smith 8 atkinson 9 franch
+# 10 c miller 11 mcglynn 12 boyd 13 betos 14 rowland 15 topkins", "clear those 15".
+# #1-#15 = Bella Bixby, Aubrey Kingsbury, Alyssa Naeher, Jane Campbell, Casey Murphy, Phallon Tullis-Joyce,
+# Abby Smith, Katie Atkinson, Adrianna Franch, Cassie Miller, Mandy McGlynn, Emily Boyd, Michelle Betos,
+# Katelyn Rowland, Jalen Tompkins. Abby Smith (#7) and Jalen Tompkins (#15), both in the 2023 Women Consider
+# note, come in; Lainey Burdett (was #14) and Samantha Murphy (was #15) leave the list.
+# All 15 cleared; 2023 Women Consider note removed. Applied after every other 2023 women's step.
+_w2023b = ['Bella Bixby', 'Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Casey Murphy',
+           'Phallon Tullis-Joyce', 'Abby Smith', 'Katie Atkinson', 'Adrianna Franch', 'Cassie Miller',
+           'Mandy McGlynn', 'Emily Boyd', 'Michelle Betos', 'Katelyn Rowland', 'Jalen Tompkins']
+assert len(_w2023b) == 15 and len(set(_w2023b)) == 15
+assert 2023 in won_recent, sorted(won_recent)
+assert sorted(s_[2] for s_ in won_recent[2023]) == sorted(
+    [n for n in _w2023b if n not in ('Abby Smith', 'Jalen Tompkins')]
+    + ['Lainey Burdett', 'Samantha Murphy']), won_recent[2023]
+won_recent[2023] = [(None, None, n) for n in _w2023b]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
