@@ -2223,6 +2223,29 @@ assert sorted(s[2] for s in won_recent[2022]) in (sorted([n for n in _w2022b2 if
                                                  sorted(_w2022b2)), won_recent[2022]
 won_recent[2022] = [(None, None, n) for n in _w2022b2]
 
+# Batch 3 of Billy's signed-off ranking updates (Dec 23, 2026). Placed after every other men's/women's step.
+
+# 2018 Men: Sean Johnson (2018 Men Consider note) takes #14 in place of Joe Bendik; #1-#13 and #15 Patrick McLain
+# unchanged. #14 Sean Johnson left unchecked (#1-#13 stay cleared, #15 unchecked).
+# Sean Johnson removed from the 2018 Men Consider note (Quentin Westberg and the other Consider names kept).
+_set_men_b2(2018,
+    ['Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Brad Guzan', 'Zack Steffen', 'Tim Howard', 'Luis Robles',
+     'Jeff Attinella', 'Jimmy Maurer', 'Nick Rimando', 'Joe Willis', 'Bill Hamid', 'Steve Clark', 'Sean Johnson',
+     'Patrick McLain'],
+    ['Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Brad Guzan', 'Zack Steffen', 'Tim Howard', 'Luis Robles',
+     'Jeff Attinella', 'Jimmy Maurer', 'Nick Rimando', 'Joe Willis', 'Bill Hamid', 'Steve Clark', 'Joe Bendik',
+     'Patrick McLain'])
+
+# 2001 Women: Melissa Moore bumped from #9 to #8; Hope Solo slides from #8 to #9; everyone else unchanged.
+# #8 Melissa Moore cleared; #9 Hope Solo stays unchecked (top 7 stay cleared).
+_w2001b3 = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Emily Shaw', 'Jaime Pagliarulo',
+            'Saskia Webber', 'Melissa Moore', 'Hope Solo', 'Shelley Finger', 'Nicole Barnhart', 'Kristin Luckenbill',
+            'Jenni Branam', 'Melanie Wilson', 'Dawn Greathouse']
+assert len(_w2001b3) == 15 and len(set(_w2001b3)) == 15
+assert 2001 in won_hist, sorted(won_hist)
+assert sorted(won_hist[2001]) == sorted(_w2001b3), won_hist[2001]
+won_hist[2001] = list(_w2001b3)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
