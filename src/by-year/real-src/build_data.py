@@ -2495,6 +2495,91 @@ _set_men_b2(2021,
      'Jimmy Maurer', 'Brad Guzan', 'Tim Melia', 'Bill Hamid', 'Brad Stuver', 'Steve Clark',
      'William Yarbrough', 'Sean Lewis', 'Logan Ketterer'])
 
+# 1989 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): Mark White (was #5) removed; #6 Victor Nogueira slides up to #5
+# and is cleared; Scott Manning (1989 Men Consider note) in at #6, left unchecked. #7-#15 unchanged.
+# Scott Manning removed from the 1989 Men Consider note.
+_set_men_b2(1989,
+    ["Tony Meola", "David Vanole", "Jeff Duback", "Winston DuBose", "Victor Nogueira", "Scott Manning", "Jamie Swanner",
+     "P.J. Johns", "David Brcic", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Juergen Sommer", "Pat Johnston",
+     "Dragan Radovich"],
+    ["Tony Meola", "David Vanole", "Jeff Duback", "Winston DuBose", "Mark White", "Victor Nogueira", "Jamie Swanner",
+     "P.J. Johns", "David Brcic", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Juergen Sommer", "Pat Johnston",
+     "Dragan Radovich"])
+
+# 1993 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): Tim Deck and Dusty Hudock added above Joe Cannon (#12 Tim Deck,
+# #13 Dusty Hudock, both unchecked); Matt Reis (was #15) removed; Joe Cannon moves to #14 and Marcus Hahnemann to #15;
+# Kevin Hartman (was #14) drops off the list. #1-#11 unchanged.
+_set_men_b2(1993,
+    ["Tony Meola", "Brad Friedel", "Mark Dodd", "Kasey Keller", "Juergen Sommer", "Ian Feuer", "Pat Johnston",
+     "Victor Nogueira", "Jamie Swanner", "Mark Simpson", "Jeff Duback", "Tim Deck", "Dusty Hudock", "Joe Cannon",
+     "Marcus Hahnemann"],
+    ["Tony Meola", "Brad Friedel", "Mark Dodd", "Kasey Keller", "Juergen Sommer", "Ian Feuer", "Pat Johnston",
+     "Victor Nogueira", "Jamie Swanner", "Mark Simpson", "Jeff Duback", "Joe Cannon", "Marcus Hahnemann", "Kevin Hartman",
+     "Matt Reis"])
+
+# 1994 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): David Kramer in at #9 and cleared; Matt Reis (was #12) removed;
+# Joe Cannon (was #9) ... Kevin Hartman (was #11) slide down one, #13-#15 unchanged.
+_set_men_b2(1994,
+    ["Tony Meola", "Brad Friedel", "Juergen Sommer", "Kasey Keller", "Mike Ammann", "Mark Dodd", "Ian Feuer",
+     "Marcus Hahnemann", "David Kramer", "Joe Cannon", "Jeff Duback", "Kevin Hartman", "Pat Johnston", "Mark Simpson",
+     "Jamie Swanner"],
+    ["Tony Meola", "Brad Friedel", "Juergen Sommer", "Kasey Keller", "Mike Ammann", "Mark Dodd", "Ian Feuer",
+     "Marcus Hahnemann", "Joe Cannon", "Jeff Duback", "Kevin Hartman", "Matt Reis", "Pat Johnston", "Mark Simpson",
+     "Jamie Swanner"])
+
+# 1995 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): Justin Bryant (was #15) moves up to #7, left unchecked;
+# Joe Cannon (was #7) and Jon Busch (was #10) removed; Kevin Hartman ... Bill Andracki close up; Chris Snitko in at #14
+# and Paul Grafer in at #15, both unchecked.
+_set_men_b2(1995,
+    ["Kasey Keller", "Brad Friedel", "Juergen Sommer", "Tony Meola", "Mark Dodd", "Marcus Hahnemann", "Justin Bryant",
+     "Kevin Hartman", "Ian Feuer", "Mark Simpson", "Bo Oshoniyi", "Mike Ammann", "Bill Andracki", "Chris Snitko",
+     "Paul Grafer"],
+    ["Kasey Keller", "Brad Friedel", "Juergen Sommer", "Tony Meola", "Mark Dodd", "Marcus Hahnemann", "Joe Cannon",
+     "Kevin Hartman", "Ian Feuer", "Jon Busch", "Mark Simpson", "Bo Oshoniyi", "Mike Ammann", "Bill Andracki",
+     "Justin Bryant"])
+
+# 1990 Women (Billy, Dec 23, 2026, Batch 7 via yearly bot): Merridee Proost (was #15) moves up to #9 and is cleared;
+# Karen Romero (was #9) ... Kathy Carter (was #13) slide down one; Briana Scurry (was #14) moves to #15, unchecked.
+_w1990b7 = ["Mary Harvey", "Kim Maslin", "Amy Griffin", "Gretchen Zigante", "Janine Szpara", "Heather Taggart", "Kim Wyant",
+     "Karen Richter", "Merridee Proost", "Karen Romero", "Wendy Logan", "Saskia Webber", "Andrea Rippe", "Kathy Carter",
+     "Briana Scurry"]
+assert len(_w1990b7) == 15 and len(set(_w1990b7)) == 15
+assert 1990 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1990]) in (sorted(["Mary Harvey", "Kim Maslin", "Amy Griffin", "Gretchen Zigante", "Janine Szpara", "Heather Taggart", "Kim Wyant", "Karen Richter", "Karen Romero", "Wendy Logan", "Saskia Webber", "Andrea Rippe", "Kathy Carter", "Briana Scurry", "Merridee Proost"]), sorted(_w1990b7)), won_hist[1990]
+won_hist[1990] = list(_w1990b7)
+
+# 1992 Women (Billy, Dec 23, 2026, Batch 7 via yearly bot): Rebecca Hornbacher (was #15) removed; Karen Romero (1992 Women
+# Consider note) in at #12 and cleared, above Erin Fahey; Erin Fahey (was #12, cleared) slides to #13 and stays cleared;
+# Skye Eddy and Maja Hansen move to #14/#15. Karen Romero removed from the 1992 Women Consider note.
+_w1992b7 = ["Saskia Webber", "Mary Harvey", "Kim Wyant", "Amy Griffin", "Janine Szpara", "Karen Richter", "Sue Wall",
+     "Briana Scurry", "Jen Mead", "Shelley Finger", "Tracy Noonan", "Karen Romero", "Erin Fahey", "Skye Eddy",
+     "Maja Hansen"]
+assert len(_w1992b7) == 15 and len(set(_w1992b7)) == 15
+assert 1992 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1992]) in (sorted(["Saskia Webber", "Mary Harvey", "Kim Wyant", "Amy Griffin", "Janine Szpara", "Karen Richter", "Sue Wall", "Briana Scurry", "Jen Mead", "Shelley Finger", "Tracy Noonan", "Erin Fahey", "Skye Eddy", "Maja Hansen", "Rebecca Hornbacher"]), sorted(_w1992b7)), won_hist[1992]
+won_hist[1992] = list(_w1992b7)
+
+# 1996 Women (Billy, Dec 23, 2026, Batch 7 via yearly bot): Cheryl Loveless in at #14, left unchecked; Melissa Moore
+# (was #14) moves to #15; LaKeysia Beene (was #15) drops off the list.
+_w1996b7 = ["Briana Scurry", "Mary Harvey", "Tracy Noonan", "Saskia Webber", "Janine Szpara", "Jen Mead", "Shelley Finger",
+     "Kim Wyant", "Erin Fahey", "Jen Grissinger", "Siri Mullinix", "Jaime Pagliarulo", "Rebecca Hornbacher", "Cheryl Loveless",
+     "Melissa Moore"]
+assert len(_w1996b7) == 15 and len(set(_w1996b7)) == 15
+assert 1996 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1996]) in (sorted(["Briana Scurry", "Mary Harvey", "Tracy Noonan", "Saskia Webber", "Janine Szpara", "Jen Mead", "Shelley Finger", "Kim Wyant", "Erin Fahey", "Jen Grissinger", "Siri Mullinix", "Jaime Pagliarulo", "Rebecca Hornbacher", "Melissa Moore", "LaKeysia Beene"]), sorted(_w1996b7)), won_hist[1996]
+won_hist[1996] = list(_w1996b7)
+
+# 1987 Women (Billy, Dec 23, 2026, Batch 7 via yearly bot): Joan Schockow (was #14) and Lori Kats (was #15) dropped;
+# Jen Starr in at #14 and Karen Richter in at #15 (both from the 1987 Women Consider note), both unchecked.
+# 1987 Women Consider note removed.
+_w1987b7 = ["Amy Griffin", "Janine Szpara", "Kim Wyant", "Mary Harvey", "Kim Maslin", "Gretchen Zigante", "Tracee Whitley",
+     "Barb Wickstrand", "Anne Sherow", "Carla DeSantis", "Linn Gassaway", "Lindsay Brecher", "Noreen Paris", "Jen Starr",
+     "Karen Richter"]
+assert len(_w1987b7) == 15 and len(set(_w1987b7)) == 15
+assert 1987 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1987]) in (sorted(["Amy Griffin", "Janine Szpara", "Kim Wyant", "Mary Harvey", "Kim Maslin", "Gretchen Zigante", "Tracee Whitley", "Barb Wickstrand", "Anne Sherow", "Carla DeSantis", "Linn Gassaway", "Lindsay Brecher", "Noreen Paris", "Joan Schockow", "Lori Kats"]), sorted(_w1987b7)), won_hist[1987]
+won_hist[1987] = list(_w1987b7)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
