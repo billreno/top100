@@ -2306,6 +2306,54 @@ _set_men_b2(1971,
      'Mickey Cohen'],
     ['Orest Banach', 'Mike Ivanow', 'Dave Jokerst', 'Shep Messing', 'Bob Rigby', 'Ron Mella', 'Cal Kern', 'Alan Mayer', 'Mike Winter', 'Bill Nuttall', 'Mickey Cohen', 'Norm Wingert', 'Steve Burnside', 'Bruce Arena', 'Frank Tusinski'])
 
+# 1965-1968 Men (Billy, Dec 23, 2026): final top 15 for each year; all 15 cleared; Consider notes removed.
+# 1965 Men: #1-#15 = Victor Gerley, Uwe Schwart, Paul Freitag, Gary DeLong, Joe Machnik, Don Brennan,
+# Sandy Feher, John Cotton, Mike Spinello, Thomas Allen, Mike Ivanow, John Garrison, George Scipione,
+# Ted Isaacson, Gerald Vredenburgh. Uwe Schwart, Don Brennan, John Cotton, John Garrison and George Scipione in;
+# Dave Robben, Rob Black, Jim Conley, Dave Jokerst and Ford Brunner off.
+_set_men_b2(1965,
+    ['Victor Gerley', 'Uwe Schwart', 'Paul Freitag', 'Gary DeLong', 'Joe Machnik', 'Don Brennan', 'Sandy Feher',
+     'John Cotton', 'Mike Spinello', 'Thomas Allen', 'Mike Ivanow', 'John Garrison', 'George Scipione',
+     'Ted Isaacson', 'Gerald Vredenburgh'],
+    ['Paul Freitag', 'Victor Gerley', 'Gary DeLong', 'Sandy Feher', 'Dave Robben', 'Joe Machnik', 'Thomas Allen',
+     'Gerald Vredenburgh', 'Rob Black', 'Ted Isaacson', 'Mike Spinello', 'Jim Conley', 'Mike Ivanow', 'Dave Jokerst',
+     'Ford Brunner'])
+
+# 1966 Men: #1-#15 = Victor Gerley, Paul Freitag, Gary DeLong, Mike Ivanow, Sandy Feher, Joe Machnik,
+# Orest Banach, John Garrison, Thomas Allen, Ford Brunner, Gerald Vredenburgh, Joe Baum, Mickey Cohen,
+# Ted Isaacson, Jim Conley. John Garrison, Ford Brunner, Joe Baum and Mickey Cohen in;
+# Dave Jokerst, Dave Robben, Rob Black and Ron Mella off.
+_set_men_b2(1966,
+    ['Victor Gerley', 'Paul Freitag', 'Gary DeLong', 'Mike Ivanow', 'Sandy Feher', 'Joe Machnik', 'Orest Banach',
+     'John Garrison', 'Thomas Allen', 'Ford Brunner', 'Gerald Vredenburgh', 'Joe Baum', 'Mickey Cohen',
+     'Ted Isaacson', 'Jim Conley'],
+    ['Paul Freitag', 'Victor Gerley', 'Gary DeLong', 'Sandy Feher', 'Mike Ivanow', 'Dave Jokerst', 'Orest Banach',
+     'Thomas Allen', 'Gerald Vredenburgh', 'Dave Robben', 'Joe Machnik', 'Rob Black', 'Ted Isaacson', 'Jim Conley',
+     'Ron Mella'])
+
+# 1967 Men: #1-#15 = Paul Freitag, Mike Ivanow, Gary DeLong, Victor Gerley, Orest Banach, Sandy Feher,
+# Ford Brunner, Joe Baum, Mario Jelencovich, Joe Machnik, Mickey Cohen, Dan Bowler, Craig Hannas,
+# Dave Jokerst, Tony DiCicco. Dan Bowler, Craig Hannas and Tony DiCicco in; Dave Robben, Ron Mella and
+# Bill Nuttall off. (Billy wrote "Tony DiCicco Jr."; the canonical spelling used here is "Tony DiCicco".)
+_set_men_b2(1967,
+    ['Paul Freitag', 'Mike Ivanow', 'Gary DeLong', 'Victor Gerley', 'Orest Banach', 'Sandy Feher', 'Ford Brunner',
+     'Joe Baum', 'Mario Jelencovich', 'Joe Machnik', 'Mickey Cohen', 'Dan Bowler', 'Craig Hannas', 'Dave Jokerst',
+     'Tony DiCicco'],
+    ['Paul Freitag', 'Victor Gerley', 'Sandy Feher', 'Gary DeLong', 'Orest Banach', 'Mike Ivanow', 'Dave Jokerst',
+     'Dave Robben', 'Ron Mella', 'Joe Baum', 'Joe Machnik', 'Ford Brunner', 'Mario Jelencovich', 'Mickey Cohen',
+     'Bill Nuttall'])
+
+# 1968 Men: #1-#15 = Gary DeLong, Sandy Feher, Victor Gerley, Paul Freitag, Orest Banach, Mario Jelencovich,
+# Mike Ivanow, Joe Baum, Dave Jokerst, Shep Messing, Bill Nuttall, Craig Hannas, Ron Mella, Bruce Parkhill,
+# Mickey Cohen. Paul Freitag in; Dave Robben off.
+_set_men_b2(1968,
+    ['Gary DeLong', 'Sandy Feher', 'Victor Gerley', 'Paul Freitag', 'Orest Banach', 'Mario Jelencovich', 'Mike Ivanow',
+     'Joe Baum', 'Dave Jokerst', 'Shep Messing', 'Bill Nuttall', 'Craig Hannas', 'Ron Mella', 'Bruce Parkhill',
+     'Mickey Cohen'],
+    ['Victor Gerley', 'Sandy Feher', 'Gary DeLong', 'Orest Banach', 'Mike Ivanow', 'Dave Jokerst', 'Ron Mella',
+     'Joe Baum', 'Mario Jelencovich', 'Bruce Parkhill', 'Dave Robben', 'Shep Messing', 'Mickey Cohen', 'Bill Nuttall',
+     'Craig Hannas'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
