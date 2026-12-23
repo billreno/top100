@@ -2395,6 +2395,12 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 /* Dec 16: small "no photo" symbol right after a Check tab keeper's name. */
 #es-topgk .ck-list .ck-nophoto{display:inline-block;width:13px;height:13px;margin-left:4px;vertical-align:-2px;color:#9aa1a8;flex:none}
 #es-topgk .ck-list li.done .ck-nophoto{color:#b4b9be}
+/* Dec 23, 2026 (Billy): "if i click on a name under the check tab it should take me to their rank river" - Check tab keeper names
+   (and Consider names that have a Rank River) are buttons that open that keeper's Rank River. */
+#es-topgk button.ck-river{appearance:none;-webkit-appearance:none;display:inline;border:0;background:none;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left;text-decoration:inherit;letter-spacing:inherit}
+#es-topgk button.ck-river:hover,#es-topgk button.ck-river:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+#es-topgk .ck-list li.done button.ck-river:hover,#es-topgk .ck-list li.done button.ck-river:focus-visible{text-decoration:line-through underline;text-decoration-color:rgba(138,144,150,.6)}
+#es-topgk .ck-note button.ck-river{color:#005689}
 @media (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
 @container (max-width: 820px){ #es-topgk .ck-cols{grid-template-columns:repeat(4,minmax(150px,1fr));width:max-content;min-width:100%} }
 /* Dec 18, 2026 (Billy): table under the Check columns: the 5 highest-rated keepers without a picture. */
@@ -3578,6 +3584,27 @@ function ckConsiderFilter(txt, list){
   return String(txt).split(",").map(function(x){ return x.trim(); })
     .filter(function(x){ return x && !top[ckConsiderNorm(x)]; }).join(", ");
 }
+/* Dec 23, 2026 (Billy): "if i click on a name under the check tab it should take me to their rank river".
+   Find the key of a keeper in gender g's Year-by-Year data (exact name, else same normalized name); null if they have no Rank River. */
+function ckRiverKey(g, name){
+  if(!(DATA[g] || []).length) return null;
+  if(!MODELS[g]) MODELS[g] = buildModel(g);
+  var KK = MODELS[g].K, nm = String(name || "").replace(/\s+/g, " ").trim();
+  if(KK[nm]) return nm;
+  var want = ckConsiderNorm(nm), keys = Object.keys(KK);
+  for(var i = 0; i < keys.length; i++){ if(ckConsiderNorm(KK[keys[i]].name) === want) return keys[i]; }
+  return null;
+}
+function ckRiverBtn(g, key, label){
+  return '<button type="button" class="ck-river" data-ck-river="' + esc(key) + '" data-g="' + g + '" title="Open ' + esc(label) + '\u2019s Rank River">' + esc(label) + '</button>';
+}
+/* Consider note text: names that appear in that gender's dataset become Rank River links; the others stay plain text. */
+function ckConsiderLinks(txt, g){
+  return String(txt).split(",").map(function(part){
+    var lead = part.match(/^\s*/)[0], name = part.trim(), key = name ? ckRiverKey(g, name) : null;
+    return lead + (key ? ckRiverBtn(g, key, name) : esc(name));
+  }).join(",");
+}
 /* Round 8: note under a Check column, labelled with that column's 3 highest unchecked ranks. */
 function checkNoteHtml(en){
   // Read the embedded JSON directly: on the initial #check load this runs before "var CHECKED" is assigned.
@@ -3593,7 +3620,7 @@ function checkNoteHtml(en){
      listed in the top 15". Drop any named keeper who is already in this year's top 15; omit the block if none remain. */
   txt = ckConsiderFilter(txt, en.list);
   if(!txt) return "";
-  return '<div class="ck-note"><span class="ck-note-lbl">' + lbl + '</span><span class="ck-note-txt">' + esc(txt) + '</span></div>';
+  return '<div class="ck-note"><span class="ck-note-lbl">' + lbl + '</span><span class="ck-note-txt">' + ckConsiderLinks(txt, en.g) + '</span></div>';
 }
 /* Dec 16: Check tab "no photo" symbol. A keeper counts as having a photo when the Yearbook profile panel would show one:
    the Top 100 / Encyclopedia player's photo (matched by normalized name, incl. maiden-name aliases like Hope Solo ->
@@ -3637,7 +3664,7 @@ function renderCheck(){
       '<span class="f">' + fmtNum(en.tally) + ' &times; ' + fmtNum(en.factor) + '</span></button>' +
       '<ol class="ck-list">' + en.list.filter(function(e){ return e.rank <= 15; }).map(function(e){
         var isDone = en.done.indexOf(e.name) >= 0;
-        return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + esc(e.name) + (ckHasPhoto(en, e) ? '' : CK_NOPHOTO) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
+        return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + (e.key && MODELS[en.g] && MODELS[en.g].K[e.key] ? ckRiverBtn(en.g, e.key, e.name) : esc(e.name)) + (ckHasPhoto(en, e) ? '' : CK_NOPHOTO) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
       }).join("") + '</ol>' + checkNoteHtml(en) + '</div>'; /* Dec 22, 2026 (Billy): "can you just have consider gks for every year that isn't cleared?" - Consider notes under all 8 visible columns (was first 4 only) */
   }).join("") + '</div>';
   renderNoPhotoTop();
@@ -3827,6 +3854,18 @@ function renderBioReview(){
 (function(){
   var host = q('[data-ck="cols"]');
   if(host) host.addEventListener("click", function(ev){
+    /* Dec 23, 2026 (Billy): clicking a keeper name (or a Consider name with a Rank River) opens that keeper's Rank River. */
+    var rb = ev.target.closest("[data-ck-river]");
+    if(rb){
+      var rg = rb.getAttribute("data-g"), rkey = rb.getAttribute("data-ck-river");
+      if(rg !== GENDER) switchGender(rg, false);
+      if(MODELS[rg] && MODELS[rg].K[rkey]){
+        goToRiver(rkey);
+        var rp = document.getElementById("es-topgk-panel-river");
+        if(rp && rp.scrollIntoView) rp.scrollIntoView({ block: "start" });
+      }
+      return;
+    }
     var h = ev.target.closest(".ck-head"); if(!h) return;
     var g = h.getAttribute("data-g"), y = +h.getAttribute("data-year");
     if(g !== GENDER) switchGender(g, false);
