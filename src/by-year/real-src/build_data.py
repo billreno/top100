@@ -2418,6 +2418,19 @@ assert 1997 in won_hist, sorted(won_hist)
 assert sorted(won_hist[1997]) in (sorted(_w1997b5[:14] + ['Meredith Flaherty']), sorted(_w1997b5)), won_hist[1997]
 won_hist[1997] = list(_w1997b5)
 
+# 1996 Men (Billy, Dec 23, 2026, t158u): #1-#15 = Kasey Keller, Brad Friedel, Juergen Sommer, Mark Dodd,
+# Tony Meola, Mark Dougherty, Mark Simpson, Zach Thornton, Jeff Causey, Bo Oshoniyi, Mike Ammann, Ian Feuer,
+# Marcus Hahnemann, Jon Busch, Kevin Hartman. Mark Dougherty, Mark Simpson and Zach Thornton (1996 Men Consider
+# note) come in; Joe Cannon (was #5), Matt Reis (was #8) and Tim Howard (was #9) leave the list. All 15 cleared;
+# 1996 Men Consider note removed.
+_set_men_b2(1996,
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mark Dougherty', 'Mark Simpson',
+     'Zach Thornton', 'Jeff Causey', 'Bo Oshoniyi', 'Mike Ammann', 'Ian Feuer', 'Marcus Hahnemann', 'Jon Busch',
+     'Kevin Hartman'],
+    ['Kasey Keller', 'Brad Friedel', 'Tony Meola', 'Mark Dodd', 'Joe Cannon', 'Juergen Sommer', 'Kevin Hartman',
+     'Matt Reis', 'Tim Howard', 'Ian Feuer', 'Jon Busch', 'Bo Oshoniyi', 'Mike Ammann', 'Jeff Causey',
+     'Marcus Hahnemann'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
