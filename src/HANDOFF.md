@@ -792,7 +792,7 @@ Billy (t166u) gave the 1983 Women top 15.
 Billy (t165u) gave the 1984 Women top 15.
 
 - **1984 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
-  1 Kim Wyant, 2 Gina Burrows, 3 Ruth Harker, 4 Beth Huber, 5 Sue O'Hare, 6 Mary Harvey, 7 Gretchen Gegg, 8 Jeanne Paul,
+  1 Kim Wyant, 2 Gina Burrows, 3 Ruth Harker, 4 Beth Huber, 5 Sue O'Hare, 6 Mary Harvey, 7 Gretchen Zigante, 8 Jeanne Paul,
   9 Monica Hall, 10 Linda Hilberath, 11 Lisa Frumhoff, 12 Robyn Waltz, 13 Kim Maslin, 14 Kathleen O’Dell, 15 Kathy Kostic.
 - Previous 1984 Women: Kats, Wyant, Maslin, Harker, Schockow, Harvey, Griffin, Szpara, Burrows, DeSantis, Richter, Taggart,
   Scurry, Webber, Wall.
@@ -811,7 +811,7 @@ Billy (t165u) gave the 1984 Women top 15.
   - 1989 Women: #12 Barb Wickstrand, replacing Heather Taggart (#12, not one of Bill's 1989 slots, so those stay).
   - Wickstrand played at NC State 1984–87 (record book), so she was no longer a college keeper in 1988–89; added anyway
     per Bill.
-- **1985 Women** (t164u), via @@REPLACE_LIST_WOMEN@@: 1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Lori Kats,
+- **1985 Women** (t164u), via @@REPLACE_LIST_WOMEN@@: 1 Gretchen Zigante, 2 Kim Wyant, 3 Kim Maslin, 4 Lori Kats,
   5 Gina Burrows, 6 Ruth Harker, 7 Mary Harvey, 8 Joan Schockow, 9 Barb Wickstrand, 10 Kathleen O’Dell, 11 Kathy Kostic,
   12 Tracee Whitley, 13 Janine Szpara, 14 Noreen Paris, 15 Jan Holland (UMass; 1985 NCAA semifinalist, 0.28 GAA per the
   UMass record book).
@@ -822,7 +822,7 @@ Billy (t165u) gave the 1984 Women top 15.
 Billy (t162u) gave 1986 Women #1–#14 and picked Barb Wickstrand for #15.
 
 - **1986 Women** replaced via @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
-  1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Kathleen O’Dell, 7 Joan Schockow,
+  1 Gretchen Zigante, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Kathleen O’Dell, 7 Joan Schockow,
   8 Kathy Kostic, 9 Amy Griffin, 10 Janine Szpara, 11 Tracee Whitley, 12 Carla DeSantis, 13 Jen Starr, 14 Anne Sherow,
   15 Barb Wickstrand.
 - Previous 1986 Women: Kats, Wyant, Maslin, Harvey, Schockow, Griffin, Szpara, DeSantis, Richter, Taggart, Scurry, Webber,
@@ -835,7 +835,7 @@ Billy (t162u) gave 1986 Women #1–#14 and picked Barb Wickstrand for #15.
 Billy (t161u) gave the full 1987 Women top 15.
 
 - **1987 Women** replaced via new @@REPLACE_LIST_WOMEN@@ in @@by-year/real-src/build_data.py@@:
-  1 Gretchen Gegg, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Joan Schockow, 7 Amy Griffin, 8 Tracee Whitley,
+  1 Gretchen Zigante, 2 Kim Wyant, 3 Kim Maslin, 4 Mary Harvey, 5 Lori Kats, 6 Joan Schockow, 7 Amy Griffin, 8 Tracee Whitley,
   9 Janine Szpara, 10 Anne Sherow, 11 Noreen Paris, 12 Linn Gassaway, 13 Carla DeSantis, 14 Lindsay Brecher, 15 Melissa Gambrell.
 - Previous 1987 Women: Wyant, Maslin, Harvey, Griffin, Szpara, DeSantis, Richter, Taggart, Scurry, Webber, Wall, Eddy, Mead,
   Finger, Noonan.
@@ -911,7 +911,7 @@ None of the 14 keepers was already in that year's top 15, so each addition dropp
 - **1996 Women:** Mary Harvey #5, Jen Grissinger #11. Dropped Meredith Flaherty (#15) and Danielle Dion (#13).
 - **1995 Women:** Karen Romero #10, Maja Hansen #12, Melissa Carr #15. Dropped Danielle Dion (#15) and Jaime Pagliarulo (#14).
 - **1991 Women:** Kim Maslin #3, Lori Walker #11. Dropped Sue Wall (#10) and Skye Eddy (#11).
-- **1990 Women:** Gretchen Gegg #4, Merridee Proost #8, Lindsay Brecher #9. Dropped Sue Wall (#11), Skye Eddy (#12) and Heather Taggart (#10).
+- **1990 Women:** Gretchen Zigante #4, Merridee Proost #8, Lindsay Brecher #9. Dropped Sue Wall (#11), Skye Eddy (#12) and Heather Taggart (#10).
 - Names match the existing data (Aly Winget, Saskia Webber, Kim Maslin, etc.); no duplicates.
 - **Ages:** @@build_age_team.py@@ now also reads birth years from @@goalkeepers.xlsx@@ sheets @@to do@@ and @@ncaa.w@@,
   only for women with no birth year from the existing sources. Romero 1995 age 24, Walker 1991 age 24, Proost 1990 age 22,

@@ -347,7 +347,7 @@ SLOT_WOMEN = {
     1996: {'slots': {5: 'Mary Harvey', 11: 'Jen Grissinger'}, 'drop': ['Meredith Flaherty', 'Danielle Dion']},
     1995: {'slots': {10: 'Karen Romero', 12: 'Maja Hansen', 15: 'Melissa Carr'}, 'drop': ['Danielle Dion', 'Jaime Pagliarulo']},
     1991: {'slots': {3: 'Kim Maslin', 11: 'Lori Walker'}, 'drop': ['Sue Wall', 'Skye Eddy']},
-    1990: {'slots': {4: 'Gretchen Gegg', 8: 'Merridee Proost', 9: 'Lindsay Brecher'}, 'drop': ['Sue Wall', 'Skye Eddy', 'Heather Taggart']},
+    1990: {'slots': {4: 'Gretchen Zigante', 8: 'Merridee Proost', 9: 'Lindsay Brecher'}, 'drop': ['Sue Wall', 'Skye Eddy', 'Heather Taggart']},
 }
 for y, cfg in SLOT_WOMEN.items():
     lst = list(won_hist[y])
@@ -411,22 +411,22 @@ REPLACE_LIST_WOMEN = {
            'Ruth Harker', 'Kim Wyant', 'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz',
            'Ellen Corliss', 'Mary Harvey'],
     # Billy (Dec 17, 2026, t165u): 1984 Women top 15.
-    1984: ['Kim Wyant', 'Gina Burrows', 'Ruth Harker', 'Beth Huber', "Sue O'Hare", 'Mary Harvey', 'Gretchen Gegg',
+    1984: ['Kim Wyant', 'Gina Burrows', 'Ruth Harker', 'Beth Huber', "Sue O'Hare", 'Mary Harvey', 'Gretchen Zigante',
            'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',
            'Kathleen O\u2019Dell', 'Kathy Kostic'],
     # Billy (Dec 17, 2026, t164u): 1985 Women #1-14; #15 Jan Holland (UMass) chosen as strongest verified Fall 1985 keeper not listed.
     # Billy (Dec 18, 2026, t83u): 1985 Women "1 wyant 2 harker 3 szpara 4 burrows 5 whitley 6 maslin 7 o'dell 8 wickstrand
     # 9 harvey", "clear the first 9"; #10-#15 = remaining keepers in their existing relative order.
     1985: ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin',
-           'Kathleen O\u2019Dell', 'Barb Wickstrand', 'Mary Harvey', 'Gretchen Gegg', 'Lori Kats', 'Joan Schockow',
+           'Kathleen O\u2019Dell', 'Barb Wickstrand', 'Mary Harvey', 'Gretchen Zigante', 'Lori Kats', 'Joan Schockow',
            'Kathy Kostic', 'Noreen Paris', 'Jan Holland'],
     # Billy (Dec 17, 2026, t162u): 1986 Women top 15, Barb Wickstrand picked for #15.
     # Billy (Dec 18, 2026): 1986 Women, "1 szpara 2 wyant 3 gegg 4 harvey 5 maslin 6 wickstrand 7 desantis ...
     # then just fill in 8-15 with the remaining names" (remaining keepers keep their relative order).
-    1986: ['Janine Szpara', 'Kim Wyant', 'Gretchen Gegg', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand', 'Carla DeSantis',
+    1986: ['Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand', 'Carla DeSantis',
            'Lori Kats', 'Kathleen O\u2019Dell', 'Joan Schockow', 'Kathy Kostic', 'Amy Griffin', 'Tracee Whitley', 'Jen Starr',
            'Anne Sherow'],
-    1987: ['Gretchen Gegg', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Joan Schockow', 'Amy Griffin',
+    1987: ['Gretchen Zigante', 'Kim Wyant', 'Kim Maslin', 'Mary Harvey', 'Lori Kats', 'Joan Schockow', 'Amy Griffin',
            'Tracee Whitley', 'Janine Szpara', 'Anne Sherow', 'Noreen Paris', 'Linn Gassaway', 'Carla DeSantis',
            'Lindsay Brecher', 'Melissa Gambrell'],
 }
@@ -541,7 +541,7 @@ assert len(_o) == 15 and set(_o[:14]) <= set(won_hist[1997]), won_hist[1997]
 won_hist[1997] = list(_o)
 # Billy (Dec 18, 2026): 1987 Women #1-#15 = Griffin, Szpara, Wyant, Harvey, Maslin, Gegg, Whitley, Wickstrand, Sherow,
 # DeSantis, Gassaway, Brecher, Paris, Schockow, Kats. Applied after the 1987 full-list step and last for women's lists.
-_o = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 'Gretchen Gegg', 'Tracee Whitley', 'Barb Wickstrand', 'Anne Sherow', 'Carla DeSantis', 'Linn Gassaway', 'Lindsay Brecher', 'Noreen Paris', 'Joan Schockow', 'Lori Kats']
+_o = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 'Gretchen Zigante', 'Tracee Whitley', 'Barb Wickstrand', 'Anne Sherow', 'Carla DeSantis', 'Linn Gassaway', 'Lindsay Brecher', 'Noreen Paris', 'Joan Schockow', 'Lori Kats']
 assert sorted(_o) == sorted(won_hist[1987]), won_hist[1987]
 won_hist[1987] = list(_o)
 
@@ -704,7 +704,7 @@ by_year[2004] = sorted(_cur, key=lambda r: r['rank'])
 # Hilberath, Frumhoff) fill #11-#15 in their existing relative order; previous #15 Kathy Kostic drops out.
 # Applied last for the women's lists.
 assert won_hist[1984] == ['Kim Wyant', 'Gina Burrows', 'Ruth Harker', 'Beth Huber', "Sue O'Hare", 'Mary Harvey',
-    'Gretchen Gegg', 'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',
+    'Gretchen Zigante', 'Jeanne Paul', 'Monica Hall', 'Linda Hilberath', 'Lisa Frumhoff', 'Robyn Waltz', 'Kim Maslin',
     'Kathleen O’Dell', 'Kathy Kostic'], won_hist[1984]
 _top = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Kathleen O’Dell',
     'Kim Maslin', 'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz']
@@ -810,7 +810,7 @@ won_recent[2015] = [(None, None, n) for n in W2015]
 assert won_hist[1984][6] == 'Kim Maslin', won_hist[1984]
 won_hist[1984] = won_hist[1984][:6] + won_hist[1984][7:] + ['Joan Schockow']
 assert won_hist[1984] == ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Kathleen ’Dell',
-                          'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Gegg',
+                          'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Zigante',
                           'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow'], won_hist[1984]
 
 # Billy (Dec 19, 2026, t245u): 1990 Women #1-#11 = Harvey, Maslin, Griffin, Szpara, Taggart, Wyant, Romero, Logan,
@@ -819,7 +819,7 @@ assert won_hist[1984] == ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burro
 # Karen Romero come in; Karen Richter (was #11) and Deb Tripaldi (was #14) leave the list.
 won_hist[1990] = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Heather Taggart', 'Kim Wyant',
                   'Karen Romero', 'Wendy Logan', 'Saskia Webber', 'Andrea Rippe', 'Kathy Carter',
-                  'Gretchen Gegg', 'Briana Scurry', 'Merridee Proost', 'Lindsay Brecher']
+                  'Gretchen Zigante', 'Briana Scurry', 'Merridee Proost', 'Lindsay Brecher']
 
 women = []
 for y, names in sorted(WOMEN_1980_1981.items()):
@@ -925,15 +925,15 @@ for r, n in zip(_prev1999, _m1999):
 # Billy (Dec 21, 2026, t270u/t271u): 1988 Women "1 griffin 2 maslin 3 harvey 4 szpara 5 desantis 6 brecher 7 taggart
 # 8 wyant 9 gegg 10 sherow 11 richter 12 carter 13 gambrell 14 starr 15 johanson", "clear them".
 # #1-#15 = Amy Griffin, Kim Maslin, Mary Harvey, Janine Szpara, Carla DeSantis, Lindsay Brecher, Heather Taggart,
-# Kim Wyant, Gretchen Gegg, Anne Sherow, Karen Richter, Kathy Carter, Melissa Gambrell, Jen Starr, Wendy Johanson.
-# Heather Taggart, Gretchen Gegg and Anne Sherow (1988 Women Consider note) come in; Briana Scurry (was #8),
+# Kim Wyant, Gretchen Zigante, Anne Sherow, Karen Richter, Kathy Carter, Melissa Gambrell, Jen Starr, Wendy Johanson.
+# Heather Taggart, Gretchen Zigante and Anne Sherow (1988 Women Consider note) come in; Briana Scurry (was #8),
 # Saskia Webber (was #9) and Barb Wickstrand (was #10) leave. All 15 cleared; 1988 Women Consider note removed.
 _w1988 = ['Amy Griffin', 'Kim Maslin', 'Mary Harvey', 'Janine Szpara', 'Carla DeSantis', 'Lindsay Brecher',
-          'Heather Taggart', 'Kim Wyant', 'Gretchen Gegg', 'Anne Sherow', 'Karen Richter', 'Kathy Carter',
+          'Heather Taggart', 'Kim Wyant', 'Gretchen Zigante', 'Anne Sherow', 'Karen Richter', 'Kathy Carter',
           'Melissa Gambrell', 'Jen Starr', 'Wendy Johanson']
 assert len(_w1988) == 15 and len(set(_w1988)) == 15
 assert sorted(won_hist[1988]) == sorted(
-    [n for n in _w1988 if n not in ('Heather Taggart', 'Gretchen Gegg', 'Anne Sherow')]
+    [n for n in _w1988 if n not in ('Heather Taggart', 'Gretchen Zigante', 'Anne Sherow')]
     + ['Briana Scurry', 'Saskia Webber', 'Barb Wickstrand']), won_hist[1988]
 won_hist[1988] = _w1988
 
@@ -1711,17 +1711,17 @@ won_recent[2019] = [(None, None, n) for n in _w2019b]
 # Billy (Dec 23, 2026, t109u + t109s383): 1989 Women "1 maslin 2 maslin 3 griffin 4 szpara 5 wyant 6 gegg
 # 7 starr 8 richter 9 johanson 10 taggart 11 carter 12 wickstrand 13 gambrell 14 rippe 15 tripaldi", then
 # confirmed "1 Mary Harvey, 2 Kim Maslin"; "clear those 15".
-# #1-#15 = Mary Harvey, Kim Maslin, Amy Griffin, Janine Szpara, Kim Wyant, Gretchen Gegg, Jen Starr,
+# #1-#15 = Mary Harvey, Kim Maslin, Amy Griffin, Janine Szpara, Kim Wyant, Gretchen Zigante, Jen Starr,
 # Karen Richter, Wendy Johanson, Heather Taggart, Kathy Carter, Barb Wickstrand, Melissa Gambrell,
-# Andrea Rippe, Deb Tripaldi. Gretchen Gegg (#6) and Heather Taggart (#10), both in the 1989 Women Consider
+# Andrea Rippe, Deb Tripaldi. Gretchen Zigante (#6) and Heather Taggart (#10), both in the 1989 Women Consider
 # note, come in; Saskia Webber (was #6) and Jen Mead (was #11) leave the list.
 # All 15 cleared; 1989 Women Consider note removed. Applied after every other 1989 women's step.
 _w1989b = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant',
-           'Gretchen Gegg', 'Jen Starr', 'Karen Richter', 'Wendy Johanson', 'Heather Taggart',
+           'Gretchen Zigante', 'Jen Starr', 'Karen Richter', 'Wendy Johanson', 'Heather Taggart',
            'Kathy Carter', 'Barb Wickstrand', 'Melissa Gambrell', 'Andrea Rippe', 'Deb Tripaldi']
 assert len(_w1989b) == 15 and len(set(_w1989b)) == 15
 assert sorted(won_hist[1989]) == sorted(
-    [n for n in _w1989b if n not in ('Gretchen Gegg', 'Heather Taggart')] + ['Saskia Webber', 'Jen Mead']), won_hist[1989]
+    [n for n in _w1989b if n not in ('Gretchen Zigante', 'Heather Taggart')] + ['Saskia Webber', 'Jen Mead']), won_hist[1989]
 won_hist[1989] = list(_w1989b)
 
 # Billy (Dec 23, 2026, t110u): 2017 Women "1 naeher 2 harris 3 franch 4 kopmeyer 5 barnhart 6 betos
@@ -2105,6 +2105,35 @@ assert sorted(men[i]['name'] for i in _i1973b) == sorted(
     + ['Arnie Mausser', 'Bill Mishalow', 'Bob Stetler']), [men[i] for i in _i1973b]
 by_year[1973] = [{'year': 1973, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1973b)]
 men[_i1973b[0]:_i1973b[-1] + 1] = by_year[1973]
+
+# Billy (Dec 23, 2026, t151u): 1985 Women "10 kats 11 LF taylor 12 schockow 13 kositc 14 holland
+# 15 gegg", "clear those 15".
+# #1-#15 = Kim Wyant, Ruth Harker, Janine Szpara, Gina Burrows, Tracee Whitley, Kim Maslin, Kathleen O’Dell,
+# Barb Wickstrand, Mary Harvey, Lori Kats, Lori Farber Taylor, Joan Schockow, Kathy Kostic, Jan Holland,
+# Gretchen Zigante. Jan Holland (1985 Women Consider note) comes in at #14; Lori Kats moves from #12 to #10;
+# Noreen Paris (was #15) leaves the list.
+# All 15 cleared; 1985 Women Consider note (Jan Holland) removed. Applied after every other 1985 women's step.
+_w1985b = ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin',
+           'Kathleen O\u2019Dell', 'Barb Wickstrand', 'Mary Harvey', 'Lori Kats', 'Lori Farber Taylor',
+           'Joan Schockow', 'Kathy Kostic', 'Jan Holland', 'Gretchen Zigante']
+assert len(_w1985b) == 15 and len(set(_w1985b)) == 15
+assert 1985 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1985]) == sorted(
+    [n for n in _w1985b if n != 'Jan Holland'] + ['Noreen Paris']), won_hist[1985]
+won_hist[1985] = list(_w1985b)
+
+# Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
+# (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
+# list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
+for _y in won_hist:
+    won_hist[_y] = ['Gretchen Zigante' if n == 'Gretchen Gegg' else n for n in won_hist[_y]]
+for _y in won_hist_full:
+    won_hist_full[_y] = ['Gretchen Zigante' if n == 'Gretchen Gegg' else n for n in won_hist_full[_y]]
+for _y in won_recent:
+    won_recent[_y] = [tuple(list(s_[:-1]) + ['Gretchen Zigante']) if s_[-1] == 'Gretchen Gegg' else s_ for s_ in won_recent[_y]]
+men = [dict(r, name='Gretchen Zigante') if r['name'] == 'Gretchen Gegg' else r for r in men]
+for _y in list(by_year):
+    by_year[_y] = [dict(r, name='Gretchen Zigante') if r['name'] == 'Gretchen Gegg' else r for r in by_year[_y]]
 
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
