@@ -2066,6 +2066,27 @@ assert sorted(won_hist[1996]) == sorted(
     [n for n in _w1996b if n != 'LaKeysia Beene'] + ['Karen Richter']), won_hist[1996]
 won_hist[1996] = list(_w1996b)
 
+# Billy (Dec 23, 2026, t148u): 2020 Men "11 melia 12 maurer 13 willis 14 yarbrough
+# 15 robles", "clear those 15".
+# #1-#15 = Matt Turner, Zack Steffen, Ethan Horvath, Steve Clark, Josh Cohen, Tyler Miller, Brad Guzan,
+# Sean Johnson, Bill Hamid, Stefan Frei, Tim Melia, Jimmy Maurer, Joe Willis, William Yarbrough, Luis Robles.
+# Jimmy Maurer (#12), Joe Willis (#13), William Yarbrough (#14) and Luis Robles (#15), all in the 2020 Men
+# Consider note, come in; David Bingham (was #12), Sean Lewis (was #13), Jeff Attinella (was #14) and
+# Quentin Westberg (was #15) leave the list.
+# All 15 cleared; 2020 Men Consider note removed.
+# Placed after every other men's step.
+_m2020b = ['Matt Turner', 'Zack Steffen', 'Ethan Horvath', 'Steve Clark', 'Josh Cohen', 'Tyler Miller',
+           'Brad Guzan', 'Sean Johnson', 'Bill Hamid', 'Stefan Frei', 'Tim Melia', 'Jimmy Maurer',
+           'Joe Willis', 'William Yarbrough', 'Luis Robles']
+assert len(_m2020b) == 15 and len(set(_m2020b)) == 15
+_i2020 = [i for i, r in enumerate(men) if r['year'] == 2020]
+assert _i2020 == list(range(_i2020[0], _i2020[-1] + 1)) and len(_i2020) == 15, _i2020
+assert sorted(men[i]['name'] for i in _i2020) == sorted(
+    [n for n in _m2020b if n not in ('Jimmy Maurer', 'Joe Willis', 'William Yarbrough', 'Luis Robles')]
+    + ['David Bingham', 'Sean Lewis', 'Jeff Attinella', 'Quentin Westberg']), [men[i] for i in _i2020]
+by_year[2020] = [{'year': 2020, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2020b)]
+men[_i2020[0]:_i2020[-1] + 1] = by_year[2020]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
