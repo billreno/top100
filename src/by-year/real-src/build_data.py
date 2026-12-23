@@ -2459,6 +2459,20 @@ assert sorted(s[2] for s in won_recent[2016]) in (
            ['Brett Maron', 'Adelaide Gay', 'Michele Dalton', 'Aubrey Kingsbury']), sorted(_w2016b)), won_recent[2016]
 won_recent[2016] = [(None, None, n) for n in _w2016b]
 
+# 1964 Men (Billy, Dec 23, 2026, via yearly bot): #1-#15 = Uwe Schwart, Victor Gerley, Paul Freitag,
+# Hank Noga, Gary DeLong, Sandy Feher, Joe Machnik, Timothy Tarpley, Bob Johnson, Frank Mangiola,
+# Dave Robben, Mike Spinello, Charlie Toth, John Garrison, Robert Levering. Confirmed swap: #11 Dave Robben
+# above #12 Mike Spinello. Bob Johnson, Charlie Toth, John Garrison and Robert Levering (1964 Men Consider
+# note) come in; Thomas Allen (was #11), Gerald Vredenburgh (was #12), Rob Black (was #13) and Ted Isaacson
+# (was #14) leave the list. All 15 cleared; 1964 Men Consider note removed.
+_set_men_b2(1964,
+    ['Uwe Schwart', 'Victor Gerley', 'Paul Freitag', 'Hank Noga', 'Gary DeLong', 'Sandy Feher', 'Joe Machnik',
+     'Timothy Tarpley', 'Bob Johnson', 'Frank Mangiola', 'Dave Robben', 'Mike Spinello', 'Charlie Toth',
+     'John Garrison', 'Robert Levering'],
+    ['Paul Freitag', 'Uwe Schwart', 'Victor Gerley', 'Gary DeLong', 'Sandy Feher', 'Hank Noga', 'Timothy Tarpley',
+     'Dave Robben', 'Frank Mangiola', 'Joe Machnik', 'Thomas Allen', 'Gerald Vredenburgh', 'Rob Black',
+     'Ted Isaacson', 'Mike Spinello'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
