@@ -2149,6 +2149,80 @@ assert sorted(won_hist[1986]) in (sorted(
     [n for n in _w1986b if n != 'Noreen Paris'] + ['Anne Sherow']), sorted(_w1986b)), won_hist[1986]
 won_hist[1986] = list(_w1986b)
 
+# Batch 2 of Billy's signed-off ranking updates (Dec 23, 2026). Placed after every other men's/women's step.
+
+def _set_men_b2(y, new, prev):
+    assert len(new) == 15 and len(set(new)) == 15
+    idx = [i for i, r in enumerate(men) if r['year'] == y]
+    assert idx == list(range(idx[0], idx[-1] + 1)) and len(idx) == 15, idx
+    cur = [men[i]['name'] for i in sorted(idx, key=lambda i: men[i]['rank'])]
+    assert cur in (prev, new), (y, cur)
+    by_year[y] = [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(new)]
+    men[idx[0]:idx[-1] + 1] = by_year[y]
+
+# 2024 Men: #8 Tyler Miller removed; #9-#15 move up to #8-#14; Stefan Frei (2024 Men Consider note) in at #15.
+# #1-#7 stay cleared; #8-#15 left unchecked. Stefan Frei removed from the 2024 Men Consider note.
+_set_men_b2(2024,
+    ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady', 'Roman Celentano',
+     'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen', 'John McCarthy', 'William Yarbrough',
+     'Gabriel Slonina', 'Stefan Frei'],
+    ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady', 'Roman Celentano',
+     'Tyler Miller', 'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen', 'John McCarthy',
+     'William Yarbrough', 'Gabriel Slonina'])
+
+# 2015 Men: #12 Chris Seitz dropped; #13-#15 move up to #12-#14; David Bingham (2015 Men Consider note) in at #15.
+# #1-#11 stay cleared; #12-#15 left unchecked. David Bingham removed from the 2015 Men Consider note.
+_set_men_b2(2015,
+    ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei',
+     'Steve Clark', 'Tim Melia', 'Tyler Deric', 'Bill Hamid', 'Evan Bush', 'Brian Rowe', 'Bobby Shuttleworth',
+     'David Bingham'],
+    ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei',
+     'Steve Clark', 'Tim Melia', 'Tyler Deric', 'Bill Hamid', 'Chris Seitz', 'Evan Bush', 'Brian Rowe',
+     'Bobby Shuttleworth'])
+
+# 2017 Men: #12 Steve Clark replaced by Alex Bono (2017 Men Consider note); #12 Alex Bono cleared.
+# Alex Bono removed from the 2017 Men Consider note.
+_set_men_b2(2017,
+    ['Brad Guzan', 'Tim Howard', 'Tim Melia', 'Joe Bendik', 'Luis Robles', 'Ethan Horvath', 'Stefan Frei',
+     'Bill Hamid', 'Tyler Deric', 'Jimmy Maurer', 'Joe Willis', 'Alex Bono', 'Nick Rimando', 'Bobby Shuttleworth',
+     'Sean Johnson'],
+    ['Brad Guzan', 'Tim Howard', 'Tim Melia', 'Joe Bendik', 'Luis Robles', 'Ethan Horvath', 'Stefan Frei',
+     'Bill Hamid', 'Tyler Deric', 'Jimmy Maurer', 'Joe Willis', 'Steve Clark', 'Nick Rimando', 'Bobby Shuttleworth',
+     'Sean Johnson'])
+
+# 2025 Men: #12 John McCarthy cleared. Gabriel Slonina (#13) and Bill Hamid (#15) dropped; Patrick Schulte takes
+# #13 and Sean Johnson takes #15 (both from the 2025 Men Consider note); Josh Cohen stays #14.
+# #13-#15 left unchecked. Patrick Schulte and Sean Johnson removed from the 2025 Men Consider note.
+_set_men_b2(2025,
+    ['Matt Turner', 'Matt Freese', 'Zack Steffen', 'Ethan Horvath', 'Joe Willis', 'Chris Brady', 'Brad Stuver',
+     'Roman Celentano', 'Carlos dos Santos', 'Jonathan Klinsmann', 'Stefan Frei', 'John McCarthy',
+     'Patrick Schulte', 'Josh Cohen', 'Sean Johnson'],
+    ['Matt Turner', 'Matt Freese', 'Zack Steffen', 'Ethan Horvath', 'Joe Willis', 'Chris Brady', 'Brad Stuver',
+     'Roman Celentano', 'Carlos dos Santos', 'Jonathan Klinsmann', 'Stefan Frei', 'John McCarthy',
+     'Gabriel Slonina', 'Josh Cohen', 'Bill Hamid'])
+
+# 2014 Women: Kelsey Wys (2014 Women Consider note) in at #12; Adrianna Franch (was #12) leaves the list;
+# #13-#15 Robyn Jones, Allison Lipsher, Aubrey Kingsbury unchanged. #12 Kelsey Wys cleared.
+# Kelsey Wys removed from the 2014 Women Consider note.
+_w2014b2 = ['Hope Solo', 'Alyssa Naeher', 'Ashlyn Harris', 'Nicole Barnhart', 'Jillian Loyden', 'Libby Stout',
+            'Katie Fraine', 'Brittany Cameron', 'Haley Kopmeyer', 'Michelle Betos', 'Chantel Jones', 'Kelsey Wys',
+            'Robyn Jones', 'Allison Lipsher', 'Aubrey Kingsbury']
+assert len(_w2014b2) == 15 and len(set(_w2014b2)) == 15
+assert sorted(won_hist[2014]) in (sorted([n for n in _w2014b2 if n != 'Kelsey Wys'] + ['Adrianna Franch']),
+                                  sorted(_w2014b2)), won_hist[2014]
+won_hist[2014] = list(_w2014b2)
+
+# 2022 Women: Katie Atkinson (nee Lund) in at #10; Ashlyn Harris and Katie Fraine slide to #11 and #12;
+# Adelaide Gay (was #12) leaves the list; #13-#15 unchanged. #10 Katie Atkinson cleared;
+# #11 Ashlyn Harris and #12 Katie Fraine stay unchecked.
+_w2022b2 = ['Bella Bixby', 'Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Casey Murphy', 'Adrianna Franch',
+            'Phallon Tullis-Joyce', 'Michelle Betos', 'Mandy McGlynn', 'Katie Atkinson', 'Ashlyn Harris',
+            'Katie Fraine', 'Emily Boyd', 'Katelyn Rowland', 'Cassie Miller']
+assert len(_w2022b2) == 15 and len(set(_w2022b2)) == 15
+assert sorted(s[2] for s in won_recent[2022]) in (sorted([n for n in _w2022b2 if n != 'Katie Atkinson'] + ['Adelaide Gay']),
+                                                 sorted(_w2022b2)), won_recent[2022]
+won_recent[2022] = [(None, None, n) for n in _w2022b2]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
