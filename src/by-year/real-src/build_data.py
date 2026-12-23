@@ -2049,6 +2049,23 @@ assert sorted(men[i]['name'] for i in _i2005) == sorted(
 by_year[2005] = [{'year': 2005, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2005b)]
 men[_i2005[0]:_i2005[-1] + 1] = by_year[2005]
 
+# Billy (Dec 23, 2026, t147u): 1996 Women "5 szpara 6 mead 7 finger 8 wyant 9 fahey 10 grissinger
+# 11 mullinix 12 pagliarulo 13 hornbacher 14 moore 15 beene", "clear top 12".
+# #1-#15 = Briana Scurry, Mary Harvey, Tracy Noonan, Saskia Webber, Janine Szpara, Jen Mead, Shelley Finger,
+# Kim Wyant, Erin Fahey, Jen Grissinger, Siri Mullinix, Jaime Pagliarulo, Rebecca Hornbacher, Melissa Moore,
+# LaKeysia Beene. Siri Mullinix moves from #15 to #11; LaKeysia Beene (1996 Women Consider note) comes in at #15;
+# Karen Richter (was #8) leaves the list.
+# #1-#12 cleared; #13 Rebecca Hornbacher, #14 Melissa Moore and #15 LaKeysia Beene left unchecked.
+# 1996 Women Consider note reduced to Jennifer Renola. Applied after every other 1996 women's step.
+_w1996b = ['Briana Scurry', 'Mary Harvey', 'Tracy Noonan', 'Saskia Webber', 'Janine Szpara',
+           'Jen Mead', 'Shelley Finger', 'Kim Wyant', 'Erin Fahey', 'Jen Grissinger',
+           'Siri Mullinix', 'Jaime Pagliarulo', 'Rebecca Hornbacher', 'Melissa Moore', 'LaKeysia Beene']
+assert len(_w1996b) == 15 and len(set(_w1996b)) == 15
+assert 1996 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1996]) == sorted(
+    [n for n in _w1996b if n != 'LaKeysia Beene'] + ['Karen Richter']), won_hist[1996]
+won_hist[1996] = list(_w1996b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
