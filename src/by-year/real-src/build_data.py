@@ -1708,6 +1708,22 @@ assert sorted(s_[2] for s_ in won_recent[2019]) == sorted(
     [n for n in _w2019b if n not in ('Katelyn Rowland', 'Emily Armstrong')] + ['Audrey Baldwin', 'Katie Fraine']), won_recent[2019]
 won_recent[2019] = [(None, None, n) for n in _w2019b]
 
+# Billy (Dec 23, 2026, t109u + t109s383): 1989 Women "1 maslin 2 maslin 3 griffin 4 szpara 5 wyant 6 gegg
+# 7 starr 8 richter 9 johanson 10 taggart 11 carter 12 wickstrand 13 gambrell 14 rippe 15 tripaldi", then
+# confirmed "1 Mary Harvey, 2 Kim Maslin"; "clear those 15".
+# #1-#15 = Mary Harvey, Kim Maslin, Amy Griffin, Janine Szpara, Kim Wyant, Gretchen Gegg, Jen Starr,
+# Karen Richter, Wendy Johanson, Heather Taggart, Kathy Carter, Barb Wickstrand, Melissa Gambrell,
+# Andrea Rippe, Deb Tripaldi. Gretchen Gegg (#6) and Heather Taggart (#10), both in the 1989 Women Consider
+# note, come in; Saskia Webber (was #6) and Jen Mead (was #11) leave the list.
+# All 15 cleared; 1989 Women Consider note removed. Applied after every other 1989 women's step.
+_w1989b = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant',
+           'Gretchen Gegg', 'Jen Starr', 'Karen Richter', 'Wendy Johanson', 'Heather Taggart',
+           'Kathy Carter', 'Barb Wickstrand', 'Melissa Gambrell', 'Andrea Rippe', 'Deb Tripaldi']
+assert len(_w1989b) == 15 and len(set(_w1989b)) == 15
+assert sorted(won_hist[1989]) == sorted(
+    [n for n in _w1989b if n not in ('Gretchen Gegg', 'Heather Taggart')] + ['Saskia Webber', 'Jen Mead']), won_hist[1989]
+won_hist[1989] = list(_w1989b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
