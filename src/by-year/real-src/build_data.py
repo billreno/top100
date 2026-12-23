@@ -2431,6 +2431,18 @@ _set_men_b2(1996,
      'Matt Reis', 'Tim Howard', 'Ian Feuer', 'Jon Busch', 'Bo Oshoniyi', 'Mike Ammann', 'Jeff Causey',
      'Marcus Hahnemann'])
 
+# 2008 Men (Billy, Dec 23, 2026, t159u): #1-#5 unchanged; #6-#15 = Kasey Keller, Matt Reis, Nick Rimando,
+# Troy Perkins, Kevin Hartman, Joe Cannon, Will Hesmer, Zach Wells, Jon Conway, Matt Pickens. Kasey Keller
+# (2008 Men Consider note) comes in at #6; Dan Kennedy (was #14) leaves the list. All 15 cleared; 2008 Men
+# Consider note removed.
+_set_men_b2(2008,
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Jon Busch', 'Kasey Keller', 'Matt Reis',
+     'Nick Rimando', 'Troy Perkins', 'Kevin Hartman', 'Joe Cannon', 'Will Hesmer', 'Zach Wells', 'Jon Conway',
+     'Matt Pickens'],
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Jon Busch', 'Matt Reis', 'Will Hesmer',
+     'Jon Conway', 'Nick Rimando', 'Kevin Hartman', 'Troy Perkins', 'Joe Cannon', 'Zach Wells', 'Dan Kennedy',
+     'Matt Pickens'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
