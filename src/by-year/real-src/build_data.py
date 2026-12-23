@@ -1951,6 +1951,23 @@ assert sorted(s_[2] for s_ in won_recent[2021]) == sorted(
     + ['Katie Fraine', 'Bryane Heaberlin', 'Audrey Baldwin']), won_recent[2021]
 won_recent[2021] = [(None, None, n) for n in _w2021b]
 
+# Billy (Dec 23, 2026, t136u): 2013 Women "9 fraine 10 maron 11 r jones 12 lipsher 13 dalton
+# 14 stout 15 c jones", "clear those 15". #11 = Robyn Jones, #15 = Chantel Jones.
+# #1-#15 = Hope Solo, Nicole Barnhart, Jillian Loyden, Ashlyn Harris, Adrianna Franch, Brittany Cameron,
+# Alyssa Naeher, Michelle Betos, Katie Fraine, Brett Maron, Robyn Jones, Allison Lipsher, Michele Dalton,
+# Libby Stout, Chantel Jones. Brett Maron (#10) and Michele Dalton (#13), both in the 2013 Women Consider
+# note, come in; Haley Kopmeyer (was #14) and Aubrey Kingsbury (was #15) leave the list.
+# All 15 cleared; 2013 Women Consider note removed. Applied after every other 2013 women's step.
+_w2013b = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Ashlyn Harris', 'Adrianna Franch',
+           'Brittany Cameron', 'Alyssa Naeher', 'Michelle Betos', 'Katie Fraine', 'Brett Maron',
+           'Robyn Jones', 'Allison Lipsher', 'Michele Dalton', 'Libby Stout', 'Chantel Jones']
+assert len(_w2013b) == 15 and len(set(_w2013b)) == 15
+assert 2013 in won_hist, sorted(won_hist)
+assert sorted(won_hist[2013]) == sorted(
+    [n for n in _w2013b if n not in ('Brett Maron', 'Michele Dalton')]
+    + ['Haley Kopmeyer', 'Aubrey Kingsbury']), won_hist[2013]
+won_hist[2013] = list(_w2013b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
