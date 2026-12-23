@@ -1865,6 +1865,21 @@ assert sorted(men[i]['name'] for i in _i2014) == sorted(
 by_year[2014] = [{'year': 2014, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2014b)]
 men[_i2014[0]:_i2014[-1] + 1] = by_year[2014]
 
+# Billy (Dec 23, 2026, t131u): 2019 Men "15 - quentin westberg", "Clear 2019 for the men."
+# #1-#14 unchanged; #15 = Quentin Westberg (2019 Men Consider note), replacing Patrick McLain (was #15).
+# All 15 cleared; 2019 Men Consider note removed.
+# Placed after every other men's step.
+_m2019b = ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Tyler Miller',
+           'Bill Hamid', 'Jeff Attinella', 'Luis Robles', 'Jimmy Maurer', 'Steve Clark', 'Sean Johnson',
+           'David Bingham', 'Tim Howard', 'Quentin Westberg']
+assert len(_m2019b) == 15 and len(set(_m2019b)) == 15
+_i2019 = [i for i, r in enumerate(men) if r['year'] == 2019]
+assert _i2019 == list(range(_i2019[0], _i2019[-1] + 1)) and len(_i2019) == 15, _i2019
+assert sorted(men[i]['name'] for i in _i2019) == sorted(
+    [n for n in _m2019b if n != 'Quentin Westberg'] + ['Patrick McLain']), [men[i] for i in _i2019]
+by_year[2019] = [{'year': 2019, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2019b)]
+men[_i2019[0]:_i2019[-1] + 1] = by_year[2019]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
