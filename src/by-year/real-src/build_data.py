@@ -1897,6 +1897,24 @@ assert sorted(s_[2] for s_ in won_recent[2023]) == sorted(
     + ['Lainey Burdett', 'Samantha Murphy']), won_recent[2023]
 won_recent[2023] = [(None, None, n) for n in _w2023b]
 
+# Billy (Dec 23, 2026, t130u): 2019 Women "9 boyd 10 kopmeyer 11 rowland 12 betos 13 l harris 14 wys
+# 15 seabert", "clear those 15". #13 = Lindsey Harris.
+# #1-#15 = Alyssa Naeher, Aubrey Kingsbury, Ashlyn Harris, Jane Campbell, Adrianna Franch, Nicole Barnhart,
+# Bryane Heaberlin, Britt Eckerstrom, Emily Boyd, Haley Kopmeyer, Katelyn Rowland, Michelle Betos,
+# Lindsey Harris, Kelsey Wys, Hannah Seabert. Emily Boyd (#9), Kelsey Wys (#14) and Hannah Seabert (#15),
+# all in the 2019 Women Consider note, come in; Emily Armstrong (was #13), Emily Dolan (was #14) and
+# Megan Dorsey (was #15) leave the list.
+# All 15 cleared; 2019 Women Consider note removed. Applied after every other 2019 women's step.
+_w2019c = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch',
+           'Nicole Barnhart', 'Bryane Heaberlin', 'Britt Eckerstrom', 'Emily Boyd', 'Haley Kopmeyer',
+           'Katelyn Rowland', 'Michelle Betos', 'Lindsey Harris', 'Kelsey Wys', 'Hannah Seabert']
+assert len(_w2019c) == 15 and len(set(_w2019c)) == 15
+assert 2019 in won_recent, sorted(won_recent)
+assert sorted(s_[2] for s_ in won_recent[2019]) == sorted(
+    [n for n in _w2019c if n not in ('Emily Boyd', 'Kelsey Wys', 'Hannah Seabert')]
+    + ['Emily Armstrong', 'Emily Dolan', 'Megan Dorsey']), won_recent[2019]
+won_recent[2019] = [(None, None, n) for n in _w2019c]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
