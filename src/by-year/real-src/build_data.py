@@ -1724,6 +1724,25 @@ assert sorted(won_hist[1989]) == sorted(
     [n for n in _w1989b if n not in ('Gretchen Gegg', 'Heather Taggart')] + ['Saskia Webber', 'Jen Mead']), won_hist[1989]
 won_hist[1989] = list(_w1989b)
 
+# Billy (Dec 23, 2026, t110u): 2017 Women "1 naeher 2 harris 3 franch 4 kopmeyer 5 barnhart 6 betos
+# 7 kingsbury 8 stout 9 cameron 10 haracic 11 gay 12 harris 13 fraine 14 ritichie", "clear the top 13.
+# remove criscione and solo." #2 = Ashlyn Harris, #12 = Lindsey Harris, #14 = Rebecca Ritchie.
+# #1-#15 = Alyssa Naeher, Ashlyn Harris, Adrianna Franch, Haley Kopmeyer, Nicole Barnhart, Michelle Betos,
+# Aubrey Kingsbury, Libby Stout, Brittany Cameron, Didi Haracic, Adelaide Gay, Lindsey Harris, Katie Fraine,
+# Rebecca Ritchie, Audrey Baldwin. Arianna Criscione (was #12) and Hope Solo (was #14) are removed.
+# Lindsey Harris (#12) comes in from the 2017 Women Consider note. No other existing top-15 keeper was left,
+# so #15 = Audrey Baldwin, the highest-ranked American in the 2017 women monthly rankings not already listed
+# (annual #16, weighted avg 16.467 over 12 months).
+# #1-#13 cleared; #14 Rebecca Ritchie and #15 Audrey Baldwin left unchecked. 2017 Women Consider note replaced
+# with Billy's list (Lindsey Harris dropped because she is now #12). Applied after every other 2017 women's step.
+_w2017b = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart',
+           'Michelle Betos', 'Aubrey Kingsbury', 'Libby Stout', 'Brittany Cameron', 'Didi Haracic',
+           'Adelaide Gay', 'Lindsey Harris', 'Katie Fraine', 'Rebecca Ritchie', 'Audrey Baldwin']
+assert len(_w2017b) == 15 and len(set(_w2017b)) == 15
+assert sorted(s_[2] for s_ in won_recent[2017]) == sorted(
+    [n for n in _w2017b if n not in ('Lindsey Harris', 'Audrey Baldwin')] + ['Arianna Criscione', 'Hope Solo']), won_recent[2017]
+won_recent[2017] = [(None, None, n) for n in _w2017b]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
