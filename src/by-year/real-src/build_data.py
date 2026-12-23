@@ -2296,6 +2296,16 @@ assert sorted(won_hist[1990]) in (sorted([n for n in _w1990b4 if n != 'Karen Ric
                                  sorted(_w1990b4)), won_hist[1990]
 won_hist[1990] = list(_w1990b4)
 
+# 1971 Men (Billy, Dec 23, 2026): #1-#15 = Orest Banach, Mike Ivanow, Shep Messing, Joe Right, Ron Mella,
+# Dave Jokerst, Cal Kern, Bob Rigby, Bill Nuttall, Alan Mayer, Mike Winter, Joe Baum, Steve Burnside,
+# Norm Wingert, Mickey Cohen. Joe Right (1971 Men Consider note) in at #4 and Joe Baum (Consider note) in at #12;
+# Bruce Arena (was #14) and Frank Tusinski (was #15) leave the list. All 15 cleared; 1971 Men Consider note removed.
+_set_men_b2(1971,
+    ['Orest Banach', 'Mike Ivanow', 'Shep Messing', 'Joe Right', 'Ron Mella', 'Dave Jokerst', 'Cal Kern',
+     'Bob Rigby', 'Bill Nuttall', 'Alan Mayer', 'Mike Winter', 'Joe Baum', 'Steve Burnside', 'Norm Wingert',
+     'Mickey Cohen'],
+    ['Orest Banach', 'Mike Ivanow', 'Dave Jokerst', 'Shep Messing', 'Bob Rigby', 'Ron Mella', 'Cal Kern', 'Alan Mayer', 'Mike Winter', 'Bill Nuttall', 'Mickey Cohen', 'Norm Wingert', 'Steve Burnside', 'Bruce Arena', 'Frank Tusinski'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
