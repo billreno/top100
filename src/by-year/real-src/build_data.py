@@ -1767,6 +1767,26 @@ else:
         + ['Janine Szpara', 'Rebecca Hornbacher', 'Danielle Dion']), won_hist[1999]
     won_hist[1999] = list(_w1999b)
 
+# Billy (Dec 23, 2026, t116u): 2016 Men "1 guzan 2 howard 3 robles 4 rimando 5 frei 6 yarbrough 7 bingham
+# 8 s johnson 9 melia 10 willis 11 maurer 12 s clark 13 hamid 14 seitz 15 rowe", "clear those 15".
+# #1-#15 = Brad Guzan, Tim Howard, Luis Robles, Nick Rimando, Stefan Frei, William Yarbrough, David Bingham,
+# Sean Johnson, Tim Melia, Joe Willis, Jimmy Maurer, Steve Clark, Bill Hamid, Chris Seitz, Brian Rowe.
+# Sean Johnson (#8) and Chris Seitz (#14), both in the 2016 Men Consider note, come in; Alex Horwath (was #13)
+# and Evan Bush (was #14) leave the list.
+# All 15 cleared; 2016 Men Consider note removed.
+# Placed after every other men's step.
+_m2016b = ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'Stefan Frei', 'William Yarbrough',
+           'David Bingham', 'Sean Johnson', 'Tim Melia', 'Joe Willis', 'Jimmy Maurer', 'Steve Clark',
+           'Bill Hamid', 'Chris Seitz', 'Brian Rowe']
+assert len(_m2016b) == 15 and len(set(_m2016b)) == 15
+_i2016 = [i for i, r in enumerate(men) if r['year'] == 2016]
+assert _i2016 == list(range(_i2016[0], _i2016[-1] + 1)) and len(_i2016) == 15, _i2016
+assert sorted(men[i]['name'] for i in _i2016) == sorted(
+    [n for n in _m2016b if n not in ('Sean Johnson', 'Chris Seitz')]
+    + ['Alex Horwath', 'Evan Bush']), [men[i] for i in _i2016]
+by_year[2016] = [{'year': 2016, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2016b)]
+men[_i2016[0]:_i2016[-1] + 1] = by_year[2016]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
