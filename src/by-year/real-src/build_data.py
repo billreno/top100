@@ -1933,6 +1933,24 @@ assert sorted(won_hist[2003]) == sorted(
     + ['Ashlyn Harris', 'Jillian Loyden', 'Kati Jo Spisak', 'Cori Alexander']), won_hist[2003]
 won_hist[2003] = list(_w2003b)
 
+# Billy (Dec 23, 2026, t135u): 2021 Women "8 miller 9 a harris 10 mcglynn 11 rowland 12 smith
+# 13 marckese 14 barnhart 15 l harris", "clear those 15". #9 = Ashlyn Harris, #15 = Lindsey Harris.
+# #1-#15 = Aubrey Kingsbury, Bella Bixby, Alyssa Naeher, Jane Campbell, Michelle Betos, Adrianna Franch,
+# Casey Murphy, Cassie Miller, Ashlyn Harris, Mandy McGlynn, Katelyn Rowland, Abby Smith, Kaylan Marckese,
+# Nicole Barnhart, Lindsey Harris. Ashlyn Harris, Kaylan Marckese and Nicole Barnhart, all in the 2021 Women
+# Consider note, come in; Katie Fraine (was #9), Bryane Heaberlin (was #10) and Audrey Baldwin (was #15)
+# leave the list.
+# All 15 cleared; 2021 Women Consider note removed. Applied after every other 2021 women's step.
+_w2021b = ['Aubrey Kingsbury', 'Bella Bixby', 'Alyssa Naeher', 'Jane Campbell', 'Michelle Betos',
+           'Adrianna Franch', 'Casey Murphy', 'Cassie Miller', 'Ashlyn Harris', 'Mandy McGlynn',
+           'Katelyn Rowland', 'Abby Smith', 'Kaylan Marckese', 'Nicole Barnhart', 'Lindsey Harris']
+assert len(_w2021b) == 15 and len(set(_w2021b)) == 15
+assert 2021 in won_recent, sorted(won_recent)
+assert sorted(s_[2] for s_ in won_recent[2021]) == sorted(
+    [n for n in _w2021b if n not in ('Ashlyn Harris', 'Kaylan Marckese', 'Nicole Barnhart')]
+    + ['Katie Fraine', 'Bryane Heaberlin', 'Audrey Baldwin']), won_recent[2021]
+won_recent[2021] = [(None, None, n) for n in _w2021b]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
