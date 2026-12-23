@@ -2354,6 +2354,70 @@ _set_men_b2(1968,
      'Joe Baum', 'Mario Jelencovich', 'Bruce Parkhill', 'Dave Robben', 'Shep Messing', 'Mickey Cohen', 'Bill Nuttall',
      'Craig Hannas'])
 
+# Batch 5 of Billy's signed-off ranking updates (Dec 23, 2026). Placed after every other men's/women's step.
+
+# 1953 Men: Bob Burkard (was #2) moves to #1; Frank Borghi slides to #2; #3-#15 unchanged.
+# #1 not cleared (not requested); no 1953 check-offs. Cecil Moore is already #7, so not added to Consider.
+_set_men_b2(1953,
+    ['Bob Burkard', 'Frank Borghi', 'Gene Olaff', 'Hank Noga', 'Gino Gardassanich', 'Louis Scott', 'Cecil Moore',
+     'Vic Ottoboni', 'Svend Engedal', 'Don Malinowski', 'Ted Bondi', 'Juri Kulishenko', 'Bob Yingling',
+     'Mike McGrail', 'Will Ferguson'],
+    ['Frank Borghi', 'Bob Burkard', 'Gene Olaff', 'Hank Noga', 'Gino Gardassanich', 'Louis Scott', 'Cecil Moore',
+     'Vic Ottoboni', 'Svend Engedal', 'Don Malinowski', 'Ted Bondi', 'Juri Kulishenko', 'Bob Yingling',
+     'Mike McGrail', 'Will Ferguson'])
+
+# 1955 Men: bump Don Malinowski from #7 to #1; #1-#6 Frank Borghi ... Cecil Moore slide down to #2-#7;
+# #8-#15 unchanged. #1 Don Malinowski cleared.
+_set_men_b2(1955,
+    ['Don Malinowski', 'Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Svend Engedal', 'Cecil Moore',
+     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando Jones', 'Bob Yingling', 'Helmut Michel',
+     'Frank Alameda', 'Michael Easterling'],
+    ['Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Svend Engedal', 'Cecil Moore', 'Don Malinowski',
+     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando Jones', 'Bob Yingling', 'Helmut Michel',
+     'Frank Alameda', 'Michael Easterling'])
+
+# 1937 Men: bump Ray Voltz from #5 to #1; #1-#4 Stanley Chesney ... Johnny Hamm slide down to #2-#5;
+# #6-#15 unchanged. #1 Ray Voltz cleared.
+_set_men_b2(1937,
+    ['Ray Voltz', 'Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Johnny Hamm', 'Bob Denton', 'Charlie Bedogne',
+     'George Davis', 'Walter Romanowicz', 'Frank Bartkus', 'Les Griffith', "Albert Di'Orio", 'Frank Benick',
+     'Chuck Tengler', 'Steve Rozbora'],
+    ['Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Johnny Hamm', 'Ray Voltz', 'Bob Denton', 'Charlie Bedogne',
+     'George Davis', 'Walter Romanowicz', 'Frank Bartkus', 'Les Griffith', "Albert Di'Orio", 'Frank Benick',
+     'Chuck Tengler', 'Steve Rozbora'])
+
+# 2000 Women: Emily Oleksiuk (2000 Women Consider note; same person as Emily Shaw) in at #10 and cleared;
+# Erin Fahey (was #10) and everyone below slide down one spot; Kristin Luckenbill (was #15) leaves the list and
+# goes to the 2000 Women Consider note. Emily Oleksiuk and Emily Shaw removed from the Consider note.
+_w2000b5 = ['Siri Mullinix', 'Briana Scurry', 'LaKeysia Beene', 'Hope Solo', 'Jenni Branam', 'Saskia Webber',
+            'Tracy Noonan', 'Jaime Pagliarulo', 'Jen Mead', 'Emily Oleksiuk', 'Erin Fahey', 'Shelley Finger',
+            'Melissa Moore', 'Rebecca Hornbacher', 'Janine Szpara']
+assert len(_w2000b5) == 15 and len(set(_w2000b5)) == 15
+assert 2000 in won_hist, sorted(won_hist)
+assert sorted('Emily Oleksiuk' if n == 'Emily Shaw' else n for n in won_hist[2000]) in (
+    sorted([n for n in _w2000b5 if n != 'Emily Oleksiuk'] + ['Kristin Luckenbill']), sorted(_w2000b5)), won_hist[2000]
+won_hist[2000] = list(_w2000b5)
+
+# 1992 Women: bump Janine Szpara from #12 to #5 (right above Karen Richter) and clear her; Karen Richter (was #5)
+# ... Erin Fahey (was #11) slide down one spot; #13-#15 unchanged. Erin Fahey (now #12) also cleared.
+_w1992b5 = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Janine Szpara', 'Karen Richter', 'Sue Wall',
+            'Briana Scurry', 'Jen Mead', 'Shelley Finger', 'Tracy Noonan', 'Erin Fahey', 'Skye Eddy', 'Maja Hansen',
+            'Rebecca Hornbacher']
+assert len(_w1992b5) == 15 and len(set(_w1992b5)) == 15
+assert 1992 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1992]) == sorted(_w1992b5), won_hist[1992]
+won_hist[1992] = list(_w1992b5)
+
+# 1997 Women: #15 Meredith Flaherty replaced by Kristin Luckenbill (1997 Women Consider note); #15 Kristin Luckenbill
+# cleared, making 1997 Women 15/15 cleared; 1997 Women Consider note removed.
+_w1997b5 = ['Briana Scurry', 'Tracy Noonan', 'Saskia Webber', 'Jen Mead', 'Jaime Pagliarulo', 'Janine Szpara',
+            'Kim Wyant', 'Shelley Finger', 'Erin Fahey', 'Siri Mullinix', 'LaKeysia Beene', 'Danielle Dion',
+            'Rebecca Hornbacher', 'Melissa Moore', 'Kristin Luckenbill']
+assert len(_w1997b5) == 15 and len(set(_w1997b5)) == 15
+assert 1997 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1997]) in (sorted(_w1997b5[:14] + ['Meredith Flaherty']), sorted(_w1997b5)), won_hist[1997]
+won_hist[1997] = list(_w1997b5)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
