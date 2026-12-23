@@ -2011,6 +2011,24 @@ assert sorted(men[i]['name'] for i in _i2006) == sorted(
 by_year[2006] = [{'year': 2006, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2006b)]
 men[_i2006[0]:_i2006[-1] + 1] = by_year[2006]
 
+# Billy (Dec 23, 2026, t145u): 2020 Women "9 a smith 10 rowland 11 boyd 12 mcglynn 13 fraine
+# 14 harris 15 gay", "clear those 15". #9 = Abby Smith, #14 = Lindsey Harris.
+# #1-#15 = Aubrey Kingsbury, Alyssa Naeher, Ashlyn Harris, Jane Campbell, Adrianna Franch, Britt Eckerstrom,
+# Michelle Betos, Bryane Heaberlin, Abby Smith, Katelyn Rowland, Emily Boyd, Mandy McGlynn, Katie Fraine,
+# Lindsey Harris, Adelaide Gay. Abby Smith, Emily Boyd, Mandy McGlynn and Adelaide Gay, all in the 2020 Women
+# Consider note, come in; Audrey Baldwin (was #11), Emily Armstrong (was #13), Megan Dorsey (was #14) and
+# Jennifer Pelley (was #15) leave the list.
+# All 15 cleared; 2020 Women Consider note removed. Applied after every other 2020 women's step.
+_w2020b = ['Aubrey Kingsbury', 'Alyssa Naeher', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch',
+           'Britt Eckerstrom', 'Michelle Betos', 'Bryane Heaberlin', 'Abby Smith', 'Katelyn Rowland',
+           'Emily Boyd', 'Mandy McGlynn', 'Katie Fraine', 'Lindsey Harris', 'Adelaide Gay']
+assert len(_w2020b) == 15 and len(set(_w2020b)) == 15
+assert 2020 in won_recent, sorted(won_recent)
+assert sorted(s_[2] for s_ in won_recent[2020]) == sorted(
+    [n for n in _w2020b if n not in ('Abby Smith', 'Emily Boyd', 'Mandy McGlynn', 'Adelaide Gay')]
+    + ['Audrey Baldwin', 'Emily Armstrong', 'Megan Dorsey', 'Jennifer Pelley']), won_recent[2020]
+won_recent[2020] = [(None, None, n) for n in _w2020b]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
