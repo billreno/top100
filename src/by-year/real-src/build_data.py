@@ -2443,6 +2443,22 @@ _set_men_b2(2008,
      'Jon Conway', 'Nick Rimando', 'Kevin Hartman', 'Troy Perkins', 'Joe Cannon', 'Zach Wells', 'Dan Kennedy',
      'Matt Pickens'])
 
+# 2016 Women (Billy, Dec 23, 2026, t161u): keep #1-#4; #5-#15 = Michelle Betos, Nicole Barnhart, Libby Stout,
+# Caroline Stanley, Alyssa Giannetti, Brittany Cameron, Katie Fraine, Madalyn Schiffel, Ashley Thompson,
+# Haley Kopmeyer, Kelsey Wys. Caroline Stanley, Alyssa Giannetti, Madalyn Schiffel and Ashley Thompson
+# (2016 Women Consider note) come in; Brett Maron (was #10), Adelaide Gay (was #13), Michele Dalton (was #14)
+# and Aubrey Kingsbury (was #15) leave the list. All 15 cleared; 2016 Women Consider note removed.
+_w2016b = ['Hope Solo', 'Ashlyn Harris', 'Alyssa Naeher', 'Adrianna Franch', 'Michelle Betos',
+           'Nicole Barnhart', 'Libby Stout', 'Caroline Stanley', 'Alyssa Giannetti', 'Brittany Cameron',
+           'Katie Fraine', 'Madalyn Schiffel', 'Ashley Thompson', 'Haley Kopmeyer', 'Kelsey Wys']
+assert len(_w2016b) == 15 and len(set(_w2016b)) == 15
+assert 2016 in won_recent, sorted(won_recent)
+assert sorted(s[2] for s in won_recent[2016]) in (
+    sorted([n for n in _w2016b if n not in ('Caroline Stanley', 'Alyssa Giannetti', 'Madalyn Schiffel',
+                                            'Ashley Thompson')] +
+           ['Brett Maron', 'Adelaide Gay', 'Michele Dalton', 'Aubrey Kingsbury']), sorted(_w2016b)), won_recent[2016]
+won_recent[2016] = [(None, None, n) for n in _w2016b]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
