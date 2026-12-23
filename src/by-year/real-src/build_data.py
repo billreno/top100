@@ -1990,6 +1990,27 @@ assert sorted(men[i]['name'] for i in _i2013) == sorted(
 by_year[2013] = [{'year': 2013, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2013b)]
 men[_i2013[0]:_i2013[-1] + 1] = by_year[2013]
 
+# Billy (Dec 23, 2026, t140u): 2006 Men "10 hartman 11 thornton 12 meola 13 garlick 14 wells
+# 15 conway", "clear those 15".
+# #1-#15 = Tim Howard, Brad Friedel, Kasey Keller, Marcus Hahnemann, Brad Guzan, Troy Perkins, Matt Reis,
+# Joe Cannon, Matt Pickens, Kevin Hartman, Zach Thornton, Tony Meola, Scott Garlick, Zach Wells, Jon Conway.
+# Zach Thornton (#11), Scott Garlick (#13), Zach Wells (#14) and Jon Conway (#15), all in the 2006 Men
+# Consider note, come in; Nick Rimando (was #12), Jon Busch (was #13), Andy Gruenebaum (was #14) and
+# Dan Kennedy (was #15) leave the list.
+# All 15 cleared; 2006 Men Consider note removed.
+# Placed after every other men's step.
+_m2006b = ['Tim Howard', 'Brad Friedel', 'Kasey Keller', 'Marcus Hahnemann', 'Brad Guzan', 'Troy Perkins',
+           'Matt Reis', 'Joe Cannon', 'Matt Pickens', 'Kevin Hartman', 'Zach Thornton', 'Tony Meola',
+           'Scott Garlick', 'Zach Wells', 'Jon Conway']
+assert len(_m2006b) == 15 and len(set(_m2006b)) == 15
+_i2006 = [i for i, r in enumerate(men) if r['year'] == 2006]
+assert _i2006 == list(range(_i2006[0], _i2006[-1] + 1)) and len(_i2006) == 15, _i2006
+assert sorted(men[i]['name'] for i in _i2006) == sorted(
+    [n for n in _m2006b if n not in ('Zach Thornton', 'Scott Garlick', 'Zach Wells', 'Jon Conway')]
+    + ['Nick Rimando', 'Jon Busch', 'Andy Gruenebaum', 'Dan Kennedy']), [men[i] for i in _i2006]
+by_year[2006] = [{'year': 2006, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2006b)]
+men[_i2006[0]:_i2006[-1] + 1] = by_year[2006]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
