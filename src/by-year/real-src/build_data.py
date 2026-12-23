@@ -2246,6 +2246,56 @@ assert 2001 in won_hist, sorted(won_hist)
 assert sorted(won_hist[2001]) == sorted(_w2001b3), won_hist[2001]
 won_hist[2001] = list(_w2001b3)
 
+# Batch 4 of Billy's signed-off ranking updates (Dec 23, 2026). Placed after every other men's/women's step.
+
+# 1954 Men: bump Don Malinowski from #9 to #1; #1-#8 Frank Borghi ... Cecil Moore slide down to #2-#9;
+# #10-#15 unchanged (nobody leaves the list). #1 Don Malinowski cleared.
+_i1954 = [i for i, r in enumerate(men) if r['year'] == 1954]
+assert _i1954 == list(range(_i1954[0], _i1954[-1] + 1)) and len(_i1954) == 15, _i1954
+_cur1954 = [r['name'] for r in sorted((men[i] for i in _i1954), key=lambda r: r['rank'])]
+_prev1954 = ['Frank Borghi', 'Bob Burkard', 'Hank Noga', 'Gino Gardassanich', 'Vic Ottoboni', 'Svend Engedal',
+             'Louis Scott', 'Cecil Moore', 'Don Malinowski', 'Ted Bondi', 'Juri Kulishenko', 'Mike McGrail',
+             'Bob Yingling', 'Orlando Jones', 'Helmut Michel']
+_m1954 = ['Don Malinowski'] + _prev1954[:8] + _prev1954[9:]
+assert _cur1954 in (_prev1954, _m1954), _cur1954
+assert len(set(_m1954)) == 15
+by_year[1954] = [{'year': 1954, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1954)]
+men[_i1954[0]:_i1954[-1] + 1] = by_year[1954]
+
+# 1957 Men: put Bob Burkard (was #6) at #1, slide Svend Engedal (not previously on the 1957 list or Consider note)
+# in at #2; Frank Borghi ... Richard Williams slide down; George Rach (was #15) leaves the list and goes to the
+# 1957 Men Consider note; Moe Morhardt moves up to #15. No 1957 check-offs.
+_set_men_b2(1957,
+    ['Bob Burkard', 'Svend Engedal', 'Frank Borghi', 'Hank Noga', 'Vic Ottoboni', 'Don Malinowski',
+     'Juri Kulishenko', 'Gino Gardassanich', 'Helmut Michel', 'Frank Alameda', 'Paul Freitag', 'Uwe Schwart',
+     'Leroy Franks', 'Richard Williams', 'Moe Morhardt'],
+    ['Frank Borghi', 'Hank Noga', 'Vic Ottoboni', 'Don Malinowski', 'Juri Kulishenko', 'Bob Burkard',
+     'Gino Gardassanich', 'Helmut Michel', 'Frank Alameda', 'Paul Freitag', 'Uwe Schwart', 'Leroy Franks',
+     'Richard Williams', 'Moe Morhardt', 'George Rach'])
+
+# 1993 Women: Skye Eddy (1993 Women Consider note) in at #9; Erin Fahey (was #9) and everyone below slide down
+# one spot; Melissa Moore (was #15) leaves the list. #9 Skye Eddy cleared. Skye Eddy removed from Consider note.
+_w1993b4 = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry',
+            'Jen Mead', 'Shelley Finger', 'Skye Eddy', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger',
+            'Maja Hansen', 'Janine Szpara', 'Rebecca Hornbacher']
+assert len(_w1993b4) == 15 and len(set(_w1993b4)) == 15
+assert 1993 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1993]) in (sorted([n for n in _w1993b4 if n != 'Skye Eddy'] + ['Melissa Moore']),
+                                 sorted(_w1993b4)), won_hist[1993]
+won_hist[1993] = list(_w1993b4)
+
+# 1990 Women: Gretchen Zigante (was #12) moves to #4 and is cleared, #4-#11 slide down; Karen Richter (1990 Women
+# Consider note) goes in right under Kim Wyant at #8 and is cleared; Lindsay Brecher (was #15) leaves the list and
+# goes to the 1990 Women Consider note (Karen Richter removed from it). #14 Briana Scurry, #15 Merridee Proost unchecked.
+_w1990b4 = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Gretchen Zigante', 'Janine Szpara', 'Heather Taggart',
+            'Kim Wyant', 'Karen Richter', 'Karen Romero', 'Wendy Logan', 'Saskia Webber', 'Andrea Rippe',
+            'Kathy Carter', 'Briana Scurry', 'Merridee Proost']
+assert len(_w1990b4) == 15 and len(set(_w1990b4)) == 15
+assert 1990 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1990]) in (sorted([n for n in _w1990b4 if n != 'Karen Richter'] + ['Lindsay Brecher']),
+                                 sorted(_w1990b4)), won_hist[1990]
+won_hist[1990] = list(_w1990b4)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
