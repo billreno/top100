@@ -1968,6 +1968,28 @@ assert sorted(won_hist[2013]) == sorted(
     + ['Haley Kopmeyer', 'Aubrey Kingsbury']), won_hist[2013]
 won_hist[2013] = list(_w2013b)
 
+
+# Billy (Dec 23, 2026): 2013 Men full 1-15, "clear those 15".
+# #1-#15 = Tim Howard, Brad Guzan, Brad Friedel, Nick Rimando, Steve Clark, Luis Robles, Dan Kennedy,
+# Tally Hall, Troy Perkins, Jon Busch, Joe Bendik, Bobby Shuttleworth, Zac MacMath, Sean Johnson, Bill Hamid.
+# Luis Robles (#6), Tally Hall (#8), Bobby Shuttleworth (#12), Zac MacMath (#13), Sean Johnson (#14) and
+# Bill Hamid (#15), all in the 2013 Men Consider note, come in; Andy Gruenebaum (was #7), Matt Pickens (was #9),
+# Clint Irwin (was #11), Matt Reis (was #12), Chris Seitz (was #14) and Brian Rowe (was #15) leave the list.
+# All 15 cleared; 2013 Men Consider note removed.
+# Placed after every other men's step.
+_m2013b = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles',
+           'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth',
+           'Zac MacMath', 'Sean Johnson', 'Bill Hamid']
+assert len(_m2013b) == 15 and len(set(_m2013b)) == 15
+_i2013 = [i for i, r in enumerate(men) if r['year'] == 2013]
+assert _i2013 == list(range(_i2013[0], _i2013[-1] + 1)) and len(_i2013) == 15, _i2013
+assert sorted(men[i]['name'] for i in _i2013) == sorted(
+    [n for n in _m2013b if n not in ('Luis Robles', 'Tally Hall', 'Bobby Shuttleworth', 'Zac MacMath',
+                                    'Sean Johnson', 'Bill Hamid')]
+    + ['Andy Gruenebaum', 'Matt Pickens', 'Clint Irwin', 'Matt Reis', 'Chris Seitz', 'Brian Rowe']), [men[i] for i in _i2013]
+by_year[2013] = [{'year': 2013, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2013b)]
+men[_i2013[0]:_i2013[-1] + 1] = by_year[2013]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
