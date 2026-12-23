@@ -1767,6 +1767,25 @@ else:
         + ['Janine Szpara', 'Rebecca Hornbacher', 'Danielle Dion']), won_hist[1999]
     won_hist[1999] = list(_w1999b)
 
+# Billy (Dec 23, 2026, t118u/t119u): 1999 Women "keep top 10 as is / 11 pells 12 oleksiuk ...", then confirmed
+# "10 Laurie Pells, 11 Oleksiuk, 12 Beene, 13 Branam, 14 Luckenbill, 15 Dawn Greathouse", "clear all of 1999".
+# #1-#15 = Briana Scurry, Saskia Webber, Tracy Noonan, Siri Mullinix, Jen Mead, Erin Fahey, Jaime Pagliarulo,
+# Shelley Finger, Melissa Moore, Laurie Pells, Emily Oleksiuk, LaKeysia Beene, Jenni Branam, Kristin Luckenbill,
+# Dawn Greathouse. Laurie Pells (#10) comes in; Hope Solo (was #15) leaves the list.
+# All 15 cleared; 1999 Women Consider note (Emily Shaw) removed. Applied after every other 1999 women's step.
+_w1999c = ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan', 'Siri Mullinix', 'Jen Mead',
+           'Erin Fahey', 'Jaime Pagliarulo', 'Shelley Finger', 'Melissa Moore', 'Laurie Pells',
+           'Emily Oleksiuk', 'LaKeysia Beene', 'Jenni Branam', 'Kristin Luckenbill', 'Dawn Greathouse']
+assert len(_w1999c) == 15 and len(set(_w1999c)) == 15
+if 1999 in won_recent:
+    assert sorted(s_[2] for s_ in won_recent[1999]) == sorted(
+        [n for n in _w1999c if n != 'Laurie Pells'] + ['Hope Solo']), won_recent[1999]
+    won_recent[1999] = [(None, None, n) for n in _w1999c]
+else:
+    assert sorted(won_hist[1999]) == sorted(
+        [n for n in _w1999c if n != 'Laurie Pells'] + ['Hope Solo']), won_hist[1999]
+    won_hist[1999] = list(_w1999c)
+
 # Billy (Dec 23, 2026, t116u): 2016 Men "1 guzan 2 howard 3 robles 4 rimando 5 frei 6 yarbrough 7 bingham
 # 8 s johnson 9 melia 10 willis 11 maurer 12 s clark 13 hamid 14 seitz 15 rowe", "clear those 15".
 # #1-#15 = Brad Guzan, Tim Howard, Luis Robles, Nick Rimando, Stefan Frei, William Yarbrough, David Bingham,
