@@ -1915,6 +1915,24 @@ assert sorted(s_[2] for s_ in won_recent[2019]) == sorted(
     + ['Emily Armstrong', 'Emily Dolan', 'Megan Dorsey']), won_recent[2019]
 won_recent[2019] = [(None, None, n) for n in _w2019c]
 
+# Billy (Dec 23, 2026): 2003 Women top 15, all 15 cleared.
+# #1-#15 = Briana Scurry, Siri Mullinix, LaKeysia Beene, Kristin Luckenbill, Jenni Branam,
+# Jaime Pagliarulo, Melissa Moore, Hope Solo, Tracy Noonan, Melanie Wilson, Nicole Barnhart,
+# Meghann Burke, Maite Zabala, Ruth Montgomery, Aly Winget. Jaime Pagliarulo, Melissa Moore,
+# Tracy Noonan and Melanie Wilson, all in the 2003 Women Consider note, come in; Ashlyn Harris
+# (was #11), Jillian Loyden (was #12), Kati Jo Spisak (was #13) and Cori Alexander (was #15)
+# leave the list.
+# All 15 cleared; 2003 Women Consider note removed. Applied after every other 2003 women's step.
+_w2003b = ['Briana Scurry', 'Siri Mullinix', 'LaKeysia Beene', 'Kristin Luckenbill', 'Jenni Branam',
+           'Jaime Pagliarulo', 'Melissa Moore', 'Hope Solo', 'Tracy Noonan', 'Melanie Wilson',
+           'Nicole Barnhart', 'Meghann Burke', 'Maite Zabala', 'Ruth Montgomery', 'Aly Winget']
+assert len(_w2003b) == 15 and len(set(_w2003b)) == 15
+assert 2003 in won_hist, sorted(won_hist)
+assert sorted(won_hist[2003]) == sorted(
+    [n for n in _w2003b if n not in ('Jaime Pagliarulo', 'Melissa Moore', 'Tracy Noonan', 'Melanie Wilson')]
+    + ['Ashlyn Harris', 'Jillian Loyden', 'Kati Jo Spisak', 'Cori Alexander']), won_hist[2003]
+won_hist[2003] = list(_w2003b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
