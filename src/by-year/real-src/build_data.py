@@ -2087,6 +2087,25 @@ assert sorted(men[i]['name'] for i in _i2020) == sorted(
 by_year[2020] = [{'year': 2020, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2020b)]
 men[_i2020[0]:_i2020[-1] + 1] = by_year[2020]
 
+# 1973 Men: final top 15 confirmed by Billy (Dec 23, 2026), "clear those 15".
+# #1-#15 = Bob Rigby, Mike Winter, Mike Ivanow, Norm Wingert, Shep Messing, Gary Allison, Dave Jokerst,
+# Mickey Cohen, Bill Nuttall, Alan Mayer, Bruce Arena, Chuck Zorumski, Frank Tusinski, Jim May, Gene DuChateau.
+# Gary Allison (#6), Frank Tusinski (#13) and Gene DuChateau (#15), all in the 1973 Men Consider note, come in;
+# Arnie Mausser (was #12), Bill Mishalow (was #13) and Bob Stetler (was #14) leave the list.
+# All 15 cleared; 1973 Men Consider note removed.
+# Placed after every other men's step.
+_m1973b = ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing',
+           'Gary Allison', 'Dave Jokerst', 'Mickey Cohen', 'Bill Nuttall', 'Alan Mayer',
+           'Bruce Arena', 'Chuck Zorumski', 'Frank Tusinski', 'Jim May', 'Gene DuChateau']
+assert len(_m1973b) == 15 and len(set(_m1973b)) == 15
+_i1973b = [i for i, r in enumerate(men) if r['year'] == 1973]
+assert _i1973b == list(range(_i1973b[0], _i1973b[-1] + 1)) and len(_i1973b) == 15, _i1973b
+assert sorted(men[i]['name'] for i in _i1973b) == sorted(
+    [n for n in _m1973b if n not in ('Gary Allison', 'Frank Tusinski', 'Gene DuChateau')]
+    + ['Arnie Mausser', 'Bill Mishalow', 'Bob Stetler']), [men[i] for i in _i1973b]
+by_year[1973] = [{'year': 1973, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1973b)]
+men[_i1973b[0]:_i1973b[-1] + 1] = by_year[1973]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
