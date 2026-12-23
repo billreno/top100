@@ -1787,6 +1787,25 @@ assert sorted(men[i]['name'] for i in _i2016) == sorted(
 by_year[2016] = [{'year': 2016, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2016b)]
 men[_i2016[0]:_i2016[-1] + 1] = by_year[2016]
 
+# Billy (Dec 23, 2026, t117u): 2024 Women "1 kingsbury 2 campbell 3 murphy 4 tullis-joyce 5 mcglynn 6 naeher
+# 7 atkinson 8 rowland 9 murphy 10 miller 11 hogan 12 silkowitz 13 tompkins 14 mackiewicz 15 beall",
+# "clear those 15". #3 = Casey Murphy, #9 = Samantha Murphy.
+# #1-#15 = Aubrey Kingsbury, Jane Campbell, Casey Murphy, Phallon Tullis-Joyce, Mandy McGlynn, Alyssa Naeher,
+# Katie Atkinson, Katelyn Rowland, Samantha Murphy, Cassie Miller, Shelby Hogan, Jordan Silkowitz,
+# Jalen Tompkins, Halle Mackiewicz, Hillary Beall. Jordan Silkowitz (#12), Jalen Tompkins (#13) and
+# Halle Mackiewicz (#14), all in the 2024 Women Consider note, come in; Jordyn Bloomer (was #11),
+# Katelin Talbert (was #13) and Carly Nelson (was #15) leave the list.
+# All 15 cleared; 2024 Women Consider note removed. Applied after every other 2024 women's step.
+_w2024b = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Phallon Tullis-Joyce', 'Mandy McGlynn',
+           'Alyssa Naeher', 'Katie Atkinson', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller',
+           'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz', 'Hillary Beall']
+assert len(_w2024b) == 15 and len(set(_w2024b)) == 15
+assert 2024 in won_recent, sorted(won_recent)
+assert sorted(s_[2] for s_ in won_recent[2024]) == sorted(
+    [n for n in _w2024b if n not in ('Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz')]
+    + ['Jordyn Bloomer', 'Katelin Talbert', 'Carly Nelson']), won_recent[2024]
+won_recent[2024] = [(None, None, n) for n in _w2024b]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
