@@ -2029,6 +2029,26 @@ assert sorted(s_[2] for s_ in won_recent[2020]) == sorted(
     + ['Audrey Baldwin', 'Emily Armstrong', 'Megan Dorsey', 'Jennifer Pelley']), won_recent[2020]
 won_recent[2020] = [(None, None, n) for n in _w2020b]
 
+# Billy (Dec 23, 2026, t146u): 2005 Men "10 thornton 11 guzan 12 wells 13 walker 14 busch
+# 15 pickens", "clear those 15".
+# #1-#15 = Kasey Keller, Brad Friedel, Tim Howard, Marcus Hahnemann, Kevin Hartman, Matt Reis, Tony Meola,
+# Joe Cannon, Nick Rimando, Zach Thornton, Brad Guzan, Zach Wells, Jonny Walker, Jon Busch, Matt Pickens.
+# Zach Wells (#12) and Jonny Walker (#13), both in the 2005 Men Consider note, come in; Andy Gruenebaum
+# (was #14) and Troy Perkins (was #15) leave the list.
+# All 15 cleared; 2005 Men Consider note removed.
+# Placed after every other men's step.
+_m2005b = ['Kasey Keller', 'Brad Friedel', 'Tim Howard', 'Marcus Hahnemann', 'Kevin Hartman', 'Matt Reis',
+           'Tony Meola', 'Joe Cannon', 'Nick Rimando', 'Zach Thornton', 'Brad Guzan', 'Zach Wells',
+           'Jonny Walker', 'Jon Busch', 'Matt Pickens']
+assert len(_m2005b) == 15 and len(set(_m2005b)) == 15
+_i2005 = [i for i, r in enumerate(men) if r['year'] == 2005]
+assert _i2005 == list(range(_i2005[0], _i2005[-1] + 1)) and len(_i2005) == 15, _i2005
+assert sorted(men[i]['name'] for i in _i2005) == sorted(
+    [n for n in _m2005b if n not in ('Zach Wells', 'Jonny Walker')]
+    + ['Andy Gruenebaum', 'Troy Perkins']), [men[i] for i in _i2005]
+by_year[2005] = [{'year': 2005, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2005b)]
+men[_i2005[0]:_i2005[-1] + 1] = by_year[2005]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
