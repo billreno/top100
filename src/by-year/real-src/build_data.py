@@ -1743,6 +1743,30 @@ assert sorted(s_[2] for s_ in won_recent[2017]) == sorted(
     [n for n in _w2017b if n not in ('Lindsey Harris', 'Audrey Baldwin')] + ['Arianna Criscione', 'Hope Solo']), won_recent[2017]
 won_recent[2017] = [(None, None, n) for n in _w2017b]
 
+# Billy (Dec 23, 2026, t114u): 1999 Women "1 scurry 2 webber 3 noonan 4 mullinix 5 mead 6 fahey
+# 7 pagliarulo 8 finger 9 moore 10 oleksiuk 11 beene 12 branam 13 luckenbill 14 greathouse 15 solo",
+# "clear top 13". #8 = Shelley Finger, #9 = Melissa Moore, #10 = Emily Oleksiuk.
+# #1-#15 = Briana Scurry, Saskia Webber, Tracy Noonan, Siri Mullinix, Jen Mead, Erin Fahey, Jaime Pagliarulo,
+# Shelley Finger, Melissa Moore, Emily Oleksiuk, LaKeysia Beene, Jenni Branam, Kristin Luckenbill,
+# Dawn Greathouse, Hope Solo. Emily Oleksiuk, Jenni Branam and Dawn Greathouse (1999 Women Consider note)
+# come in; Janine Szpara (was #11), Rebecca Hornbacher (was #12) and Danielle Dion (was #14) leave the list.
+# #1-#13 cleared; #14 Dawn Greathouse and #15 Hope Solo left unchecked. 1999 Women Consider note reduced to
+# Emily Shaw. Applied after every other 1999 women's step.
+_w1999b = ['Briana Scurry', 'Saskia Webber', 'Tracy Noonan', 'Siri Mullinix', 'Jen Mead',
+           'Erin Fahey', 'Jaime Pagliarulo', 'Shelley Finger', 'Melissa Moore', 'Emily Oleksiuk',
+           'LaKeysia Beene', 'Jenni Branam', 'Kristin Luckenbill', 'Dawn Greathouse', 'Hope Solo']
+assert len(_w1999b) == 15 and len(set(_w1999b)) == 15
+if 1999 in won_recent:
+    assert sorted(s_[2] for s_ in won_recent[1999]) == sorted(
+        [n for n in _w1999b if n not in ('Emily Oleksiuk', 'Jenni Branam', 'Dawn Greathouse')]
+        + ['Janine Szpara', 'Rebecca Hornbacher', 'Danielle Dion']), won_recent[1999]
+    won_recent[1999] = [(None, None, n) for n in _w1999b]
+else:
+    assert sorted(won_hist[1999]) == sorted(
+        [n for n in _w1999b if n not in ('Emily Oleksiuk', 'Jenni Branam', 'Dawn Greathouse')]
+        + ['Janine Szpara', 'Rebecca Hornbacher', 'Danielle Dion']), won_hist[1999]
+    won_hist[1999] = list(_w1999b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
