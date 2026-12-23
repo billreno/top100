@@ -3254,7 +3254,8 @@ function rrRandomKeeper(){
 }
 var ckRandom = null;   // array of {g, year} while the Check tab shows a random set; null = normal scored view
 function ckRandomPick(){
-  var all = checkEntries(), out = [], used = {};
+  /* Dec 23, 2026 (Billy): "the random button shouldn't show us any completely cleared top 15s" - skip (gender, year) whose 15 ranks are all checked (tally 0). */
+  var all = checkEntries().filter(function(en){ return en.tally > 0; }), out = [], used = {};
   while(out.length < 8 && out.length < all.length){
     var i = Math.floor(Math.random() * all.length), en = all[i], id = en.g + "/" + en.year;
     if(used[id]) continue;
