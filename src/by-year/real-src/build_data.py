@@ -1825,6 +1825,26 @@ assert sorted(s_[2] for s_ in won_recent[2024]) == sorted(
     + ['Jordyn Bloomer', 'Katelin Talbert', 'Carly Nelson']), won_recent[2024]
 won_recent[2024] = [(None, None, n) for n in _w2024b]
 
+# Billy (Dec 23, 2026, t120u-t122u): 2005 Women "keep top 9 / 10 henderson 11 burke 12 cori alexander 13 tyler
+# griffin 14 ali mims 15 joanna haig", then confirmed Cori Alexander moves down to #12 and, finally, "drop winget to
+# after burke and move the names up. add ashley gunter to the 15 slot", "clear those 15".
+# #1-#15 = Hope Solo, Briana Scurry, Nicole Barnhart, Kristin Luckenbill, Jenni Branam, Kati Jo Spisak,
+# Jillian Loyden, Valerie Henderson, Meghann Burke, Aly Winget, Cori Alexander, Tyler Griffin, Ali Mims,
+# Joanna Haig, Ashley Gunter. Valerie Henderson (2005 Women Consider note), Tyler Griffin, Ali Mims, Joanna Haig
+# and Ashley Gunter come in; Ashlyn Harris (was #11), Allison Whitworth (was #12), Alyssa Naeher (was #13),
+# Robyn Jones (was #14) and Anna Rodenbough (was #15) leave the list.
+# All 15 cleared; 2005 Women Consider note (Brittany Cameron, Valerie Henderson) removed.
+# Applied after every other 2005 women's step.
+_w2005b = ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam',
+           'Kati Jo Spisak', 'Jillian Loyden', 'Valerie Henderson', 'Meghann Burke', 'Aly Winget',
+           'Cori Alexander', 'Tyler Griffin', 'Ali Mims', 'Joanna Haig', 'Ashley Gunter']
+assert len(_w2005b) == 15 and len(set(_w2005b)) == 15
+assert 2005 in won_hist, sorted(won_hist)
+assert sorted(won_hist[2005]) == sorted(
+    [n for n in _w2005b if n not in ('Valerie Henderson', 'Tyler Griffin', 'Ali Mims', 'Joanna Haig', 'Ashley Gunter')]
+    + ['Ashlyn Harris', 'Allison Whitworth', 'Alyssa Naeher', 'Robyn Jones', 'Anna Rodenbough']), won_hist[2005]
+won_hist[2005] = list(_w2005b)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
