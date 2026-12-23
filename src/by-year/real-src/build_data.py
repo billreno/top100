@@ -2133,6 +2133,22 @@ assert len(set(_m1950)) == 15 and sorted(_m1950) == sorted(_cur1950), (_m1950, _
 by_year[1950] = [{'year': 1950, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1950)]
 men[_i1950[0]:_i1950[-1] + 1] = by_year[1950]
 
+# Billy (Dec 23, 2026, t154u): 1986 Women "8 whitley 9 griffin 10 o'dell 11 kostic 12 schockow
+# 13 kats 14 starr 15 paris", "clear the top 12".
+# #1-#15 = Janine Szpara, Kim Wyant, Gretchen Zigante, Mary Harvey, Kim Maslin, Barb Wickstrand, Carla DeSantis,
+# Tracee Whitley, Amy Griffin, Kathleen O’Dell, Kathy Kostic, Joan Schockow, Lori Kats, Jen Starr, Noreen Paris.
+# Noreen Paris (1986 Women Consider note) comes in at #15; Anne Sherow (was #15) leaves the list.
+# Top 12 cleared; #13 Lori Kats, #14 Jen Starr, #15 Noreen Paris left unchecked; 1986 Women Consider note (Noreen Paris)
+# removed. Applied after every other 1986 women's step.
+_w1986b = ['Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand',
+           'Carla DeSantis', 'Tracee Whitley', 'Amy Griffin', 'Kathleen O\u2019Dell', 'Kathy Kostic', 'Joan Schockow',
+           'Lori Kats', 'Jen Starr', 'Noreen Paris']
+assert len(_w1986b) == 15 and len(set(_w1986b)) == 15
+assert 1986 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1986]) in (sorted(
+    [n for n in _w1986b if n != 'Noreen Paris'] + ['Anne Sherow']), sorted(_w1986b)), won_hist[1986]
+won_hist[1986] = list(_w1986b)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
