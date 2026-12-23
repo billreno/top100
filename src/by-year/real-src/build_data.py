@@ -2122,6 +2122,17 @@ assert sorted(won_hist[1985]) == sorted(
     [n for n in _w1985b if n != 'Jan Holland'] + ['Noreen Paris']), won_hist[1985]
 won_hist[1985] = list(_w1985b)
 
+# Billy (Dec 23, 2026): 1950 Men, bump Frank Borghi from #3 to #1; Gene Olaff slides to #2, Bob Burkard to #3.
+# #4-#15 unchanged. #1 Frank Borghi cleared. Placed after every other men's step.
+_i1950 = [i for i, r in enumerate(men) if r['year'] == 1950]
+assert _i1950 == list(range(_i1950[0], _i1950[-1] + 1)) and len(_i1950) == 15, _i1950
+_cur1950 = [r['name'] for r in sorted((men[i] for i in _i1950), key=lambda r: r['rank'])]
+_m1950 = ['Frank Borghi', 'Gene Olaff', 'Bob Burkard'] + _cur1950[3:]
+assert _cur1950[:3] in (['Gene Olaff', 'Bob Burkard', 'Frank Borghi'], ['Frank Borghi', 'Gene Olaff', 'Bob Burkard']), _cur1950
+assert len(set(_m1950)) == 15 and sorted(_m1950) == sorted(_cur1950), (_m1950, _cur1950)
+by_year[1950] = [{'year': 1950, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1950)]
+men[_i1950[0]:_i1950[-1] + 1] = by_year[1950]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
