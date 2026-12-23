@@ -2473,6 +2473,28 @@ _set_men_b2(1964,
      'Dave Robben', 'Frank Mangiola', 'Joe Machnik', 'Thomas Allen', 'Gerald Vredenburgh', 'Rob Black',
      'Ted Isaacson', 'Mike Spinello'])
 
+# 2026 Men (Billy, Dec 23, 2026, Batch 6 via yearly bot): keep #1-#13 unchanged; #14 Sean Johnson
+# (2026 Men Consider note) comes in and #14 Josh Cohen moves down to #15; John McCarthy (was #15) leaves
+# the list. #14 and #15 cleared, making 2026 Men 15/15 cleared; 2026 Men Consider note removed.
+_set_men_b2(2026,
+    ['Diego Kochen', 'Ethan Horvath', 'Matt Turner', 'Brian Schwake', 'Roman Celentano', 'JT Marcinkowski',
+     'Chris Brady', 'Matt Freese', 'Drake Callender', 'Andrew Thomas', 'Patrick Schulte', 'Brad Stuver',
+     'John Pulskamp', 'Sean Johnson', 'Josh Cohen'],
+    ['Diego Kochen', 'Ethan Horvath', 'Matt Turner', 'Brian Schwake', 'Roman Celentano', 'JT Marcinkowski',
+     'Chris Brady', 'Matt Freese', 'Drake Callender', 'Andrew Thomas', 'Patrick Schulte', 'Brad Stuver',
+     'John Pulskamp', 'Josh Cohen', 'John McCarthy'])
+
+# 2021 Men (Billy, Dec 23, 2026, Batch 6 via yearly bot): #14 Sean Lewis replaced by JT Marcinkowski
+# (2021 Men Consider note); #1-#13 and #15 Logan Ketterer unchanged. #14 JT Marcinkowski cleared
+# (14/15 cleared; #15 Logan Ketterer stays unchecked). JT Marcinkowski removed from the 2021 Men Consider note.
+_set_men_b2(2021,
+    ['Matt Turner', 'Zack Steffen', 'Ethan Horvath', 'Josh Cohen', 'Tyler Miller', 'Sean Johnson',
+     'Jimmy Maurer', 'Brad Guzan', 'Tim Melia', 'Bill Hamid', 'Brad Stuver', 'Steve Clark',
+     'William Yarbrough', 'JT Marcinkowski', 'Logan Ketterer'],
+    ['Matt Turner', 'Zack Steffen', 'Ethan Horvath', 'Josh Cohen', 'Tyler Miller', 'Sean Johnson',
+     'Jimmy Maurer', 'Brad Guzan', 'Tim Melia', 'Bill Hamid', 'Brad Stuver', 'Steve Clark',
+     'William Yarbrough', 'Sean Lewis', 'Logan Ketterer'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
