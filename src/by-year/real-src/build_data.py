@@ -2922,6 +2922,23 @@ assert 1993 in won_hist, sorted(won_hist)
 assert won_hist[1993] in (_w1993d_prev, _w1993d_new), won_hist[1993]
 won_hist[1993] = list(_w1993d_new)
 
+# Billy (Dec 24, 2026, t213u / t213s726): 1996 Women "drop mullinix, put Danielle Dion at the end. drop loveless,
+# add Meredith Flaherty at the end. clear both of the newbies" (Billy confirmed this applies to 1996 Women).
+# Siri Mullinix (was #11) and Cheryl Loveless (was #14) drop off; Jaime Pagliarulo (was #12) -> #11, Rebecca
+# Hornbacher (was #13) -> #12, Melissa Moore (was #15) -> #13; Danielle Dion in at #14 and Meredith Flaherty in at
+# #15, both cleared (15/15 cleared). 1996 Women Consider note remains absent. Supersedes the Batch 7 1996 Women
+# override above; written to won_hist[1996], which builds the output list `women` below.
+_w1996e_prev = ['Briana Scurry', 'Mary Harvey', 'Tracy Noonan', 'Saskia Webber', 'Janine Szpara', 'Jen Mead',
+     'Shelley Finger', 'Kim Wyant', 'Erin Fahey', 'Jen Grissinger', 'Siri Mullinix', 'Jaime Pagliarulo',
+     'Rebecca Hornbacher', 'Cheryl Loveless', 'Melissa Moore']
+_w1996e_new = ['Briana Scurry', 'Mary Harvey', 'Tracy Noonan', 'Saskia Webber', 'Janine Szpara', 'Jen Mead',
+     'Shelley Finger', 'Kim Wyant', 'Erin Fahey', 'Jen Grissinger', 'Jaime Pagliarulo', 'Rebecca Hornbacher',
+     'Melissa Moore', 'Danielle Dion', 'Meredith Flaherty']
+assert len(_w1996e_new) == 15 and len(set(_w1996e_new)) == 15
+assert 1996 in won_hist, sorted(won_hist)
+assert won_hist[1996] in (_w1996e_prev, _w1996e_new), won_hist[1996]
+won_hist[1996] = list(_w1996e_new)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
