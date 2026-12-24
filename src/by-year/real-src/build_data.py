@@ -727,17 +727,30 @@ assert len(won_hist[2004]) == 15 and len(set(won_hist[2004])) == 15, won_hist[20
 # clear the top 4". #1-#7 set to DuBose, Mausser, Mayer, Brcic, Nogueira, Rigby, Radovich (all already in the
 # 1983 Men top 15); the remaining keepers (Gorsek, Cioffi, Coffee, Vanole, Harris, Johns, May, Gettemeier) fill
 # #8-#15 in their existing relative order. Applied last for the men's lists.
+#
+# Updated in place for Billy (Dec 24, 2026, t197u): "1 dubose / mausser / brcic / mayer / rigby / radovich;
+# clear them". #1-#6 = Winston DuBose, Arnie Mausser, David Brcic, Alan Mayer, Bob Rigby, Dragan Radovich (all
+# already in the 1983 Men top 15); the remaining keepers (Nogueira, Gorsek, Cioffi, Coffee, Vanole, Harris,
+# Johns, May, Gettemeier) fill #7-#15 in their existing relative order. #1-#6 cleared (6/15); 1983 Men Consider
+# note unchanged. Now also written into the output list `men` (this step previously only edited by_year).
 _cur = sorted([r for r in by_year[1983] if r['rank'] <= 15], key=lambda r: r['rank'])
-assert [r['name'] for r in _cur] == ['Arnie Mausser', 'Winston DuBose', 'Alan Mayer', 'David Brcic', 'Jim Gorsek',
+_m1983_excel = ['Arnie Mausser', 'Winston DuBose', 'Alan Mayer', 'David Brcic', 'Jim Gorsek',
     'Bob Rigby', 'Dragan Radovich', 'Lou Cioffi', 'Victor Nogueira', 'Paul Coffee', 'David Vanole', 'Tim Harris',
-    'P.J. Johns', 'Jim May', 'Ed Gettemeier'], [r['name'] for r in _cur]
-_top = ['Winston DuBose', 'Arnie Mausser', 'Alan Mayer', 'David Brcic', 'Victor Nogueira', 'Bob Rigby',
-    'Dragan Radovich']
-_o = _top + [r['name'] for r in _cur if r['name'] not in _top]
+    'P.J. Johns', 'Jim May', 'Ed Gettemeier']
+_m1983_t108 = ['Winston DuBose', 'Arnie Mausser', 'Alan Mayer', 'David Brcic', 'Victor Nogueira', 'Bob Rigby',
+    'Dragan Radovich', 'Jim Gorsek', 'Lou Cioffi', 'Paul Coffee', 'David Vanole', 'Tim Harris', 'P.J. Johns',
+    'Jim May', 'Ed Gettemeier']
+_o = ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Dragan Radovich',
+    'Victor Nogueira', 'Jim Gorsek', 'Lou Cioffi', 'Paul Coffee', 'David Vanole', 'Tim Harris', 'P.J. Johns',
+    'Jim May', 'Ed Gettemeier']
+assert [r['name'] for r in _cur] in (_m1983_excel, _m1983_t108, _o), [r['name'] for r in _cur]
 assert len(_o) == 15 and len(set(_o)) == 15, _o
 for i, n in enumerate(_o):
     next(r for r in _cur if r['name'] == n)['rank'] = i + 1
 by_year[1983] = sorted(_cur, key=lambda r: r['rank'])
+_i1983 = [i for i, r in enumerate(men) if r['year'] == 1983]
+assert len(_i1983) == 15 and _i1983 == list(range(_i1983[0], _i1983[-1] + 1)), _i1983
+men[_i1983[0]:_i1983[-1] + 1] = [dict(r) for r in by_year[1983]]
 
 
 # Billy (t110u, Dec 18, 2026): 1983 Women, "1 schockow 2 lou breen 3 huber 4 wyant 5 frumhoff 6 corliss 7 harker
