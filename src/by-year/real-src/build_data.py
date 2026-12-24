@@ -2663,6 +2663,22 @@ _set_men_b2(2024,
      'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen', 'John McCarthy', 'William Yarbrough',
      'Gabriel Slonina', 'Stefan Frei'])
 
+# 2010 Women (Billy, Dec 23, 2026, pt174u): "7 henderson 8 whitworth 9 luckenbill 10 cameron 11 betos 12 phillips
+# 13 maron 14 r jones 15 spisak ... clear those 15". #1-#6 unchanged; #7 Valerie Henderson, #8 Allison Whitworth,
+# #9 Kristin Luckenbill, #10 Brittany Cameron, #11 Michelle Betos (2010 Women Consider note), #12 Ashley Phillips,
+# #13 Brett Maron, #14 Robyn Jones and #15 Kati Jo Spisak; Katie Fraine (was #15) drops off the list.
+# All 15 cleared (15/15); 2010 Women Consider note removed. Supersedes the earlier 2010 Women steps above.
+_w2010y53 = ["Hope Solo", "Nicole Barnhart", "Jillian Loyden", "Jenni Branam", "Alyssa Naeher", "Ashlyn Harris",
+     "Valerie Henderson", "Allison Whitworth", "Kristin Luckenbill", "Brittany Cameron", "Michelle Betos",
+     "Ashley Phillips", "Brett Maron", "Robyn Jones", "Kati Jo Spisak"]
+assert len(_w2010y53) == 15 and len(set(_w2010y53)) == 15
+assert 2010 in won_hist, sorted(won_hist)
+_w2010prev = ["Hope Solo", "Nicole Barnhart", "Jillian Loyden", "Jenni Branam", "Alyssa Naeher", "Ashlyn Harris",
+    "Allison Whitworth", "Brittany Cameron", "Valerie Henderson", "Ashley Phillips", "Kati Jo Spisak",
+    "Kristin Luckenbill", "Brett Maron", "Robyn Jones", "Katie Fraine"]
+assert sorted(won_hist[2010]) in (sorted(_w2010prev), sorted(_w2010y53)), won_hist[2010]
+won_hist[2010] = list(_w2010y53)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
