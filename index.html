@@ -3259,11 +3259,11 @@ function randomYear(){
 q('[data-yb="random"]').addEventListener("click", randomYear);
 /* Dec 19, 2026 (Billy): the Random button depends on the tab that is showing.
    Yearbook: random year (unchanged, above). Rank River: highlight a random keeper from the current gender's entire Rank River,
-   weighted by total appearances across the full dataset (never the keeper already highlighted when there is another
+   weighted by total appearances across the full dataset (Dec 24, 2026: only keepers with 3 or more years on the Rank River; never the keeper already highlighted when there is another
    choice), and shift the year window to that keeper's first year - 1 through last year + 1 (clamped to the dataset). Check: show 8 totally random year + gender Top 15s (no duplicates), a fresh set each click. */
 function rrRandomKeeper(){
   /* Pick from the current gender's entire Rank River (every keeper in the dataset), weighted by total appearances. */
-  var cands = keepers.filter(function(k){ return k.n > 0; }).map(function(k){ return { k: k, w: k.n }; });
+  var cands = keepers.filter(function(k){ return k.n >= 3; }).map(function(k){ return { k: k, w: k.n }; });   /* Dec 24, 2026 (Billy): skip keepers with fewer than 3 years on the Rank River */
   if(!cands.length) return;
   var pool = cands.filter(function(c){ return c.k.key !== state.keeper; });
   if(!pool.length) pool = cands;
