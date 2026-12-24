@@ -2754,6 +2754,23 @@ _w1980prev = ["Lori Kats", "Joan Schockow", "Kelly O'Dell", "Mary Lou Breen", "M
 assert sorted(won_hist[1980]) in (sorted(_w1980prev), sorted(_w1980b9)), won_hist[1980]
 won_hist[1980] = list(_w1980b9)
 
+# 2026 Women (Billy, Dec 24, 2026, t178u): "2026 7 abby smith atkinson murphy bloomer morche tompkins wilhelm ivory
+# miller". #1-#6 unchanged; #7 Abby Smith, #8 Katie Atkinson, #9 Casey Murphy, #10 Jordyn Bloomer, #11 Cosette Morche,
+# #12 Jalen Tompkins, #13 Monica Wilhelm, #14 Laurel Ivory and #15 Cassie Miller; Shelby Hogan (was #13),
+# Bridgette Skiba (was #14) and Samantha Murphy (was #15) drop off the list. Not cleared: the existing 11 stay cleared
+# (11/15). Cosette Morche, Jalen Tompkins and Monica Wilhelm removed from the 2026 Women Consider note (-> Marisa Jordan).
+# Note: the no-Excel rebuild reads data-block-real.txt, where 2026 comes from apply-2026-latest.py (latest monthly
+# column); that file carries this list directly.
+_w2026t178 = ["Mandy McGlynn", "Jane Campbell", "Claudia Dickey", "Angelina Anderson", "Phallon Tullis-Joyce",
+     "Jordan Silkowitz", "Abby Smith", "Katie Atkinson", "Casey Murphy", "Jordyn Bloomer", "Cosette Morche",
+     "Jalen Tompkins", "Monica Wilhelm", "Laurel Ivory", "Cassie Miller"]
+_w2026prev = ["Mandy McGlynn", "Jane Campbell", "Claudia Dickey", "Angelina Anderson", "Phallon Tullis-Joyce",
+     "Jordan Silkowitz", "Jordyn Bloomer", "Casey Murphy", "Katie Atkinson", "Abby Smith", "Laurel Ivory",
+     "Cassie Miller", "Shelby Hogan", "Bridgette Skiba", "Samantha Murphy"]
+assert len(_w2026t178) == 15 and len(set(_w2026t178)) == 15
+assert 2026 in won_recent, sorted(won_recent)
+won_recent[2026] = [(None, None, n) for n in _w2026t178]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
