@@ -2792,14 +2792,20 @@ won_recent[2026] = [(None, None, n) for n in _w2026t178]
 _m1962_prev = ['Paul Freitag', 'Helmut Michel', 'Hank Noga', 'Uwe Schwart', 'Leroy Franks', 'Frank Borghi',
      'Gary DeLong', 'Heinz Grett', 'Victor Gerley', 'Sandy Feher', 'Dan Bell', 'Roger Curylo', 'Dave Robben',
      'David Meyers', 'Ken Eklund']
-_m1962_new = ['Helmut Michel', 'Hank Noga', 'Uwe Schwart', 'Leroy Franks', 'Don Malinowski', 'Stephen Daar',
+_m1962_v1 = ['Helmut Michel', 'Hank Noga', 'Uwe Schwart', 'Leroy Franks', 'Don Malinowski', 'Stephen Daar',
      'Frank Borghi', 'Heinz Grett', 'Dan Bell', 'David Smoyer', 'Roger Rupp', 'Ted Breuer', 'Casey TerHaar',
      'Frank Alameda', 'Roger Curylo']
+# Revised order by Billy (Dec 24, 2026, via yearly bot): #3 Don Malinowski, #4 Leroy Franks, #5 Uwe Schwart;
+# #11 Ted Breuer, #12 Casey TerHaar, #13 Roger Rupp; #14 Roger Curylo, #15 Frank Alameda. Same 15 names,
+# all 15 cleared (15/15), no 1962 Men Consider note. Updated in place; also accepts the first confirmed order.
+_m1962_new = ['Helmut Michel', 'Hank Noga', 'Don Malinowski', 'Leroy Franks', 'Uwe Schwart', 'Stephen Daar',
+     'Frank Borghi', 'Heinz Grett', 'Dan Bell', 'David Smoyer', 'Ted Breuer', 'Casey TerHaar', 'Roger Rupp',
+     'Roger Curylo', 'Frank Alameda']
 assert len(_m1962_new) == 15 and len(set(_m1962_new)) == 15
 _idx1962 = [i for i, r in enumerate(men) if r['year'] == 1962]
 assert len(_idx1962) == 15 and _idx1962 == list(range(_idx1962[0], _idx1962[-1] + 1)), _idx1962
 _cur1962 = [men[i]['name'] for i in sorted(_idx1962, key=lambda i: men[i]['rank'])]
-assert _cur1962 in (_m1962_prev, _m1962_new), _cur1962
+assert _cur1962 in (_m1962_prev, _m1962_v1, _m1962_new), _cur1962
 by_year[1962] = [{'year': 1962, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1962_new)]
 men[_idx1962[0]:_idx1962[-1] + 1] = by_year[1962]
 
