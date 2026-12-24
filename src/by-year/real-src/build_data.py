@@ -2882,6 +2882,29 @@ assert _cur1993c in (_m1993c_prev, _m1993c_new), _cur1993c
 by_year[1993] = [{'year': 1993, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1993c_new)]
 men[_idx1993c[0]:_idx1993c[-1] + 1] = by_year[1993]
 
+# Billy (Dec 24, 2026, t205u): 1972 Men "1 winter / banach / ivanow / messing / jokerst / kern / mella /
+# burnside / diccio / cohen / nuttall", "clear them".
+# #1-#11 = Mike Winter, Orest Banach, Mike Ivanow, Shep Messing, Dave Jokerst, Cal Kern, Ron Mella, Steve Burnside,
+# Tony DiCicco, Mickey Cohen, Bill Nuttall. Orest Banach, Cal Kern, Ron Mella, Steve Burnside and Tony DiCicco
+# (1972 Men Consider note) come in; #12-#15 = the remaining keepers in their existing relative order: Bob Rigby,
+# Alan Mayer, Arnie Mausser, Norm Wingert. Frank Tusinski (was #11), Bill Mishalow (was #12), Bruce Arena (was #13),
+# Bob Stetler (was #14) and Chuck Zorumski (was #15) leave the list. #1-#11 cleared (11/15); the 1972 Men Consider
+# note is removed (all five now on the list). Placed after the Dec 21 1972 Men override; written to both by_year
+# and the output list `men`.
+_m1972b_prev = ['Mike Winter', 'Mike Ivanow', 'Shep Messing', 'Dave Jokerst', 'Bob Rigby', 'Alan Mayer',
+     'Bill Nuttall', 'Mickey Cohen', 'Arnie Mausser', 'Norm Wingert', 'Frank Tusinski', 'Bill Mishalow',
+     'Bruce Arena', 'Bob Stetler', 'Chuck Zorumski']
+_m1972b_new = ['Mike Winter', 'Orest Banach', 'Mike Ivanow', 'Shep Messing', 'Dave Jokerst', 'Cal Kern',
+     'Ron Mella', 'Steve Burnside', 'Tony DiCicco', 'Mickey Cohen', 'Bill Nuttall', 'Bob Rigby',
+     'Alan Mayer', 'Arnie Mausser', 'Norm Wingert']
+assert len(_m1972b_new) == 15 and len(set(_m1972b_new)) == 15
+_idx1972b = [i for i, r in enumerate(men) if r['year'] == 1972]
+assert len(_idx1972b) == 15 and _idx1972b == list(range(_idx1972b[0], _idx1972b[-1] + 1)), _idx1972b
+_cur1972b = [men[i]['name'] for i in sorted(_idx1972b, key=lambda i: men[i]['rank'])]
+assert _cur1972b in (_m1972b_prev, _m1972b_new), _cur1972b
+by_year[1972] = [{'year': 1972, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1972b_new)]
+men[_idx1972b[0]:_idx1972b[-1] + 1] = by_year[1972]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
