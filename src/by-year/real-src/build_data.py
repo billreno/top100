@@ -2580,6 +2580,20 @@ assert 1987 in won_hist, sorted(won_hist)
 assert sorted(won_hist[1987]) in (sorted(["Amy Griffin", "Janine Szpara", "Kim Wyant", "Mary Harvey", "Kim Maslin", "Gretchen Zigante", "Tracee Whitley", "Barb Wickstrand", "Anne Sherow", "Carla DeSantis", "Linn Gassaway", "Lindsay Brecher", "Noreen Paris", "Joan Schockow", "Lori Kats"]), sorted(_w1987b7)), won_hist[1987]
 won_hist[1987] = list(_w1987b7)
 
+# 1994 Women (Billy, Dec 23, 2026, pt168u): "10 szpara 11 hornbacher 12 hansen 13 moore 14 romero 15 richter; clear szpara".
+# #1-#9 unchanged; #10 Janine Szpara (cleared), #11 Rebecca Hornbacher, #12 Maja Hansen, #13 Melissa Moore,
+# #14 Karen Romero (1994 Women Consider note) and #15 Karen Richter, all unchecked; Jaime Pagliarulo (was #15) drops
+# off the list. Karen Romero removed from the 1994 Women Consider note.
+_w1994y49 = ["Briana Scurry", "Saskia Webber", "Mary Harvey", "Kim Wyant", "Tracy Noonan", "Jen Mead", "Shelley Finger",
+     "Erin Fahey", "Jen Grissinger", "Janine Szpara", "Rebecca Hornbacher", "Maja Hansen", "Melissa Moore", "Karen Romero",
+     "Karen Richter"]
+assert len(_w1994y49) == 15 and len(set(_w1994y49)) == 15
+assert 1994 in won_hist, sorted(won_hist)
+_w1994prev = ["Briana Scurry", "Saskia Webber", "Mary Harvey", "Kim Wyant", "Tracy Noonan", "Jen Mead", "Shelley Finger", "Erin Fahey", "Jen Grissinger",
+    "Rebecca Hornbacher", "Janine Szpara", "Karen Richter", "Maja Hansen", "Melissa Moore", "Jaime Pagliarulo"]
+assert sorted(won_hist[1994]) in (sorted(_w1994prev), sorted(_w1994prev[:-1] + ["Karen Romero"]), sorted(_w1994y49)), won_hist[1994]
+won_hist[1994] = list(_w1994y49)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
