@@ -2679,6 +2679,20 @@ _w2010prev = ["Hope Solo", "Nicole Barnhart", "Jillian Loyden", "Jenni Branam", 
 assert sorted(won_hist[2010]) in (sorted(_w2010prev), sorted(_w2010y53)), won_hist[2010]
 won_hist[2010] = list(_w2010y53)
 
+# 1963 Men (Billy, Dec 23, 2026, via yearly bot): confirmed final Top 15. #1-#15 = Uwe Schwart, Helmut Michel,
+# Hank Noga, Leroy Franks, Heinz Grett, Roger Curylo, Paul Freitag, Gary DeLong, Roger Rupp, Dan Bell,
+# Victor Gerley, Sandy Feher, Joe Machnik, Walter Kopczuk, Ken Eklund. Roger Curylo, Roger Rupp, Dan Bell and
+# Ken Eklund come in; Dave Robben (was #10), Timothy Tarpley (was #11), Frank Mangiola (was #14) and
+# Kevin O'Connell (was #15) leave the list. All 15 cleared (15/15); 1963 Men Consider note
+# ("Stephen Daar, Roger Curylo") removed.
+_set_men_b2(1963,
+    ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Roger Curylo', 'Paul Freitag',
+     'Gary DeLong', 'Roger Rupp', 'Dan Bell', 'Victor Gerley', 'Sandy Feher', 'Joe Machnik', 'Walter Kopczuk',
+     'Ken Eklund'],
+    ['Paul Freitag', 'Helmut Michel', 'Uwe Schwart', 'Hank Noga', 'Gary DeLong', 'Leroy Franks', 'Victor Gerley',
+     'Heinz Grett', 'Sandy Feher', 'Dave Robben', 'Timothy Tarpley', 'Joe Machnik', 'Walter Kopczuk',
+     'Frank Mangiola', "Kevin O'Connell"])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
