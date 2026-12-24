@@ -2685,13 +2685,27 @@ won_hist[2010] = list(_w2010y53)
 # Ken Eklund come in; Dave Robben (was #10), Timothy Tarpley (was #11), Frank Mangiola (was #14) and
 # Kevin O'Connell (was #15) leave the list. All 15 cleared (15/15); 1963 Men Consider note
 # ("Stephen Daar, Roger Curylo") removed.
-_set_men_b2(1963,
-    ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Roger Curylo', 'Paul Freitag',
-     'Gary DeLong', 'Roger Rupp', 'Dan Bell', 'Victor Gerley', 'Sandy Feher', 'Joe Machnik', 'Walter Kopczuk',
-     'Ken Eklund'],
-    ['Paul Freitag', 'Helmut Michel', 'Uwe Schwart', 'Hank Noga', 'Gary DeLong', 'Leroy Franks', 'Victor Gerley',
-     'Heinz Grett', 'Sandy Feher', 'Dave Robben', 'Timothy Tarpley', 'Joe Machnik', 'Walter Kopczuk',
-     'Frank Mangiola', "Kevin O'Connell"])
+# Revised by Billy (Dec 24, 2026): #1-#15 = Uwe Schwart, Helmut Michel, Hank Noga, Dave Robben, Leroy Franks,
+# Don Malinowski, Heinz Grett, Roger Curylo, Paul Freitag, Gary DeLong, Roger Rupp, Dan Bell, Victor Gerley,
+# Sandy Feher, Joe Machnik. Dave Robben (St. Louis Kutis) in at #4 and Don Malinowski (Harmarville Hurricanes)
+# in at #6; Walter Kopczuk (was #14) and Ken Eklund (was #15) leave the list. All 15 stay cleared (15/15);
+# no 1963 Men Consider note. Updated in place; also accepts the previous confirmed list as input.
+_m1963_orig = ['Paul Freitag', 'Helmut Michel', 'Uwe Schwart', 'Hank Noga', 'Gary DeLong', 'Leroy Franks',
+     'Victor Gerley', 'Heinz Grett', 'Sandy Feher', 'Dave Robben', 'Timothy Tarpley', 'Joe Machnik',
+     'Walter Kopczuk', 'Frank Mangiola', "Kevin O'Connell"]
+_m1963_v1 = ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Roger Curylo',
+     'Paul Freitag', 'Gary DeLong', 'Roger Rupp', 'Dan Bell', 'Victor Gerley', 'Sandy Feher', 'Joe Machnik',
+     'Walter Kopczuk', 'Ken Eklund']
+_m1963_v2 = ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Dave Robben', 'Leroy Franks', 'Don Malinowski',
+     'Heinz Grett', 'Roger Curylo', 'Paul Freitag', 'Gary DeLong', 'Roger Rupp', 'Dan Bell', 'Victor Gerley',
+     'Sandy Feher', 'Joe Machnik']
+assert len(_m1963_v2) == 15 and len(set(_m1963_v2)) == 15
+_idx1963 = [i for i, r in enumerate(men) if r['year'] == 1963]
+assert len(_idx1963) == 15 and _idx1963 == list(range(_idx1963[0], _idx1963[-1] + 1)), _idx1963
+_cur1963 = [men[i]['name'] for i in sorted(_idx1963, key=lambda i: men[i]['rank'])]
+assert _cur1963 in (_m1963_orig, _m1963_v1, _m1963_v2), _cur1963
+by_year[1963] = [{'year': 1963, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1963_v2)]
+men[_idx1963[0]:_idx1963[-1] + 1] = by_year[1963]
 
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
