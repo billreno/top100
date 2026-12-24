@@ -3055,6 +3055,25 @@ assert _cur1987t in (_m1987t_prev, _m1987t_new), _cur1987t
 by_year[1987] = [{'year': 1987, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1987t_new)]
 men[_idx1987t[0]:_idx1987t[-1] + 1] = by_year[1987]
 
+# Billy (Dec 24, 2026, t219u): 1994 Men "dodd 5 / feuer / hahnemann, clear them".
+# #5-#7 = Mark Dodd, Ian Feuer, Marcus Hahnemann; #1-#4 Tony Meola, Brad Friedel, Juergen Sommer, Kasey Keller unchanged.
+# The remaining keepers keep their existing relative order (#8-#15 Mike Ammann (was #5), David Kramer, Joe Cannon,
+# Jeff Duback, Kevin Hartman, Pat Johnston, Mark Simpson, Jamie Swanner); nobody drops off. #1-#7 cleared (7/15).
+# 1994 Men Consider note unchanged. Written to both by_year and the output list men.
+_m1994u_prev = ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mike Ammann', 'Mark Dodd', 'Ian Feuer',
+     'Marcus Hahnemann', 'David Kramer', 'Joe Cannon', 'Jeff Duback', 'Kevin Hartman', 'Pat Johnston', 'Mark Simpson',
+     'Jamie Swanner']
+_m1994u_new = ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer',
+     'Marcus Hahnemann', 'Mike Ammann', 'David Kramer', 'Joe Cannon', 'Jeff Duback', 'Kevin Hartman', 'Pat Johnston',
+     'Mark Simpson', 'Jamie Swanner']
+assert len(_m1994u_new) == 15 and len(set(_m1994u_new)) == 15
+_idx1994u = [i for i, r in enumerate(men) if r['year'] == 1994]
+assert len(_idx1994u) == 15 and _idx1994u == list(range(_idx1994u[0], _idx1994u[-1] + 1)), _idx1994u
+_cur1994u = [men[i]['name'] for i in sorted(_idx1994u, key=lambda i: men[i]['rank'])]
+assert _cur1994u in (_m1994u_prev, _m1994u_new), _cur1994u
+by_year[1994] = [{'year': 1994, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1994u_new)]
+men[_idx1994u[0]:_idx1994u[-1] + 1] = by_year[1994]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
