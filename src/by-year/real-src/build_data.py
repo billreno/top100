@@ -2531,10 +2531,17 @@ _set_men_b2(1994,
 # 1995 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): Justin Bryant (was #15) moves up to #7, left unchecked;
 # Joe Cannon (was #7) and Jon Busch (was #10) removed; Kevin Hartman ... Bill Andracki close up; Chris Snitko in at #14
 # and Paul Grafer in at #15, both unchecked.
+# Billy (Dec 24, 2026, t190u): 1995 Men = 1 keller, friedel, sommer, meola, dodd, dougherty, hahnemann, feuer,
+# simpson, ammann, duback, johnston; "clear those". #13-#15 = Justin Bryant, Bill Andracki, Chris Snitko, unchecked
+# (12/15 cleared). Mark Dougherty (#6), Jeff Duback (#11) and Pat Johnston (#12) come in from the 1995 Men Consider
+# note; Kevin Hartman (was #8) and Bo Oshoniyi (was #11) dropped completely per Billy's cut list; Paul Grafer (was
+# #15) moves to the 1995 Men Consider note -> "Jeff Causey, Tom Liner, Paul Grafer" (Joe Cannon, Matt Reis, Jon Busch
+# and Scott Garlick also removed from that note). Updated in place. Note: the no-Excel rebuild reads
+# data-block-real.txt, which carries this list directly.
 _set_men_b2(1995,
-    ["Kasey Keller", "Brad Friedel", "Juergen Sommer", "Tony Meola", "Mark Dodd", "Marcus Hahnemann", "Justin Bryant",
-     "Kevin Hartman", "Ian Feuer", "Mark Simpson", "Bo Oshoniyi", "Mike Ammann", "Bill Andracki", "Chris Snitko",
-     "Paul Grafer"],
+    ["Kasey Keller", "Brad Friedel", "Juergen Sommer", "Tony Meola", "Mark Dodd", "Mark Dougherty",
+     "Marcus Hahnemann", "Ian Feuer", "Mark Simpson", "Mike Ammann", "Jeff Duback", "Pat Johnston",
+     "Justin Bryant", "Bill Andracki", "Chris Snitko"],
     ["Kasey Keller", "Brad Friedel", "Juergen Sommer", "Tony Meola", "Mark Dodd", "Marcus Hahnemann", "Joe Cannon",
      "Kevin Hartman", "Ian Feuer", "Jon Busch", "Mark Simpson", "Bo Oshoniyi", "Mike Ammann", "Bill Andracki",
      "Justin Bryant"])
