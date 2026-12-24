@@ -2897,11 +2897,18 @@ _m1972b_prev = ['Mike Winter', 'Mike Ivanow', 'Shep Messing', 'Dave Jokerst', 'B
 _m1972b_new = ['Mike Winter', 'Orest Banach', 'Mike Ivanow', 'Shep Messing', 'Dave Jokerst', 'Cal Kern',
      'Ron Mella', 'Steve Burnside', 'Tony DiCicco', 'Mickey Cohen', 'Bill Nuttall', 'Bob Rigby',
      'Alan Mayer', 'Arnie Mausser', 'Norm Wingert']
+# Billy (Dec 24, 2026, confirmed via yearly bot ask-uli32z): 1972 Men follow-up. Arnie Mausser (was #14) dropped,
+# Norm Wingert (was #15) slides to #14, George Taratsides (Maryland) in at #15, not cleared. #1-#13 unchanged;
+# #1-#12 cleared (12/15). 1972 Men Consider note: "Frank Tusinski, Jim May". Updated in place in this override.
+_m1972b_t205 = list(_m1972b_new)
+_m1972b_new = ['Mike Winter', 'Orest Banach', 'Mike Ivanow', 'Shep Messing', 'Dave Jokerst', 'Cal Kern',
+     'Ron Mella', 'Steve Burnside', 'Tony DiCicco', 'Mickey Cohen', 'Bill Nuttall', 'Bob Rigby',
+     'Alan Mayer', 'Norm Wingert', 'George Taratsides']
 assert len(_m1972b_new) == 15 and len(set(_m1972b_new)) == 15
 _idx1972b = [i for i, r in enumerate(men) if r['year'] == 1972]
 assert len(_idx1972b) == 15 and _idx1972b == list(range(_idx1972b[0], _idx1972b[-1] + 1)), _idx1972b
 _cur1972b = [men[i]['name'] for i in sorted(_idx1972b, key=lambda i: men[i]['rank'])]
-assert _cur1972b in (_m1972b_prev, _m1972b_new), _cur1972b
+assert _cur1972b in (_m1972b_prev, _m1972b_t205, _m1972b_new), _cur1972b
 by_year[1972] = [{'year': 1972, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1972b_new)]
 men[_idx1972b[0]:_idx1972b[-1] + 1] = by_year[1972]
 
