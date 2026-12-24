@@ -3074,6 +3074,40 @@ assert _cur1994u in (_m1994u_prev, _m1994u_new), _cur1994u
 by_year[1994] = [{'year': 1994, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1994u_new)]
 men[_idx1994u[0]:_idx1994u[-1] + 1] = by_year[1994]
 
+# yearly bot ask-b2bdv7 (Dec 24, 2026, signed off by Billy V via year.ast bot): 1995 Men "Bump Jeff Causey from
+# Consider to #14 and clear". Jeff Causey (1995 Men Consider note) in at #14; Bill Andracki (was #14) slides to #15;
+# Chris Snitko (was #15) drops off. #1-#13 unchanged. Jeff Causey cleared (14/15 cleared; 1995 Men was 13/15).
+# 1995 Men Consider note "Jeff Causey, Tom Liner, Paul Grafer" -> "Tom Liner, Paul Grafer". Placed after the t190u
+# 1995 Men override; written to both by_year and the output list men.
+_m1995y_prev = ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty',
+     'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Pat Johnston',
+     'Justin Bryant', 'Bill Andracki', 'Chris Snitko']
+_m1995y_new = ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty',
+     'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Pat Johnston',
+     'Justin Bryant', 'Jeff Causey', 'Bill Andracki']
+assert len(_m1995y_new) == 15 and len(set(_m1995y_new)) == 15
+_idx1995y = [i for i, r in enumerate(men) if r['year'] == 1995]
+assert len(_idx1995y) == 15 and _idx1995y == list(range(_idx1995y[0], _idx1995y[-1] + 1)), _idx1995y
+_cur1995y = [men[i]['name'] for i in sorted(_idx1995y, key=lambda i: men[i]['rank'])]
+assert _cur1995y in (_m1995y_prev, _m1995y_new), _cur1995y
+by_year[1995] = [{'year': 1995, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1995y_new)]
+men[_idx1995y[0]:_idx1995y[-1] + 1] = by_year[1995]
+
+# yearly bot ask-b2bdv7 (Dec 24, 2026, signed off by Billy V via year.ast bot): 1984 Women "Bump #7 Mary Harvey to
+# #6 (above Kathleen O'Dell) and clear". #6 Mary Harvey, #7 Kathleen O’Dell (was #6); #1-#5 and #8-#15 unchanged.
+# Same 15 goalkeepers, reordered. Mary Harvey cleared (6/15 cleared; 1984 Women was 5/15). 1984 Women Consider note
+# unchanged (Lori Kats, Lori Farber Taylor, Estey Ticknor). Written to won_hist[1984], which builds `women` below.
+_w1984y_prev = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Kathleen O’Dell',
+     'Mary Harvey', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Zigante',
+     'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow']
+_w1984y_new = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Mary Harvey',
+     'Kathleen O’Dell', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Zigante',
+     'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow']
+assert len(_w1984y_new) == 15 and len(set(_w1984y_new)) == 15
+assert 1984 in won_hist, sorted(won_hist)
+assert won_hist[1984] in (_w1984y_prev, _w1984y_new), won_hist[1984]
+won_hist[1984] = list(_w1984y_new)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
