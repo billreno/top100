@@ -2865,6 +2865,23 @@ assert _cur1961 in (_m1961_prev, _m1961_new), _cur1961
 by_year[1961] = [{'year': 1961, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1961_new)]
 men[_idx1961[0]:_idx1961[-1] + 1] = by_year[1961]
 
+# Billy (Dec 24, 2026, t204u): 1993 Men "keller 3 / sommer / dodd", "clear them".
+# #3-#5 = Kasey Keller, Juergen Sommer, Mark Dodd; #1-#2 Tony Meola, Brad Friedel unchanged; #6-#15 the remaining
+# keepers in their existing relative order. Same 15 goalkeepers, reordered. #1-#5 cleared (5/15).
+_m1993c_prev = ['Tony Meola', 'Brad Friedel', 'Mark Dodd', 'Kasey Keller', 'Juergen Sommer', 'Ian Feuer', 'Pat Johnston',
+     'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback', 'Tim Deck', 'Dusty Hudock', 'Joe Cannon',
+     'Marcus Hahnemann']
+_m1993c_new = ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Ian Feuer', 'Pat Johnston',
+     'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback', 'Tim Deck', 'Dusty Hudock', 'Joe Cannon',
+     'Marcus Hahnemann']
+assert len(_m1993c_new) == 15 and len(set(_m1993c_new)) == 15
+_idx1993c = [i for i, r in enumerate(men) if r['year'] == 1993]
+assert len(_idx1993c) == 15 and _idx1993c == list(range(_idx1993c[0], _idx1993c[-1] + 1)), _idx1993c
+_cur1993c = [men[i]['name'] for i in sorted(_idx1993c, key=lambda i: men[i]['rank'])]
+assert _cur1993c in (_m1993c_prev, _m1993c_new), _cur1993c
+by_year[1993] = [{'year': 1993, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1993c_new)]
+men[_idx1993c[0]:_idx1993c[-1] + 1] = by_year[1993]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
