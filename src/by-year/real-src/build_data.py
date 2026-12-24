@@ -2649,6 +2649,20 @@ assert 1993 in won_hist, sorted(won_hist)
 assert sorted(won_hist[1993]) in (sorted(_w1993b8[:-1] + ["Rebecca Hornbacher"]), sorted(_w1993b8)), won_hist[1993]
 won_hist[1993] = list(_w1993b8)
 
+# 2024 Men (Billy, Dec 23, 2026, t171u): "8 callender 9 freese 10 macmath 11 mccarthy 12 clark 13 frei
+# 14 johnson 15 yarbrough ... clear all 15". Keep #1-#7 unchanged; #8 Drake Callender, #9 Matt Freese,
+# #10 Zac MacMath, #11 John McCarthy, #12 Steve Clark, #13 Stefan Frei, #14 Sean Johnson, #15 William Yarbrough.
+# Steve Clark and Sean Johnson (2024 Men Consider note) come in; Josh Cohen (was #11) and Gabriel Slonina
+# (was #14) leave the list. All 15 cleared (15/15); 2024 Men Consider note removed. Supersedes the Batch 2
+# 2024 Men override above.
+_set_men_b2(2024,
+    ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady', 'Roman Celentano',
+     'Drake Callender', 'Matt Freese', 'Zac MacMath', 'John McCarthy', 'Steve Clark', 'Stefan Frei',
+     'Sean Johnson', 'William Yarbrough'],
+    ['Matt Turner', 'Ethan Horvath', 'Brad Stuver', 'Joe Willis', 'Zack Steffen', 'Chris Brady', 'Roman Celentano',
+     'Zac MacMath', 'Drake Callender', 'Matt Freese', 'Josh Cohen', 'John McCarthy', 'William Yarbrough',
+     'Gabriel Slonina', 'Stefan Frei'])
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
