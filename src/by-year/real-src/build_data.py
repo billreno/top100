@@ -2707,6 +2707,53 @@ assert _cur1963 in (_m1963_orig, _m1963_v1, _m1963_v2), _cur1963
 by_year[1963] = [{'year': 1963, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1963_v2)]
 men[_idx1963[0]:_idx1963[-1] + 1] = by_year[1963]
 
+# Batch 9 of Billy's signed-off ranking updates (Dec 24, 2026, via yearly bot). Placed after every other men's/women's step.
+# 1974 Men: #15 Winston DuBose replaced by Pete Mannos, left unchecked; #1-#14 unchanged. 5/15 stay cleared.
+_set_men_b2(1974,
+    ["Bob Rigby", "Mike Ivanow", "Mike Winter", "Alan Mayer", "Shep Messing", "Bill Nuttall", "Dave Jokerst",
+     "Norm Wingert", "Mickey Cohen", "Arnie Mausser", "Bill Mishalow", "Bob Stetler", "Bruce Arena", "Jim May",
+     "Pete Mannos"],
+    ["Bob Rigby", "Mike Ivanow", "Mike Winter", "Alan Mayer", "Shep Messing", "Bill Nuttall", "Dave Jokerst",
+     "Norm Wingert", "Mickey Cohen", "Arnie Mausser", "Bill Mishalow", "Bob Stetler", "Bruce Arena", "Jim May",
+     "Winston DuBose"])
+
+# 1990 Women: #15 Briana Scurry replaced by Sue Wall, left unchecked; #1-#14 unchanged. 14/15 stay cleared.
+# Briana Scurry added to the 1990 Women Consider note (-> Lindsay Brecher, Jen Mead, Briana Scurry).
+_w1990b9 = ["Mary Harvey", "Kim Maslin", "Amy Griffin", "Gretchen Zigante", "Janine Szpara", "Heather Taggart",
+     "Kim Wyant", "Karen Richter", "Merridee Proost", "Karen Romero", "Wendy Logan", "Saskia Webber",
+     "Andrea Rippe", "Kathy Carter", "Sue Wall"]
+assert len(_w1990b9) == 15 and len(set(_w1990b9)) == 15
+assert 1990 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1990]) in (sorted(_w1990b9[:-1] + ["Briana Scurry"]), sorted(_w1990b9)), won_hist[1990]
+won_hist[1990] = list(_w1990b9)
+
+# 1981 Women: Amy Ford (UCF) in at #5, right above Kelly O'Dell; #5-#14 slide down one; Janet Judge (was #15)
+# drops off. Amy Ford cleared (10/15 cleared: the existing 9 plus Amy Ford).
+_w1981b9 = ["Mary Lou Breen", "Marianne Johnson", "Joan Schockow", "Robyn Waltz", "Amy Ford", "Kelly O'Dell",
+     "Cindy Hickel", "Barb Mahon", "Patti Cox", "Roxann Donatini", "Alex Smith", "Terry Perrault",
+     "Estey Ticknor", "Melanie Moreau", "Grace Cucchissi"]
+assert len(_w1981b9) == 15 and len(set(_w1981b9)) == 15
+assert 1981 in won_hist, sorted(won_hist)
+_w1981prev = ["Mary Lou Breen", "Marianne Johnson", "Joan Schockow", "Robyn Waltz", "Kelly O'Dell", "Cindy Hickel",
+    "Barb Mahon", "Patti Cox", "Roxann Donatini", "Alex Smith", "Terry Perrault", "Estey Ticknor",
+    "Melanie Moreau", "Grace Cucchissi", "Janet Judge"]
+assert sorted(won_hist[1981]) in (sorted(_w1981prev), sorted(_w1981b9)), won_hist[1981]
+won_hist[1981] = list(_w1981b9)
+
+# 1980 Women: Julie Dunkel (Mary Washington) in at #2, right above Joan Schockow; Lori Farber Taylor (UCLA) in at #6,
+# right above Molly Current; Janet Judge (was #14) and Nancy Choate (was #15) drop off. Both newcomers cleared
+# (10/15 cleared: the existing 8 plus Julie Dunkel and Lori Farber Taylor). 1980 Women Consider note unchanged.
+_w1980b9 = ["Lori Kats", "Julie Dunkel", "Joan Schockow", "Kelly O'Dell", "Mary Lou Breen", "Lori Farber Taylor",
+     "Molly Current", "Kelly Tuller", "Robyn Waltz", "Sue Abkowitz", "Patti Cox", "Ann Diamond", "Alex Smith",
+     "Roxann Donatini", "Priscilla Duffy"]
+assert len(_w1980b9) == 15 and len(set(_w1980b9)) == 15
+assert 1980 in won_hist, sorted(won_hist)
+_w1980prev = ["Lori Kats", "Joan Schockow", "Kelly O'Dell", "Mary Lou Breen", "Molly Current", "Kelly Tuller",
+    "Robyn Waltz", "Sue Abkowitz", "Patti Cox", "Ann Diamond", "Alex Smith", "Roxann Donatini", "Priscilla Duffy",
+    "Janet Judge", "Nancy Choate"]
+assert sorted(won_hist[1980]) in (sorted(_w1980prev), sorted(_w1980b9)), won_hist[1980]
+won_hist[1980] = list(_w1980b9)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
