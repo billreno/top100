@@ -2822,6 +2822,27 @@ assert _cur1962 in (_m1962_prev, _m1962_v1, _m1962_new), _cur1962
 by_year[1962] = [{'year': 1962, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1962_new)]
 men[_idx1962[0]:_idx1962[-1] + 1] = by_year[1962]
 
+# 1992 Men (Billy, Dec 24, 2026, t198u): "1 meola / keller / dodd / friedel / sommer / dougherty / feuer /
+# nogueira; clear them". #1-#8 = Tony Meola, Kasey Keller, Mark Dodd, Brad Friedel, Juergen Sommer,
+# Mark Dougherty, Ian Feuer, Victor Nogueira. Mark Dougherty (1992 Men Consider note) comes in at #6; the other
+# keepers (Nicky Broujos, Marcus Hahnemann, Jeff Duback, Jamie Swanner, Pat Johnston, Mark Simpson, Kevin Hartman)
+# fill #9-#15 in their existing relative order; Dusty Hudock (was #15) leaves the list. #1-#8 cleared (8/15);
+# Mark Dougherty removed from the 1992 Men Consider note. Placed last for the men's lists (after the Dec 21
+# 1992 Men override and the Batch 8 #15 Dusty Hudock swap); written to both by_year and the output list `men`.
+_m1992t198 = ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty',
+     'Ian Feuer', 'Victor Nogueira', 'Nicky Broujos', 'Marcus Hahnemann', 'Jeff Duback', 'Jamie Swanner',
+     'Pat Johnston', 'Mark Simpson', 'Kevin Hartman']
+_m1992t198_prev = ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Ian Feuer', 'Nicky Broujos',
+     'Juergen Sommer', 'Victor Nogueira', 'Marcus Hahnemann', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston',
+     'Mark Simpson', 'Kevin Hartman', 'Dusty Hudock']
+assert len(_m1992t198) == 15 and len(set(_m1992t198)) == 15
+_idx1992t = [i for i, r in enumerate(men) if r['year'] == 1992]
+assert len(_idx1992t) == 15 and _idx1992t == list(range(_idx1992t[0], _idx1992t[-1] + 1)), _idx1992t
+_cur1992t = [men[i]['name'] for i in sorted(_idx1992t, key=lambda i: men[i]['rank'])]
+assert _cur1992t in (_m1992t198_prev, _m1992t198), _cur1992t
+by_year[1992] = [{'year': 1992, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1992t198)]
+men[_idx1992t[0]:_idx1992t[-1] + 1] = by_year[1992]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
