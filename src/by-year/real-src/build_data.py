@@ -3035,6 +3035,26 @@ assert _cur1960 in (_m1960_prev, _m1960_new), _cur1960
 by_year[1960] = [{'year': 1960, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1960_new)]
 men[_idx1960[0]:_idx1960[-1] + 1] = by_year[1960]
 
+# Billy (Dec 24, 2026, t218u): 1987 Men "nogueira 4 / mayer / gorsek / swanner / gettemeier / papaleo, clear them".
+# #4-#9 = Victor Nogueira, Alan Mayer, Jim Gorsek, Jamie Swanner, Ed Gettemeier, Joe Papaleo; #1-#3 David Vanole,
+# Jeff Duback, David Brcic unchanged. Alan Mayer and Joe Papaleo come in from the 1987 Men Consider note; the remaining
+# keepers keep their existing relative order (#10-#15 Winston DuBose, Arnie Mausser, P.J. Johns, Tim Harris, Lou Cioffi,
+# Dragan Radovich); Bob Willen (was #14) and Mark Dodd (was #15) drop off. #1-#9 cleared (9/15). Written to both
+# by_year and the output list men.
+_m1987t_prev = ['David Vanole', 'Jeff Duback', 'David Brcic', 'Victor Nogueira', 'Jamie Swanner', 'Winston DuBose',
+     'Arnie Mausser', 'Jim Gorsek', 'P.J. Johns', 'Ed Gettemeier', 'Tim Harris', 'Lou Cioffi', 'Dragan Radovich',
+     'Bob Willen', 'Mark Dodd']
+_m1987t_new = ['David Vanole', 'Jeff Duback', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jim Gorsek',
+     'Jamie Swanner', 'Ed Gettemeier', 'Joe Papaleo', 'Winston DuBose', 'Arnie Mausser', 'P.J. Johns', 'Tim Harris',
+     'Lou Cioffi', 'Dragan Radovich']
+assert len(_m1987t_new) == 15 and len(set(_m1987t_new)) == 15
+_idx1987t = [i for i, r in enumerate(men) if r['year'] == 1987]
+assert len(_idx1987t) == 15 and _idx1987t == list(range(_idx1987t[0], _idx1987t[-1] + 1)), _idx1987t
+_cur1987t = [men[i]['name'] for i in sorted(_idx1987t, key=lambda i: men[i]['rank'])]
+assert _cur1987t in (_m1987t_prev, _m1987t_new), _cur1987t
+by_year[1987] = [{'year': 1987, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1987t_new)]
+men[_idx1987t[0]:_idx1987t[-1] + 1] = by_year[1987]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
