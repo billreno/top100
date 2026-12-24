@@ -2595,8 +2595,10 @@ won_hist[1987] = list(_w1987b7)
 # #1-#9 unchanged; #10 Janine Szpara (cleared), #11 Rebecca Hornbacher, #12 Maja Hansen, #13 Melissa Moore,
 # #14 Karen Romero (1994 Women Consider note) and #15 Karen Richter, all unchecked; Jaime Pagliarulo (was #15) drops
 # off the list. Karen Romero removed from the 1994 Women Consider note.
+# YBY (Billy, Dec 24, 2026, via yearly bot): #12 Maja Hansen bumped to #11, above Rebecca Hornbacher, and cleared;
+# Rebecca Hornbacher slides to #12.
 _w1994y49 = ["Briana Scurry", "Saskia Webber", "Mary Harvey", "Kim Wyant", "Tracy Noonan", "Jen Mead", "Shelley Finger",
-     "Erin Fahey", "Jen Grissinger", "Janine Szpara", "Rebecca Hornbacher", "Maja Hansen", "Melissa Moore", "Karen Romero",
+     "Erin Fahey", "Jen Grissinger", "Janine Szpara", "Maja Hansen", "Rebecca Hornbacher", "Melissa Moore", "Karen Romero",
      "Karen Richter"]
 assert len(_w1994y49) == 15 and len(set(_w1994y49)) == 15
 assert 1994 in won_hist, sorted(won_hist)
