@@ -150,6 +150,11 @@ __PORTRAITS__
 #es-topgk .yb-card .pic img{height:100%;width:52px;object-fit:cover}
 #es-topgk .yb-card .nm{font-family:var(--serif);font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #es-topgk .yb-card .sm{font-size:11px;color:var(--muted)}
+/* Dec 24, 2026 (Billy): Yearbook "Consider" line at the bottom, shown only when the selected gender/year has a Consider note */
+#es-topgk .yb-consider{margin-top:14px;border:2px solid #222;background:#fafbfc;padding:8px 12px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;color:#222;overflow-wrap:anywhere;word-break:normal}
+#es-topgk .yb-consider[hidden]{display:none}
+#es-topgk .yb-consider .yb-consider-lbl{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#005689;margin-right:6px}
+@media (max-width: 520px){ #es-topgk .yb-consider{font-size:13px;padding:7px 10px} }
 #es-topgk .yb-decades{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;justify-content:center}
 #es-topgk .yb-decades button{font-family:var(--cond);font-size:13px;letter-spacing:.08em;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:3px 10px;cursor:pointer;border-radius:3px}
 #es-topgk .yb-decades button.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -642,6 +647,8 @@ __PORTRAITS__
       <div class="yb-hero" data-yb="hero"></div>
       <div class="yb-grid"><div class="yb-cards" data-yb="cards"></div></div>
     </div>
+    <!-- Dec 24, 2026 (Billy): "on the yearbook section, if there are gks to consider, have them listed at the bottom so i know" -->
+    <div class="yb-consider" data-yb="consider" hidden></div>
     <div class="yb-decades" data-yb="decades"></div>
   </div>
 
@@ -1215,12 +1222,26 @@ function selectYearbookKeeper(key){
     }
   }
 }
+/* Dec 24, 2026 (Billy): show the selected (gender, year) Consider note (notes[gender][year] in checked.json) at the bottom of the Yearbook. */
+function renderYearbookConsider(year){
+  var box = q('[data-yb="consider"]'); if(!box) return;
+  var all = {};
+  try { all = (typeof CHECKED !== "undefined" && CHECKED && CHECKED.notes) ? CHECKED.notes : ((ybCheckedFromDom() || {}).notes || {}); } catch(e){ all = (ybCheckedFromDom() || {}).notes || {}; }
+  var txt = ((all[GENDER] || {})[String(year)]);
+  txt = (typeof txt === "string") ? txt.trim() : "";
+  /* Same rule as the Check tab (Dec 21): never list a keeper who is already in this year's top 15. */
+  if(txt && typeof ckConsiderFilter === "function") txt = ckConsiderFilter(txt, rankings[year] || []);
+  if(!txt){ box.innerHTML = ""; box.hidden = true; return; }
+  box.innerHTML = '<span class="yb-consider-lbl">Consider: </span><span class="yb-consider-txt">' + esc(txt) + '</span>';
+  box.hidden = false;
+}
 function ybCheckedFromDom(){ var el = document.getElementById("es-topgk-checked"); try { return (el ? JSON.parse(el.textContent) : {}) || {}; } catch(e){ return {}; } }
 function renderYearbook(){
   var year = state.year;
   ybSlider.value = year;
   q('[data-yb="yr"]').innerHTML = year + (INPROG[year] ? '<small>in progress</small>' : '');
-  var list = rankings[year]; if(!list) return;
+  var list = rankings[year]; if(!list){ renderYearbookConsider(year); return; }
+  renderYearbookConsider(year);
   var sel = ybSelectedEntry(list, year);
   renderProfile(sel, year);
   q('[data-yb="cards"]').innerHTML = list.map(function(e){
