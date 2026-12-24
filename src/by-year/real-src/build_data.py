@@ -2498,9 +2498,10 @@ _set_men_b2(2021,
 # 1989 Men (Billy, Dec 23, 2026, Batch 7 via yearly bot): Mark White (was #5) removed; #6 Victor Nogueira slides up to #5
 # and is cleared; Scott Manning (1989 Men Consider note) in at #6, left unchecked. #7-#15 unchanged.
 # Scott Manning removed from the 1989 Men Consider note.
+# Batch 8 (Billy, Dec 23, 2026, via yearly bot): #12 Brad Friedel replaced by Anton Nistl, left unchecked; rest unchanged.
 _set_men_b2(1989,
     ["Tony Meola", "David Vanole", "Jeff Duback", "Winston DuBose", "Victor Nogueira", "Scott Manning", "Jamie Swanner",
-     "P.J. Johns", "David Brcic", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Juergen Sommer", "Pat Johnston",
+     "P.J. Johns", "David Brcic", "Mark Dodd", "Kasey Keller", "Anton Nistl", "Juergen Sommer", "Pat Johnston",
      "Dragan Radovich"],
     ["Tony Meola", "David Vanole", "Jeff Duback", "Winston DuBose", "Mark White", "Victor Nogueira", "Jamie Swanner",
      "P.J. Johns", "David Brcic", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Juergen Sommer", "Pat Johnston",
@@ -2551,8 +2552,9 @@ won_hist[1990] = list(_w1990b7)
 # 1992 Women (Billy, Dec 23, 2026, Batch 7 via yearly bot): Rebecca Hornbacher (was #15) removed; Karen Romero (1992 Women
 # Consider note) in at #12 and cleared, above Erin Fahey; Erin Fahey (was #12, cleared) slides to #13 and stays cleared;
 # Skye Eddy and Maja Hansen move to #14/#15. Karen Romero removed from the 1992 Women Consider note.
+# Batch 8 (Billy, Dec 23, 2026, via yearly bot): #14 Skye Eddy replaced by Melissa Carr, left unchecked; rest unchanged.
 _w1992b7 = ["Saskia Webber", "Mary Harvey", "Kim Wyant", "Amy Griffin", "Janine Szpara", "Karen Richter", "Sue Wall",
-     "Briana Scurry", "Jen Mead", "Shelley Finger", "Tracy Noonan", "Karen Romero", "Erin Fahey", "Skye Eddy",
+     "Briana Scurry", "Jen Mead", "Shelley Finger", "Tracy Noonan", "Karen Romero", "Erin Fahey", "Melissa Carr",
      "Maja Hansen"]
 assert len(_w1992b7) == 15 and len(set(_w1992b7)) == 15
 assert 1992 in won_hist, sorted(won_hist)
@@ -2608,6 +2610,44 @@ _w2000prev = ["Siri Mullinix", "Briana Scurry", "LaKeysia Beene", "Hope Solo", "
     "Janine Szpara"]
 assert sorted(won_hist[2000]) in (sorted(_w2000prev), sorted(_w2000prev[:-6] + _w2000y50[9:]), sorted(_w2000y50)), won_hist[2000]
 won_hist[2000] = list(_w2000y50)
+
+# Batch 8 of Billy's signed-off ranking updates (Dec 23, 2026, via yearly bot). Placed after every other men's/women's step.
+# 1987 Men: #14 Tony Meola replaced by Bob Willen, left unchecked; rest unchanged.
+_set_men_b2(1987,
+    ["David Vanole", "Jeff Duback", "David Brcic", "Victor Nogueira", "Jamie Swanner", "Winston DuBose", "Arnie Mausser",
+     "Jim Gorsek", "P.J. Johns", "Ed Gettemeier", "Tim Harris", "Lou Cioffi", "Dragan Radovich", "Bob Willen",
+     "Mark Dodd"],
+    ["David Vanole", "Jeff Duback", "David Brcic", "Victor Nogueira", "Jamie Swanner", "Winston DuBose", "Arnie Mausser",
+     "Jim Gorsek", "P.J. Johns", "Ed Gettemeier", "Tim Harris", "Lou Cioffi", "Dragan Radovich", "Tony Meola",
+     "Mark Dodd"])
+
+# 1988 Men: #10 Brad Friedel replaced by Charles Arndt, left unchecked; rest unchanged.
+_set_men_b2(1988,
+    ["David Vanole", "Tony Meola", "Jeff Duback", "Winston DuBose", "Jim Gorsek", "Victor Nogueira", "P.J. Johns",
+     "David Brcic", "Kasey Keller", "Charles Arndt", "Mark Dodd", "Tim Harris", "Jamie Swanner", "Arnie Mausser",
+     "Dragan Radovich"],
+    ["David Vanole", "Tony Meola", "Jeff Duback", "Winston DuBose", "Jim Gorsek", "Victor Nogueira", "P.J. Johns",
+     "David Brcic", "Kasey Keller", "Brad Friedel", "Mark Dodd", "Tim Harris", "Jamie Swanner", "Arnie Mausser",
+     "Dragan Radovich"])
+
+# 1992 Men: #15 Joe Cannon replaced by Dusty Hudock, left unchecked; #1-#14 unchanged.
+_set_men_b2(1992,
+    ["Tony Meola", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Ian Feuer", "Nicky Broujos", "Juergen Sommer",
+     "Victor Nogueira", "Marcus Hahnemann", "Jeff Duback", "Jamie Swanner", "Pat Johnston", "Mark Simpson", "Kevin Hartman",
+     "Dusty Hudock"],
+    ["Tony Meola", "Mark Dodd", "Kasey Keller", "Brad Friedel", "Ian Feuer", "Nicky Broujos", "Juergen Sommer",
+     "Victor Nogueira", "Marcus Hahnemann", "Jeff Duback", "Jamie Swanner", "Pat Johnston", "Mark Simpson", "Kevin Hartman",
+     "Joe Cannon"])
+
+# 1993 Women: #15 Rebecca Hornbacher replaced by Karen Romero (1993 Women Consider note), left unchecked; #1-#14 unchanged.
+# Karen Romero removed from the 1993 Women Consider note.
+_w1993b8 = ["Saskia Webber", "Mary Harvey", "Kim Wyant", "Amy Griffin", "Karen Richter", "Briana Scurry", "Jen Mead",
+     "Shelley Finger", "Skye Eddy", "Erin Fahey", "Tracy Noonan", "Jen Grissinger", "Maja Hansen", "Janine Szpara",
+     "Karen Romero"]
+assert len(_w1993b8) == 15 and len(set(_w1993b8)) == 15
+assert 1993 in won_hist, sorted(won_hist)
+assert sorted(won_hist[1993]) in (sorted(_w1993b8[:-1] + ["Rebecca Hornbacher"]), sorted(_w1993b8)), won_hist[1993]
+won_hist[1993] = list(_w1993b8)
 
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
