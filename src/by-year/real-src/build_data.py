@@ -2594,6 +2594,21 @@ _w1994prev = ["Briana Scurry", "Saskia Webber", "Mary Harvey", "Kim Wyant", "Tra
 assert sorted(won_hist[1994]) in (sorted(_w1994prev), sorted(_w1994prev[:-1] + ["Karen Romero"]), sorted(_w1994y49)), won_hist[1994]
 won_hist[1994] = list(_w1994y49)
 
+# 2000 Women (Billy, Dec 23, 2026, pt169u): "10 oleksiuk 11 luckenbill 12 fahey 13 moore 14 hornbacher 15 szpara;
+# clear those 15". #1-#9 unchanged; #10 Emily Oleksiuk, #11 Kristin Luckenbill (2000 Women Consider note), #12 Erin Fahey,
+# #13 Melissa Moore, #14 Rebecca Hornbacher and #15 Janine Szpara; Shelley Finger (was #12) drops off the list.
+# All 15 cleared; 2000 Women Consider note removed.
+_w2000y50 = ["Siri Mullinix", "Briana Scurry", "LaKeysia Beene", "Hope Solo", "Jenni Branam", "Saskia Webber", "Tracy Noonan",
+     "Jaime Pagliarulo", "Jen Mead", "Emily Oleksiuk", "Kristin Luckenbill", "Erin Fahey", "Melissa Moore", "Rebecca Hornbacher",
+     "Janine Szpara"]
+assert len(_w2000y50) == 15 and len(set(_w2000y50)) == 15
+assert 2000 in won_hist, sorted(won_hist)
+_w2000prev = ["Siri Mullinix", "Briana Scurry", "LaKeysia Beene", "Hope Solo", "Jenni Branam", "Saskia Webber", "Tracy Noonan",
+    "Jaime Pagliarulo", "Jen Mead", "Emily Oleksiuk", "Erin Fahey", "Shelley Finger", "Melissa Moore", "Rebecca Hornbacher",
+    "Janine Szpara"]
+assert sorted(won_hist[2000]) in (sorted(_w2000prev), sorted(_w2000prev[:-6] + _w2000y50[9:]), sorted(_w2000y50)), won_hist[2000]
+won_hist[2000] = list(_w2000y50)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
