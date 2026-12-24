@@ -2939,6 +2939,27 @@ assert 1996 in won_hist, sorted(won_hist)
 assert won_hist[1996] in (_w1996e_prev, _w1996e_new), won_hist[1996]
 won_hist[1996] = list(_w1996e_new)
 
+# Billy (Dec 24, 2026, t216u/t217u): 1988 Men "dubose, swanner, brcic, then nogueira then gorsek for 1988.
+# clear them" and "mausser before brcic for 1988".
+# #4-#9 = Winston DuBose, Jamie Swanner, Arnie Mausser, David Brcic, Victor Nogueira, Jim Gorsek; #1-#3 David Vanole,
+# Tony Meola, Jeff Duback unchanged; #10-#15 = the remaining keepers in their existing relative order: P.J. Johns,
+# Kasey Keller, Charles Arndt, Mark Dodd, Tim Harris, Dragan Radovich. Same 15 goalkeepers, reordered; none of the six
+# came from the 1988 Men Consider note, which is unchanged. #1-#9 cleared (9/15). Placed after the Batch 8 1988 Men
+# override; written to both by_year and the output list `men`.
+_m1988c_prev = ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jim Gorsek', 'Victor Nogueira',
+     'P.J. Johns', 'David Brcic', 'Kasey Keller', 'Charles Arndt', 'Mark Dodd', 'Tim Harris',
+     'Jamie Swanner', 'Arnie Mausser', 'Dragan Radovich']
+_m1988c_new = ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jamie Swanner', 'Arnie Mausser',
+     'David Brcic', 'Victor Nogueira', 'Jim Gorsek', 'P.J. Johns', 'Kasey Keller', 'Charles Arndt',
+     'Mark Dodd', 'Tim Harris', 'Dragan Radovich']
+assert len(_m1988c_new) == 15 and len(set(_m1988c_new)) == 15
+_idx1988c = [i for i, r in enumerate(men) if r['year'] == 1988]
+assert len(_idx1988c) == 15 and _idx1988c == list(range(_idx1988c[0], _idx1988c[-1] + 1)), _idx1988c
+_cur1988c = [men[i]['name'] for i in sorted(_idx1988c, key=lambda i: men[i]['rank'])]
+assert _cur1988c in (_m1988c_prev, _m1988c_new), _cur1988c
+by_year[1988] = [{'year': 1988, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1988c_new)]
+men[_idx1988c[0]:_idx1988c[-1] + 1] = by_year[1988]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
