@@ -2560,8 +2560,10 @@ won_hist[1990] = list(_w1990b7)
 # Consider note) in at #12 and cleared, above Erin Fahey; Erin Fahey (was #12, cleared) slides to #13 and stays cleared;
 # Skye Eddy and Maja Hansen move to #14/#15. Karen Romero removed from the 1992 Women Consider note.
 # Batch 8 (Billy, Dec 23, 2026, via yearly bot): #14 Skye Eddy replaced by Melissa Carr, left unchecked; rest unchanged.
+# YBY (Billy, Dec 24, 2026, via yearly bot): Melissa Carr (was #14) moved up to #11, above Tracy Noonan, and cleared; Tracy Noonan,
+# Karen Romero and Erin Fahey slide to #12/#13/#14; Maja Hansen stays #15.
 _w1992b7 = ["Saskia Webber", "Mary Harvey", "Kim Wyant", "Amy Griffin", "Janine Szpara", "Karen Richter", "Sue Wall",
-     "Briana Scurry", "Jen Mead", "Shelley Finger", "Tracy Noonan", "Karen Romero", "Erin Fahey", "Melissa Carr",
+     "Briana Scurry", "Jen Mead", "Shelley Finger", "Melissa Carr", "Tracy Noonan", "Karen Romero", "Erin Fahey",
      "Maja Hansen"]
 assert len(_w1992b7) == 15 and len(set(_w1992b7)) == 15
 assert 1992 in won_hist, sorted(won_hist)
