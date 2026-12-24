@@ -2917,9 +2917,17 @@ _w1993d_prev = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Kar
 _w1993d_new = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry',
      'Jen Mead', 'Shelley Finger', 'Skye Eddy', 'Karen Romero', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger',
      'Maja Hansen', 'Janine Szpara']
+# Updated in place (Dec 24, 2026, yearly bot ask-6bz4vp, signed off by Billy V via year.ast bot): 1993 Women
+# "Put Janine Szpara above Maja Hansen and clear both": #14 Janine Szpara, #15 Maja Hansen; #1-#13 unchanged
+# through Jen Grissinger. Same 15 goalkeepers, reordered. Both cleared (15/15 cleared; 1993 Women was 13/15).
+# Duplicate "Jennifer Renola" removed from the 1993 Women Consider note (note removed).
+_w1993d_romero = list(_w1993d_new)
+_w1993d_new = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry',
+     'Jen Mead', 'Shelley Finger', 'Skye Eddy', 'Karen Romero', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger',
+     'Janine Szpara', 'Maja Hansen']
 assert len(_w1993d_new) == 15 and len(set(_w1993d_new)) == 15
 assert 1993 in won_hist, sorted(won_hist)
-assert won_hist[1993] in (_w1993d_prev, _w1993d_new), won_hist[1993]
+assert won_hist[1993] in (_w1993d_prev, _w1993d_romero, _w1993d_new), won_hist[1993]
 won_hist[1993] = list(_w1993d_new)
 
 # Billy (Dec 24, 2026, t213u / t213s726): 1996 Women "drop mullinix, put Danielle Dion at the end. drop loveless,
@@ -2959,6 +2967,51 @@ _cur1988c = [men[i]['name'] for i in sorted(_idx1988c, key=lambda i: men[i]['ran
 assert _cur1988c in (_m1988c_prev, _m1988c_new), _cur1988c
 by_year[1988] = [{'year': 1988, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1988c_new)]
 men[_idx1988c[0]:_idx1988c[-1] + 1] = by_year[1988]
+
+# yearly bot ask-6bz4vp (Dec 24, 2026, signed off by Billy V via year.ast bot): 1987 Women "Drop #15 Karen Richter
+# and replace her at #15 with Melissa Gambrell (do not clear yet)". #1-#14 unchanged. Melissa Gambrell not cleared
+# (14/15 cleared). 1987 Women Consider note remains absent. Written to won_hist[1987], which builds `women` below.
+_w1987f_prev = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 'Gretchen Zigante',
+     'Tracee Whitley', 'Barb Wickstrand', 'Anne Sherow', 'Carla DeSantis', 'Linn Gassaway', 'Lindsay Brecher',
+     'Noreen Paris', 'Jen Starr', 'Karen Richter']
+_w1987f_new = ['Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Mary Harvey', 'Kim Maslin', 'Gretchen Zigante',
+     'Tracee Whitley', 'Barb Wickstrand', 'Anne Sherow', 'Carla DeSantis', 'Linn Gassaway', 'Lindsay Brecher',
+     'Noreen Paris', 'Jen Starr', 'Melissa Gambrell']
+assert len(_w1987f_new) == 15 and len(set(_w1987f_new)) == 15
+assert 1987 in won_hist, sorted(won_hist)
+assert won_hist[1987] in (_w1987f_prev, _w1987f_new), won_hist[1987]
+won_hist[1987] = list(_w1987f_new)
+
+# yearly bot ask-6bz4vp (Dec 24, 2026, signed off by Billy V via year.ast bot): 1994 Women order from #8 down:
+# #8 Karen Romero (cleared), #9 Erin Fahey (cleared), #10 Janine Szpara (cleared), #11 Maja Hansen (cleared),
+# #12 Jill Gelfenbien (added, cleared), #13 Rebecca Hornbacher (cleared), #14 Jen Grissinger (cleared), #15 Melissa
+# Carr (added, not cleared yet). #1-#7 unchanged. Melissa Moore (was #13) and Karen Richter (was #15) drop off.
+# 14/15 cleared. 1994 Women Consider note remains absent. Written to won_hist[1994], which builds `women` below.
+_w1994f_prev = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Tracy Noonan', 'Jen Mead',
+     'Shelley Finger', 'Erin Fahey', 'Jen Grissinger', 'Janine Szpara', 'Maja Hansen', 'Rebecca Hornbacher',
+     'Melissa Moore', 'Karen Romero', 'Karen Richter']
+_w1994f_new = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Tracy Noonan', 'Jen Mead',
+     'Shelley Finger', 'Karen Romero', 'Erin Fahey', 'Janine Szpara', 'Maja Hansen', 'Jill Gelfenbien',
+     'Rebecca Hornbacher', 'Jen Grissinger', 'Melissa Carr']
+assert len(_w1994f_new) == 15 and len(set(_w1994f_new)) == 15
+assert 1994 in won_hist, sorted(won_hist)
+assert won_hist[1994] in (_w1994f_prev, _w1994f_new), won_hist[1994]
+won_hist[1994] = list(_w1994f_new)
+
+# yearly bot ask-6bz4vp (Dec 24, 2026, signed off by Billy V via year.ast bot): 1986 Women "Put Noreen Paris at #13
+# and Linn Gassaway at #14 and clear both". #1-#12 unchanged; Lori Kats (was #13) slides to #15, unchecked; Jen Starr
+# (was #14) drops off. Linn Gassaway added. 14/15 cleared. 1986 Women Consider note remains absent. Written to
+# won_hist[1986], which builds `women` below.
+_w1986f_prev = ['Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand',
+     'Carla DeSantis', 'Tracee Whitley', 'Amy Griffin', 'Kathleen O’Dell', 'Kathy Kostic', 'Joan Schockow',
+     'Lori Kats', 'Jen Starr', 'Noreen Paris']
+_w1986f_new = ['Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Mary Harvey', 'Kim Maslin', 'Barb Wickstrand',
+     'Carla DeSantis', 'Tracee Whitley', 'Amy Griffin', 'Kathleen O’Dell', 'Kathy Kostic', 'Joan Schockow',
+     'Noreen Paris', 'Linn Gassaway', 'Lori Kats']
+assert len(_w1986f_new) == 15 and len(set(_w1986f_new)) == 15
+assert 1986 in won_hist, sorted(won_hist)
+assert won_hist[1986] in (_w1986f_prev, _w1986f_new), won_hist[1986]
+won_hist[1986] = list(_w1986f_new)
 
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
