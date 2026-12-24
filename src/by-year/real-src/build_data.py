@@ -2905,6 +2905,23 @@ assert _cur1972b in (_m1972b_prev, _m1972b_new), _cur1972b
 by_year[1972] = [{'year': 1972, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1972b_new)]
 men[_idx1972b[0]:_idx1972b[-1] + 1] = by_year[1972]
 
+# Billy (Dec 24, 2026, t212u): 1993 Women "put Karen Romero above erin fahey and below eddy ... and clear her".
+# Karen Romero (was #15) moves up to #10, directly below Skye Eddy (#9) and directly above Erin Fahey; Erin Fahey
+# (was #10) and everyone below slide down one: #11 Erin Fahey, #12 Tracy Noonan, #13 Jen Grissinger, #14 Maja Hansen,
+# #15 Janine Szpara. Same 15 goalkeepers, reordered; nobody leaves the list. Karen Romero cleared (13/15 cleared;
+# 1993 Women was 12/15). 1993 Women Consider note unchanged (Jennifer Renola). Supersedes the Batch 8 1993 Women
+# override above; written to won_hist[1993], which builds the output list `women` below.
+_w1993d_prev = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry',
+     'Jen Mead', 'Shelley Finger', 'Skye Eddy', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger', 'Maja Hansen',
+     'Janine Szpara', 'Karen Romero']
+_w1993d_new = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry',
+     'Jen Mead', 'Shelley Finger', 'Skye Eddy', 'Karen Romero', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger',
+     'Maja Hansen', 'Janine Szpara']
+assert len(_w1993d_new) == 15 and len(set(_w1993d_new)) == 15
+assert 1993 in won_hist, sorted(won_hist)
+assert won_hist[1993] in (_w1993d_prev, _w1993d_new), won_hist[1993]
+won_hist[1993] = list(_w1993d_new)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
