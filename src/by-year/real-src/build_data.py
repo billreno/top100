@@ -2843,6 +2843,28 @@ assert _cur1992t in (_m1992t198_prev, _m1992t198), _cur1992t
 by_year[1992] = [{'year': 1992, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1992t198)]
 men[_idx1992t[0]:_idx1992t[-1] + 1] = by_year[1992]
 
+# 1961 Men (Billy, Dec 24, 2026, confirmed via yearly bot): final Top 15. #1-#15 = Helmut Michel, Hank Noga,
+# Don Malinowski, Leroy Franks, Juri Kulishenko, Bob Burkard, Frank Borghi, Uwe Schwart, Stephen Daar,
+# Frank Alameda, Heinz Grett, Andre Houtkruyer, Norman Knoerlein, John Juenger, Coles Hough.
+# Juri Kulishenko, Bob Burkard, Andre Houtkruyer, Norman Knoerlein, John Juenger and Coles Hough come in (from the
+# 1961 Men Consider note); Paul Freitag (was #2), Gary DeLong (was #10), Jerry Van Shyndel (was #12),
+# Victor Gerley (was #13), Dan Bell (was #14), Casey TerHaar (was #15) and Consider-listed Bill Mueller leave the
+# list. All 15 cleared (15/15); 1961 Men Consider note ("Juri Kulishenko, John Juenger, Bill Mueller, Coles Hough,
+# Bob Burkard, Andre Houtkruyer, Norman Knoerlein") removed. Written to both by_year and the output list men.
+_m1961_prev = ['Hank Noga', 'Paul Freitag', 'Don Malinowski', 'Helmut Michel', 'Frank Borghi', 'Uwe Schwart',
+     'Frank Alameda', 'Leroy Franks', 'Heinz Grett', 'Gary DeLong', 'Stephen Daar', 'Jerry Van Shyndel',
+     'Victor Gerley', 'Dan Bell', 'Casey TerHaar']
+_m1961_new = ['Helmut Michel', 'Hank Noga', 'Don Malinowski', 'Leroy Franks', 'Juri Kulishenko', 'Bob Burkard',
+     'Frank Borghi', 'Uwe Schwart', 'Stephen Daar', 'Frank Alameda', 'Heinz Grett', 'Andre Houtkruyer',
+     'Norman Knoerlein', 'John Juenger', 'Coles Hough']
+assert len(_m1961_new) == 15 and len(set(_m1961_new)) == 15
+_idx1961 = [i for i, r in enumerate(men) if r['year'] == 1961]
+assert len(_idx1961) == 15 and _idx1961 == list(range(_idx1961[0], _idx1961[-1] + 1)), _idx1961
+_cur1961 = [men[i]['name'] for i in sorted(_idx1961, key=lambda i: men[i]['rank'])]
+assert _cur1961 in (_m1961_prev, _m1961_new), _cur1961
+by_year[1961] = [{'year': 1961, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1961_new)]
+men[_idx1961[0]:_idx1961[-1] + 1] = by_year[1961]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
