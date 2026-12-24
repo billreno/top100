@@ -3108,6 +3108,26 @@ assert 1984 in won_hist, sorted(won_hist)
 assert won_hist[1984] in (_w1984y_prev, _w1984y_new), won_hist[1984]
 won_hist[1984] = list(_w1984y_new)
 
+# Billy (Dec 24, 2026, t221u): 1982 Men "4 mayer / rigby / gorsek / nogueira / radovich, clear them".
+# #4-#8 = Alan Mayer, Bob Rigby, Jim Gorsek, Victor Nogueira, Dragan Radovich; #1-#3 Winston DuBose, David Brcic,
+# Arnie Mausser unchanged. The remaining keepers keep their existing relative order (#9-#15 Shep Messing (was #7),
+# Tad DeLorm, Lou Cioffi, Jim May, Paul Coffee, Bill Mishalow, P.J. Johns); all five were already listed, so nobody
+# drops off. #1-#8 cleared (8/15; 1982 Men was 3/15). 1982 Men Consider note unchanged. Placed after the Dec 19
+# t218u 1982 Men override; written to both by_year and the output list men.
+_m1982v_prev = ['Winston DuBose', 'David Brcic', 'Arnie Mausser', 'Victor Nogueira', 'Bob Rigby', 'Alan Mayer',
+     'Shep Messing', 'Jim Gorsek', 'Tad DeLorm', 'Dragan Radovich', 'Lou Cioffi', 'Jim May', 'Paul Coffee',
+     'Bill Mishalow', 'P.J. Johns']
+_m1982v_new = ['Winston DuBose', 'David Brcic', 'Arnie Mausser', 'Alan Mayer', 'Bob Rigby', 'Jim Gorsek',
+     'Victor Nogueira', 'Dragan Radovich', 'Shep Messing', 'Tad DeLorm', 'Lou Cioffi', 'Jim May', 'Paul Coffee',
+     'Bill Mishalow', 'P.J. Johns']
+assert len(_m1982v_new) == 15 and len(set(_m1982v_new)) == 15
+_idx1982v = [i for i, r in enumerate(men) if r['year'] == 1982]
+assert len(_idx1982v) == 15 and _idx1982v == list(range(_idx1982v[0], _idx1982v[-1] + 1)), _idx1982v
+_cur1982v = [men[i]['name'] for i in sorted(_idx1982v, key=lambda i: men[i]['rank'])]
+assert _cur1982v in (_m1982v_prev, _m1982v_new), _cur1982v
+by_year[1982] = [{'year': 1982, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1982v_new)]
+men[_idx1982v[0]:_idx1982v[-1] + 1] = by_year[1982]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
