@@ -3155,6 +3155,26 @@ assert _cur1985w in (_m1985w_prev, _m1985w_new), _cur1985w
 by_year[1985] = [{'year': 1985, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1985w_new)]
 men[_idx1985w[0]:_idx1985w[-1] + 1] = by_year[1985]
 
+# Billy (Dec 24, 2026, confirmed via yearly bot ask-ee5rcr, revised via yearly bot ask-hdcgxx): final 1959 Men Top 15,
+# all 15 cleared (15/15). #1-#15 = Vic Ottoboni, Hank Noga, Juri Kulishenko, Don Malinowski, Bob Burkard, Frank Borghi,
+# Leroy Franks, Helmut Michel, Gino Gardassanich, John Santos, Agostino DiMaggio, Frank Alameda, Lawrence Forman,
+# George Zanic, Tom Bagnoli. Revision (ask-hdcgxx): Stephen Daar dropped, Tom Bagnoli (Harvard) at #15.
+# Cuts dropped: Heinz Grett, George Politz, Claude Finney, Fred Becker, Paul Freitag, Uwe Schwart, Stephen Daar.
+# 1959 Men Consider note removed (closed at 15/15). Written to both by_year and the output list men.
+_m1959f_prev = ['Hank Noga', 'Vic Ottoboni', 'Frank Borghi', 'Don Malinowski', 'Juri Kulishenko', 'Paul Freitag',
+     'Helmut Michel', 'Bob Burkard', 'Uwe Schwart', 'Frank Alameda', 'Leroy Franks', 'Heinz Grett',
+     'Stephen Daar', 'George Politz', 'Claude Finney']
+_m1959f_new = ['Vic Ottoboni', 'Hank Noga', 'Juri Kulishenko', 'Don Malinowski', 'Bob Burkard', 'Frank Borghi',
+     'Leroy Franks', 'Helmut Michel', 'Gino Gardassanich', 'John Santos', 'Agostino DiMaggio', 'Frank Alameda',
+     'Lawrence Forman', 'George Zanic', 'Tom Bagnoli']
+assert len(_m1959f_new) == 15 and len(set(_m1959f_new)) == 15
+_idx1959f = [i for i, r in enumerate(men) if r['year'] == 1959]
+assert len(_idx1959f) == 15 and _idx1959f == list(range(_idx1959f[0], _idx1959f[-1] + 1)), _idx1959f
+_cur1959f = [men[i]['name'] for i in sorted(_idx1959f, key=lambda i: men[i]['rank'])]
+assert _cur1959f in (_m1959f_prev, _m1959f_new), _cur1959f
+by_year[1959] = [{'year': 1959, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1959f_new)]
+men[_idx1959f[0]:_idx1959f[-1] + 1] = by_year[1959]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
