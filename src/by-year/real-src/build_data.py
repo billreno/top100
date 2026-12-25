@@ -3255,6 +3255,29 @@ assert _cur1956f in (_m1956f_prev, _m1956f_new), _cur1956f
 by_year[1956] = [{'year': 1956, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1956f_new)]
 men[_idx1956f[0]:_idx1956f[-1] + 1] = by_year[1956]
 
+# Billy (Dec 25, 2026, t376u/t380u/t381u): 1989 Men "6 mausser / dougherty / harris / johnston / cioffi / keller / nistl",
+# "clear through harris"; displaced keepers go into the 1989 Men Consider note, not dropped outright.
+# #1-#5 Tony Meola, David Vanole, Jeff Duback, Winston DuBose, Victor Nogueira unchanged; #6-#8 = Arnie Mausser,
+# Mark Dougherty, Tim Harris (all three from the 1989 Men Consider note); #9-#12 = Pat Johnston, Lou Cioffi,
+# Kasey Keller, Anton Nistl (Lou Cioffi from the 1989 Men Consider note); #13-#15 = Scott Manning, Jamie Swanner,
+# P.J. Johns (remaining keepers in their existing relative order). Displaced from the Top 15: David Brcic, Mark Dodd,
+# Juergen Sommer, Dragan Radovich (moved to the 1989 Men Consider note). #1-#8 cleared (8/15; 1989 Men was 5/15).
+# Note: the no-Excel rebuild reads data-block-real.txt, which carries this list directly.
+# Written to both by_year and the output list men.
+_m1989g_prev = ['Tony Meola', 'David Vanole', 'Jeff Duback', 'Winston DuBose', 'Victor Nogueira', 'Scott Manning',
+     'Jamie Swanner', 'P.J. Johns', 'David Brcic', 'Mark Dodd', 'Kasey Keller', 'Anton Nistl', 'Juergen Sommer',
+     'Pat Johnston', 'Dragan Radovich']
+_m1989g_new = ['Tony Meola', 'David Vanole', 'Jeff Duback', 'Winston DuBose', 'Victor Nogueira', 'Arnie Mausser',
+     'Mark Dougherty', 'Tim Harris', 'Pat Johnston', 'Lou Cioffi', 'Kasey Keller', 'Anton Nistl', 'Scott Manning',
+     'Jamie Swanner', 'P.J. Johns']
+assert len(_m1989g_new) == 15 and len(set(_m1989g_new)) == 15
+_idx1989g = [i for i, r in enumerate(men) if r['year'] == 1989]
+assert len(_idx1989g) == 15 and _idx1989g == list(range(_idx1989g[0], _idx1989g[-1] + 1)), _idx1989g
+_cur1989g = [men[i]['name'] for i in sorted(_idx1989g, key=lambda i: men[i]['rank'])]
+assert _cur1989g in (_m1989g_prev, _m1989g_new), _cur1989g
+by_year[1989] = [{'year': 1989, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1989g_new)]
+men[_idx1989g[0]:_idx1989g[-1] + 1] = by_year[1989]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
