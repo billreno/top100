@@ -3365,6 +3365,27 @@ assert _cur1955k in (_m1955k_prev, _m1955k_new), _cur1955k
 by_year[1955] = [{'year': 1955, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1955k_new)]
 men[_idx1955k[0]:_idx1955k[-1] + 1] = by_year[1955]
 
+# Billy (Dec 25, 2026, t415u-t429u): final 1954 Men Top 15, all 15 cleared (15/15).
+# #1 Don Malinowski, #2 Frank Borghi, #3 Bob Burkard, #4 Mike McGrail (was #12), #5 Gino Gardassanich,
+# #6 Bob Yingling (was #13), #7 Louis Scott (was #8), #8 Orlando Jorge (was #14), #9 Hank Noga (was #4),
+# #10 Bruce Newell (added), #11 Juri Kulishenko, #12 Cecil Moore (was #9), #13 Will Ferguson (added),
+# #14 Joseph Szymanski (added), #15 Kenneth Woods (added).
+# Dropped: Vic Ottoboni (was #6), Svend Engedal (was #7), Ted Bondi (was #10), Helmut Michel (was #15; not yet
+# US-eligible). 1954 Men Consider note = Richard Stuebben, Vic Ottoboni. Written to both by_year and the output list men.
+_m1954k_prev = ['Don Malinowski', 'Frank Borghi', 'Bob Burkard', 'Hank Noga', 'Gino Gardassanich', 'Vic Ottoboni',
+     'Svend Engedal', 'Louis Scott', 'Cecil Moore', 'Ted Bondi', 'Juri Kulishenko', 'Mike McGrail',
+     'Bob Yingling', 'Orlando Jorge', 'Helmut Michel']
+_m1954k_new = ['Don Malinowski', 'Frank Borghi', 'Bob Burkard', 'Mike McGrail', 'Gino Gardassanich', 'Bob Yingling',
+     'Louis Scott', 'Orlando Jorge', 'Hank Noga', 'Bruce Newell', 'Juri Kulishenko', 'Cecil Moore',
+     'Will Ferguson', 'Joseph Szymanski', 'Kenneth Woods']
+assert len(_m1954k_new) == 15 and len(set(_m1954k_new)) == 15
+_idx1954k = [i for i, r in enumerate(men) if r['year'] == 1954]
+assert len(_idx1954k) == 15 and _idx1954k == list(range(_idx1954k[0], _idx1954k[-1] + 1)), _idx1954k
+_cur1954k = [men[i]['name'] for i in sorted(_idx1954k, key=lambda i: men[i]['rank'])]
+assert _cur1954k in (_m1954k_prev, _m1954k_new), _cur1954k
+by_year[1954] = [{'year': 1954, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1954k_new)]
+men[_idx1954k[0]:_idx1954k[-1] + 1] = by_year[1954]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
