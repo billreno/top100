@@ -16104,7 +16104,7 @@ const players = [
     rank: 487,
     lastName: "Hall",
     fullName: "Tally Hall",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/6ded47c3-a013-47e3-8bf1-b9d216102793/62JOEKIBLFE3BMW5ZNF3D7IKE4.webp?content-type=image%2Fwebp",
     team: "",
     country: "United States",
     activeYears: "",
