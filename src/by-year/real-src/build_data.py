@@ -3242,7 +3242,19 @@ assert len(_m1957f_new) == 15 and len(set(_m1957f_new)) == 15
 _idx1957f = [i for i, r in enumerate(men) if r['year'] == 1957]
 assert len(_idx1957f) == 15 and _idx1957f == list(range(_idx1957f[0], _idx1957f[-1] + 1)), _idx1957f
 _cur1957f = [men[i]['name'] for i in sorted(_idx1957f, key=lambda i: men[i]['rank'])]
-assert _cur1957f in (_m1957f_prev, _m1957f_new), _cur1957f
+# Billy (Dec 25, 2026, t383u/t385u/t390u/t392u): 1957 Men follow-up. Orlando Jorge confirmed active through 1958 and
+# placed ahead of Kulishenko, Ottoboni, Gardassanich ("jorge over them all ya", "correct order") and right behind
+# Noga, Borghi, Malinowski ("that's good").
+# #1-#6 unchanged; #7 Orlando Jorge (added), #8 Juri Kulishenko (was #7), #9 Vic Ottoboni (was #8),
+# #10 Gino Gardassanich (was #9), #11 Helmut Michel (was #10), #12 Michael Easterling (was #11),
+# #13 Robert Roznowski (was #12), #14 Richard Williams (was #13), #15 Gordon Lang (was #14).
+# Abel Leger (was #15) moved to the 1957 Men Consider note. All 15 cleared (15/15). Updated in place in this override.
+_m1957f_dec25a = list(_m1957f_new)
+_m1957f_new = ['Bob Burkard', 'Svend Engedal', 'Leroy Franks', 'Hank Noga', 'Frank Borghi', 'Don Malinowski',
+     'Orlando Jorge', 'Juri Kulishenko', 'Vic Ottoboni', 'Gino Gardassanich', 'Helmut Michel', 'Michael Easterling',
+     'Robert Roznowski', 'Richard Williams', 'Gordon Lang']
+assert len(_m1957f_new) == 15 and len(set(_m1957f_new)) == 15
+assert _cur1957f in (_m1957f_prev, _m1957f_dec25a, _m1957f_new), _cur1957f
 by_year[1957] = [{'year': 1957, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1957f_new)]
 men[_idx1957f[0]:_idx1957f[-1] + 1] = by_year[1957]
 
