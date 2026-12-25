@@ -3342,6 +3342,29 @@ assert _cur1976j in (_m1976j_prev, _m1976j_new), _cur1976j
 by_year[1976] = [{'year': 1976, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1976j_new)]
 men[_idx1976j[0]:_idx1976j[-1] + 1] = by_year[1976]
 
+# Billy (Dec 25, 2026, t384u/t387u/t395u/t396u/t398u/t399u/t408u/t409u/t410u): final 1955 Men Top 15, all 15 cleared (15/15).
+# #1 Don Malinowski, #2 Frank Borghi, #3 Svend Engedal (was #6), #4 Bob Burkard, #5 Bob Yingling (was #12), #6 Hank Noga (was #3),
+# #7 Orlando Jorge (was #11), #8 Gino Gardassanich, #9 Helmut Michel (was #13), #10 Louis Scott (added; t414u "scott > bondi"),
+# #11 Ted Bondi (was #9), #12 James Davins (added), #13 David Burger (added), #14 Joseph Szymanski (added),
+# #15 James Montgomery (added).
+# Vic Ottoboni (was #5), Michael Easterling (was #15) and Frank Alameda (was #14) moved to the 1955 Men Consider note;
+# Cecil Moore (was #7) and Juri Kulishenko (was #10) left the Top 15; Reece Livingston (added, then moved out) is in Consider.
+# Consider = Vic Ottoboni, Reece Livingston, Michael Easterling, Dave Whitney, Frank Alameda.
+# Written to both by_year and the output list men.
+_m1955k_prev = ['Don Malinowski', 'Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Svend Engedal',
+     'Cecil Moore', 'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando Jorge', 'Bob Yingling',
+     'Helmut Michel', 'Frank Alameda', 'Michael Easterling']
+_m1955k_new = ['Don Malinowski', 'Frank Borghi', 'Svend Engedal', 'Bob Burkard', 'Bob Yingling', 'Hank Noga',
+     'Orlando Jorge', 'Gino Gardassanich', 'Helmut Michel', 'Louis Scott', 'Ted Bondi', 'James Davins',
+     'David Burger', 'Joseph Szymanski', 'James Montgomery']
+assert len(_m1955k_new) == 15 and len(set(_m1955k_new)) == 15
+_idx1955k = [i for i, r in enumerate(men) if r['year'] == 1955]
+assert len(_idx1955k) == 15 and _idx1955k == list(range(_idx1955k[0], _idx1955k[-1] + 1)), _idx1955k
+_cur1955k = [men[i]['name'] for i in sorted(_idx1955k, key=lambda i: men[i]['rank'])]
+assert _cur1955k in (_m1955k_prev, _m1955k_new), _cur1955k
+by_year[1955] = [{'year': 1955, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1955k_new)]
+men[_idx1955k[0]:_idx1955k[-1] + 1] = by_year[1955]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
