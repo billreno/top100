@@ -3194,6 +3194,28 @@ assert _cur1958f in (_m1958f_prev, _m1958f_new), _cur1958f
 by_year[1958] = [{'year': 1958, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1958f_new)]
 men[_idx1958f[0]:_idx1958f[-1] + 1] = by_year[1958]
 
+# Billy (Dec 24, 2026, t331u/t332u): 1993 Men "6 dougherty / feuer / broujos / andracki", "clear them";
+# "put hudock/cannon/hahnemann in consider".
+# #1-#5 Tony Meola, Brad Friedel, Kasey Keller, Juergen Sommer, Mark Dodd unchanged; #6-#9 = Mark Dougherty,
+# Ian Feuer, Nicky Broujos, Bill Andracki (Dougherty, Broujos and Andracki from the 1993 Men Consider note);
+# #10-#15 = the remaining keepers in their existing relative order: Pat Johnston, Victor Nogueira, Jamie Swanner,
+# Mark Simpson, Jeff Duback, Tim Deck. Dropped from the Top 15: Dusty Hudock, Joe Cannon, Marcus Hahnemann
+# (moved to the 1993 Men Consider note). #1-#9 cleared (9/15; 1993 Men was 5/15).
+# Written to both by_year and the output list men.
+_m1993e_prev = ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Ian Feuer', 'Pat Johnston',
+     'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback', 'Tim Deck', 'Dusty Hudock', 'Joe Cannon',
+     'Marcus Hahnemann']
+_m1993e_new = ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Mark Dougherty', 'Ian Feuer',
+     'Nicky Broujos', 'Bill Andracki', 'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback',
+     'Tim Deck']
+assert len(_m1993e_new) == 15 and len(set(_m1993e_new)) == 15
+_idx1993e = [i for i, r in enumerate(men) if r['year'] == 1993]
+assert len(_idx1993e) == 15 and _idx1993e == list(range(_idx1993e[0], _idx1993e[-1] + 1)), _idx1993e
+_cur1993e = [men[i]['name'] for i in sorted(_idx1993e, key=lambda i: men[i]['rank'])]
+assert _cur1993e in (_m1993e_prev, _m1993e_new), _cur1993e
+by_year[1993] = [{'year': 1993, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1993e_new)]
+men[_idx1993e[0]:_idx1993e[-1] + 1] = by_year[1993]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
