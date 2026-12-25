@@ -301,6 +301,7 @@ if os.path.exists(_extra_path):
 # ---------- Dec 18, 2026: field overrides for existing Encyclopedia entries (five no-photo GK cards) ----------
 # reference/100-best-goalkeepers.txt is never edited; encyclopedia-overrides.json lists {rank, fullName, <fields to replace>}.
 # Each override must match exactly one entry (by rank and fullName); only the listed fields are replaced.
+# A listed nationalTeamExperience is inserted before `teams` when the base card has no such field.
 _ovr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "encyclopedia-overrides.json")
 if os.path.exists(_ovr_path):
     import re as _re
@@ -314,12 +315,23 @@ if os.path.exists(_ovr_path):
         for _k, _v in _o.items():
             if _k in ("rank", "fullName"):
                 continue
-            _new = "\n    %s: %s," % (_k, _json.dumps(_v, ensure_ascii=True))
-            if isinstance(_v, list):
-                _pat = _re.compile(r"\n    " + _re.escape(_k) + r": (?:\[[^\]]*\]|\"(?:[^\"\\]|\\.)*\"),")
+            if isinstance(_v, bool):
+                _new = "\n    %s: %s," % (_k, "true" if _v else "false")
+                _pat = _re.compile(r"\n    " + _re.escape(_k) + r": (?:true|false),")
             else:
-                _pat = _re.compile(r"\n    " + _re.escape(_k) + r": \"(?:[^\"\\]|\\.)*\",")
+                _new = "\n    %s: %s," % (_k, _json.dumps(_v, ensure_ascii=True))
+                if isinstance(_v, list):
+                    _pat = _re.compile(r"\n    " + _re.escape(_k) + r": (?:\[[^\]]*\]|\"(?:[^\"\\]|\\.)*\"),")
+                else:
+                    _pat = _re.compile(r"\n    " + _re.escape(_k) + r": \"(?:[^\"\\]|\\.)*\",")
             _blk, _n = _pat.subn(lambda m: _new, _blk, count=1)
+            # Dec 25, 2026: a base card without nationalTeamExperience (e.g. Lori Kats #250, Melissa Moore #252)
+            # gets the field added in its standard slot, directly before `teams`.
+            if _n == 0 and _k == "nationalTeamExperience" and not _re.search(r"\n    nationalTeamExperience:", _blk):
+                _tm = _re.search(r"\n    teams:", _blk)
+                assert _tm, (_o["fullName"], "teams")
+                _blk = _blk[:_tm.start()] + _new + _blk[_tm.start():]
+                _n = 1
             assert _n == 1, (_o["fullName"], _k)
         s = s[:_start] + _blk + s[_end:]
 
