@@ -10715,7 +10715,7 @@ const players = [
     rank: 252,
     lastName: "Moore",
     fullName: "Melissa Moore",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/28889e29-f415-4405-8bf8-edd82ee1dbda/us-shield-blue-stripes.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/5b22ee58-24e3-4b83-a05b-998b2c53dcb0/gettyimages-1348384-1024x1024.webp?content-type=image%2Fwebp",
     team: "",
     country: "United States",
     activeYears: "",
