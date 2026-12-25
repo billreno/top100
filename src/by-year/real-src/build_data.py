@@ -3190,7 +3190,18 @@ assert len(_m1958f_new) == 15 and len(set(_m1958f_new)) == 15
 _idx1958f = [i for i, r in enumerate(men) if r['year'] == 1958]
 assert len(_idx1958f) == 15 and _idx1958f == list(range(_idx1958f[0], _idx1958f[-1] + 1)), _idx1958f
 _cur1958f = [men[i]['name'] for i in sorted(_idx1958f, key=lambda i: men[i]['rank'])]
-assert _cur1958f in (_m1958f_prev, _m1958f_new), _cur1958f
+# Billy (Dec 25, 2026, t388u/t391u/t393u): 1958 Men follow-up. "franks > jorge > williams > morhardt";
+# "franks > engedal > michel > gard"; "that's good" (Franks and Engedal ahead of Borghi/Malinowski not taken).
+# #1-#6 unchanged; #7 Leroy Franks (was #10), #8 Svend Engedal (was #8), #9 Helmut Michel (was #7),
+# #10 Gino Gardassanich (was #9), #11 Orlando Jorge (added), #12 Richard Williams (was #11), #13 Moe Morhardt (was #12),
+# #14 Fred Becker (was #13), #15 William Dittman (was #14). George Rach (was #15) moved to the 1958 Men Consider note.
+# All 15 cleared (15/15). Updated in place in this override.
+_m1958f_dec24 = list(_m1958f_new)
+_m1958f_new = ['Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Juri Kulishenko', 'Frank Borghi', 'Don Malinowski',
+     'Leroy Franks', 'Svend Engedal', 'Helmut Michel', 'Gino Gardassanich', 'Orlando Jorge', 'Richard Williams',
+     'Moe Morhardt', 'Fred Becker', 'William Dittman']
+assert len(_m1958f_new) == 15 and len(set(_m1958f_new)) == 15
+assert _cur1958f in (_m1958f_prev, _m1958f_dec24, _m1958f_new), _cur1958f
 by_year[1958] = [{'year': 1958, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1958f_new)]
 men[_idx1958f[0]:_idx1958f[-1] + 1] = by_year[1958]
 
