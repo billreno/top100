@@ -3321,6 +3321,27 @@ assert _cur2004h in (_m2004h_prev, _m2004h_new), _cur2004h
 by_year[2004] = [{'year': 2004, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2004h_new)]
 men[_idx2004h[0]:_idx2004h[-1] + 1] = by_year[2004]
 
+# Billy (Dec 25, 2026, t400u): 1976 Men "5 duchateau / jokerst / mishalow / nuttall / ivanow / wingert / allison /
+# stetler / cohen / kuykendall / jim may", "clear them". #1-#4 Arnie Mausser, Alan Mayer, Shep Messing, Bob Rigby unchanged;
+# #5 Gene DuChateau (was #12), #6 Dave Jokerst (was #5), #7 Bill Mishalow (was #9), #8 Bill Nuttall (added),
+# #9 Mike Ivanow (was #6), #10 Norm Wingert (added), #11 Gary Allison (was #14), #12 Bob Stetler (was #7),
+# #13 Mickey Cohen (was #10), #14 Kurt Kuykendall (was #13), #15 Jim May (was #8).
+# Displaced from the Top 15: Winston DuBose (was #11), Peter Arnautoff (was #15) (moved to the 1976 Men Consider note).
+# All 15 cleared (15/15). Written to both by_year and the output list men.
+_m1976j_prev = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst', 'Mike Ivanow',
+     'Bob Stetler', 'Jim May', 'Bill Mishalow', 'Mickey Cohen', 'Winston DuBose', 'Gene DuChateau',
+     'Kurt Kuykendall', 'Gary Allison', 'Peter Arnautoff']
+_m1976j_new = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Gene DuChateau', 'Dave Jokerst',
+     'Bill Mishalow', 'Bill Nuttall', 'Mike Ivanow', 'Norm Wingert', 'Gary Allison', 'Bob Stetler',
+     'Mickey Cohen', 'Kurt Kuykendall', 'Jim May']
+assert len(_m1976j_new) == 15 and len(set(_m1976j_new)) == 15
+_idx1976j = [i for i, r in enumerate(men) if r['year'] == 1976]
+assert len(_idx1976j) == 15 and _idx1976j == list(range(_idx1976j[0], _idx1976j[-1] + 1)), _idx1976j
+_cur1976j = [men[i]['name'] for i in sorted(_idx1976j, key=lambda i: men[i]['rank'])]
+assert _cur1976j in (_m1976j_prev, _m1976j_new), _cur1976j
+by_year[1976] = [{'year': 1976, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1976j_new)]
+men[_idx1976j[0]:_idx1976j[-1] + 1] = by_year[1976]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
