@@ -3175,6 +3175,25 @@ assert _cur1959f in (_m1959f_prev, _m1959f_new), _cur1959f
 by_year[1959] = [{'year': 1959, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1959f_new)]
 men[_idx1959f[0]:_idx1959f[-1] + 1] = by_year[1959]
 
+# Billy (Dec 24, 2026, confirmed via yearly bot): final 1958 Men Top 15, all 15 cleared (15/15).
+# #1-#15 = Hank Noga, Bob Burkard, Vic Ottoboni, Juri Kulishenko, Frank Borghi, Don Malinowski, Helmut Michel,
+# Svend Engedal, Gino Gardassanich, Leroy Franks, Richard Williams, Moe Morhardt, Fred Becker, William Dittman,
+# George Rach. Dropped: Paul Freitag, Uwe Schwart, Heinz Grett, John Santos, Agostino DiMaggio, Frank Alameda.
+# 1958 Men Consider note removed (closed at 15/15). Written to both by_year and the output list men.
+_m1958f_prev = ['Hank Noga', 'Frank Borghi', 'Vic Ottoboni', 'Don Malinowski', 'Juri Kulishenko', 'Bob Burkard',
+     'Helmut Michel', 'Paul Freitag', 'Gino Gardassanich', 'Frank Alameda', 'Uwe Schwart', 'Leroy Franks',
+     'John Santos', 'Agostino DiMaggio', 'Heinz Grett']
+_m1958f_new = ['Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Juri Kulishenko', 'Frank Borghi', 'Don Malinowski',
+     'Helmut Michel', 'Svend Engedal', 'Gino Gardassanich', 'Leroy Franks', 'Richard Williams', 'Moe Morhardt',
+     'Fred Becker', 'William Dittman', 'George Rach']
+assert len(_m1958f_new) == 15 and len(set(_m1958f_new)) == 15
+_idx1958f = [i for i, r in enumerate(men) if r['year'] == 1958]
+assert len(_idx1958f) == 15 and _idx1958f == list(range(_idx1958f[0], _idx1958f[-1] + 1)), _idx1958f
+_cur1958f = [men[i]['name'] for i in sorted(_idx1958f, key=lambda i: men[i]['rank'])]
+assert _cur1958f in (_m1958f_prev, _m1958f_new), _cur1958f
+by_year[1958] = [{'year': 1958, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1958f_new)]
+men[_idx1958f[0]:_idx1958f[-1] + 1] = by_year[1958]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
