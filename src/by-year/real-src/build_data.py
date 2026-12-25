@@ -3301,6 +3301,26 @@ assert _cur1989g in (_m1989g_prev, _m1989g_new), _cur1989g
 by_year[1989] = [{'year': 1989, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1989g_new)]
 men[_idx1989g[0]:_idx1989g[-1] + 1] = by_year[1989]
 
+# Billy (Dec 25, 2026, t397u): 2004 Men "5 cannon / walker / busch / hartman / reis / rimando / meola / oshoniyi /
+# perkins / garlick / conway", "clear those 15". #1-#4 Brad Friedel, Kasey Keller, Tim Howard, Marcus Hahnemann unchanged;
+# #5 Joe Cannon, #6 Jonny Walker (was #15), #7 Jon Busch (was #6), #8 Kevin Hartman (was #9), #9 Matt Reis (was #7),
+# #10 Nick Rimando (was #8), #11 Tony Meola, #12 Bo Oshoniyi (was #14), #13 Troy Perkins (added), #14 Scott Garlick (was #13),
+# #15 Jon Conway (added). Displaced from the Top 15: Brad Guzan (was #10), Zach Thornton (was #12) (moved to the 2004 Men
+# Consider note). All 15 cleared (15/15). Written to both by_year and the output list men.
+_m2004h_prev = ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Marcus Hahnemann', 'Joe Cannon', 'Jon Busch',
+     'Matt Reis', 'Nick Rimando', 'Kevin Hartman', 'Brad Guzan', 'Tony Meola', 'Zach Thornton', 'Scott Garlick',
+     'Bo Oshoniyi', 'Jonny Walker']
+_m2004h_new = ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Marcus Hahnemann', 'Joe Cannon', 'Jonny Walker',
+     'Jon Busch', 'Kevin Hartman', 'Matt Reis', 'Nick Rimando', 'Tony Meola', 'Bo Oshoniyi', 'Troy Perkins',
+     'Scott Garlick', 'Jon Conway']
+assert len(_m2004h_new) == 15 and len(set(_m2004h_new)) == 15
+_idx2004h = [i for i, r in enumerate(men) if r['year'] == 2004]
+assert len(_idx2004h) == 15 and _idx2004h == list(range(_idx2004h[0], _idx2004h[-1] + 1)), _idx2004h
+_cur2004h = [men[i]['name'] for i in sorted(_idx2004h, key=lambda i: men[i]['rank'])]
+assert _cur2004h in (_m2004h_prev, _m2004h_new), _cur2004h
+by_year[2004] = [{'year': 2004, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2004h_new)]
+men[_idx2004h[0]:_idx2004h[-1] + 1] = by_year[2004]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
