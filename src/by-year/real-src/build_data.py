@@ -3575,6 +3575,25 @@ for _ym in (1949, 1950):
     by_year[_ym] = [{'year': _ym, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepm)]
     men[_idxm[0]:_idxm[-1] + 1] = by_year[_ym]
 
+# Billy (Dec 25, 2026, t479u-t487u): 1951 Men crossover-verified reorder (same 15 keepers, all 15 cleared, 15/15).
+# Crossovers: "olaff > burkard > bryndza > gard"; Silovsky moved up past Burkard/Bryndza ("silovsky > burkard > bryndza")
+# but stayed below Borghi, Scott and Olaff ("that's a good four"); "silovsky > noga > bondi > mcgrail"; #13-#15 confirmed.
+# Final #1-#15 = Frank Borghi, Louis Scott, Gene Olaff, Joe Silovsky, Bob Burkard, John Bryndza, Gino Gardassanich,
+# Gil Schuerholz, Bob Yingling, Don Malinowski, Hank Noga, Ted Bondi, Mike McGrail, Archie Strimel, Richard Miller.
+_m1951x_prev = ['Frank Borghi', 'Louis Scott', 'Bob Burkard', 'Gino Gardassanich', 'Gene Olaff', 'John Bryndza', 'Gil Schuerholz',
+               'Bob Yingling', 'Don Malinowski', 'Hank Noga', 'Mike McGrail', 'Joe Silovsky', 'Ted Bondi', 'Archie Strimel',
+               'Richard Miller']
+_m1951x_new = ['Frank Borghi', 'Louis Scott', 'Gene Olaff', 'Joe Silovsky', 'Bob Burkard', 'John Bryndza', 'Gino Gardassanich',
+              'Gil Schuerholz', 'Bob Yingling', 'Don Malinowski', 'Hank Noga', 'Ted Bondi', 'Mike McGrail', 'Archie Strimel',
+              'Richard Miller']
+assert len(_m1951x_new) == 15 and sorted(_m1951x_new) == sorted(_m1951x_prev)
+_idx1951x = [i for i, r in enumerate(men) if r['year'] == 1951]
+assert len(_idx1951x) == 15 and _idx1951x == list(range(_idx1951x[0], _idx1951x[-1] + 1)), _idx1951x
+_cur1951x = [men[i]['name'] for i in sorted(_idx1951x, key=lambda i: men[i]['rank'])]
+assert _cur1951x == _m1951x_prev, _cur1951x
+by_year[1951] = [{'year': 1951, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1951x_new)]
+men[_idx1951x[0]:_idx1951x[-1] + 1] = by_year[1951]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
