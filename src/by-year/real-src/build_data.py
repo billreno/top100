@@ -3463,6 +3463,25 @@ assert _cur1958l in (_m1958l_prev, _m1958l_new), _cur1958l
 by_year[1958] = [{'year': 1958, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1958l_new)]
 men[_idx1958l[0]:_idx1958l[-1] + 1] = by_year[1958]
 
+# Billy (Dec 25, 2026, t451u-t454u): 1953 Men final Top 15. #1-#15 = Frank Borghi, Bob Burkard, Cecil Moore,
+# Don Malinowski, Hank Noga, Gene Olaff, Mike McGrail, Bob Yingling, Louis Scott, Gino Gardassanich, John Bryndza,
+# William Cox, Will Ferguson, Robert Buck, David Hack. All 15 cleared (15/15). Dropped: Vic Ottoboni, Svend Engedal,
+# Ted Bondi, Juri Kulishenko. 1953 Men Consider note = Harold Merrick, Richard Kavanaugh, Bruce Newell, Tony Almeida.
+# Written to both by_year and the output list men.
+_m1953n_prev = ['Bob Burkard', 'Frank Borghi', 'Gene Olaff', 'Hank Noga', 'Gino Gardassanich', 'Louis Scott',
+     'Cecil Moore', 'Vic Ottoboni', 'Svend Engedal', 'Don Malinowski', 'Ted Bondi', 'Juri Kulishenko', 'Bob Yingling',
+     'Mike McGrail', 'Will Ferguson']
+_m1953n_new = ['Frank Borghi', 'Bob Burkard', 'Cecil Moore', 'Don Malinowski', 'Hank Noga', 'Gene Olaff', 'Mike McGrail',
+     'Bob Yingling', 'Louis Scott', 'Gino Gardassanich', 'John Bryndza', 'William Cox', 'Will Ferguson', 'Robert Buck',
+     'David Hack']
+assert len(_m1953n_new) == 15 and len(set(_m1953n_new)) == 15
+_idx1953n = [i for i, r in enumerate(men) if r['year'] == 1953]
+assert len(_idx1953n) == 15 and _idx1953n == list(range(_idx1953n[0], _idx1953n[-1] + 1)), _idx1953n
+_cur1953n = [men[i]['name'] for i in sorted(_idx1953n, key=lambda i: men[i]['rank'])]
+assert _cur1953n in (_m1953n_prev, _m1953n_new), _cur1953n
+by_year[1953] = [{'year': 1953, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1953n_new)]
+men[_idx1953n[0]:_idx1953n[-1] + 1] = by_year[1953]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
