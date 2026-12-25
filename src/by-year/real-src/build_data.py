@@ -3495,6 +3495,26 @@ for _yk in sorted(set(r['year'] for r in men if r['year'] <= 1952)):
         by_year[_yk] = [{'year': _yk, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepk)]
         men[_idxk[0]:_idxk[-1] + 1] = by_year[_yk]
 
+# Billy (Dec 25, 2026, t457u): 1953 Men revision. "mcgrail up to 5 / scott up to 6, under mcgrail / drop ferguson.
+# richard kavanaugh to 15." #1-#15 = Frank Borghi, Bob Burkard, Cecil Moore, Don Malinowski, Mike McGrail, Louis Scott,
+# Hank Noga, Gene Olaff, Bob Yingling, Gino Gardassanich, John Bryndza, William Cox, Robert Buck, David Hack,
+# Richard Kavanaugh. All 15 cleared (15/15). Will Ferguson moved to the 1953 Men Consider note; Richard Kavanaugh
+# promoted from it. 1953 Men Consider note = Harold Merrick, Bruce Newell, Tony Almeida, Will Ferguson.
+# Written to both by_year and the output list men.
+_m1953r_prev = ['Frank Borghi', 'Bob Burkard', 'Cecil Moore', 'Don Malinowski', 'Hank Noga', 'Gene Olaff', 'Mike McGrail',
+     'Bob Yingling', 'Louis Scott', 'Gino Gardassanich', 'John Bryndza', 'William Cox', 'Will Ferguson', 'Robert Buck',
+     'David Hack']
+_m1953r_new = ['Frank Borghi', 'Bob Burkard', 'Cecil Moore', 'Don Malinowski', 'Mike McGrail', 'Louis Scott', 'Hank Noga',
+     'Gene Olaff', 'Bob Yingling', 'Gino Gardassanich', 'John Bryndza', 'William Cox', 'Robert Buck', 'David Hack',
+     'Richard Kavanaugh']
+assert len(_m1953r_new) == 15 and len(set(_m1953r_new)) == 15
+_idx1953r = [i for i, r in enumerate(men) if r['year'] == 1953]
+assert len(_idx1953r) == 15 and _idx1953r == list(range(_idx1953r[0], _idx1953r[-1] + 1)), _idx1953r
+_cur1953r = [men[i]['name'] for i in sorted(_idx1953r, key=lambda i: men[i]['rank'])]
+assert _cur1953r in (_m1953r_prev, _m1953r_new), _cur1953r
+by_year[1953] = [{'year': 1953, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1953r_new)]
+men[_idx1953r[0]:_idx1953r[-1] + 1] = by_year[1953]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
