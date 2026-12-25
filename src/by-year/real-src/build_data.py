@@ -3425,6 +3425,25 @@ assert _cur1956l in (_m1956l_prev, _m1956l_new), _cur1956l
 by_year[1956] = [{'year': 1956, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1956l_new)]
 men[_idx1956l[0]:_idx1956l[-1] + 1] = by_year[1956]
 
+# Billy (Dec 25, 2026, t420u/t432u): 1957 Men follow-up. Helmut Michel (was #11) removed from 1957 Men (not yet
+# US-eligible; moved to Chicago in 1954). #12-#15 Michael Easterling, Robert Roznowski, Richard Williams,
+# Gordon Lang slide up to #11-#14; Abel Leger (1957 Men Consider note; Rensselaer, 1957 NSCAA HM) comes in
+# at #15. t432u: "leger is fine". 1957 Men Consider note cleared (was Abel Leger). All 15 cleared (15/15).
+# Written to both by_year and the output list men.
+_m1957l_prev = ['Bob Burkard', 'Svend Engedal', 'Leroy Franks', 'Hank Noga', 'Frank Borghi', 'Don Malinowski',
+     'Orlando Jorge', 'Juri Kulishenko', 'Vic Ottoboni', 'Gino Gardassanich', 'Helmut Michel', 'Michael Easterling',
+     'Robert Roznowski', 'Richard Williams', 'Gordon Lang']
+_m1957l_new = ['Bob Burkard', 'Svend Engedal', 'Leroy Franks', 'Hank Noga', 'Frank Borghi', 'Don Malinowski',
+     'Orlando Jorge', 'Juri Kulishenko', 'Vic Ottoboni', 'Gino Gardassanich', 'Michael Easterling', 'Robert Roznowski',
+     'Richard Williams', 'Gordon Lang', 'Abel Leger']
+assert len(_m1957l_new) == 15 and len(set(_m1957l_new)) == 15
+_idx1957l = [i for i, r in enumerate(men) if r['year'] == 1957]
+assert len(_idx1957l) == 15 and _idx1957l == list(range(_idx1957l[0], _idx1957l[-1] + 1)), _idx1957l
+_cur1957l = [men[i]['name'] for i in sorted(_idx1957l, key=lambda i: men[i]['rank'])]
+assert _cur1957l in (_m1957l_prev, _m1957l_new), _cur1957l
+by_year[1957] = [{'year': 1957, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1957l_new)]
+men[_idx1957l[0]:_idx1957l[-1] + 1] = by_year[1957]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
