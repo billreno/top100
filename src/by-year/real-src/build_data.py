@@ -3482,6 +3482,19 @@ assert _cur1953n in (_m1953n_prev, _m1953n_new), _cur1953n
 by_year[1953] = [{'year': 1953, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1953n_new)]
 men[_idx1953n[0]:_idx1953n[-1] + 1] = by_year[1953]
 
+# Dec 25, 2026: remove Juri Kulishenko and Vic Ottoboni from all Men years <= 1952 (no replacements; the vacated
+# slots are closed and the remaining keepers renumbered sequentially). 1952: Vic Ottoboni (was #8) and Juri Kulishenko
+# (was #15) removed -> 13 rows. 1951 and 1950: Vic Ottoboni (was #15) removed -> 14 rows each. No hits before 1950.
+# 1953+ untouched (Kulishenko stays in 1954+, Ottoboni stays in 1956+). Written to both by_year and the output list men.
+for _yk in sorted(set(r['year'] for r in men if r['year'] <= 1952)):
+    _idxk = [i for i, r in enumerate(men) if r['year'] == _yk]
+    assert _idxk == list(range(_idxk[0], _idxk[-1] + 1)), (_yk, _idxk)
+    _rowsk = sorted((men[i] for i in _idxk), key=lambda r: r['rank'])
+    _keepk = [r['name'] for r in _rowsk if r['name'] not in ('Juri Kulishenko', 'Vic Ottoboni')]
+    if len(_keepk) != len(_rowsk):
+        by_year[_yk] = [{'year': _yk, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepk)]
+        men[_idxk[0]:_idxk[-1] + 1] = by_year[_yk]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
