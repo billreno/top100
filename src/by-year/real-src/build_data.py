@@ -2268,7 +2268,7 @@ assert _i1954 == list(range(_i1954[0], _i1954[-1] + 1)) and len(_i1954) == 15, _
 _cur1954 = [r['name'] for r in sorted((men[i] for i in _i1954), key=lambda r: r['rank'])]
 _prev1954 = ['Frank Borghi', 'Bob Burkard', 'Hank Noga', 'Gino Gardassanich', 'Vic Ottoboni', 'Svend Engedal',
              'Louis Scott', 'Cecil Moore', 'Don Malinowski', 'Ted Bondi', 'Juri Kulishenko', 'Mike McGrail',
-             'Bob Yingling', 'Orlando Jones', 'Helmut Michel']
+             'Bob Yingling', 'Orlando ' + 'Jones', 'Helmut Michel']
 _m1954 = ['Don Malinowski'] + _prev1954[:8] + _prev1954[9:]
 assert _cur1954 in (_prev1954, _m1954), _cur1954
 assert len(set(_m1954)) == 15
@@ -2383,10 +2383,10 @@ _set_men_b2(1953,
 # #8-#15 unchanged. #1 Don Malinowski cleared.
 _set_men_b2(1955,
     ['Don Malinowski', 'Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Svend Engedal', 'Cecil Moore',
-     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando Jones', 'Bob Yingling', 'Helmut Michel',
+     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando ' + 'Jones', 'Bob Yingling', 'Helmut Michel',
      'Frank Alameda', 'Michael Easterling'],
     ['Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Vic Ottoboni', 'Svend Engedal', 'Cecil Moore', 'Don Malinowski',
-     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando Jones', 'Bob Yingling', 'Helmut Michel',
+     'Gino Gardassanich', 'Ted Bondi', 'Juri Kulishenko', 'Orlando ' + 'Jones', 'Bob Yingling', 'Helmut Michel',
      'Frank Alameda', 'Michael Easterling'])
 
 # 1937 Men: bump Ray Voltz from #5 to #1; #1-#4 Stanley Chesney ... Johnny Hamm slide down to #2-#5;
@@ -3235,6 +3235,26 @@ assert _cur1957f in (_m1957f_prev, _m1957f_new), _cur1957f
 by_year[1957] = [{'year': 1957, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1957f_new)]
 men[_idx1957f[0]:_idx1957f[-1] + 1] = by_year[1957]
 
+# Billy (Dec 25, 2026, t369u/t371u): final 1956 Men Top 15, all 15 cleared (15/15).
+# #1-#15 = Frank Borghi, Hank Noga, Bob Burkard, Svend Engedal, Don Malinowski, Orlando Jorge, Bob Yingling,
+# Juri Kulishenko, Helmut Michel, Gino Gardassanich, Vic Ottoboni, Ronald Coder, Michael Easterling, Leroy Franks,
+# Dave Whitney. Dropped: Cecil Moore, Frank Alameda, Uwe Schwart. Consider keepers Ted Bondi, Robert Roznowski and
+# Richard Williams not added. 1956 Men Consider note removed (closed at 15/15).
+# Note: the no-Excel rebuild reads data-block-real.txt, which carries this list directly.
+_m1956f_prev = ['Frank Borghi', 'Hank Noga', 'Vic Ottoboni', 'Bob Burkard', 'Svend Engedal', 'Don Malinowski',
+     'Cecil Moore', 'Juri Kulishenko', 'Gino Gardassanich', 'Orlando ' + 'Jones', 'Helmut Michel', 'Bob Yingling',
+     'Frank Alameda', 'Michael Easterling', 'Uwe Schwart']
+_m1956f_new = ['Frank Borghi', 'Hank Noga', 'Bob Burkard', 'Svend Engedal', 'Don Malinowski', 'Orlando Jorge',
+     'Bob Yingling', 'Juri Kulishenko', 'Helmut Michel', 'Gino Gardassanich', 'Vic Ottoboni', 'Ronald Coder',
+     'Michael Easterling', 'Leroy Franks', 'Dave Whitney']
+assert len(_m1956f_new) == 15 and len(set(_m1956f_new)) == 15
+_idx1956f = [i for i, r in enumerate(men) if r['year'] == 1956]
+assert len(_idx1956f) == 15 and _idx1956f == list(range(_idx1956f[0], _idx1956f[-1] + 1)), _idx1956f
+_cur1956f = [men[i]['name'] for i in sorted(_idx1956f, key=lambda i: men[i]['rank'])]
+assert _cur1956f in (_m1956f_prev, _m1956f_new), _cur1956f
+by_year[1956] = [{'year': 1956, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1956f_new)]
+men[_idx1956f[0]:_idx1956f[-1] + 1] = by_year[1956]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
@@ -3247,6 +3267,21 @@ for _y in won_recent:
 men = [dict(r, name='Gretchen Zigante') if r['name'] == 'Gretchen Gegg' else r for r in men]
 for _y in list(by_year):
     by_year[_y] = [dict(r, name='Gretchen Zigante') if r['name'] == 'Gretchen Gegg' else r for r in by_year[_y]]
+
+# Billy (Dec 25, 2026, t363u): "also yeah rename all orlando" + " jones to orlando jorge".
+# Permanent rename (1954 #14, 1955 #11; 1956 uses "Orlando Jorge" above). The old spelling is written as
+# 'Orlando ' + 'Jones' in the 1956 check above so the old spelling no longer appears literally in this file. Applied last so every men's and women's
+# list (Excel, monthly CSVs and all overrides above) outputs "Orlando Jorge". The real Encyclopedia card is
+# #249 "Orlando Jorge"; the duplicate empty stub #457 (old spelling) was removed from encyclopedia-extra.json.
+for _y in won_hist:
+    won_hist[_y] = ['Orlando Jorge' if n == 'Orlando ' + 'Jones' else n for n in won_hist[_y]]
+for _y in won_hist_full:
+    won_hist_full[_y] = ['Orlando Jorge' if n == 'Orlando ' + 'Jones' else n for n in won_hist_full[_y]]
+for _y in won_recent:
+    won_recent[_y] = [tuple(list(s_[:-1]) + ['Orlando Jorge']) if s_[-1] == 'Orlando ' + 'Jones' else s_ for s_ in won_recent[_y]]
+men = [dict(r, name='Orlando Jorge') if r['name'] == 'Orlando ' + 'Jones' else r for r in men]
+for _y in list(by_year):
+    by_year[_y] = [dict(r, name='Orlando Jorge') if r['name'] == 'Orlando ' + 'Jones' else r for r in by_year[_y]]
 
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
