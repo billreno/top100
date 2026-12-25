@@ -3545,6 +3545,36 @@ for _ya in (1949, 1950, 1951):
     by_year[_ya] = [{'year': _ya, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepa)]
     men[_idxa[0]:_idxa[-1] + 1] = by_year[_ya]
 
+# Billy (Dec 25, 2026, t474u-t477u): 1951 Men final Top 15, all 15 cleared (15/15). #1-#15 = Frank Borghi, Louis Scott,
+# Bob Burkard, Gino Gardassanich, Gene Olaff, John Bryndza, Gil Schuerholz, Bob Yingling, Don Malinowski, Hank Noga,
+# Mike McGrail, Joe Silovsky, Ted Bondi, Archie Strimel, Richard Miller. 1951 Men Consider note removed (Malinowski, Bondi,
+# Schuerholz and McGrail moved into the top 15). Robert Burkhardt merged into Bob Burkard; Svend Engedal dropped from 1951
+# (not a U.S. citizen until Sept 15, 1955; kept in 1949-1950).
+_m1951f_prev = ['Gene Olaff', 'Frank Borghi', 'Bob Burkard', 'Gino Gardassanich', 'Robert Burkhardt', 'Hank Noga', 'Louis Scott',
+               'Archie Strimel', 'John Bryndza', 'Cecil Moore', 'Joe Silovsky', 'Bob Yingling', 'Svend Engedal']
+_m1951f_new = ['Frank Borghi', 'Louis Scott', 'Bob Burkard', 'Gino Gardassanich', 'Gene Olaff', 'John Bryndza', 'Gil Schuerholz',
+               'Bob Yingling', 'Don Malinowski', 'Hank Noga', 'Mike McGrail', 'Joe Silovsky', 'Ted Bondi', 'Archie Strimel',
+               'Richard Miller']
+assert len(_m1951f_new) == 15 and len(set(_m1951f_new)) == 15
+_idx1951f = [i for i, r in enumerate(men) if r['year'] == 1951]
+assert len(_idx1951f) == 13 and _idx1951f == list(range(_idx1951f[0], _idx1951f[-1] + 1)), _idx1951f
+_cur1951f = [men[i]['name'] for i in sorted(_idx1951f, key=lambda i: men[i]['rank'])]
+assert _cur1951f == _m1951f_prev, _cur1951f
+by_year[1951] = [{'year': 1951, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1951f_new)]
+men[_idx1951f[0]:_idx1951f[-1] + 1] = by_year[1951]
+
+# Billy (Dec 25, 2026, t476u): "drop moore this year and prior to as well". Remove Cecil Moore from Men 1949 (#13) and
+# 1950 (#12) (1951 handled above; removed from the 1947 and 1948 Men Consider notes). Remaining keepers renumbered
+# sequentially. 1952 and later untouched.
+for _ym in (1949, 1950):
+    _idxm = [i for i, r in enumerate(men) if r['year'] == _ym]
+    assert _idxm == list(range(_idxm[0], _idxm[-1] + 1)), (_ym, _idxm)
+    _rowsm = sorted((men[i] for i in _idxm), key=lambda r: r['rank'])
+    _keepm = [r['name'] for r in _rowsm if r['name'] != 'Cecil Moore']
+    assert len(_keepm) == len(_rowsm) - 1, (_ym, [r['name'] for r in _rowsm])
+    by_year[_ym] = [{'year': _ym, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepm)]
+    men[_idxm[0]:_idxm[-1] + 1] = by_year[_ym]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
