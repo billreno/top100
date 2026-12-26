@@ -3844,6 +3844,28 @@ assert len(_keep1945c) == len(_rows1945c) - 1, [r['name'] for r in _rows1945c]
 by_year[1945] = [{'year': 1945, 'rank': i + 1, 'name': n} for i, n in enumerate(_keep1945c)]
 men[_idx1945c[0]:_idx1945c[-1] + 1] = by_year[1945]
 
+# Billy (Dec 26, 2026): 1946 Men final Top 15, all 15 cleared (15/15). t581u: "strimel > burkard but otherwise good".
+# t583u: "borghi > myshko > Di'Orio > burkard". t586u: "ya" (locks #1-#10). t588u: "bryndza > davis > tengler > burkard".
+# t589u: "ya good order". t591u: "yingling > burkard > tyree > Gilbert Sitler (Penn) > schaufelberger". t593u: "ya".
+# t594u: "tyree is good" (#15).
+# Final 1946 Men #1-#15 = Gene Olaff, Walter Romanowicz, Joe Silovsky, Gil Schuerholz, Steve Rozbora, Archie Strimel,
+# Frank Borghi, Joe Myshko, Albert Di'Orio, John Bryndza, George Davis, Chuck Tengler, Bob Yingling, Bob Burkard, Tom Tyree.
+# 1946 Men Consider note = Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman (kept in checked.json notes).
+# Removed from 1946 Men: Stan Rogala (dropped by Bill) and Stanley Chesney (already dropped).
+_m1946f_prev = ['Joe Silovsky', 'Gene Olaff', 'Walter Romanowicz', 'Steve Rozbora', 'Bob Burkard', 'Archie Strimel',
+               'John Bryndza', 'Gil Schuerholz', 'Chuck Tengler', 'Frank Borghi', 'Stan Rogala', 'Bob Yingling',
+               'Joe Myshko']
+_m1946f_new = ['Gene Olaff', 'Walter Romanowicz', 'Joe Silovsky', 'Gil Schuerholz', 'Steve Rozbora', 'Archie Strimel',
+               'Frank Borghi', 'Joe Myshko', "Albert Di'Orio", 'John Bryndza', 'George Davis', 'Chuck Tengler',
+               'Bob Yingling', 'Bob Burkard', 'Tom Tyree']
+assert len(_m1946f_new) == 15 and len(set(_m1946f_new)) == 15
+_idx1946f = [i for i, r in enumerate(men) if r['year'] == 1946]
+assert len(_idx1946f) == 13 and _idx1946f == list(range(_idx1946f[0], _idx1946f[-1] + 1)), _idx1946f
+_cur1946f = [men[i]['name'] for i in sorted(_idx1946f, key=lambda i: men[i]['rank'])]
+assert _cur1946f == _m1946f_prev, _cur1946f
+by_year[1946] = [{'year': 1946, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1946f_new)]
+men[_idx1946f[0]:_idx1946f[-1] + 1] = by_year[1946]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
