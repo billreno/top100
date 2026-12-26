@@ -3635,6 +3635,26 @@ assert _cur1981f in (_m1981f_prev, _m1981f_new), _cur1981f
 by_year[1981] = [{'year': 1981, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1981f_new)]
 men[_idx1981f[0]:_idx1981f[-1] + 1] = by_year[1981]
 
+# Billy (Dec 25, 2026, t502u): 2012 Women #6-#14 = Michelle Betos, Brittany Cameron, Brett Maron, Chantel Jones,
+# Libby Stout, Katie Fraine, Valerie Henderson, Allison Lipsher, Ashley Phillips, "clear them" (14/15 cleared).
+# Brett Maron (#11 -> #8), Libby Stout (#15 -> #10), Katie Fraine (#13 -> #11) and Allison Lipsher (#14 -> #13) move up;
+# Chantel Jones (#8 -> #9) and Ashley Phillips (#9 -> #14) move down; Robyn Jones (#10) drops to #15 and stays unchecked.
+# Nobody leaves the top 15; 2012 Women Consider note unchanged.
+_w2012b_prev = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos',
+                'Brittany Cameron', 'Chantel Jones', 'Ashley Phillips', 'Robyn Jones', 'Brett Maron',
+                'Valerie Henderson', 'Katie Fraine', 'Allison Lipsher', 'Libby Stout']
+_w2012b_new = ['Hope Solo', 'Nicole Barnhart', 'Jillian Loyden', 'Alyssa Naeher', 'Ashlyn Harris', 'Michelle Betos',
+               'Brittany Cameron', 'Brett Maron', 'Chantel Jones', 'Libby Stout', 'Katie Fraine',
+               'Valerie Henderson', 'Allison Lipsher', 'Ashley Phillips', 'Robyn Jones']
+assert len(_w2012b_new) == 15 and len(set(_w2012b_new)) == 15 and sorted(_w2012b_new) == sorted(_w2012b_prev)
+if 2012 in won_recent:
+    assert sorted(s_[2] for s_ in won_recent[2012]) == sorted(_w2012b_prev), won_recent[2012]
+    won_recent[2012] = [(s_[0], s_[1], n) for s_, n in zip(won_recent[2012], _w2012b_new)]
+else:
+    assert sorted(won_hist[2012]) == sorted(_w2012b_prev), won_hist[2012]
+    assert won_hist[2012] in (_w2012b_prev, _w2012b_new), won_hist[2012]
+    won_hist[2012] = list(_w2012b_new)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
