@@ -13077,8 +13077,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "Minnesota United FC",
-    bio: "",
+    teams: "California Golden Bears (2016\u20132019)<br>Inter Miami (2020\u20132025)<br>Fort Lauderdale CF (loan) (2021)<br>Charlotte FC (2025)<br>Minnesota United (2026\u2013present)",
+    bio: "Drake Steven Callender, born October 7, 1997, in Sacramento, California, came through the San Jose Earthquakes academy and played four seasons (2016\u20132019) for the California Golden Bears, making 54 appearances with 16 clean sheets and earning All-Pac-12 honors. Inter Miami acquired his homegrown rights in November 2019, and after a 2021 loan spell with Fort Lauderdale CF he became Miami's starting goalkeeper, making 92 MLS regular-season appearances for the club from 2022 to 2025. He was named Best Goalkeeper of the 2023 Leagues Cup after scoring a penalty and saving two in the shootout win over Nashville in the final, and he helped Miami win the 2024 Supporters' Shield. Charlotte FC acquired him in August 2025, and Minnesota United acquired him from Charlotte in December 2025; he made 34 MLS appearances for Minnesota in 2026. He was called up to the United States senior national team in 2023 and 2024 for CONCACAF Nations League matches. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13100,8 +13100,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Southern Illinois University Edwardsville (1979\u20131982)<br>Busch Soccer Club (1980\u20131981)<br>Montreal Manic (1983)<br>Chicago Sting (1983\u20131984)<br>St. Louis Steamers (1984\u20131986)<br>Kansas City Comets (1986\u20131989)",
+    bio: "Ed Gettemeier, born November 29, 1959, in St. Louis, Missouri, played college soccer at Southern Illinois University Edwardsville from 1979 to 1982 and was the winning goalkeeper in SIUE's 1979 NCAA championship victory over Clemson. He was a member of the Busch Soccer Club teams that won consecutive U.S. Open Cup titles in 1980 and 1981, and he was named a second-team All-American in 1982. He turned professional in 1983 with the Montreal Manic of the NASL, was named the team's Players' Player of the Year, and after the Manic folded his contract was purchased by the Chicago Sting, with whom he was part of the 1984 Soccer Bowl championship team. He then played indoor soccer for the St. Louis Steamers (1984\u20131986) and the Kansas City Comets (1986\u20131989). He became the goalkeeper coach at SIUE in 1989 and was inducted into the SIUE Athletics Hall of Fame in 2008 and the St. Louis Soccer Hall of Fame in 2011. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13123,8 +13123,8 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Tufts (1981\u20131984)",
+    bio: "Ellen Corliss played goalkeeper for the Tufts University women's soccer team from 1981 to 1984. She was named a third-team All-American in 1983. Tufts program records list her with 369 career saves, second in program history, and 20 career shutouts, and credit her with a 22-save game against Brown in 1984. She allowed only six goals in the 1984 season, tying the Tufts record for fewest goals allowed in a season (minimum 900 minutes). Public documentation of her career outside Tufts is limited. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13146,8 +13146,8 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Boston College (2012)<br>UConn (2013\u20132016)<br>Washington Spirit Reserves (2017)<br>Medkila (2017)<br>\u00cdBV (2018)<br>Sundsvall (2019)<br>Kalmar (2020)<br>Haukar (2021\u20132022)",
+    bio: "Emily Armstrong, a Collegeville, Pennsylvania, native and 2012 Perkiomen Valley High School graduate, signed with Boston College before transferring to UConn, where she played from 2013 to 2016. At UConn she made 68 starts in 88 games, ranks second in program history with 28 shutouts and third with 288 saves, was a two-time American Athletic Conference Goalkeeper of the Year, made the clinching save in the penalty shootout that won the 2014 AAC Tournament, and was a 2016 CoSIDA Academic All-American. After graduating she practiced with the NWSL's Washington Spirit and played for its reserves before signing with Medkila IL in Norway's Toppserien in 2017, then played for \u00cdBV in Iceland's top division in 2018. She continued in Sweden's Elitettan with Sundsvall in 2019 and Kalmar in 2020, and played for Haukar in Iceland in 2021 and 2022. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13192,8 +13192,8 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "CE Europa",
-    bio: "",
+    teams: "Florida Gulf Coast (2013\u20132015)<br>Lancaster Inferno (2014\u20132016)<br>San Zaccaria/Ravenna (2016\u20132017)<br>Medyk Konin (2017\u20132018)<br>Real Betis (2018\u20132021)<br>Sporting de Huelva (2021\u20132022)<br>Espanyol (2022\u20132024)<br>Nantes (2024\u20132025)<br>Damaiense (2025\u20132026)<br>CE Europa (2026\u2013present)",
+    bio: "Emily Rebecca Dolan, born July 22, 1994, in Wilmington, Delaware, was named Delaware's 2012 Goalkeeper of the Year at Wilmington Charter and then played at Florida Gulf Coast University, where she served primarily as a backup, while also spending time with semi-pro side Lancaster Inferno. After graduation she emailed clubs across Europe and signed with San Zaccaria (Ravenna) in Italy's top flight in 2016, then joined Poland's Medyk Konin in 2017 and played in UEFA Women's Champions League qualifying. She moved to Spain with Real Betis in 2018, later playing for Sporting de Huelva (2021\u20132022) and Espanyol (2022\u20132024). She joined France's Nantes in 2024, moved to Portugal's Damaiense in March 2025, and signed with CE Europa in Spain in July 2026. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13215,8 +13215,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Stanford (2010\u20132013)",
+    bio: "Emily Oliver, a Flossmoor, Illinois, native and 2010 Homewood-Flossmoor High School graduate, played goalkeeper at Stanford from 2010 until retiring for medical reasons in September 2013 after a series of concussions. As a sophomore in 2011 she led the nation with a 0.23 goals-against average, was named the NCAA College Cup Defensive MVP as Stanford won the national championship, and earned NSCAA third-team All-America honors. She was a three-time College Cup All-Tournament selection (2010\u20132012) and a three-time all-conference selection, and she never lost a regular-season match. She finished with a school-record 0.36 career goals-against average, which at the time ranked third on the all-time NCAA Division I list. She played for the U.S. Under-20 team, including friendlies against China in 2012, and was called into a U.S. Under-23 camp in 2011. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13238,8 +13238,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Portland (1991\u20131993, 1995)<br>Portland Rain (2000*)<br>Washington Freedom (2001\u20132002)<br>*estimated but not confirmed",
+    bio: "Erin Fahey, born December 27, 1973, in Tucson, Arizona, played goalkeeper for the University of Portland in 1991\u201393 and 1995. Portland career records rank her second in program history in save percentage (.855) and third in goals-against average (0.50), with 28 shutouts. She was named to the All-Tournament Team of the 1995 NCAA tournament, in which Portland lost the championship to Notre Dame 1\u20130 in sudden-death overtime. She was on the West roster that won the women's tournament at the 1996 U.S. Soccer Festival, and the Washington Freedom selected her 58th overall in the 2000 WUSA draft out of the Portland Rain. She appeared in nine WUSA games for the Freedom in 2001 and 2002, posting a 3\u20132\u20131 record and a 1.66 goals-against average. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13261,8 +13261,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "Columbus Crew",
-    bio: "",
+    teams: "Akron (2005\u20132008)<br>Cleveland City Stars (2009)<br>Crystal Palace Baltimore (2010)<br>Montreal Impact (2011\u20132020)<br>Vancouver Whitecaps FC (2020)<br>Columbus Crew (2021\u20132026)",
+    bio: "Evan William Bush, born March 6, 1986, in Concord Township, Ohio, played college soccer at Akron from 2005 to 2008, finishing as the Mid-American Conference career leader in wins (62), shutouts (48) and goals-against average (.60). He began his professional career with the Cleveland City Stars in 2009 and Crystal Palace Baltimore in 2010, then joined the Montreal Impact in 2011 and won the NASL Golden Glove that season. He stayed with Montreal for its move to MLS, became the club's starting goalkeeper in 2015, won the Golden Glove as best goalkeeper of the 2014\u201315 CONCACAF Champions League as Montreal reached the final, and was part of Montreal's Canadian Championship titles in 2013, 2014 and 2019. After a 2020 trade to Vancouver Whitecaps FC, he was traded to the Columbus Crew in December 2020 and was part of Columbus's 2021 Campeones Cup, 2023 MLS Cup and 2024 Leagues Cup championship teams. He announced that he will retire following the 2026 season. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13284,8 +13284,8 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Wesleyan (1965*)<br>Akron (1966\u20131967)<br>New York Generals (1968)<br>*estimated but not confirmed",
+    bio: "Ford W. Brunner, born December 4, 1944, in Akron, Ohio, graduated from Western Reserve Academy, attended Wesleyan University in Connecticut, and transferred to the University of Akron, where he played goalkeeper in 1966 and 1967. In 1966 he helped Akron to a 10\u20133 record and the Ohio Collegiate Soccer Association championship, earning first-team All-Ohio and All-Midwest honors and All-American honorable mention. In 1967 he posted five shutouts as Akron reached the NCAA quarterfinals, was voted first-team All-Midwest and first-team All-American, and was named Athlete of the Year by the Akron coaching staff for 1967\u201368. He was the first overall pick of the 1968 NASL draft by the New York Generals and made 12 appearances as a rookie. He was inducted into the University of Akron Athletics Hall of Fame in 1983 and died on September 30, 2019. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
@@ -13307,8 +13307,8 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
-    bio: "",
+    teams: "Grinnell College (1955*\u20131958*)<br>U.S. Army European Soccer Team (1959*\u20131960)<br>*estimated but not confirmed",
+    bio: "Frank A. Alameda Jr., born November 14, 1936, in Lahaina, Maui, graduated from Baldwin High School in Wailuku and attended Grinnell College in Iowa. He served in the United States Army, spending most of his service in Stuttgart, Germany, where he was a member of the U.S. Army European Soccer Team that helped win the 1959\u201360 All-Europe CISM championship. According to his obituary, after his honorable discharge in 1960 he was recruited to play for the German national soccer team and remained in Germany for a number of years. After returning to Maui he joined the staff of U.S. Representative Spark Matsunaga and later worked for the U.S. State Department on the African Desk. He died on November 23, 2016; public documentation of his club career and exact team years is limited. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
