@@ -3670,6 +3670,24 @@ assert sorted(won_hist[2008]) == sorted(_w2008b_prev), won_hist[2008]
 assert won_hist[2008] == _w2008b_prev, won_hist[2008]
 won_hist[2008] = list(_w2008b_new)
 
+# Billy (Dec 25, 2026, t516u): 1975 Men "5 mayer 6 nuttall 7 allison 8 winter 9 jim may 10 kuykendall 11 wingert
+# 12 jokerst 13 weiss 14 cohen 15 peter mannos", "clear those 15". #1-#4 unchanged (Bob Rigby, Arnie Mausser, Mike Ivanow,
+# Shep Messing). Gary Allison, Mike Winter, Kurt Kuykendall, Matt Weiss and Pete Mannos (1975 Men Consider note) come in;
+# Bill Mishalow (was #9), Winston DuBose (was #10), Bob Stetler (was #11), Gene DuChateau (was #14) and Bruce Arena (was #15)
+# leave the list and move to the 1975 Men Consider note. All 15 cleared.
+_m1975b_prev = ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Jim May',
+                'Dave Jokerst', 'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Norm Wingert', 'Mickey Cohen',
+                'Gene DuChateau', 'Bruce Arena']
+_m1975b_new = ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Gary Allison',
+               'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst', 'Matt Weiss', 'Mickey Cohen',
+               'Pete Mannos']
+assert len(_m1975b_new) == 15 and len(set(_m1975b_new)) == 15
+assert sorted(r['name'] for r in by_year[1975] if r['rank'] <= 15) == sorted(_m1975b_prev), by_year[1975]
+by_year[1975] = [{'year': 1975, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1975b_new)]
+_i1975b = [i for i, r in enumerate(men) if r['year'] == 1975]
+assert _i1975b == list(range(_i1975b[0], _i1975b[-1] + 1)) and len(_i1975b) == 15, _i1975b
+men[_i1975b[0]:_i1975b[-1] + 1] = by_year[1975]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
