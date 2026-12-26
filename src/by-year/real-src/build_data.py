@@ -3688,6 +3688,24 @@ _i1975b = [i for i, r in enumerate(men) if r['year'] == 1975]
 assert _i1975b == list(range(_i1975b[0], _i1975b[-1] + 1)) and len(_i1975b) == 15, _i1975b
 men[_i1975b[0]:_i1975b[-1] + 1] = by_year[1975]
 
+# Billy (Dec 25, 2026, t517u): 2025 Women "murphy / silkowitz / naeher / atkinson / tompkins / murphy / hogan /
+# mcclelland", "clear them". #1-#7 unchanged (Claudia Dickey, Aubrey Kingsbury, Mandy McGlynn, Jane Campbell,
+# Phallon Tullis-Joyce, Jordyn Bloomer, Angelina Anderson). #8-#15 = Casey Murphy, Jordan Silkowitz, Alyssa Naeher,
+# Katie Atkinson, Jalen Tompkins, Samantha Murphy, Shelby Hogan, Meagan McClelland. Jalen Tompkins and Meagan McClelland
+# (both in the 2025 Women Consider note) come in; Hillary Beall (was #13) and Adelaide Gay (was #14) leave the list and
+# move to the 2025 Women Consider note. Jalen Tompkins and Meagan McClelland removed from the 2025 Women Consider note.
+# All 15 cleared.
+_w2025b_prev = ['Claudia Dickey', 'Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell', 'Phallon Tullis-Joyce',
+                'Jordyn Bloomer', 'Angelina Anderson', 'Casey Murphy', 'Jordan Silkowitz', 'Alyssa Naeher',
+                'Katie Atkinson', 'Samantha Murphy', 'Hillary Beall', 'Adelaide Gay', 'Shelby Hogan']
+_w2025b_new = ['Claudia Dickey', 'Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell', 'Phallon Tullis-Joyce',
+               'Jordyn Bloomer', 'Angelina Anderson', 'Casey Murphy', 'Jordan Silkowitz', 'Alyssa Naeher',
+               'Katie Atkinson', 'Jalen Tompkins', 'Samantha Murphy', 'Shelby Hogan', 'Meagan McClelland']
+assert len(_w2025b_new) == 15 and len(set(_w2025b_new)) == 15
+assert 2025 in won_recent, sorted(won_recent)
+assert [s_[2] for s_ in won_recent[2025]] == _w2025b_prev, won_recent[2025]
+won_recent[2025] = [(None, None, n) for n in _w2025b_new]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
