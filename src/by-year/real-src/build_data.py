@@ -3655,6 +3655,21 @@ else:
     assert won_hist[2012] in (_w2012b_prev, _w2012b_new), won_hist[2012]
     won_hist[2012] = list(_w2012b_new)
 
+# Billy (Dec 25, 2026, t503u): 2008 Women "1 solo 2 barnhart 3 scurry 4 henderson 5 branam 6 luckenbill 7 loyden
+# 8 alexander 9 spisak 10 burke 11 naeher 12 harris 13 r jones 14 b cameron", "clear them" (14/15 cleared).
+# Brittany Cameron (2008 Women Consider note) comes in at #14; Katie Fraine (#11) drops to #15 and stays unchecked;
+# Allison Whitworth (was #13) leaves the list and moves to the 2008 Women Consider note.
+_w2008b_prev = ['Hope Solo', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam', 'Valerie Henderson',
+                'Alyssa Naeher', 'Ashlyn Harris', 'Jillian Loyden', 'Meghann Burke', 'Kati Jo Spisak',
+                'Katie Fraine', 'Cori Alexander', 'Allison Whitworth', 'Robyn Jones', 'Briana Scurry']
+_w2008b_new = ['Hope Solo', 'Nicole Barnhart', 'Briana Scurry', 'Valerie Henderson', 'Jenni Branam',
+               'Kristin Luckenbill', 'Jillian Loyden', 'Cori Alexander', 'Kati Jo Spisak', 'Meghann Burke',
+               'Alyssa Naeher', 'Ashlyn Harris', 'Robyn Jones', 'Brittany Cameron', 'Katie Fraine']
+assert len(_w2008b_new) == 15 and len(set(_w2008b_new)) == 15
+assert sorted(won_hist[2008]) == sorted(_w2008b_prev), won_hist[2008]
+assert won_hist[2008] == _w2008b_prev, won_hist[2008]
+won_hist[2008] = list(_w2008b_new)
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
