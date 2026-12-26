@@ -3594,6 +3594,28 @@ assert _cur1951x == _m1951x_prev, _cur1951x
 by_year[1951] = [{'year': 1951, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1951x_new)]
 men[_idx1951x[0]:_idx1951x[-1] + 1] = by_year[1951]
 
+# Billy (Dec 25, 2026, t495u-t499u): 1950 Men final Top 15, all 15 cleared (15/15). #1-#11 locked (t495u): Frank Borghi,
+# Gene Olaff, Joe Silovsky, Walter Romanowicz, Gino Gardassanich, Gil Schuerholz, Bob Burkard, John Bryndza, Bob Yingling,
+# Archie Strimel, Louis Scott. t496u: "chesney > malinowski > bondi > noga"; t497u: "chesney > strimel > malinowski > scott";
+# t498u: "chesney > bryndza > yingling"; t499u: "gard > schuerholz > chesney > burkard".
+# Final #1-#15 = Frank Borghi, Gene Olaff, Joe Silovsky, Walter Romanowicz, Gino Gardassanich, Gil Schuerholz,
+# Stanley Chesney, Bob Burkard, John Bryndza, Bob Yingling, Archie Strimel, Don Malinowski, Louis Scott, Ted Bondi, Hank Noga.
+# 1950 Men Consider note cleared (Stanley Chesney, Don Malinowski, Walter Romanowicz, Gil Schuerholz and Ted Bondi all moved
+# into the top 15). Robert Burkhardt merged into Bob Burkard; Svend Engedal dropped from 1950 (not a U.S. citizen until
+# Sept 15, 1955; kept in 1949).
+_m1950f_prev = ['Frank Borghi', 'Gene Olaff', 'Bob Burkard', 'Gino Gardassanich', 'Robert Burkhardt', 'Archie Strimel',
+               'John Bryndza', 'Joe Silovsky', 'Hank Noga', 'Louis Scott', 'Bob Yingling', 'Svend Engedal']
+_m1950f_new = ['Frank Borghi', 'Gene Olaff', 'Joe Silovsky', 'Walter Romanowicz', 'Gino Gardassanich', 'Gil Schuerholz',
+              'Stanley Chesney', 'Bob Burkard', 'John Bryndza', 'Bob Yingling', 'Archie Strimel', 'Don Malinowski',
+              'Louis Scott', 'Ted Bondi', 'Hank Noga']
+assert len(_m1950f_new) == 15 and len(set(_m1950f_new)) == 15
+_idx1950f = [i for i, r in enumerate(men) if r['year'] == 1950]
+assert len(_idx1950f) == 12 and _idx1950f == list(range(_idx1950f[0], _idx1950f[-1] + 1)), _idx1950f
+_cur1950f = [men[i]['name'] for i in sorted(_idx1950f, key=lambda i: men[i]['rank'])]
+assert _cur1950f == _m1950f_prev, _cur1950f
+by_year[1950] = [{'year': 1950, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1950f_new)]
+men[_idx1950f[0]:_idx1950f[-1] + 1] = by_year[1950]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
