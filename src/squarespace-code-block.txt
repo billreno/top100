@@ -7266,7 +7266,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2010 U17 World Cup Qualifying<br>2012 U20 World Cup",
-    teams: "Dallas Texans<br>Texas<br>Boston Breakers<br>Utah Royals<br>Western Sydney Wanderers (loan)<br>Kansas City Current<br>Portland Thorns<br>NJ/NY Gotham FC<br>Houston Dash<br>Denver Summit FC<br>United States U-17<br>United States U-20<br>United States U-23",
+    teams: "Dallas Texans (2005\u20132012)<br>Texas (2012\u20132015)<br>Boston Breakers (2016\u20132017)<br>Utah Royals (2018\u20132020)<br>Western Sydney Wanderers (loan) (2019\u20132020)<br>Kansas City Current (2021)<br>Portland Thorns (2021\u20132022)<br>NJ/NY Gotham FC (2023\u20132024)<br>Houston Dash (2025)<br>Denver Summit FC (2026\u2013present)<br>United States U-17 (2009\u20132010)<br>United States U-20 (2011\u20132012)<br>United States U-23 (2013\u20132016)",
     bio: "Abigail Mackenzie Smith. She played at Texas from 2012 to 2015, was drafted by the Boston Breakers in 2016, and later played for Utah, Kansas City, Portland, Gotham, Houston, and Denver Summit. She was on the 2012 FIFA U-20 Women's World Cup roster in Japan. She also had senior USWNT call-ups in 2017 and 2018 without a cap, and was on NWSL championship teams with Portland (2022) and Gotham (2023). <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7542,7 +7542,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2018 U17 World Cup<br>2018 U20 World Cup",
-    teams: "Mustang ECNL<br>California<br>Angel City FC<br>United States U-17<br>United States U-20<br>United States U-23",
+    teams: "Mustang ECNL (2016*\u20132019)<br>California (2019\u20132022)<br>Angel City FC (2023\u2013present)<br>United States U-17 (2017\u20132018)<br>United States U-20 (2018\u20132019)<br>United States U-23 (2025)<br>*estimated but not confirmed",
     bio: "Angelina Dora Anderson. She played at Cal from 2019 to 2022 and was drafted by Angel City in the third round of the 2023 NWSL Draft. She was on the 2018 FIFA U-20 Women's World Cup roster in France, and is also listed with the U.S. U-17 and U-20 teams, a 2025 U-23 cap, and a January 2025 senior USWNT camp call-up. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7588,7 +7588,7 @@ const players = [
     caps: "3",
     wct: "\u2014",
     nationalTeamExperience: "1948 Olympics",
-    teams: "Pittsburgh Curry Vets<br>Morgan Strasser<br>Pittsburgh Beadling<br>United States",
+    teams: "Pittsburgh Curry Vets (1947\u20131948)<br>Morgan Strasser (late 1930s*\u2013early 1940s*)<br>Pittsburgh Beadling (1940s*)<br>United States (1948)<br>*estimated but not confirmed",
     bio: "Archibald Louis \"Archie\" Strimel. Olympedia identifies him as a goalkeeper who earned three caps with the U.S. national team in 1948, including the 1948 Olympics, where the United States finished equal ninth. In 1948 he played for the Curry Vets of Curry, Pennsylvania, and he also played at times for Morgan Strasser and Pittsburgh Beadling. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7749,7 +7749,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2010 U17 World Cup Qualifying<br>2010 U20 World Cup<br>2012 U20 World Cup",
-    teams: "North Carolina<br>Turbine Potsdam<br>Frankfurt<br>United States youth",
+    teams: "North Carolina (2012\u20132015)<br>Turbine Potsdam (2015\u20132017)<br>Frankfurt (2017\u20132021)<br>United States youth (2007\u20132012)",
     bio: "Bryane Somerton Heaberlin. Unused third goalkeeper at the 2010 U-20 Women's World Cup. Named to the 2012 U-20 Women's World Cup squad. After UNC she played for Potsdam and Frankfurt; her contract ended March 2021 after a concussion. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7841,7 +7841,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2010 U17 World Cup Qualifying",
-    teams: "Missouri<br>USC<br>Seattle Reign<br>Sky Blue<br>Orlando Pride<br>United States U-15<br>United States U-17<br>United States U-18<br>United States U-20",
+    teams: "Missouri (2011)<br>USC (2012\u20132014)<br>Seattle Reign (2015)<br>Sky Blue (2016)<br>Orlando Pride (2017)<br>United States U-15 (2008*)<br>United States U-17 (2010)<br>United States U-18 (2010*\u20132011*)<br>United States U-20 (2012*\u20132013*)<br>*estimated but not confirmed",
     bio: "USC lists her with the U.S. U-20s and U-17 CONCACAF qualifying. No source named a specific FIFA finals tournament. Started at Missouri, transferred to USC, three NWSL seasons with Seattle Reign, Sky Blue, and Orlando Pride, then Tulsa goalkeeper coach in 2018. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7864,7 +7864,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2012 U17 World Cup",
-    teams: "Florida State<br>PSV<br>Apollon Ladies<br>Chicago Red Stars<br>Kansas City Current<br>Gotham<br>Seattle Reign<br>United States U-17<br>United States U-20",
+    teams: "Florida State (2013\u20132017)<br>PSV (2018\u20132019)<br>Apollon Ladies (2019\u20132020)<br>Chicago Red Stars (2020\u20132021)<br>Kansas City Current (2022\u20132023)<br>Gotham (2024)<br>Seattle Reign (2025\u20132026)<br>United States U-17 (2012)<br>United States U-20 (2013\u20132017)",
     bio: "Carissa Xenia Miller. On the U.S. U-17 team that won the 2012 CONCACAF U-17 Championship and named to the 2012 FIFA U-17 Women's World Cup roster. Played every minute for Florida State's 2014 national champions, then Europe and the NWSL (PSV, Apollon Ladies, Chicago Red Stars, Kansas City Current, Gotham, and Seattle Reign). <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7910,7 +7910,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2007 Pan-American Games<br>2008 U20 World Cup",
-    teams: "Virginia<br>Richmond Kickers Destiny<br>\u00de\u00f3r Akureyri<br>Washington Spirit<br>Perth Glory<br>Canberra United<br>Western New York Flash<br>United States U-16<br>United States U-17<br>United States U-18<br>United States U-19<br>United States U-20<br>United States U-23",
+    teams: "Virginia (2006\u20132011)<br>Richmond Kickers Destiny (2009)<br>\u00de\u00f3r Akureyri (2012)<br>Washington Spirit (2013)<br>Perth Glory (2013\u20132014)<br>Canberra United (2014, 2021)<br>Western New York Flash (2015)<br>United States U-16 (2004*)<br>United States U-17 (2005)<br>United States U-18 (2006*)<br>United States U-19 (2007*)<br>United States U-20 (2007\u20132008)<br>United States U-23 (2009)<br>*estimated but not confirmed",
     bio: "Chantel Nicole Jones. She was with the U.S. at the 2008 FIFA U-20 Women's World Cup and the 2007 Pan American Games. After Virginia she played in Iceland, the NWSL, and Australia. Retired 2016, briefly returned for Canberra United in 2021. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -7979,7 +7979,7 @@ const players = [
     caps: "2",
     wct: "\u2014",
     nationalTeamExperience: "2023 U20 World Cup Qualifying<br>2025 Gold Cup<br>2026 World Cup",
-    teams: "Chicago Fire<br>United States<br>United States U-20",
+    teams: "Chicago Fire (2020\u2013present)<br>United States (2026\u2013present)<br>United States U-20 (2022)",
     bio: "Golden Glove at the 2022 Concacaf U-20 Championship, which qualified the U.S. for the 2024 Olympics. Chicago Fire said on May 26, 2026 he was named to the U.S. roster for the 2026 FIFA World Cup. Homegrown starter since 2023. Also on the 2025 Gold Cup squad. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8024,7 +8024,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2007 U20 World Cup<br>2008 Olympics",
-    teams: "Maryland<br>Real Salt Lake<br>Philadelphia Union<br>FC Dallas<br>Houston Dynamo<br>D.C. United<br>United States U-20<br>United States U-23",
+    teams: "Maryland (2005\u20132006)<br>Real Salt Lake (2007\u20132009)<br>Philadelphia Union (2010)<br>FC Dallas (2011\u20132017)<br>Houston Dynamo (2018)<br>D.C. United (2019\u20132021)<br>United States U-20 (2007)<br>United States U-23 (2008)",
     bio: "Christopher Seitz. On the 2007 FIFA U-20 World Cup squad and the 2008 Olympic soccer roster. MLS from his 2007 draft by Real Salt Lake until he left D.C. United after 2021 and retired in January 2022. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8070,7 +8070,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2017 U17 World Cup<br>2019 U20 World Cup<br>2026 World Cup (Cape Verde)",
-    teams: "Philadelphia Union Academy<br>Benfica<br>Inter Miami<br>San Diego FC<br>United States U-15<br>United States U-17<br>United States U-20",
+    teams: "Philadelphia Union Academy (2013\u20132016)<br>Benfica (2016\u20132022)<br>Inter Miami (2022\u20132024)<br>San Diego FC (2024\u2013present)<br>United States U-15 (2014\u20132015)<br>United States U-17 (2016\u20132017)<br>United States U-20 (2018\u20132019)",
     bio: "Carlos Joaquim dos Santos. On the 2017 FIFA U-17 World Cup squad in India. San Diego FC says he was also on the 2019 FIFA U-20 World Cup squad. Signed with Benfica in 2016, Inter Miami in 2022, acquired by San Diego FC in December 2024. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8483,7 +8483,7 @@ const players = [
     caps: "1",
     wct: "\u2014",
     nationalTeamExperience: "2023 U20 World Cup<br>2023 Gold Cup<br>2024 Olympics",
-    teams: "Chicago Fire<br>Chelsea<br>Eupen (loan)<br>Barnsley (loan)<br>United States youth teams<br>United States",
+    teams: "Chicago Fire (2019\u20132022)<br>Chelsea (2022\u2013present)<br>Eupen (loan) (2023\u20132024)<br>Barnsley (loan) (2024\u20132025)<br>United States youth teams (2019\u20132023)<br>United States (2023)",
     bio: "Gabriel Pawel Slonina. He was the starting goalkeeper for the United States at the 2023 FIFA U-20 World Cup. He came through the Chicago Fire, became the youngest starting goalkeeper in MLS history, and moved to Chelsea, with loans at Eupen and Barnsley. He made his senior U.S. debut in 2023. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8506,7 +8506,7 @@ const players = [
     caps: "6",
     wct: "\u2014",
     nationalTeamExperience: "1964 Olympic Qualifying<br>1967 Pan-American Games<br>1968 Olympic Qualifying<br>1970 World Cup Qualifying",
-    teams: "Vancouver Royals<br>San Francisco Greek Americans<br>San Francisco Buccaneers<br>United States",
+    teams: "Vancouver Royals (1968)<br>San Francisco Greek Americans (1966\u20131969)<br>San Francisco Buccaneers (1969\u20131971)<br>United States (1968\u20131969)",
     bio: "Gary DeLong. He played nine NASL games for the Vancouver Royals in 1968 and earned six caps for the United States in 1968\u201369, including three 1970 FIFA World Cup qualifiers. He had graduated from Balboa High School in San Francisco in 1958. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8759,7 +8759,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2006 U20 World Cup",
-    teams: "Iowa State<br>Louisville<br>United States U-20<br>United States U-21",
+    teams: "Iowa State (2004\u20132005)<br>Louisville (2006\u20132007)<br>United States U-20 (2004\u20132006)<br>United States U-21 (2007)",
     bio: "Louisville athletics said she was with the U.S. U-20 Women's National Team at the 2006 FIFA U-20 Women's World Championship in Russia, then returned to start for Louisville. She had previously been Iowa State's goalkeeper and was also a member of the U.S. U-21 team. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8782,7 +8782,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2024 Olympics (Alternate)",
-    teams: "Central California Aztecs<br>Real So Cal<br>LA Galaxy academy<br>Sporting Kansas City II<br>Sporting Kansas City<br>United States U-20<br>United States U-23",
+    teams: "Central California Aztecs (2015\u20132016)<br>Real So Cal (2016\u20132017)<br>LA Galaxy academy (2017\u20132019)<br>Sporting Kansas City II (2019\u20132024)<br>Sporting Kansas City (2020\u20132026)<br>United States U-20 (2020)<br>United States U-23 (2023\u20132024)",
     bio: "John Gregory Pulskamp. He came through the LA Galaxy academy, then signed with Sporting Kansas City II and as a Sporting KC homegrown. He has U.S. U-20 and U-23 caps, an unused senior call-up, and was a 2024 Olympic squad alternate. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8805,7 +8805,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2017 U20 World Cup",
-    teams: "California<br>Hertha BSC<br>FC St. Gallen<br>LA Galaxy<br>Cesena<br>United States U-18<br>United States U-20<br>United States U-23",
+    teams: "California (2015\u20132017)<br>Hertha BSC (2017\u20132019)<br>FC St. Gallen (2019\u20132020)<br>LA Galaxy (2020\u20132023)<br>Cesena (2024\u2013present)<br>United States U-18 (2014\u20132015)<br>United States U-20 (2015\u20132017)<br>United States U-23 (2019)",
     bio: "Jonathan Lee Klinsmann. He started for the United States at the 2017 CONCACAF U-20 Championship and the 2017 FIFA U-20 World Cup in South Korea. He then played for Hertha BSC, St. Gallen, and LA Galaxy before joining Cesena in 2024. He was called into the senior U.S. squad in 2018; no senior cap was found in the sources checked. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -8966,7 +8966,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2014 U20 World Cup",
-    teams: "UCLA<br>FC Kansas City<br>Western New York Flash<br>Newcastle Jets<br>North Carolina Courage<br>Kansas City Current<br>Bay FC<br>United States U-20<br>United States U-23",
+    teams: "UCLA (2011\u20132014)<br>FC Kansas City (2015\u20132016)<br>Western New York Flash (2016)<br>Newcastle Jets (2016\u20132017)<br>North Carolina Courage (2017\u20132021, 2022\u20132023)<br>Kansas City Current (2021)<br>Bay FC (2024)<br>United States U-20 (2013\u20132014)<br>United States U-23 (2015\u20132017)",
     bio: "Katelyn Morgan Rowland was born on 16 March 1994 in Walnut Creek and is from Vacaville, California. She played at UCLA from 2011 to 2014, was on the 2013 NCAA title team, and represented the United States at U-20 and U-23 level, including the 2014 FIFA U-20 Women's World Cup. Drafted by FC Kansas City in 2015, she later played for the Western New York Flash, Newcastle Jets, North Carolina Courage, Kansas City Current, and Bay FC before retiring in 2025. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -9242,7 +9242,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "2016 U17 World Cup<br>2018 U20 World Cup",
-    teams: "Virginia<br>OL Reign<br>Kansas City Current<br>Boston Legacy<br>United States U-17<br>United States U-20",
+    teams: "Virginia (2017\u20132021)<br>OL Reign (2022\u20132024)<br>Kansas City Current (2025)<br>Boston Legacy (2026\u2013present)<br>United States U-17 (2016)<br>United States U-20 (2017\u20132018)",
     bio: "Laurel Carolyn Ivory was born in 1999 in Atlanta, Georgia. She played at Virginia from 2017 to 2021 and was at the 2016 U-17 Women's World Cup and the 2018 U-20 Women's World Cup. OL Reign signed her in 2022, the Kansas City Current in 2025, and Boston Legacy in December 2025. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -9288,7 +9288,7 @@ const players = [
     caps: "1",
     wct: "\u2014",
     nationalTeamExperience: "1958 World Cup Qualifying",
-    teams: "CBC High School<br>Brehenys<br>St. Louis Kutis<br>German Sports Club<br>United States",
+    teams: "CBC High School (1951*\u20131955)<br>Brehenys (1956)<br>St. Louis Kutis (1956\u20131963)<br>German Sports Club (1963*\u20131964*)<br>United States (1957)<br>*estimated but not confirmed",
     bio: "Leroy Albert Franks was born in 1936 in St. Louis, Missouri, and attended CBC High School in Clayton, class of 1955. He played for Brehenys, St. Louis Kutis, and German Sports Club. He earned one US cap in a 22 June 1957 loss to Canada after Kutis won the 1957 National Challenge Cup and was used in World Cup qualifying, and he entered the St. Louis Soccer Hall of Fame in 1996. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -9380,7 +9380,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "1981 U20 World Cup",
-    teams: "Baltimore Blast<br>Philadelphia Fever<br>Hammarby<br>Dallas Sidekicks<br>Fort Worth Kickers",
+    teams: "Baltimore Blast (1980\u20131981)<br>Philadelphia Fever (1981\u20131982)<br>Hammarby (1986\u20131987)<br>Dallas Sidekicks (1986\u20131987)<br>Fort Worth Kickers (1990\u20131991)",
     bio: "Mark White was born on 5 December 1961 in New Orleans, Louisiana. He played for the Baltimore Blast and the Philadelphia Fever and was an unused substitute at the 1981 FIFA World Youth Championship. He later played for Hammarby, the Dallas Sidekicks on loan, and the Fort Worth Kickers in 1990-91. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -9563,7 +9563,7 @@ const players = [
     caps: "6",
     wct: "\u2014",
     nationalTeamExperience: "1974 World Cup Qualifying",
-    teams: "St. Louis Stars<br>Chicago Sting<br>United States",
+    teams: "St. Louis Stars (1972\u20131974)<br>Chicago Sting (1975)<br>United States (1972\u20131973)",
     bio: "Mike Winter was born on 2 September 1952 in Austria. He played for the St. Louis Stars from 1972 to 1974 and was the 1972 NASL Rookie of the Year, and he earned six US caps in 1972-73. He spent one season with the Chicago Sting in 1975. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
