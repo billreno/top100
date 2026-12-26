@@ -3616,6 +3616,25 @@ assert _cur1950f == _m1950f_prev, _cur1950f
 by_year[1950] = [{'year': 1950, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1950f_new)]
 men[_idx1950f[0]:_idx1950f[-1] + 1] = by_year[1950]
 
+# Billy (Dec 25, 2026, t500u): 1981 Men #6-#10 = Bob Rigby, Paul Coffee, Dragan Radovich, Bob Stetler, Gary Allison,
+# "clear them" (10/15 cleared). Paul Coffee (#15 -> #7), Dragan Radovich (#10 -> #8) and Gary Allison (#13 -> #10) move up;
+# Bob Stetler comes in from the 1981 Men Consider note at #9. Jim Gorsek (#7), Jim May (#8), Tad DeLorm (#9),
+# Bill Mishalow (#11) and Lou Cioffi (#12) slide down to #11-#15; Marine Cano (was #14) leaves the top 15 and moves to
+# the 1981 Men Consider note.
+_m1981f_prev = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Jim Gorsek',
+               'Jim May', 'Tad DeLorm', 'Dragan Radovich', 'Bill Mishalow', 'Lou Cioffi', 'Gary Allison', 'Marine Cano',
+               'Paul Coffee']
+_m1981f_new = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee',
+              'Dragan Radovich', 'Bob Stetler', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow',
+              'Lou Cioffi']
+assert len(_m1981f_new) == 15 and len(set(_m1981f_new)) == 15
+_idx1981f = [i for i, r in enumerate(men) if r['year'] == 1981]
+assert len(_idx1981f) == 15 and _idx1981f == list(range(_idx1981f[0], _idx1981f[-1] + 1)), _idx1981f
+_cur1981f = [men[i]['name'] for i in sorted(_idx1981f, key=lambda i: men[i]['rank'])]
+assert _cur1981f in (_m1981f_prev, _m1981f_new), _cur1981f
+by_year[1981] = [{'year': 1981, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1981f_new)]
+men[_idx1981f[0]:_idx1981f[-1] + 1] = by_year[1981]
+
 # Billy (Dec 23, 2026, t152u): "change gretchen gegg to gretchen zigante"
 # (https://en.wikipedia.org/wiki/Gretchen_Zigante). Permanent rename, applied last so every women's and men's
 # list (Excel, monthly CSVs and all overrides above) outputs "Gretchen Zigante".
