@@ -3734,6 +3734,51 @@ men = [dict(r, name='Orlando Jorge') if r['name'] == 'Orlando ' + 'Jones' else r
 for _y in list(by_year):
     by_year[_y] = [dict(r, name='Orlando Jorge') if r['name'] == 'Orlando ' + 'Jones' else r for r in by_year[_y]]
 
+# Billy (Dec 25, 2026, t513u-t520u): 1949 Men final Top 15, all 15 cleared (15/15). #1-#12 locked (t513u:
+# "strimel > tengler > bondi > scott"). t514u: "let's drop louis scott from 1949 and before. remove Steve Rozbora from
+# 1948 and 1949. remove stan rogala from 1949." t519u: "remove hank noga from 1949 and previous years"; "i would put
+# college gks over these". t520u: "ya looks good" (college goalkeepers for #13-#15). Gino Gardassanich also removed
+# from 1949 and all prior years.
+# Final 1949 Men #1-#15 = Gene Olaff, Frank Borghi, Joe Silovsky, Walter Romanowicz, Stanley Chesney, Gil Schuerholz,
+# Bob Burkard, John Bryndza, Bob Yingling, Archie Strimel, Chuck Tengler, Ted Bondi, Rodman Scheffer, William Milhaven,
+# David Billington. Robert Burkhardt merged into Bob Burkard (1949 only). 1949 Men Consider note = Eli Jarmalowsky,
+# Peter Rose, Phil Newman.
+# Cross-year removals (no replacements; remaining keepers renumbered sequentially in their existing order):
+# Gino Gardassanich removed from Men 1943-1949 rankings (and 1941-1942 Consider notes); Louis Scott removed from
+# 1949 (and the 1946-1948 Consider notes); Hank Noga removed from 1949 (and the 1948 Consider note); Steve Rozbora
+# removed from 1948 (and the 1949 Consider note); Stan Rogala and Svend Engedal removed from the 1949 Consider note.
+# 1950 and later untouched; Rozbora 1947 and earlier and Rogala 1948 and earlier untouched.
+_m1949f_prev = ['Gene Olaff', 'Walter Romanowicz', 'Bob Burkard', 'Frank Borghi', 'Joe Silovsky', 'Archie Strimel',
+               'John Bryndza', 'Gino Gardassanich', 'Robert Burkhardt', 'Bob Yingling', 'Hank Noga', 'Louis Scott',
+               'Gil Schuerholz']
+_m1949f_new = ['Gene Olaff', 'Frank Borghi', 'Joe Silovsky', 'Walter Romanowicz', 'Stanley Chesney', 'Gil Schuerholz',
+               'Bob Burkard', 'John Bryndza', 'Bob Yingling', 'Archie Strimel', 'Chuck Tengler', 'Ted Bondi',
+               'Rodman Scheffer', 'William Milhaven', 'David Billington']
+assert len(_m1949f_new) == 15 and len(set(_m1949f_new)) == 15
+_idx1949f = [i for i, r in enumerate(men) if r['year'] == 1949]
+assert len(_idx1949f) == 13 and _idx1949f == list(range(_idx1949f[0], _idx1949f[-1] + 1)), _idx1949f
+_cur1949f = [men[i]['name'] for i in sorted(_idx1949f, key=lambda i: men[i]['rank'])]
+assert _cur1949f == _m1949f_prev, _cur1949f
+by_year[1949] = [{'year': 1949, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1949f_new)]
+men[_idx1949f[0]:_idx1949f[-1] + 1] = by_year[1949]
+
+_rm_pre1949 = {}
+for _yr in range(1920, 1949):
+    _names = {'Gino Gardassanich', 'Louis Scott', 'Hank Noga'}
+    if _yr == 1948:
+        _names.add('Steve Rozbora')
+    _rm_pre1949[_yr] = _names
+for _yr in range(1920, 1949):
+    _idxr = [i for i, r in enumerate(men) if r['year'] == _yr]
+    if not _idxr:
+        continue
+    assert _idxr == list(range(_idxr[0], _idxr[-1] + 1)), (_yr, _idxr)
+    _rowsr = sorted((men[i] for i in _idxr), key=lambda r: r['rank'])
+    _keepr = [r['name'] for r in _rowsr if r['name'] not in _rm_pre1949[_yr]]
+    if len(_keepr) != len(_rowsr):
+        by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepr)]
+        men[_idxr[0]:_idxr[-1] + 1] = by_year[_yr]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
