@@ -332,6 +332,13 @@ if os.path.exists(_ovr_path):
                 assert _tm, (_o["fullName"], "teams")
                 _blk = _blk[:_tm.start()] + _new + _blk[_tm.start():]
                 _n = 1
+            # Dec 26, 2026: a base card without photoSubtitle (e.g. Gretchen Zigante #278)
+            # gets the field added directly after `photo`.
+            if _n == 0 and _k == "photoSubtitle" and not _re.search(r"\n    photoSubtitle:", _blk):
+                _ph = _re.search(r"\n    photo: \"(?:[^\"\\]|\\.)*\",", _blk)
+                assert _ph, (_o["fullName"], "photo")
+                _blk = _blk[:_ph.end()] + _new + _blk[_ph.end():]
+                _n = 1
             assert _n == 1, (_o["fullName"], _k)
         s = s[:_start] + _blk + s[_end:]
 
