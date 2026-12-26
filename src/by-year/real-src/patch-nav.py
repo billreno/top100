@@ -339,6 +339,12 @@ if os.path.exists(_ovr_path):
                 assert _ph, (_o["fullName"], "photo")
                 _blk = _blk[:_ph.end()] + _new + _blk[_ph.end():]
                 _n = 1
+            # Dec 26, 2026: a base card without teams gets the field added in its standard slot, directly before bio.
+            if _n == 0 and _k == "teams" and not _re.search(r"\n    teams:", _blk):
+                _bio = _re.search(r"\n    bio:", _blk)
+                assert _bio, (_o["fullName"], "bio")
+                _blk = _blk[:_bio.start()] + _new + _blk[_bio.start():]
+                _n = 1
             assert _n == 1, (_o["fullName"], _k)
         s = s[:_start] + _blk + s[_end:]
 
