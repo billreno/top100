@@ -3779,6 +3779,38 @@ for _yr in range(1920, 1949):
         by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepr)]
         men[_idxr[0]:_idxr[-1] + 1] = by_year[_yr]
 
+# Billy (Dec 26, 2026, t528u-t539u): 1948 Men final Top 15, all 15 cleared (15/15). t528u: "burkhardt/burkard is the same guy, ya.
+# keep as burkard." and "keep almeida in, that's fine". t535u: "myshko > bondi > schaufelberger"; "drop rogala". t536u: "looks great";
+# t539u: "myshko > almeida but other ya that's fine".
+# Final 1948 Men #1-#15 = Frank Borghi, Walter Romanowicz, Archie Strimel, Gene Olaff, Joe Silovsky, Stanley Chesney, Bob Burkard,
+# John Bryndza, Gil Schuerholz, Bob Yingling, Chuck Tengler, Joe Myshko, Tony Almeida, Ted Bondi, Al Schaufelberger.
+# 1948 Men Consider note = Phil Newman, Edward McGrath, Roger Pott, Irving Seymour (kept in checked.json notes).
+# Stan Rogala dropped from 1948 only (1947 and earlier untouched). Robert Burkhardt merged into Bob Burkard: duplicate
+# Robert Burkhardt rows removed from Men 1945, 1946, 1947 (and 1948 via the new list); remaining keepers renumbered
+# sequentially in their existing order. 1942-1944 Men Consider notes still list Robert Burkhardt (unchanged).
+_m1948f_prev = ['Gene Olaff', 'Walter Romanowicz', 'Bob Burkard', 'Joe Silovsky', 'Frank Borghi', 'Archie Strimel',
+                'John Bryndza', 'Robert Burkhardt', 'Chuck Tengler', 'Stan Rogala', 'Bob Yingling', 'Phil Newman',
+                'Tony Almeida']
+_m1948f_new = ['Frank Borghi', 'Walter Romanowicz', 'Archie Strimel', 'Gene Olaff', 'Joe Silovsky', 'Stanley Chesney',
+               'Bob Burkard', 'John Bryndza', 'Gil Schuerholz', 'Bob Yingling', 'Chuck Tengler', 'Joe Myshko',
+               'Tony Almeida', 'Ted Bondi', 'Al Schaufelberger']
+assert len(_m1948f_new) == 15 and len(set(_m1948f_new)) == 15
+_idx1948f = [i for i, r in enumerate(men) if r['year'] == 1948]
+assert len(_idx1948f) == 13 and _idx1948f == list(range(_idx1948f[0], _idx1948f[-1] + 1)), _idx1948f
+_cur1948f = [men[i]['name'] for i in sorted(_idx1948f, key=lambda i: men[i]['rank'])]
+assert _cur1948f == _m1948f_prev, _cur1948f
+by_year[1948] = [{'year': 1948, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1948f_new)]
+men[_idx1948f[0]:_idx1948f[-1] + 1] = by_year[1948]
+
+for _yr in (1945, 1946, 1947):
+    _idxb = [i for i, r in enumerate(men) if r['year'] == _yr]
+    assert _idxb and _idxb == list(range(_idxb[0], _idxb[-1] + 1)), (_yr, _idxb)
+    _rowsb = sorted((men[i] for i in _idxb), key=lambda r: r['rank'])
+    _keepb = [r['name'] for r in _rowsb if r['name'] != 'Robert Burkhardt']
+    assert len(_keepb) == len(_rowsb) - 1 and 'Bob Burkard' in _keepb, (_yr, [r['name'] for r in _rowsb])
+    by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
+    men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
