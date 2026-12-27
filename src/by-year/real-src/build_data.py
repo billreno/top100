@@ -3905,6 +3905,25 @@ assert _cur1984g == _m1984g_prev, _cur1984g
 by_year[1984] = [{'year': 1984, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1984g_new)]
 men[_idx1984g[0]:_idx1984g[-1] + 1] = by_year[1984]
 
+# Billy (Dec 27, 2026, t622u): 2017 Men "frei > robles > hamid > deric > bendik > horvath".
+# These six keepers are reordered only across the six slots they already held (#4-#9):
+# was #4 Joe Bendik, #5 Luis Robles, #6 Ethan Horvath, #7 Stefan Frei, #8 Bill Hamid, #9 Tyler Deric;
+# now #4 Stefan Frei, #5 Luis Robles, #6 Bill Hamid, #7 Tyler Deric, #8 Joe Bendik, #9 Ethan Horvath.
+# Every other 2017 Men keeper stays in its slot. Checked status unchanged (checked.json).
+_m2017f_prev = ['Brad Guzan', 'Tim Howard', 'Tim Melia', 'Joe Bendik', 'Luis Robles', 'Ethan Horvath',
+               'Stefan Frei', 'Bill Hamid', 'Tyler Deric', 'Jimmy Maurer', 'Joe Willis', 'Alex Bono',
+               'Nick Rimando', 'Bobby Shuttleworth', 'Sean Johnson']
+_m2017f_new = ['Brad Guzan', 'Tim Howard', 'Tim Melia', 'Stefan Frei', 'Luis Robles', 'Bill Hamid',
+               'Tyler Deric', 'Joe Bendik', 'Ethan Horvath', 'Jimmy Maurer', 'Joe Willis', 'Alex Bono',
+               'Nick Rimando', 'Bobby Shuttleworth', 'Sean Johnson']
+assert len(_m2017f_new) == 15 and len(set(_m2017f_new)) == 15 and sorted(_m2017f_new) == sorted(_m2017f_prev)
+_idx2017f = [i for i, r in enumerate(men) if r['year'] == 2017]
+assert len(_idx2017f) == 15 and _idx2017f == list(range(_idx2017f[0], _idx2017f[-1] + 1)), _idx2017f
+_cur2017f = [men[i]['name'] for i in sorted(_idx2017f, key=lambda i: men[i]['rank'])]
+assert _cur2017f == _m2017f_prev, _cur2017f
+by_year[2017] = [{'year': 2017, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2017f_new)]
+men[_idx2017f[0]:_idx2017f[-1] + 1] = by_year[2017]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

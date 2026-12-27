@@ -40,8 +40,12 @@ def load_rankings():
 def load_checked():
     d = json.load(open(CHECKED, encoding="utf-8")) if os.path.exists(CHECKED) else {}
     notes = d.get("notes") or {}
-    return {"men": d.get("men", {}), "women": d.get("women", {}),
-            "notes": {"men": dict(notes.get("men") or {}), "women": dict(notes.get("women") or {})}}
+    out = {"men": d.get("men", {}), "women": d.get("women", {}),
+           "notes": {"men": dict(notes.get("men") or {}), "women": dict(notes.get("women") or {})}}
+    # Dec 27, 2026 (t623u): keep rows dismissed from the Year-to-Year Discontinuity table across check.py saves.
+    if "discontinuityCleared" in d:
+        out["discontinuityCleared"] = d["discontinuityCleared"]
+    return out
 
 def save_checked(d):
     for g in ("men", "women"):
@@ -52,7 +56,10 @@ def save_checked(d):
                             key=lambda kv: int(kv[0]))) for g in ("men", "women")}
     os.makedirs(os.path.dirname(CHECKED), exist_ok=True)
     with open(CHECKED, "w", encoding="utf-8") as f:
-        json.dump({"men": d["men"], "women": d["women"], "notes": notes}, f, ensure_ascii=False, indent=2)
+        out = {"men": d["men"], "women": d["women"], "notes": notes}
+        if "discontinuityCleared" in d:
+            out["discontinuityCleared"] = d["discontinuityCleared"]
+        json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
 def main():
