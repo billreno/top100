@@ -2896,7 +2896,8 @@ var YB_NAME_ALIASES = {
   "ted bondi": "Theodore Bondi",
   "stephen fuchs": "Steve Fuchs",
   "carlos dos santos": "CJ dos Santos",
-  "george davis": "George “Beef” Davis"
+  "george davis": "George “Beef” Davis",
+  "juri kulishenko": "Yuriy George Kulishenko"
 };
 function top100For(name){
   var idx = top100Index(), k = ybNormName(name);
@@ -10343,8 +10344,8 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "1959 Pan-American Games<br>1960 Olympic Qualifying",
-    teams: "Philadelphia Ukrainians<br>United States",
-    bio: "Yuriy George Kulishenko (1930\u20131994) was a Ukrainian-American goalkeeper who immigrated to the United States in 1952 and played for the Philadelphia Ukrainians. He was named ASL MVP in 1959, won bronze at the 1959 Pan American Games, and was rostered for the United States\u2019 1960 Olympic-qualifying campaign. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
+    teams: "Philadelphia Ukrainians (1957\u20131960)<br>United States (1959\u20131960)",
+    bio: "Yuriy George Kulishenko (also known as Juri Kulishenko or Yuri Kulischenko), born November 27, 1930, in Pavlohrad in Soviet Ukraine, was a Ukrainian-American goalkeeper. After the Second World War he lived in a displaced persons camp in Germany with his mother and elder brother, and the family immigrated to the United States in 1952; he became an American citizen in 1953 and later worked as a civil engineer. He played club soccer for the Philadelphia Ukrainians, listed from 1957 to 1960, and was voted MVP of the American Soccer League in 1959. He earned one cap for the U.S. national and Olympic teams in 1959 and was a member of the bronze medal-winning team at the 1959 Pan American Games in Chicago, and he was also on the United States roster for the 1960 Olympic qualifying campaign. He died on October 27, 1994, in Frankfurt, Germany. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
     ],
@@ -14229,29 +14230,6 @@ const players = [
     nationalTeamExperience: "",
     teams: "UC San Diego Tritons (2010\u20132013)<br>Burlingame Dragons (2015)<br>Orange County Blues (2015\u20132016)<br>Phoenix Rising (2017)<br>Sacramento Republic (2018\u20132019)<br>Maccabi Haifa (2019\u20132023)<br>Atlanta United (2024\u20132025)<br>Chicago Fire (2026\u2013present)",
     bio: "Josh Cohen, whose full name is Joshua Cohen, was born in Mountain View, California, and played four years of college soccer at UC San Diego from 2010 to 2013. He played for the Burlingame Dragons, Orange County Blues, Phoenix Rising and Sacramento Republic, and in 2018 he was a finalist for USL Goalkeeper of the Year and made the USL All-League Second Team. He joined Maccabi Haifa in 2019 and won three straight Israeli Premier League titles from 2020\u201321 to 2022\u201323, and he was named the league's Player of the Season in 2020\u201321. With Haifa he also played in the UEFA Champions League, including a 2\u20130 group-stage win over Juventus in October 2022. He signed with Atlanta United in December 2023 and joined Chicago Fire as a free agent on December 31, 2025. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
-    clippings: [
-      ""
-    ],
-    videos: [
-      ""
-    ]
-  },
-  {
-    rank: 405,
-    lastName: "Kulishenko",
-    fullName: "Juri Kulishenko",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
-    team: "",
-    country: "United States",
-    activeYears: "",
-    birthDate: "1930",
-    hometown: "",
-    hallOfFame: false,
-    caps: "",
-    wct: "\u2014",
-    nationalTeamExperience: "",
-    teams: "Philadelphia Ukrainians (1957\u20131960)<br>United States (1959\u20131960)",
-    bio: "Juri Kulishenko (also spelled Yuri Kulischenko), born November 27, 1930, in Pavlohrad in Soviet Ukraine, was a Ukrainian-American goalkeeper. After the Second World War he lived in a displaced persons camp in Germany with his mother and elder brother, and the family immigrated to the United States in 1952; he became an American citizen in 1953 and later worked as a civil engineer. He played club soccer for the Philadelphia Ukrainians, listed from 1957 to 1960, and was voted MVP of the American Soccer League in 1959. He earned one cap for the U.S. national and Olympic teams in 1959 and was a member of the bronze medal-winning team at the 1959 Pan American Games in Chicago, and he was also on the United States roster for the 1960 Olympic qualifying campaign. He died on October 27, 1994, in Frankfurt, Germany; he is the same goalkeeper listed elsewhere in the encyclopedia as Yuriy George Kulishenko (#236). <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],

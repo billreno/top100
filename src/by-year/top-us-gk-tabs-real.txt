@@ -956,7 +956,8 @@ var YB_NAME_ALIASES = {
   "ted bondi": "Theodore Bondi",
   "stephen fuchs": "Steve Fuchs",
   "carlos dos santos": "CJ dos Santos",
-  "george davis": "George “Beef” Davis"
+  "george davis": "George “Beef” Davis",
+  "juri kulishenko": "Yuriy George Kulishenko"
 };
 function top100For(name){
   var idx = top100Index(), k = ybNormName(name);
