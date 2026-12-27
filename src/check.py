@@ -45,6 +45,9 @@ def load_checked():
     # Dec 27, 2026 (t623u): keep rows dismissed from the Year-to-Year Discontinuity table across check.py saves.
     if "discontinuityCleared" in d:
         out["discontinuityCleared"] = d["discontinuityCleared"]
+    # Dec 27, 2026 (t628u): keep injury years across check.py saves.
+    if "injured" in d:
+        out["injured"] = d["injured"]
     return out
 
 def save_checked(d):
@@ -59,6 +62,8 @@ def save_checked(d):
         out = {"men": d["men"], "women": d["women"], "notes": notes}
         if "discontinuityCleared" in d:
             out["discontinuityCleared"] = d["discontinuityCleared"]
+        if "injured" in d:
+            out["injured"] = d["injured"]
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
 

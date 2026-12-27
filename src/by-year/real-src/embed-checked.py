@@ -6,10 +6,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = os.path.join(here, "..", "..", "data", "checked.json")
 d = json.load(open(src, encoding="utf-8")) if os.path.exists(src) else {}
 _dc = d.get("discontinuityCleared") or {}
+_inj = d.get("injured") or {}
 d = {"men": d.get("men", {}), "women": d.get("women", {}), "notes": d.get("notes") or {"men": {}, "women": {}}}  # Round 8: notes under Check columns
 # Dec 27, 2026 (Billy, t623u): "clear bendik from Year-to-Year Discontinuity table" - rows dismissed from that table,
 # kept in checked.json as "discontinuityCleared": {"men": {"2017": ["Joe Bendik"]}, "women": {}}.
 d["discontinuityCleared"] = {"men": _dc.get("men") or {}, "women": _dc.get("women") or {}}
+# Dec 27, 2026 (Billy, t628u): injury years (Rank River red dotted gap + medical cross; not counted in the Discontinuity table),
+# kept in checked.json as "injured": {"men": {}, "women": {"2014": ["Adrianna Franch"]}}.
+d["injured"] = {"men": _inj.get("men") or {}, "women": _inj.get("women") or {}}
 lut = json.dumps(d, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 assert "</" + "script" not in lut
 p = os.path.join(here, "template-real.html")

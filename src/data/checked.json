@@ -1956,5 +1956,13 @@
       ]
     },
     "women": {}
+  },
+  "injured": {
+    "men": {},
+    "women": {
+      "2014": [
+        "Adrianna Franch"
+      ]
+    }
   }
 }
