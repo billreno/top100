@@ -55,7 +55,6 @@
       "Arnie Mausser",
       "David Brcic",
       "Paul Coffee",
-      "Victor Nogueira",
       "Winston DuBose"
     ],
     "1985": [
@@ -727,11 +726,9 @@
       "Orest Banach",
       "Paul Freitag",
       "Sandy Feher",
-      "Thomas Allen",
       "Victor Gerley"
     ],
     "1965": [
-      "Don Brennan",
       "Gary DeLong",
       "Joe Machnik",
       "Paul Freitag",
@@ -739,7 +736,6 @@
       "Victor Gerley"
     ],
     "1964": [
-      "Gary DeLong",
       "Hank Noga",
       "Paul Freitag",
       "Uwe Schwart",
@@ -752,7 +748,6 @@
       "Heinz Grett",
       "Helmut Michel",
       "Leroy Franks",
-      "Roger Curylo",
       "Uwe Schwart"
     ],
     "1995": [
@@ -887,7 +882,6 @@
       "Juri Kulishenko",
       "Lawrence Forman",
       "Leroy Franks",
-      "Tom Bagnoli",
       "Vic Ottoboni"
     ],
     "1958": [
@@ -895,7 +889,6 @@
       "Don Malinowski",
       "Frank Borghi",
       "Fred Becker",
-      "George Rach",
       "Gino Gardassanich",
       "Hank Noga",
       "Juri Kulishenko",
@@ -904,11 +897,9 @@
       "Orlando Jorge",
       "Richard Williams",
       "Svend Engedal",
-      "Vic Ottoboni",
-      "William Dittman"
+      "Vic Ottoboni"
     ],
     "1957": [
-      "Abel Leger",
       "Bob Burkard",
       "Don Malinowski",
       "Frank Borghi",
@@ -968,7 +959,6 @@
       "Hank Noga",
       "Joseph Szymanski",
       "Juri Kulishenko",
-      "Kenneth Woods",
       "Louis Scott",
       "Mike McGrail",
       "Orlando Jorge",
@@ -987,7 +977,6 @@
       "John Bryndza",
       "Louis Scott",
       "Mike McGrail",
-      "Richard Kavanaugh",
       "Robert Buck",
       "William Cox"
     ],
@@ -1005,8 +994,7 @@
       "Mike McGrail",
       "Robert Buck",
       "Ted Bondi",
-      "Will Ferguson",
-      "William Cox"
+      "Will Ferguson"
     ],
     "1951": [
       "Archie Strimel",
@@ -1022,7 +1010,6 @@
       "John Bryndza",
       "Louis Scott",
       "Mike McGrail",
-      "Richard Miller",
       "Ted Bondi"
     ],
     "1950": [
@@ -1034,12 +1021,9 @@
       "Gene Olaff",
       "Gil Schuerholz",
       "Gino Gardassanich",
-      "Hank Noga",
       "Joe Silovsky",
       "John Bryndza",
-      "Louis Scott",
       "Stanley Chesney",
-      "Ted Bondi",
       "Walter Romanowicz"
     ],
     "1949": [
@@ -1107,7 +1091,6 @@
       "Joe Silovsky",
       "John Bryndza",
       "Steve Rozbora",
-      "Tom Tyree",
       "Walter Romanowicz"
     ]
   },
@@ -1831,7 +1814,7 @@
       "1974": "Kurt Kuykendall, Gary Allison, Gene DuChateau, Winston DuBose, Matt Weiss, John Grasser",
       "2003": "Tom Presthus, Jon Conway, Matt Pickens, Troy Perkins",
       "2002": "Ian Feuer, David Kramer, Brad Guzan, Bo Oshoniyi",
-      "1984": "Jeff Duback, Mark Dodd, David Vanole, Jim Leahy, Roland Sikinger, Bill Mishalow, Billy Phillips",
+      "1984": "Jeff Duback, Mark Dodd, David Vanole, Jim Leahy, Roland Sikinger, Bill Mishalow, Billy Phillips, John Spurgeon*",
       "1972": "Frank Tusinski, Jim May",
       "1975": "Peter Arnautoff, Dragan Radovich, John Grasser, Bill Mishalow, Winston DuBose, Bob Stetler, Gene DuChateau, Bruce Arena, Bruce Brown",
       "1976": "Bruce Arena, Jim Gorsek, David Brcic, Paul Coffee, Matt Weiss, John Grasser, Winston DuBose, Peter Arnautoff, Gary St. Clair, Chuck Zorumski",
@@ -1856,7 +1839,7 @@
       "1922": "Bobby Geudert, Al Ramsay, Tommy Steel, Dave McClure, John Finneran",
       "1923": "Bobby Geudert, Tommy Whalen, George Tintle, Dave McClure, John Finneran",
       "1924": "Bobby Geudert, Dave McClure, John Finneran, Johnny Pentland, Johnny Powers",
-      "1925": "Bobby Geudert, Dave McClure, John Finneran, Johnny Pentland, Johnny Powers",
+      "1925": "Bobby Geudert, Dave McClure, John Finneran, Johnny Pentland, Johnny Powers, Tommy Murdoch*",
       "1926": "Arthur Taylor, Billy Highfield, John Finneran, Johnny Pentland, Johnny Powers, Dave Barnett",
       "1927": "Johnny Reder, Bill Gray, Tommy Schofield, Jack Surgenor, Harry Oellermann, Albert Cooper, Dave Barnett",
       "1928": "Peter Renzulli, Johnny Reder, Johnny Hamm, Albert Cooper, Dave Barnett",
@@ -1864,23 +1847,23 @@
       "1930": "Peter Renzulli, Findlay Kerr, John Finneran, Al Ramsay, Johnny Powers, John Faude, Charles C. Hardy, Ted Elliott, George Seewagen",
       "1931": "Jimmy Douglas, Johnny Pentland, Bob \"Ted\" McKune, George Seewagen, Robert Hughes, Earl Perloff, Peter Renzulli",
       "1933": "Gene Olaff, Charley LaBarge, Robert Hughes, James Stewart, Earl Perloff, Robert Falconer, Harold Brindley Jr., Dex Blake",
-      "1934": "Gene Olaff, Ray Bell, Robert Hughes, James Stewart, Robert Falconer, Harold Brindley Jr., Dex Blake",
-      "1935": "Gene Olaff, Julius Hjulian, John Bryndza, Stan Rogala, Phil Newman, Ray Bell",
+      "1934": "Gene Olaff, Ray Bell, Robert Hughes, James Stewart, Robert Falconer, Harold Brindley Jr., Dex Blake, James McGowan*, Johnny Conroy*",
+      "1935": "Gene Olaff, Julius Hjulian, John Bryndza, Stan Rogala, Phil Newman, Ray Bell, Johnny Conroy*",
       "1936": "John Bryndza, Phil Newman, Gene Olaff, Steve Rozbora, Stan Rogala, Harper Follansbee",
       "1937": "John Bryndza, Phil Newman, Gene Olaff, Archie Strimel, Stan Rogala",
       "1938": "John Bryndza, Phil Newman, Archie Strimel, Johnny Hamm, Stan Rogala",
-      "1939": "Bob Yingling, Phil Newman, Frank Bartkus, Les Griffith, Frank Benick",
-      "1940": "Bob Yingling, Phil Newman, Bob Denton, Tony Almeida, Joe Myshko",
-      "1941": "Bob Yingling, Phil Newman, Joe Myshko, Tony Almeida",
+      "1939": "Bob Yingling, Phil Newman, Frank Bartkus, Les Griffith, Frank Benick, Roy Damitz*",
+      "1940": "Bob Yingling, Phil Newman, Bob Denton, Tony Almeida, Joe Myshko, Roy Damitz*",
+      "1941": "Bob Yingling, Phil Newman, Joe Myshko, Tony Almeida, Herman Schmidtke*",
       "1942": "Bob Yingling, Charlie Bedogne, Joe Myshko, Robert Burkhardt",
       "1943": "Joe Myshko, Ray Voltz, Bob Yingling, Robert Burkhardt, Tony Almeida",
       "1944": "Joe Myshko, Robert Burkhardt, Bob Yingling, Frank Borghi, Tony Almeida",
-      "1945": "Bob Yingling, Albert Di'Orio, Phil Newman, Joe Myshko, Tony Almeida",
+      "1945": "Bob Yingling, Albert Di'Orio, Phil Newman, Joe Myshko, Tony Almeida, Steve Wisniewski*",
       "1948": "Phil Newman, Edward McGrath, Roger Pott, Irving Seymour",
       "1949": "Eli Jarmalowsky, Peter Rose, Phil Newman",
-      "1952": "Archie Strimel, Joe Silovsky, Gil Schuerholz",
-      "1953": "Harold Merrick, Bruce Newell, Will Ferguson",
-      "1954": "Richard Stuebben, Vic Ottoboni",
+      "1952": "Archie Strimel, Joe Silovsky, Gil Schuerholz, Leo Radaiz*",
+      "1953": "Harold Merrick, Bruce Newell, Will Ferguson, Charley Mottes*",
+      "1954": "Richard Stuebben, Vic Ottoboni, Charley Mottes*",
       "1955": "Michael Easterling, Dave Whitney, Frank Alameda",
       "2011": "Sean Johnson",
       "2015": "Clint Irwin, Tally Hall, Sean Johnson",
@@ -1888,12 +1871,12 @@
       "2023": "Luis Barraza, Sean Johnson, David Bingham",
       "1920": "Jack Surgenor, Arthur Taylor, Tommy Whalen, Al Ramsay, Bobby Geudert",
       "1932": "Johnny Reder, Albert Zintl, Ted Elliott, John Richard Dillon, Earl Perloff, James Stewart, Harold Brindley Jr.",
-      "1946": "Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman",
+      "1946": "Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman, Steve Wisniewski*",
       "1947": "Tony Almeida, Mort Thau, Phil Newman",
-      "1963": "Frank Borghi, David Meyers, Ken Eklund, Timothy Tarpley, Walter Kopczuk, Richard Trout, Donald Bell",
-      "1964": "Helmut Michel, Leroy Franks, Heinz Grett, Walter Kopczuk, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo",
-      "1965": "Timothy Tarpley, Frank Mangiola, Dave Robben, Rob Black, Hank Noga, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach",
-      "1966": "Dave Robben, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall",
+      "1963": "Frank Borghi, David Meyers, Ken Eklund, Timothy Tarpley, Walter Kopczuk, Richard Trout, Donald Bell, Frank Martinez*",
+      "1964": "Helmut Michel, Leroy Franks, Heinz Grett, Walter Kopczuk, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo, Volker Bauerle*",
+      "1965": "Timothy Tarpley, Frank Mangiola, Dave Robben, Rob Black, Hank Noga, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski*",
+      "1966": "Dave Robben, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall, Gil Zamora*",
       "1967": "Thomas Allen, Gerald Vredenburgh, Rob Black, Ted Isaacson, Dave Robben, Jim Conley, Ron Mella, Bill Nuttall",
       "1968": "Ford Brunner, Joe Machnik, Dave Robben, Horazio Valdez, Don Copple",
       "1969": "Bob Rigby, Dave Robben, Joe Right, Don Copple, Horazio Valdez",
@@ -1908,7 +1891,12 @@
       "1962": "Bob Braghetta",
       "1999": "Adin Brown",
       "2008": "Chris Seitz",
-      "2024": "Patrick Schulte"
+      "2024": "Patrick Schulte",
+      "1950": "Steve Wisniewski*, Ray Fisher*, Joe Kitchen*",
+      "1951": "Ray Aleski*",
+      "1957": "Bill Bell*",
+      "1958": "Bill Bell*, Joe McNulty*",
+      "1959": "Joe McNulty*"
     },
     "women": {
       "1980": "Terry Perrault, Susan Dempf",
