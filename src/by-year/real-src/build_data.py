@@ -3866,6 +3866,45 @@ assert _cur1946f == _m1946f_prev, _cur1946f
 by_year[1946] = [{'year': 1946, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1946f_new)]
 men[_idx1946f[0]:_idx1946f[-1] + 1] = by_year[1946]
 
+# Billy (Dec 27, 2026, t599u-t613u): 1979 Men final Top 15, all 15 cleared (15/15). t599u: "mayer > rigby > ivanow > nogueira".
+# t600u: "ivanow > van eron > jokerst > nogueira". t601u: "jokerst > houska > coffee > nogueira". t603u: "coffee > brcic > reynolds > nogueira".
+# t604u: "duchateau > delorm > reynolds > nogueira". t605u: "brcic > duchateau > delorm > coffee". t606u: "jokerst > houska > brcic > duchateau".
+# t607u: "stetler > reynolds > nogueira > manning". t608u: "coffee > duchateau > delorm > stetler". t610u: "mishalow > reynolds > radovich > gorsek".
+# t611u: "mishalow > stetler > phillips > hartman". t613u: "ya good order" (#10-#13 = Brcic, Coffee, DuChateau, DeLorm).
+# Final 1979 Men #1-#15 = Arnie Mausser, Winston DuBose, Shep Messing, Alan Mayer, Bob Rigby, Mike Ivanow, Keith Van Eron,
+# Dave Jokerst, John Houska, David Brcic, Paul Coffee, Gene DuChateau, Tad DeLorm, Bill Mishalow, Bob Stetler.
+# Displaced Victor Nogueira, Jim Gorsek, Dragan Radovich and Peter Arnautoff move to the 1979 Men Consider note; Keith Van Eron,
+# Dave Jokerst, John Houska and Paul Coffee leave Consider; Tom Reynolds, Woody Hartman and Scott Manning added to Consider
+# (Consider notes kept in checked.json notes).
+_m1979f_prev = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'Mike Ivanow', 'Bob Rigby', 'Alan Mayer',
+                'Victor Nogueira', 'Jim Gorsek', 'Dragan Radovich', 'Peter Arnautoff', 'Bob Stetler', 'Tad DeLorm',
+                'David Brcic', 'Gene DuChateau', 'Bill Mishalow']
+_m1979f_new = ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'Alan Mayer', 'Bob Rigby', 'Mike Ivanow',
+               'Keith Van Eron', 'Dave Jokerst', 'John Houska', 'David Brcic', 'Paul Coffee', 'Gene DuChateau',
+               'Tad DeLorm', 'Bill Mishalow', 'Bob Stetler']
+assert len(_m1979f_new) == 15 and len(set(_m1979f_new)) == 15
+_idx1979f = [i for i, r in enumerate(men) if r['year'] == 1979]
+assert len(_idx1979f) == 15 and _idx1979f == list(range(_idx1979f[0], _idx1979f[-1] + 1)), _idx1979f
+_cur1979f = [men[i]['name'] for i in sorted(_idx1979f, key=lambda i: men[i]['rank'])]
+assert _cur1979f == _m1979f_prev, _cur1979f
+by_year[1979] = [{'year': 1979, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1979f_new)]
+men[_idx1979f[0]:_idx1979f[-1] + 1] = by_year[1979]
+
+# Billy (Dec 27, 2026, t609u): 1984 Men "put gorsek at 6 for 1984 and keep him uncleared. unclear noguiera".
+# Jim Gorsek (was #9) moves up to #6; Victor Nogueira (#6), Jamie Swanner (#7) and Lou Cioffi (#8) each move down one spot.
+# All 15 stay on the list. Jim Gorsek and Victor Nogueira are both unchecked in 1984 Men (checked.json).
+_m1984g_prev = ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Paul Coffee', 'Alan Mayer', 'Victor Nogueira',
+                'Jamie Swanner', 'Lou Cioffi', 'Jim Gorsek', 'Dragan Radovich', 'Bob Rigby', 'P.J. Johns',
+                'Ed Gettemeier', 'Tim Harris', 'Jim May']
+_m1984g_new = _m1984g_prev[:5] + ['Jim Gorsek'] + _m1984g_prev[5:8] + _m1984g_prev[9:]
+assert len(_m1984g_new) == 15 and len(set(_m1984g_new)) == 15 and sorted(_m1984g_new) == sorted(_m1984g_prev)
+_idx1984g = [i for i, r in enumerate(men) if r['year'] == 1984]
+assert len(_idx1984g) == 15 and _idx1984g == list(range(_idx1984g[0], _idx1984g[-1] + 1)), _idx1984g
+_cur1984g = [men[i]['name'] for i in sorted(_idx1984g, key=lambda i: men[i]['rank'])]
+assert _cur1984g == _m1984g_prev, _cur1984g
+by_year[1984] = [{'year': 1984, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1984g_new)]
+men[_idx1984g[0]:_idx1984g[-1] + 1] = by_year[1984]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
