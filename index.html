@@ -3585,12 +3585,13 @@ function drawRiver(){
     });
     for(var i = 1; i < segs.length; i++){
       var a = segs[i-1][segs[i-1].length - 1], b2 = segs[i][0];
-      /* Dec 27, 2026 (Billy, t628u): injury gap - a dotted connector spanning an injured year is red, with a red medical cross at its midpoint. */
+      /* Dec 27, 2026 (Billy, t628u): injury gap - a dotted connector spanning an injured year gets a red medical cross at its midpoint.
+         t630u: "let's make the dotted line blue but keep the injury symbol" - the connector itself keeps the normal dotted-line color/style. */
       var injYrs = rrInjuredBetween(GENDER, k.name, a[0], b2[0]);
       var lx1 = rrX(a[0]), ly1 = rrY(a[1]), lx2 = rrX(b2[0]), ly2 = rrY(b2[1]);
       if(injYrs.length){
         var iop = isA ? 1 : (active ? 0.45 : 0.85);
-        el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: RR_INJ_RED, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.6, opacity: iop, "data-injured": injYrs.join(",")}, g);
+        el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6), "data-injured": injYrs.join(",")}, g);
         rrInjuryMark(g, (lx1 + lx2) / 2, (ly1 + ly2) / 2, injYrs, iop, k.name);
       } else {
         el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6)}, g);
