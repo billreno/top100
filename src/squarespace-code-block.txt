@@ -2541,6 +2541,38 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
   #es-topgk .tg-controls-row .tg-tabs{flex-wrap:wrap;row-gap:8px}
   #es-topgk .tg-controls-row .tg-tabs .tg-tab{flex:1 1 0}
 }
+/* Dec 27, 2026 (Billy): Check tab "Year-to-Year Discontinuity" table. Score = |A - B| + |B - C| for each keeper and year B
+   (A = rank in B-1, C = rank in B+1); any unranked or missing year counts as 20. */
+#es-topgk .ck-disc{margin-top:18px}
+#es-topgk .ck-disc h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:#111;margin:0 0 6px}
+#es-topgk .ck-disc .sub{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;margin:0 0 8px}
+#es-topgk .ck-disc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px}
+#es-topgk .ck-disc-seg{display:inline-flex;border:1px solid #222;border-radius:3px;overflow:hidden;background:#fff}
+#es-topgk .ck-disc-seg button{appearance:none;-webkit-appearance:none;border:0;border-left:1px solid #222;background:#fff;color:#111;font:inherit;font-size:12px;padding:4px 9px;cursor:pointer;line-height:1.3}
+#es-topgk .ck-disc-seg button:first-child{border-left:0}
+#es-topgk .ck-disc-seg button[aria-pressed="true"]{background:#005689;color:#fff;font-weight:700}
+#es-topgk .ck-disc-bar input[type="search"],#es-topgk .ck-disc-bar select{font:inherit;font-size:12px;padding:4px 6px;border:1px solid #222;border-radius:3px;background:#fff;color:#111}
+#es-topgk .ck-disc-bar input[type="search"]{width:170px}
+#es-topgk .ck-disc-bar .ck-disc-count{color:#555;margin-left:auto}
+#es-topgk .ck-disc-scroll{max-height:560px;overflow:auto;border:2px solid #222;background:#fff;max-width:860px}
+#es-topgk table.ck-disc-tbl{border-collapse:separate;border-spacing:0;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px}
+#es-topgk table.ck-disc-tbl th{position:sticky;top:0;z-index:1;background:#f3f7fa;border-bottom:2px solid #222;text-align:left;padding:6px 8px;font-weight:700;color:#111;white-space:nowrap}
+#es-topgk table.ck-disc-tbl th button{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:#111;cursor:pointer}
+#es-topgk table.ck-disc-tbl th button:hover{text-decoration:underline}
+#es-topgk table.ck-disc-tbl th .arr{display:inline-block;width:10px;font-size:10px;margin-left:2px}
+#es-topgk table.ck-disc-tbl td{padding:5px 8px;border-bottom:1px solid #e3e3e3;vertical-align:middle;font-variant-numeric:tabular-nums}
+#es-topgk table.ck-disc-tbl td.num,#es-topgk table.ck-disc-tbl th.num{text-align:right}
+#es-topgk table.ck-disc-tbl td.ctr,#es-topgk table.ck-disc-tbl th.ctr{text-align:center}
+#es-topgk table.ck-disc-tbl td.un{color:#999}
+#es-topgk table.ck-disc-tbl td.sc{font-weight:700}
+#es-topgk table.ck-disc-tbl .rk{display:inline-block;min-width:20px;text-align:center;background:#005689;color:#fff;font-size:11px;font-weight:700;padding:1px 3px;border-radius:2px}
+#es-topgk table.ck-disc-tbl button.ck-disc-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
+#es-topgk table.ck-disc-tbl button.ck-disc-name:hover{text-decoration:underline}
+#es-topgk table.ck-disc-tbl button.ck-disc-name.plain{cursor:default;color:#111}
+#es-topgk table.ck-disc-tbl .st{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;border:1px solid #bbb;color:#444;background:#f4f4f4}
+#es-topgk table.ck-disc-tbl .st.cleared{border-color:#2e7d32;color:#2e7d32;background:#eef7ee}
+#es-topgk table.ck-disc-tbl .st.unchecked{border-color:#b26a00;color:#8a5200;background:#fff6e6}
+#es-topgk table.ck-disc-tbl .st.gap{border-color:#999;color:#555;background:#f0f0f0}
 </style>
 
 <div id="es-topgk">
@@ -2595,6 +2627,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
   <!-- ===================== CHECK (Round 7, hidden) ===================== -->
   <div class="tg-panel" role="tabpanel" id="es-topgk-panel-check" aria-labelledby="es-topgk-tab-check" hidden>
     <div class="ck-scroll" data-ck="cols"></div>
+    <div class="ck-disc" data-ck="disc"></div>
     <div class="ck-nophoto-top" data-ck="nophoto"></div>
     <div class="ck-nophoto-top ck-bio-review" data-ck="bioreview"></div>
     <div class="ck-pct" data-ck="pct"></div>
@@ -3710,6 +3743,7 @@ function renderCheck(){
   renderNoPhotoTop();
   renderBioReview();
   renderPctDone();
+  renderDisc();
 }
 /* Dec 18, 2026 (Billy): "under the check tab, i want a table (below the columns) that lists the five highest rated gks
    (based off their individual score for whatever rank they got the highest to, considering the year value as well) that
@@ -3912,6 +3946,172 @@ function renderBioReview(){
     goToYear(y);
   });
   applyCheckReveal();
+})();
+
+/* Dec 27, 2026 (Billy): "let's add a table in the check section that sorts gk by their year that doesn't connect with the
+   year leading out/in better. formula ... abs(A-B) + abs(B-C) with any unranked year being a value of 20" and "Include all
+   years, even cleared ones". For every gender and every year B in that gender's dataset, and every keeper ranked 1-15 in at
+   least one of B-1, B, B+1: A = rank in B-1, B = rank in B, C = rank in B+1 (20 when unranked, or when the year is outside
+   the dataset). Score = |A - B| + |B - C|. Computed from the live Yearbook data and the embedded checked JSON on every
+   Check render, so future year updates flow in automatically. */
+var DISC = { rows: null, g: "all", kind: "all", status: "all", q: "", limit: 50, sort: "score", dir: -1 };
+function discChecked(){
+  var el = document.getElementById("es-topgk-checked");
+  try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {} }; } catch(e){ return { men: {}, women: {} }; }
+}
+function discRows(){
+  var out = [], saveG = GENDER, cdata = discChecked();
+  ["men", "women"].forEach(function(g){
+    if(!(DATA[g] || []).length) return;
+    useModel(g);
+    var done = cdata[g] || {}, byYear = {}, yset = {};
+    YEARS.forEach(function(y){
+      yset[y] = true; byYear[y] = {};
+      (rankings[y] || []).forEach(function(e){ if(e.rank >= 1 && e.rank <= 15 && e.name) byYear[y][e.name] = e.rank; });
+    });
+    YEARS.forEach(function(B){
+      var names = {};
+      [B - 1, B, B + 1].forEach(function(y){ var m = byYear[y]; if(m) Object.keys(m).forEach(function(n){ names[n] = 1; }); });
+      var dn = done[String(B)] || [];
+      Object.keys(names).forEach(function(n){
+        var a = (byYear[B - 1] && byYear[B - 1][n]) || null, b = byYear[B][n] || null, c = (byYear[B + 1] && byYear[B + 1][n]) || null;
+        var A = a || 20, BB = b || 20, CC = c || 20;
+        var status = b ? (dn.indexOf(n) >= 0 ? "Cleared" : "Unchecked") : "Gap";
+        out.push({ g: g, name: n, year: B, a: a, b: b, c: c, bv: BB, score: Math.abs(A - BB) + Math.abs(BB - CC), status: status });
+      });
+    });
+  });
+  useModel(saveG);
+  return out;
+}
+function discDefaultCmp(a, b){
+  return b.score - a.score || a.bv - b.bv || b.year - a.year || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || (a.g === b.g ? 0 : (a.g === "men" ? -1 : 1));
+}
+var DISC_COLS = [
+  { k: "n", label: "#", cls: "" },
+  { k: "name", label: "GK", cls: "", dir: 1 },
+  { k: "g", label: "List", cls: "", dir: 1 },
+  { k: "year", label: "Year", cls: "ctr", dir: -1 },
+  { k: "a", label: "Prev (A)", cls: "ctr", dir: 1, title: "Rank in the year before" },
+  { k: "b", label: "Rank (B)", cls: "ctr", dir: 1, title: "Rank in this year" },
+  { k: "c", label: "Next (C)", cls: "ctr", dir: 1, title: "Rank in the year after" },
+  { k: "score", label: "Score", cls: "num", dir: -1 },
+  { k: "status", label: "Status", cls: "", dir: 1 }
+];
+function discSortVal(r, k){
+  if(k === "a") return r.a || 20;
+  if(k === "b") return r.bv;
+  if(k === "c") return r.c || 20;
+  return r[k];
+}
+function discFiltered(){
+  var q = DISC.q.toLowerCase().replace(/\s+/g, " ").trim();
+  if(q.normalize) q = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var rows = (DISC.rows || []).filter(function(r){
+    if(DISC.g !== "all" && r.g !== DISC.g) return false;
+    if(DISC.kind === "ranked" && !r.b) return false;
+    if(DISC.kind === "gap" && r.b) return false;
+    if(DISC.status === "unchecked" && r.status !== "Unchecked") return false;
+    if(q){
+      var nm = r.name.toLowerCase(); if(nm.normalize) nm = nm.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      var hay = nm + " " + r.year + " " + (r.g === "women" ? "women" : "men");
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var k = DISC.sort, dir = DISC.dir;
+  rows.sort(function(x, y){
+    if(k === "score" && dir === -1) return discDefaultCmp(x, y);
+    var vx = discSortVal(x, k), vy = discSortVal(y, k), c = 0;
+    if(typeof vx === "string") c = vx < vy ? -1 : vx > vy ? 1 : 0; else c = vx - vy;
+    return c * dir || discDefaultCmp(x, y);
+  });
+  return rows;
+}
+function discCell(v){ return v ? String(v) : '<span title="Unranked (counts as 20)">&ndash;</span>'; }
+function discSeg(name, opts, cur){
+  return '<span class="ck-disc-seg" role="group">' + opts.map(function(o){
+    return '<button type="button" data-disc-' + name + '="' + o[0] + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
+  }).join("") + '</span>';
+}
+function renderDisc(){
+  var host = q('[data-ck="disc"]'); if(!host) return;
+  DISC.rows = discRows();
+  if(!host.getAttribute("data-built")){
+    host.setAttribute("data-built", "1");
+    host.innerHTML = '<h3>Year-to-Year Discontinuity</h3>' +
+      '<p class="sub">Score = |A &minus; B| + |B &minus; C|, where A = rank the year before, B = rank this year, C = rank the year after; any unranked year counts as 20. Includes every year, cleared or not.</p>' +
+      '<div class="ck-disc-bar">' +
+        discSeg("g", [["all", "All"], ["men", "Men"], ["women", "Women"]], DISC.g) +
+        discSeg("kind", [["all", "All rows"], ["ranked", "Ranked in B only"], ["gap", "Unranked gaps only"]], DISC.kind) +
+        discSeg("status", [["all", "All"], ["unchecked", "Unchecked only"]], DISC.status) +
+        '<input type="search" data-disc-q placeholder="Search keeper or year" aria-label="Search keeper or year">' +
+        '<label>Show <select data-disc-limit aria-label="Rows to show"><option value="50">50</option><option value="100">100</option><option value="250">250</option><option value="0">All</option></select></label>' +
+        '<span class="ck-disc-count" data-disc-count></span>' +
+      '</div>' +
+      '<div class="ck-disc-scroll"><table class="ck-disc-tbl"><thead><tr>' +
+        DISC_COLS.map(function(c){
+          return '<th class="' + c.cls + '"' + (c.title ? ' title="' + c.title + '"' : '') + (c.k === "n" ? '' : ' aria-sort="none"') + '>' +
+            (c.k === "n" ? c.label : '<button type="button" data-disc-sort="' + c.k + '">' + c.label + '<span class="arr"></span></button>') + '</th>';
+        }).join("") +
+      '</tr></thead><tbody data-disc-body></tbody></table></div>';
+  }
+  renderDiscBody();
+}
+function renderDiscBody(){
+  var host = q('[data-ck="disc"]'); if(!host || !DISC.rows) return;
+  var rows = discFiltered(), lim = DISC.limit > 0 ? DISC.limit : rows.length, shown = rows.slice(0, lim);
+  var body = host.querySelector("[data-disc-body]");
+  body.innerHTML = shown.map(function(r, i){
+    var p = null; try { p = top100For(r.name); } catch(e){ p = null; }
+    var nm = p ? '<button type="button" class="ck-disc-name" data-disc-rank="' + esc(p.rank) + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button>'
+               : '<button type="button" class="ck-disc-name plain" disabled title="No encyclopedia card">' + esc(r.name) + '</button>';
+    return '<tr><td><span class="rk">' + (i + 1) + '</span></td><td>' + nm + '</td>' +
+      '<td>' + (r.g === "women" ? "Women" : "Men") + '</td><td class="ctr">' + r.year + '</td>' +
+      '<td class="ctr' + (r.a ? '' : ' un') + '">' + discCell(r.a) + '</td>' +
+      '<td class="ctr' + (r.b ? '' : ' un') + '">' + discCell(r.b) + '</td>' +
+      '<td class="ctr' + (r.c ? '' : ' un') + '">' + discCell(r.c) + '</td>' +
+      '<td class="num sc">' + r.score + '</td>' +
+      '<td><span class="st ' + r.status.toLowerCase() + '">' + r.status + '</span></td></tr>';
+  }).join("") || '<tr><td colspan="9">No rows match these filters.</td></tr>';
+  var cnt = host.querySelector("[data-disc-count]");
+  if(cnt) cnt.textContent = "Showing " + shown.length.toLocaleString() + " of " + rows.length.toLocaleString() + " rows";
+  Array.prototype.forEach.call(host.querySelectorAll("th[aria-sort]"), function(th){
+    var btn = th.querySelector("[data-disc-sort]"), k = btn.getAttribute("data-disc-sort"), on = k === DISC.sort;
+    th.setAttribute("aria-sort", on ? (DISC.dir === 1 ? "ascending" : "descending") : "none");
+    btn.querySelector(".arr").textContent = on ? (DISC.dir === 1 ? "\u25B2" : "\u25BC") : "";
+  });
+  ["g", "kind", "status"].forEach(function(nm){
+    Array.prototype.forEach.call(host.querySelectorAll("[data-disc-" + nm + "]"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-disc-" + nm) === DISC[nm] ? "true" : "false");
+    });
+  });
+}
+(function(){
+  var host = q('[data-ck="disc"]'); if(!host) return;
+  host.addEventListener("click", function(ev){
+    var t = ev.target.closest("button"); if(!t || !host.contains(t)) return;
+    if(t.hasAttribute("data-disc-g")) DISC.g = t.getAttribute("data-disc-g");
+    else if(t.hasAttribute("data-disc-kind")) DISC.kind = t.getAttribute("data-disc-kind");
+    else if(t.hasAttribute("data-disc-status")) DISC.status = t.getAttribute("data-disc-status");
+    else if(t.hasAttribute("data-disc-sort")){
+      var k = t.getAttribute("data-disc-sort");
+      if(DISC.sort === k) DISC.dir = -DISC.dir;
+      else { DISC.sort = k; var col = DISC_COLS.filter(function(c){ return c.k === k; })[0]; DISC.dir = (col && col.dir) || 1; }
+    } else if(t.classList.contains("ck-disc-name") && t.hasAttribute("data-disc-rank")){
+      var rk = +t.getAttribute("data-disc-rank"), P = [];
+      try { if(typeof players !== "undefined") P = players; } catch(e){}
+      for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
+      return;
+    } else return;
+    renderDiscBody();
+  });
+  host.addEventListener("input", function(ev){
+    if(ev.target.matches("[data-disc-q]")){ DISC.q = ev.target.value || ""; renderDiscBody(); }
+  });
+  host.addEventListener("change", function(ev){
+    if(ev.target.matches("[data-disc-limit]")){ DISC.limit = +ev.target.value || 0; renderDiscBody(); }
+  });
 })();
 
 /* ======================= SEARCH (Round 6) ======================= */
