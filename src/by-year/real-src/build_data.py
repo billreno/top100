@@ -3947,6 +3947,16 @@ assert _cur1978f == _m1978f_prev, _cur1978f
 by_year[1978] = [{'year': 1978, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1978f_new)]
 men[_idx1978f[0]:_idx1978f[-1] + 1] = by_year[1978]
 
+# Billy (Dec 27, 2026, t632u): 2004 Women "move harris below Barnhart for 2004. Make Harris down unclear".
+# Ashlyn Harris moves from #5 to #6, immediately below Nicole Barnhart (now #5). #1-#5 remain cleared;
+# #6-#15 are uncleared. All other goalkeepers keep their relative order.
+_w2004f_prev = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Ashlyn Harris', 'Nicole Barnhart', 'Kati Jo Spisak', 'Valerie Henderson', 'Aly Winget', 'Cori Alexander', 'Jillian Loyden', 'Robyn Jones', 'Meghann Burke', 'Allison Whitworth', 'Anna Rodenbough']
+_w2004f_new = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Nicole Barnhart', 'Ashlyn Harris', 'Kati Jo Spisak', 'Valerie Henderson', 'Aly Winget', 'Cori Alexander', 'Jillian Loyden', 'Robyn Jones', 'Meghann Burke', 'Allison Whitworth', 'Anna Rodenbough']
+assert len(_w2004f_new) == 15 and len(set(_w2004f_new)) == 15 and sorted(_w2004f_new) == sorted(_w2004f_prev)
+assert 2004 not in won_recent
+assert won_hist[2004] in (_w2004f_prev, _w2004f_new), won_hist[2004]
+won_hist[2004] = list(_w2004f_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
