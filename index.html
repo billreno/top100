@@ -3988,8 +3988,9 @@ function renderBioReview(){
 /* Dec 27, 2026 (Billy): "let's add a table in the check section that sorts gk by their year that doesn't connect with the
    year leading out/in better. formula ... abs(A-B) + abs(B-C) with any unranked year being a value of 20" and "Include all
    years, even cleared ones". For every gender and every year B in that gender's dataset, and every keeper ranked 1-15 in at
-   least one of B-1, B, B+1: A = rank in B-1, B = rank in B, C = rank in B+1 (20 when unranked, or when the year is outside
-   the dataset). Score = |A - B| + |B - C|. Computed from the live Yearbook data and the embedded checked JSON on every
+   least one of B-1, B, B+1: A = rank in B-1, B = rank in B, C = rank in B+1 (20 when unranked in a year that exists).
+   Score = |A - B| + |B - C|. Dec 27, 2026 (Billy, t616u): a neighbor year outside that list's scope (e.g. 1979 Women, 2027)
+   is not scored as 20: that term is left out (0), and the cell shows n/a. Computed from the live Yearbook data and the embedded checked JSON on every
    Check render, so future year updates flow in automatically. */
 var DISC = { rows: null, g: "all", kind: "all", status: "all", q: "", limit: 50, sort: "score", dir: -1 };
 function discChecked(){
@@ -4013,8 +4014,10 @@ function discRows(){
       Object.keys(names).forEach(function(n){
         var a = (byYear[B - 1] && byYear[B - 1][n]) || null, b = byYear[B][n] || null, c = (byYear[B + 1] && byYear[B + 1][n]) || null;
         var A = a || 20, BB = b || 20, CC = c || 20;
+        var hasPrev = !!yset[B - 1], hasNext = !!yset[B + 1];   // t616u: out-of-scope neighbor years are not counted
         var status = b ? (dn.indexOf(n) >= 0 ? "Cleared" : "Unchecked") : "Gap";
-        out.push({ g: g, name: n, year: B, a: a, b: b, c: c, bv: BB, score: Math.abs(A - BB) + Math.abs(BB - CC), status: status });
+        out.push({ g: g, name: n, year: B, a: a, b: b, c: c, bv: BB, hasPrev: hasPrev, hasNext: hasNext,
+          score: (hasPrev ? Math.abs(A - BB) : 0) + (hasNext ? Math.abs(BB - CC) : 0), status: status });
       });
     });
   });
@@ -4065,7 +4068,10 @@ function discFiltered(){
   });
   return rows;
 }
-function discCell(v){ return v ? String(v) : '<span title="Unranked (counts as 20)">&ndash;</span>'; }
+function discCell(v, inScope){
+  if(inScope === false) return '<span title="Year outside this list\u2019s scope (not counted)">n/a</span>';
+  return v ? String(v) : '<span title="Unranked (counts as 20)">&ndash;</span>';
+}
 function discSeg(name, opts, cur){
   return '<span class="ck-disc-seg" role="group">' + opts.map(function(o){
     return '<button type="button" data-disc-' + name + '="' + o[0] + '" aria-pressed="' + (cur === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
@@ -4077,7 +4083,7 @@ function renderDisc(){
   if(!host.getAttribute("data-built")){
     host.setAttribute("data-built", "1");
     host.innerHTML = '<h3>Year-to-Year Discontinuity</h3>' +
-      '<p class="sub">Score = |A &minus; B| + |B &minus; C|, where A = rank the year before, B = rank this year, C = rank the year after; any unranked year counts as 20. Includes every year, cleared or not.</p>' +
+      '<p class="sub">Score = |A &minus; B| + |B &minus; C|, where A = rank the year before, B = rank this year, C = rank the year after; any unranked year counts as 20. A year before or after the list\u2019s scope (n/a) is not counted. Includes every year, cleared or not. Click a name to open that keeper\u2019s Rank River.</p>' +
       '<div class="ck-disc-bar">' +
         discSeg("g", [["all", "All"], ["men", "Men"], ["women", "Women"]], DISC.g) +
         discSeg("kind", [["all", "All rows"], ["ranked", "Ranked in B only"], ["gap", "Unranked gaps only"]], DISC.kind) +
@@ -4100,14 +4106,15 @@ function renderDiscBody(){
   var rows = discFiltered(), lim = DISC.limit > 0 ? DISC.limit : rows.length, shown = rows.slice(0, lim);
   var body = host.querySelector("[data-disc-body]");
   body.innerHTML = shown.map(function(r, i){
-    var p = null; try { p = top100For(r.name); } catch(e){ p = null; }
-    var nm = p ? '<button type="button" class="ck-disc-name" data-disc-rank="' + esc(p.rank) + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button>'
-               : '<button type="button" class="ck-disc-name plain" disabled title="No encyclopedia card">' + esc(r.name) + '</button>';
+    /* Dec 27, 2026 (Billy, t617u): "when i click on a gk's name, show me their river rank" - open the keeper's Rank River. */
+    var rkey = ckRiverKey(r.g, r.name);
+    var nm = rkey ? '<button type="button" class="ck-disc-name" data-disc-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>'
+                  : '<button type="button" class="ck-disc-name plain" disabled title="No Rank River">' + esc(r.name) + '</button>';
     return '<tr><td><span class="rk">' + (i + 1) + '</span></td><td>' + nm + '</td>' +
       '<td>' + (r.g === "women" ? "Women" : "Men") + '</td><td class="ctr">' + r.year + '</td>' +
-      '<td class="ctr' + (r.a ? '' : ' un') + '">' + discCell(r.a) + '</td>' +
+      '<td class="ctr' + (r.a && r.hasPrev ? '' : ' un') + '">' + discCell(r.a, r.hasPrev) + '</td>' +
       '<td class="ctr' + (r.b ? '' : ' un') + '">' + discCell(r.b) + '</td>' +
-      '<td class="ctr' + (r.c ? '' : ' un') + '">' + discCell(r.c) + '</td>' +
+      '<td class="ctr' + (r.c && r.hasNext ? '' : ' un') + '">' + discCell(r.c, r.hasNext) + '</td>' +
       '<td class="num sc">' + r.score + '</td>' +
       '<td><span class="st ' + r.status.toLowerCase() + '">' + r.status + '</span></td></tr>';
   }).join("") || '<tr><td colspan="9">No rows match these filters.</td></tr>';
@@ -4135,10 +4142,14 @@ function renderDiscBody(){
       var k = t.getAttribute("data-disc-sort");
       if(DISC.sort === k) DISC.dir = -DISC.dir;
       else { DISC.sort = k; var col = DISC_COLS.filter(function(c){ return c.k === k; })[0]; DISC.dir = (col && col.dir) || 1; }
-    } else if(t.classList.contains("ck-disc-name") && t.hasAttribute("data-disc-rank")){
-      var rk = +t.getAttribute("data-disc-rank"), P = [];
-      try { if(typeof players !== "undefined") P = players; } catch(e){}
-      for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
+    } else if(t.hasAttribute("data-disc-river")){
+      var rg = t.getAttribute("data-g"), rkey = t.getAttribute("data-disc-river");
+      if(rg !== GENDER) switchGender(rg, false);
+      if(MODELS[rg] && MODELS[rg].K[rkey]){
+        goToRiver(rkey);
+        var rp = document.getElementById("es-topgk-panel-river");
+        if(rp && rp.scrollIntoView) rp.scrollIntoView({ block: "start" });
+      }
       return;
     } else return;
     renderDiscBody();
