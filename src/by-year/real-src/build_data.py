@@ -3924,6 +3924,29 @@ assert _cur2017f == _m2017f_prev, _cur2017f
 by_year[2017] = [{'year': 2017, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2017f_new)]
 men[_idx2017f[0]:_idx2017f[-1] + 1] = by_year[2017]
 
+# Billy (Dec 27, 2026, t617u-t627u): 1978 Men final Top 15, all 15 cleared (15/15), reviewing every rank including cleared ones.
+# t617u: "ya that's fine" (Mausser > Mayer > DuBose > Messing). t618u-t619u: "ya" (Messing > Rigby > Jokerst > Van Eron;
+# Van Eron > Houska > May > Ivanow). t620u: "ivanow > may > mishalow > stetler". t621u/t624u: "ya" (Mishalow > Stetler > Cano > DuChateau;
+# Cano > DuChateau > Radovich > Arnautoff). t626u: "mannons > radovich > brcic > flaschen". t627u: "ya" (DuChateau > Mannos > Reynolds > Allison).
+# Final 1978 Men #1-#15 = Arnie Mausser, Alan Mayer, Winston DuBose, Shep Messing, Bob Rigby, Dave Jokerst, Keith Van Eron,
+# John Houska, Mike Ivanow, Jim May, Bill Mishalow, Bob Stetler, Marine Cano, Gene DuChateau, Pete Mannos.
+# Displaced Dragan Radovich, Kurt Kuykendall, Peter Arnautoff and Tad DeLorm move to the 1978 Men Consider note; Keith Van Eron,
+# John Houska and Marine Cano leave Consider; Tom Reynolds, David Flaschen, Randy Phillips and Van Taylor added to Consider
+# (Consider notes kept in checked.json notes). Pete Mannos is the spelling used for this keeper in 1974-1975 Men.
+_m1978f_prev = ['Arnie Mausser', 'Alan Mayer', 'Bob Rigby', 'Mike Ivanow', 'Winston DuBose', 'Shep Messing',
+                'Dragan Radovich', 'Kurt Kuykendall', 'Dave Jokerst', 'Peter Arnautoff', 'Bob Stetler', 'Gene DuChateau',
+                'Tad DeLorm', 'Bill Mishalow', 'Jim May']
+_m1978f_new = ['Arnie Mausser', 'Alan Mayer', 'Winston DuBose', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst',
+               'Keith Van Eron', 'John Houska', 'Mike Ivanow', 'Jim May', 'Bill Mishalow', 'Bob Stetler',
+               'Marine Cano', 'Gene DuChateau', 'Pete Mannos']
+assert len(_m1978f_new) == 15 and len(set(_m1978f_new)) == 15
+_idx1978f = [i for i, r in enumerate(men) if r['year'] == 1978]
+assert len(_idx1978f) == 15 and _idx1978f == list(range(_idx1978f[0], _idx1978f[-1] + 1)), _idx1978f
+_cur1978f = [men[i]['name'] for i in sorted(_idx1978f, key=lambda i: men[i]['rank'])]
+assert _cur1978f == _m1978f_prev, _cur1978f
+by_year[1978] = [{'year': 1978, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1978f_new)]
+men[_idx1978f[0]:_idx1978f[-1] + 1] = by_year[1978]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
