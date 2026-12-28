@@ -3977,6 +3977,28 @@ assert 1994 not in won_recent
 assert won_hist[1994] in (_w1994g_prev, _w1994g_new), won_hist[1994]
 won_hist[1994] = list(_w1994g_new)
 
+# Billy (Dec 27, 2026, t634u-t649u): 2005 Women final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches: Burke > Alexander (#6 check, t641u); Alexander > Henderson > Griffin > Spisak (Batch 1);
+# Spisak > Loyden (Batch 2); Burke > Loyden > Winget > Mims (Batch 3); Burke > Henderson (Batch 4);
+# Winget > Mims > Picarelli > Haig (Batch 6); Picarelli > Karas > Haig > Gunter (Batch 7);
+# Reinke > Picarelli > Karas > Rodenbough (Batch 8); Loyden > Winget > Reinke > Mims (Batch 9, t649u).
+# Final 2005 Women #1-#15 = Hope Solo, Briana Scurry, Nicole Barnhart, Kristin Luckenbill, Jenni Branam, Meghann Burke,
+# Cori Alexander, Valerie Henderson, Tyler Griffin, Kati Jo Spisak, Jillian Loyden, Aly Winget, Erin Reinke, Ali Mims, Anna Picarelli.
+# Erin Reinke and Anna Picarelli enter the top 15; displaced Joanna Haig and Ashley Gunter move to the 2005 Women Consider note
+# (Consider: Lauren Karas, Joanna Haig, Ashley Gunter, Anna Rodenbough, Robyn Jones, Meagan McCray, Kelsey Davis, Laura Comeau,
+# Michelle Voiland; kept in checked.json notes). Ashlyn Harris (missed all of 2005, right ACL tear) and Allison Whitworth (injured)
+# get 2005 injury markers in checked.json "injured".
+_w2005g_prev = ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam', 'Kati Jo Spisak',
+               'Jillian Loyden', 'Valerie Henderson', 'Meghann Burke', 'Aly Winget', 'Cori Alexander', 'Tyler Griffin',
+               'Ali Mims', 'Joanna Haig', 'Ashley Gunter']
+_w2005g_new = ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jenni Branam', 'Meghann Burke',
+               'Cori Alexander', 'Valerie Henderson', 'Tyler Griffin', 'Kati Jo Spisak', 'Jillian Loyden', 'Aly Winget',
+               'Erin Reinke', 'Ali Mims', 'Anna Picarelli']
+assert len(_w2005g_new) == 15 and len(set(_w2005g_new)) == 15
+assert 2005 not in won_recent
+assert won_hist[2005] in (_w2005g_prev, _w2005g_new), won_hist[2005]
+won_hist[2005] = list(_w2005g_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
