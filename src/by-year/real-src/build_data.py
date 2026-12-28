@@ -4137,6 +4137,14 @@ _set_men_b2(1997,
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann', 'Mark Dougherty', 'Scott Garlick', 'David Kramer', 'Ian Feuer', 'Dave Salzwedel', 'Dusty Hudock', 'Kevin Hartman', 'Tom Presthus'],
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann', 'Mark Dougherty', 'Scott Garlick', 'David Kramer', 'Ian Feuer', 'Jeff Causey', 'Mark Simpson', 'Kevin Hartman', 'Bo Oshoniyi'])
 
+# Billy (Dec 27, 2026): 1994 Men final Top 15, all 15 cleared (15/15).
+# Final 1994 Men #1-#15 = Tony Meola, Brad Friedel, Juergen Sommer, Kasey Keller, Mark Dodd, Ian Feuer, Marcus Hahnemann, Zach Thornton, Mike Ammann, Kyle Krpata, Jeff Duback, Mark Dougherty, Mark Simpson, Bill Andracki, Mike Littman.
+# Zach Thornton, Kyle Krpata, Mark Dougherty, Bill Andracki and Mike Littman enter the top 15; displaced David Kramer, Joe Cannon, Kevin Hartman, Pat Johnston, Jamie Swanner
+# leave it. 1994 Men Consider: David Kramer, Joe Cannon, Kevin Hartman, Pat Johnston, Jamie Swanner, Jon Busch, Scott Garlick, Jim Gorsek, Jonny Walker, Matt Reis, Nicky Broujos, Bo Oshoniyi, Jeff Causey, David Barrueta (kept in checked.json notes). Supersedes earlier 1994 Men overrides.
+_set_men_b2(1994,
+    ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Zach Thornton', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman'],
+    ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Mike Ammann', 'David Kramer', 'Joe Cannon', 'Jeff Duback', 'Kevin Hartman', 'Pat Johnston', 'Mark Simpson', 'Jamie Swanner'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
