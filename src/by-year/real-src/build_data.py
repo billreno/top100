@@ -4160,6 +4160,14 @@ won_recent[2022] = [(None, None, n) for n in _w2022_final]
 # Appended to existing notes in checked.json "notes" -> "men"; 1960 and 1961 previously had no Consider note.
 # Rankings, cleared status, discontinuityCleared, and injured unchanged. Supersedes earlier Consider-clearing overrides for these years only as to Nick Riggio.
 
+# Billy (Dec 27, 2026): 1965 Men final Top 15, all 15 cleared (15/15).
+# Final 1965 Men #1-#15 = Victor Gerley, Uwe Schwart, Gary DeLong, Nick Riggio, Hank Noga, Paul Freitag, Sandy Feher, Joe Machnik, Dave Robben, Dave Wilson, Timothy Tarpley, Frank Mangiola, John Petronis, Thomas Allen, Don Brennan.
+# Nick Riggio, Hank Noga, Dave Robben, Dave Wilson, Timothy Tarpley, Frank Mangiola and John Petronis enter the top 15; displaced John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson and Gerald Vredenburgh
+# leave it. 1965 Men Consider: John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson, Gerald Vredenburgh, Rob Black, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski* (kept in checked.json notes). Supersedes earlier 1965 Men overrides.
+_set_men_b2(1965,
+    ['Victor Gerley', 'Uwe Schwart', 'Gary DeLong', 'Nick Riggio', 'Hank Noga', 'Paul Freitag', 'Sandy Feher', 'Joe Machnik', 'Dave Robben', 'Dave Wilson', 'Timothy Tarpley', 'Frank Mangiola', 'John Petronis', 'Thomas Allen', 'Don Brennan'],
+    ['Victor Gerley', 'Uwe Schwart', 'Paul Freitag', 'Gary DeLong', 'Joe Machnik', 'Don Brennan', 'Sandy Feher', 'John Cotton', 'Mike Spinello', 'Thomas Allen', 'Mike Ivanow', 'John Garrison', 'George Scipione', 'Ted Isaacson', 'Gerald Vredenburgh'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
