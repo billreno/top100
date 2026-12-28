@@ -4036,6 +4036,27 @@ assert 1982 in won_hist
 assert won_hist[1982] in (_w1982g_prev, _w1982g_new), won_hist[1982]
 won_hist[1982] = list(_w1982g_new)
 
+# Billy (Dec 27, 2026, t687u-t690u): 2004 Women final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches: Mullinix > Burke > Spisak > Bohn (Batch 7); Mullinix > Burke > Miller > Winget (Batch 8);
+# Bohn > Henderson > Alexander > Loyden (Batch 9); Beene > Loyden > Tyler Griffin > Picarelli (Batch 10);
+# Beene > Bohn > Henderson > Alexander (Batch 11); Beene > Miller > Winget > Spisak (Batch 12); Mullinix > Beene > Burke (Batch 13);
+# Megan Rivera > Loyden > McCall Smith > Robyn Jones (Batch 14); Bohn > Megan Rivera > Henderson > Alexander (Batch 15).
+# Final 2004 Women #1-#15 = Briana Scurry, Kristin Luckenbill, Hope Solo, Jenni Branam, Nicole Barnhart, Siri Mullinix,
+# LaKeysia Beene, Meghann Burke, Meghan Miller, Aly Winget, Kati Jo Spisak, Erika Bohn, Megan Rivera, Valerie Henderson, Cori Alexander.
+# Siri Mullinix, LaKeysia Beene, Meghan Miller, Erika Bohn and Megan Rivera enter the top 15; displaced Ashlyn Harris, Jillian Loyden,
+# Robyn Jones, Allison Whitworth and Anna Rodenbough leave it. 2004 Women Consider: Jillian Loyden, Ashlyn Harris, Tyler Griffin,
+# McCall Smith, Robyn Jones, Anna Picarelli (kept in checked.json notes). No 2004 injury markers.
+_w2004g_prev = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Nicole Barnhart', 'Ashlyn Harris',
+               'Kati Jo Spisak', 'Valerie Henderson', 'Aly Winget', 'Cori Alexander', 'Jillian Loyden', 'Robyn Jones',
+               'Meghann Burke', 'Allison Whitworth', 'Anna Rodenbough']
+_w2004g_new = ['Briana Scurry', 'Kristin Luckenbill', 'Hope Solo', 'Jenni Branam', 'Nicole Barnhart', 'Siri Mullinix',
+               'LaKeysia Beene', 'Meghann Burke', 'Meghan Miller', 'Aly Winget', 'Kati Jo Spisak', 'Erika Bohn',
+               'Megan Rivera', 'Valerie Henderson', 'Cori Alexander']
+assert len(_w2004g_new) == 15 and len(set(_w2004g_new)) == 15
+assert 2004 in won_hist
+assert won_hist[2004] in (_w2004g_prev, _w2004g_new), won_hist[2004]
+won_hist[2004] = list(_w2004g_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
