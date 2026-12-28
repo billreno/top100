@@ -4392,6 +4392,26 @@ men = _merge_burkard(men)
 for _y in list(by_year):
     by_year[_y] = _merge_burkard(by_year[_y])
 
+# 1945 Men (Billy, Dec 28, 2026): final #1-#15 = Steve Rozbora, Joe Silovsky, Gil Schuerholz, Joe Myshko,
+# George Davis, Stanley Chesney, Chuck Tengler, Albert Di'Orio, Phil Newman, Walter Romanowicz, Tony Almeida,
+# Bob Burkard, Frank Borghi, Tom Tyree, Al Jackson. All 15 cleared (15/15).
+# Joe Myshko, Albert Di'Orio, Phil Newman and Tony Almeida (1945 Men Consider note), Stanley Chesney, Tom Tyree and
+# Al Jackson (unlisted) enter the list. Billy removed Gene Olaff, Archie Strimel, Stan Rogala, Bob Yingling and
+# John Bryndza from 1945 for wartime service, and dropped Steve Wisniewski*; the 1945 Men Consider note is now empty
+# (checked.json notes -> men -> "1945" = ""). Applied after the Burkhardt/Burkard merge and the earlier 1945 steps.
+_m1945f_prev = ['Joe Silovsky', 'Walter Romanowicz', 'Gene Olaff', 'Steve Rozbora', 'Gil Schuerholz', 'Bob Burkard',
+               'Archie Strimel', 'John Bryndza', 'George Davis', 'Chuck Tengler', 'Stan Rogala', 'Frank Borghi']
+_m1945f_new = ['Steve Rozbora', 'Joe Silovsky', 'Gil Schuerholz', 'Joe Myshko', 'George Davis', 'Stanley Chesney',
+               'Chuck Tengler', "Albert Di'Orio", 'Phil Newman', 'Walter Romanowicz', 'Tony Almeida', 'Bob Burkard',
+               'Frank Borghi', 'Tom Tyree', 'Al Jackson']
+assert len(_m1945f_new) == 15 and len(set(_m1945f_new)) == 15
+_idx1945f = [i for i, r in enumerate(men) if r['year'] == 1945]
+assert _idx1945f and _idx1945f == list(range(_idx1945f[0], _idx1945f[-1] + 1)), _idx1945f
+_cur1945f = [men[i]['name'] for i in sorted(_idx1945f, key=lambda i: men[i]['rank'])]
+assert _cur1945f in (_m1945f_prev, _m1945f_new), _cur1945f
+by_year[1945] = [{'year': 1945, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1945f_new)]
+men[_idx1945f[0]:_idx1945f[-1] + 1] = by_year[1945]
+
 # Billy (Dec 28, 2026, t767u): drop Steve Wisniewski and Herman Schmidtke from years before 1944.
 # Removed Herman Schmidtke* from 1941 Men Consider (checked.json). Neither was in a pre-1944 top 15.
 # Steve Wisniewski remains in 1945, 1946 and 1950 Consider.
