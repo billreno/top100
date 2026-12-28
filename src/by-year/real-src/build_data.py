@@ -3967,6 +3967,16 @@ for _y in won_hist_full:
 for _y in won_recent:
     won_recent[_y] = [tuple(list(s_[:-1]) + ['Emily Oleksiuk']) if s_[-1] == 'Emily Shaw' else s_ for s_ in won_recent[_y]]
 
+# Billy (Dec 27, 2026, t643u/t644u): 1994 Women "put karen richter at 7 and move everyone down from there. clear her".
+# Karen Richter enters at #7 (cleared); previous #7-#14 shift to #8-#15. Melissa Carr (was #15, unchecked)
+# moves to the 1994 Women Consider note. 15/15 cleared.
+_w1994g_prev = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Tracy Noonan', 'Jen Mead', 'Shelley Finger', 'Karen Romero', 'Erin Fahey', 'Janine Szpara', 'Maja Hansen', 'Jill Gelfenbien', 'Rebecca Hornbacher', 'Jen Grissinger', 'Melissa Carr']
+_w1994g_new = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Tracy Noonan', 'Jen Mead', 'Karen Richter', 'Shelley Finger', 'Karen Romero', 'Erin Fahey', 'Janine Szpara', 'Maja Hansen', 'Jill Gelfenbien', 'Rebecca Hornbacher', 'Jen Grissinger']
+assert len(_w1994g_new) == 15 and len(set(_w1994g_new)) == 15
+assert 1994 not in won_recent
+assert won_hist[1994] in (_w1994g_prev, _w1994g_new), won_hist[1994]
+won_hist[1994] = list(_w1994g_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
