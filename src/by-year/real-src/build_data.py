@@ -4438,6 +4438,26 @@ assert _cur1963f in (_m1963f_prev, _m1963f_new), _cur1963f
 by_year[1963] = [{'year': 1963, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1963f_new)]
 men[_idx1963f[0]:_idx1963f[-1] + 1] = by_year[1963]
 
+# 2018 Women (Billy, Dec 28, 2026): final #1-#15 = Alyssa Naeher, Ashlyn Harris, Jane Campbell, Adrianna Franch,
+# Aubrey Kingsbury, Abby Smith, Michelle Betos, Katie Fraine, Bryane Heaberlin, Haley Kopmeyer, Lindsey Harris,
+# Britt Eckerstrom, Katelyn Rowland, Nicole Barnhart, Casey Murphy. All 15 cleared (15/15).
+# Katelyn Rowland (2018 Women Consider note) and Casey Murphy (unlisted) enter #13 and #15; Nicole Barnhart moves
+# from #13 to #14. Displaced Adelaide Gay (was #14) moves to the front of the 2018 Women Consider note:
+# Adelaide Gay, Emily Dolan, Megan Dorsey, Audrey Baldwin, Hannah Seabert, Kaylie Collins, Emily Armstrong
+# (kept in checked.json notes -> women -> "2018"). Billy (t128u): drop Didi Haracic from 2018 and on, as she
+# started playing for Bosnia and Herzegovina - Didi Haracic (was #15) is dropped, not moved to Consider.
+# She was not in any later women's top 15 or Consider note. Supersedes the Dec 21, 2026 2018 Women override.
+_w2018f_prev = ['Alyssa Naeher', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Aubrey Kingsbury', 'Abby Smith',
+                'Michelle Betos', 'Katie Fraine', 'Bryane Heaberlin', 'Haley Kopmeyer', 'Lindsey Harris',
+                'Britt Eckerstrom', 'Nicole Barnhart', 'Adelaide Gay', 'Didi Haracic']
+_w2018f_new = ['Alyssa Naeher', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Aubrey Kingsbury', 'Abby Smith',
+               'Michelle Betos', 'Katie Fraine', 'Bryane Heaberlin', 'Haley Kopmeyer', 'Lindsey Harris',
+               'Britt Eckerstrom', 'Katelyn Rowland', 'Nicole Barnhart', 'Casey Murphy']
+assert len(_w2018f_new) == 15 and len(set(_w2018f_new)) == 15
+assert 2018 in won_recent, sorted(won_recent)
+assert [s_[2] for s_ in won_recent[2018]] in (_w2018f_prev, _w2018f_new), won_recent[2018]
+won_recent[2018] = [(None, None, n) for n in _w2018f_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
