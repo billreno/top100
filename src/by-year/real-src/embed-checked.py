@@ -8,6 +8,7 @@ d = json.load(open(src, encoding="utf-8")) if os.path.exists(src) else {}
 _dc = d.get("discontinuityCleared") or {}
 _inj = d.get("injured") or {}
 _ret = d.get("retiredAfter") or {}
+_mat = d.get("maternity") or {}
 d = {"men": d.get("men", {}), "women": d.get("women", {}), "notes": d.get("notes") or {"men": {}, "women": {}}}  # Round 8: notes under Check columns
 # Dec 27, 2026 (Billy, t623u): "clear bendik from Year-to-Year Discontinuity table" - rows dismissed from that table,
 # kept in checked.json as "discontinuityCleared": {"men": {"2017": ["Joe Bendik"]}, "women": {}}.
@@ -19,6 +20,11 @@ d["injured"] = {"men": _inj.get("men") or {}, "women": _inj.get("women") or {}}
 # kept in checked.json as "retiredAfter": {"men": {"Nick Riggio": 1965}, "women": {}}. Years after the retirement year are not
 # counted in the Year-to-Year Discontinuity table (not listed as rows; shown as "Ret." as a neighboring year, with no penalty).
 d["retiredAfter"] = {"men": _ret.get("men") or {}, "women": _ret.get("women") or {}}
+# Dec 28, 2026 (Billy, t770u): "bella bixby was out on maternity leave in 2025. we need another symbol for gks that do that but looks
+# different from injury" - maternity-leave years, kept in checked.json as "maternity": {"men": {}, "women": {"Bella Bixby": [2025]}}.
+# Rank River shows a purple heart badge on the selected keeper's gap spanning a maternity year; the Year-to-Year Discontinuity table
+# does not list a maternity year, and shows it as "Mat." (not counted) as a neighboring year.
+d["maternity"] = {"men": _mat.get("men") or {}, "women": _mat.get("women") or {}}
 lut = json.dumps(d, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 assert "</" + "script" not in lut
 p = os.path.join(here, "template-real.html")
