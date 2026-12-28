@@ -4321,6 +4321,21 @@ _set_men_b2(1989,
      'Mark Dougherty', 'Tim Harris', 'Pat Johnston', 'Lou Cioffi', 'Kasey Keller', 'Anton Nistl', 'Scott Manning',
      'Jamie Swanner', 'P.J. Johns'])
 
+# 1988 Men (Billy, Dec 28, 2026): final #1-#15 = David Vanole, Tony Meola, Jeff Duback, Winston DuBose,
+# Jamie Swanner, Arnie Mausser, David Brcic, Victor Nogueira, Mark Dodd, Stephen Fuchs, Tim Harris,
+# Dale Caya, Alan Mayer, Jim Gorsek, Joe Papaleo. All 15 cleared.
+# Mark Dodd and Tim Harris (previously unchecked in the top 15), Stephen Fuchs, Dale Caya and Joe Papaleo
+# (1988 Men Consider note) and Alan Mayer (unlisted) enter #9-#15; displaced P.J. Johns (was #10),
+# Kasey Keller (was #11), Charles Arndt (was #12) and Dragan Radovich (was #15) move to the 1988 Men
+# Consider note (kept in checked.json notes -> men -> "1988").
+_set_men_b2(1988,
+    ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jamie Swanner', 'Arnie Mausser',
+     'David Brcic', 'Victor Nogueira', 'Mark Dodd', 'Stephen Fuchs', 'Tim Harris', 'Dale Caya',
+     'Alan Mayer', 'Jim Gorsek', 'Joe Papaleo'],
+    ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jamie Swanner', 'Arnie Mausser',
+     'David Brcic', 'Victor Nogueira', 'Jim Gorsek', 'P.J. Johns', 'Kasey Keller', 'Charles Arndt',
+     'Mark Dodd', 'Tim Harris', 'Dragan Radovich'])
+
 # Billy (Dec 28, 2026, t766u): "also robert burkhardt is bob burkard."
 # Permanent merge across all years into "Bob Burkard" (Encyclopedia #47). Keep the higher-ranked entry if both
 # appear in the same year. The duplicate stub card #469 was removed from encyclopedia-extra.json, and duplicate

@@ -903,11 +903,18 @@
       "Victor Nogueira"
     ],
     "1988": [
+      "Alan Mayer",
       "Arnie Mausser",
+      "Dale Caya",
       "David Brcic",
       "David Vanole",
       "Jamie Swanner",
       "Jeff Duback",
+      "Jim Gorsek",
+      "Joe Papaleo",
+      "Mark Dodd",
+      "Stephen Fuchs",
+      "Tim Harris",
       "Tony Meola",
       "Victor Nogueira",
       "Winston DuBose"
@@ -1939,7 +1946,7 @@
       "1979": "Kurt Kuykendall, Gary Allison, Randy Phillips, Jim May, Marine Cano, Lou Cioffi, Roland Sikinger, Victor Nogueira, Jim Gorsek, Dragan Radovich, Peter Arnautoff, Tom Reynolds, Woody Hartman, Scott Manning",
       "1985": "Scott Manning, Bob Rigby, Warren Lipka, Stephen Fuchs, Randy Phillips, Jim May, Billy Phillips, Marine Cano, Pat Johnston",
       "1987": "Scott Manning, Juergen Sommer, Kasey Keller, Stephen Fuchs, Tony Meola, Pat Johnston",
-      "1988": "Scott Manning, Joe Papaleo, Ian Feuer, Brad Friedel, Stephen Fuchs, Lou Cioffi, Ed Gettemeier, Pat Johnston, Juergen Sommer, Dale Caya",
+      "1988": "P.J. Johns, Scott Manning, Charles Arndt, Kasey Keller, Juergen Sommer, Pat Johnston, Dragan Radovich, Ed Gettemeier, Lou Cioffi, Ian Feuer, Brad Friedel",
       "1989": "Pat Johnston, Lou Cioffi, Scott Manning, Jamie Swanner, P.J. Johns, Jim Gorsek, Joe Papaleo, Brad Friedel, Ed Gettemeier, Mark White, Juergen Sommer",
       "1992": "Zach Thornton, Matthew Olson, Joe Cannon, Kris Peat, P.J. Johns, Tony Pierce, Justin Bryant, Marcus Hahnemann",
       "1993": "Tim Deck, Bo Oshoniyi, Marcus Hahnemann, Zach Thornton, P.J. Johns, Tony Pierce, Jeff Causey, Kyle Krpata, Mike Ammann, Dusty Hudock, Joe Cannon, Kevin Hartman, Tom Presthus",
@@ -2092,6 +2099,9 @@
       "2017": [
         "Hope Solo",
         "Kelsey Wys"
+      ],
+      "2026": [
+        "Bella Bixby"
       ]
     }
   },
@@ -2114,7 +2124,7 @@
     "men": {},
     "women": {
       "Bella Bixby": [
-        2025
+        2024
       ]
     }
   }
