@@ -4684,6 +4684,17 @@ _set_men_b2(1948,
     ['Frank Borghi', 'Walter Romanowicz', 'Archie Strimel', 'Gene Olaff', 'Joe Silovsky', 'Bob Burkard', 'John Bryndza', 'Gil Schuerholz', 'Bob Yingling', 'Chuck Tengler', 'Joe Myshko', 'Tony Almeida', 'Ted Bondi', 'Al Schaufelberger', 'Irving Seymour'],
     ['Frank Borghi', 'Walter Romanowicz', 'Archie Strimel', 'Gene Olaff', 'Joe Silovsky', 'Stanley Chesney', 'Bob Burkard', 'John Bryndza', 'Gil Schuerholz', 'Bob Yingling', 'Chuck Tengler', 'Joe Myshko', 'Tony Almeida', 'Ted Bondi', 'Al Schaufelberger'])
 
+# 2019 Women (Billy, Dec 28, 2026): reordered #6-#10.
+# Britt Eckerstrom #8 -> #6; Haley Kopmeyer #10 -> #7; Bryane Heaberlin stays #8; Nicole Barnhart #6 -> #9; Emily Boyd #9 -> #10.
+# No keeper leaves the top 15. #1-#14 remain cleared; #15 Hannah Seabert remains uncleared; Consider remains Casey Murphy.
+# Supersedes earlier 2019 Women overrides.
+_w2019d_prev = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Nicole Barnhart', 'Bryane Heaberlin', 'Britt Eckerstrom', 'Emily Boyd', 'Haley Kopmeyer', 'Katelyn Rowland', 'Michelle Betos', 'Lindsey Harris', 'Kelsey Wys', 'Hannah Seabert']
+_w2019d_new = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Britt Eckerstrom', 'Haley Kopmeyer', 'Bryane Heaberlin', 'Nicole Barnhart', 'Emily Boyd', 'Katelyn Rowland', 'Michelle Betos', 'Lindsey Harris', 'Kelsey Wys', 'Hannah Seabert']
+assert len(_w2019d_new) == 15 and len(set(_w2019d_new)) == 15 and sorted(_w2019d_new) == sorted(_w2019d_prev)
+assert 2019 in won_recent and 2019 not in won_hist
+assert [s[2] for s in won_recent[2019]] in (_w2019d_prev, _w2019d_new), won_recent[2019]
+won_recent[2019] = [(None, None, n) for n in _w2019d_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
