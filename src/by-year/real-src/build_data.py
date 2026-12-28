@@ -4662,6 +4662,21 @@ assert 1984 in won_hist and 1984 not in won_recent
 assert won_hist[1984] in (_w1984final_prev, _w1984final_new), won_hist[1984]
 won_hist[1984] = list(_w1984final_new)
 
+# Billy (Dec 28, 2026): 1992 Men final Top 15, all 15 cleared (15/15).
+# Final 1992 Men #1-#15 = Tony Meola, Kasey Keller, Mark Dodd, Brad Friedel, Juergen Sommer, Mark Dougherty,
+# Ian Feuer, Victor Nogueira, Bill Andracki, Scott Garlick, Jamie Swanner, Jim St. Andre, P.J. Johns,
+# Mark Simpson, Kris Peat. Bill Andracki, Jim St. Andre, P.J. Johns and Kris Peat enter the top 15;
+# Nicky Broujos and Kevin Hartman move to the 1992 Men Consider note; Jeff Duback and Pat Johnston have a
+# 1992 career break in checked.json. Supersedes earlier 1992 Men overrides.
+# Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
+_set_men_b2(1992,
+    ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer',
+     'Victor Nogueira', 'Bill Andracki', 'Scott Garlick', 'Jamie Swanner', 'Jim St. Andre', 'P.J. Johns',
+     'Mark Simpson', 'Kris Peat'],
+    ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer',
+     'Victor Nogueira', 'Nicky Broujos', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson',
+     'Kevin Hartman', 'Scott Garlick'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
