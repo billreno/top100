@@ -4677,6 +4677,13 @@ _set_men_b2(1992,
      'Victor Nogueira', 'Nicky Broujos', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson',
      'Kevin Hartman', 'Scott Garlick'])
 
+# Billy (Dec 28, 2026): Stanley Chesney has a 1948 career break in checked.json and is removed from 1948 Men (#6).
+# Previous #7-#15 move up to #6-#14; Irving Seymour moves from the 1948 Men Consider note to #15 and stays uncleared.
+# #1-#14 remain cleared (14/15). Supersedes earlier 1948 Men overrides.
+_set_men_b2(1948,
+    ['Frank Borghi', 'Walter Romanowicz', 'Archie Strimel', 'Gene Olaff', 'Joe Silovsky', 'Bob Burkard', 'John Bryndza', 'Gil Schuerholz', 'Bob Yingling', 'Chuck Tengler', 'Joe Myshko', 'Tony Almeida', 'Ted Bondi', 'Al Schaufelberger', 'Irving Seymour'],
+    ['Frank Borghi', 'Walter Romanowicz', 'Archie Strimel', 'Gene Olaff', 'Joe Silovsky', 'Stanley Chesney', 'Bob Burkard', 'John Bryndza', 'Gil Schuerholz', 'Bob Yingling', 'Chuck Tengler', 'Joe Myshko', 'Tony Almeida', 'Ted Bondi', 'Al Schaufelberger'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

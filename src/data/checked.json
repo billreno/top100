@@ -1204,7 +1204,6 @@
       "Joe Myshko",
       "Joe Silovsky",
       "John Bryndza",
-      "Stanley Chesney",
       "Ted Bondi",
       "Tony Almeida",
       "Walter Romanowicz"
@@ -2074,7 +2073,7 @@
       "1943": "Joe Myshko, Ray Voltz, Bob Yingling, Tony Almeida, Gene Raboy",
       "1944": "Bob Yingling, Frank Borghi",
       "1945": "",
-      "1948": "Phil Newman, Edward McGrath, Roger Pott, Irving Seymour, Nick Riggio",
+      "1948": "Phil Newman, Edward McGrath, Roger Pott, Nick Riggio",
       "1949": "Eli Jarmalowsky, Peter Rose, Phil Newman, Nick Riggio",
       "1952": "Archie Strimel, Joe Silovsky, Gil Schuerholz, Leo Radaiz*, Nick Riggio",
       "1953": "Harold Merrick, Bruce Newell, Will Ferguson, Charley Mottes*, Nick Riggio",
@@ -2254,6 +2253,9 @@
       "1992": [
         "Jeff Duback",
         "Pat Johnston"
+      ],
+      "1948": [
+        "Stanley Chesney"
       ]
     },
     "women": {
