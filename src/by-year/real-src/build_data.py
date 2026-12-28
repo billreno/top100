@@ -4207,6 +4207,24 @@ _set_men_b2(2009,
     ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'Marcus Hahnemann', 'Zach Thornton', 'Jon Busch', 'Kasey Keller',
      'Joe Cannon', 'Matt Reis', 'Kevin Hartman', 'Matt Pickens', 'Andy Gruenebaum', 'Troy Perkins', 'Will Hesmer'])
 
+# Billy (Dec 28, 2026): 2017 Women final Top 15, all 15 cleared (15/15).
+# Final 2017 Women #1-#15 = Alyssa Naeher, Ashlyn Harris, Adrianna Franch, Haley Kopmeyer, Nicole Barnhart, Jane Campbell,
+# Katelyn Rowland, Aubrey Kingsbury, Michelle Betos, Abby Smith, Alyssa Giannetti, Brittany Cameron, Katie Fraine,
+# Bryane Heaberlin, Sammy Jo Prudhomme.
+# Jane Campbell, Katelyn Rowland, Alyssa Giannetti, Bryane Heaberlin and Sammy Jo Prudhomme (2017 Women Consider note) enter the top 15;
+# displaced Libby Stout (was #8), Didi Haracic (was #11), Adelaide Gay (was #12), Lindsey Harris (was #13) and Rebecca Ritchie (was #15)
+# move to the front of the 2017 Women Consider note: Libby Stout, Didi Haracic, Adelaide Gay, Lindsey Harris, Rebecca Ritchie,
+# Audrey Baldwin, Brett Maron, Megan Dorsey, Kelsey Wys, Christina Dineson, Michele Dalton, Caroline Casey, Cat Parkhill,
+# Ashley Thompson, Megan Kufeld, Emily Armstrong, Emily Boyd (kept in checked.json notes -> women -> "2017").
+# Kelsey Wys gets the 2017 injury icon (checked.json injured -> women -> "2017", alongside Hope Solo).
+# Supersedes earlier 2017 Women overrides.
+_w2017f_prev = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart', 'Michelle Betos', 'Aubrey Kingsbury', 'Libby Stout', 'Brittany Cameron', 'Abby Smith', 'Didi Haracic', 'Adelaide Gay', 'Lindsey Harris', 'Katie Fraine', 'Rebecca Ritchie']
+_w2017f_new = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart', 'Jane Campbell', 'Katelyn Rowland', 'Aubrey Kingsbury', 'Michelle Betos', 'Abby Smith', 'Alyssa Giannetti', 'Brittany Cameron', 'Katie Fraine', 'Bryane Heaberlin', 'Sammy Jo Prudhomme']
+assert len(_w2017f_new) == 15 and len(set(_w2017f_new)) == 15
+assert 2017 in won_recent, sorted(won_recent)
+assert [s_[2] for s_ in won_recent[2017]] in (_w2017f_prev, _w2017f_new), won_recent[2017]
+won_recent[2017] = [(None, None, n) for n in _w2017f_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
