@@ -4617,6 +4617,26 @@ assert _cur1983f in (_m1983f_prev, _m1983f_new), _cur1983f
 by_year[1983] = [{'year': 1983, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1983f_new)]
 men[_idx1983f[0]:_idx1983f[-1] + 1] = by_year[1983]
 
+# 1985 Women (Billy, Dec 28, 2026): "monica hall should be bumped up to 7 for 1985".
+# Monica Hall moves from #13 to #7. Monica Hall #13 -> #7; Kathleen O’Dell #7 -> #8; Barb Wickstrand #8 -> #9; Mary Harvey #9 -> #10; Lori Kats #10 -> #11; Lori Farber Taylor #11 -> #12; Joan Schockow #12 -> #13.
+# No keeper leaves the top 15. Cleared statuses and the 1985 Women Consider note in checked.json are unchanged.
+_w1985h2_prev = ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin', 'Kathleen O’Dell', 'Barb Wickstrand', 'Mary Harvey', 'Lori Kats', 'Lori Farber Taylor', 'Joan Schockow', 'Monica Hall', 'Kathy Kostic', 'Jan Holland']
+_w1985h2_new = ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin', 'Monica Hall', 'Kathleen O’Dell', 'Barb Wickstrand', 'Mary Harvey', 'Lori Kats', 'Lori Farber Taylor', 'Joan Schockow', 'Kathy Kostic', 'Jan Holland']
+assert len(_w1985h2_new) == 15 and len(set(_w1985h2_new)) == 15
+assert 1985 in won_hist and 1985 not in won_recent
+assert won_hist[1985] in (_w1985h2_prev, _w1985h2_new), won_hist[1985]
+won_hist[1985] = list(_w1985h2_new)
+
+# 1983 Women (Billy, Dec 28, 2026): "bump beth huber 1983 down to 6".
+# Beth Huber moves from #3 to #6. Kim Wyant #4 -> #3; Lisa Frumhoff #5 -> #4; Ellen Corliss #6 -> #5; Beth Huber #3 -> #6.
+# No keeper leaves the top 15. Cleared statuses and the 1983 Women Consider note in checked.json are unchanged.
+_w1983h2_prev = ['Joan Schockow', 'Mary Lou Breen', 'Beth Huber', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Ruth Harker', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall', 'Robyn Waltz', 'Mary Harvey']
+_w1983h2_new = ['Joan Schockow', 'Mary Lou Breen', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Beth Huber', 'Ruth Harker', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall', 'Robyn Waltz', 'Mary Harvey']
+assert len(_w1983h2_new) == 15 and len(set(_w1983h2_new)) == 15
+assert 1983 in won_hist and 1983 not in won_recent
+assert won_hist[1983] in (_w1983h2_prev, _w1983h2_new), won_hist[1983]
+won_hist[1983] = list(_w1983h2_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
