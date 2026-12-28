@@ -2036,6 +2036,9 @@
       ],
       "2024": [
         "Abby Smith"
+      ],
+      "2017": [
+        "Hope Solo"
       ]
     }
   },
@@ -2044,7 +2047,8 @@
       "Nick Riggio": 1965
     },
     "women": {
-      "Hope Solo": 2017
+      "Hope Solo": 2017,
+      "Caroline Stanley": 2017
     }
   }
 }
