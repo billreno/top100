@@ -4129,6 +4129,14 @@ _set_men_b2(1996,
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mark Dougherty', 'Mark Simpson', 'Jeff Causey', 'Bo Oshoniyi', 'Mike Ammann', 'Ian Feuer', 'Zach Thornton', 'Marcus Hahnemann', 'Jon Busch', 'Kevin Hartman'],
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mark Dougherty', 'Mark Simpson', 'Zach Thornton', 'Jeff Causey', 'Bo Oshoniyi', 'Mike Ammann', 'Ian Feuer', 'Marcus Hahnemann', 'Jon Busch', 'Kevin Hartman'])
 
+# Billy (Dec 27, 2026): 1997 Men final Top 15, all 15 cleared (15/15).
+# Final 1997 Men #1-#15 = Kasey Keller, Brad Friedel, Juergen Sommer, Mark Dodd, Tony Meola, Mike Ammann, Marcus Hahnemann, Mark Dougherty, Scott Garlick, David Kramer, Ian Feuer, Dave Salzwedel, Dusty Hudock, Kevin Hartman, Tom Presthus.
+# Dave Salzwedel, Dusty Hudock and Tom Presthus enter the top 15; displaced Jeff Causey, Mark Simpson and Bo Oshoniyi
+# leave it. 1997 Men Consider: Jeff Causey, Mark Simpson, Bo Oshoniyi, Zach Thornton, Joe Cannon, Matt Reis, Jon Busch, Tim Howard (kept in checked.json notes). Supersedes earlier 1997 Men overrides.
+_set_men_b2(1997,
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann', 'Mark Dougherty', 'Scott Garlick', 'David Kramer', 'Ian Feuer', 'Dave Salzwedel', 'Dusty Hudock', 'Kevin Hartman', 'Tom Presthus'],
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mike Ammann', 'Marcus Hahnemann', 'Mark Dougherty', 'Scott Garlick', 'David Kramer', 'Ian Feuer', 'Jeff Causey', 'Mark Simpson', 'Kevin Hartman', 'Bo Oshoniyi'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
