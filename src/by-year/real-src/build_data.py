@@ -4321,6 +4321,50 @@ _set_men_b2(1989,
      'Mark Dougherty', 'Tim Harris', 'Pat Johnston', 'Lou Cioffi', 'Kasey Keller', 'Anton Nistl', 'Scott Manning',
      'Jamie Swanner', 'P.J. Johns'])
 
+# Billy (Dec 28, 2026, t766u): "also robert burkhardt is bob burkard."
+# Permanent merge across all years into "Bob Burkard" (Encyclopedia #47). Keep the higher-ranked entry if both
+# appear in the same year. The duplicate stub card #469 was removed from encyclopedia-extra.json, and duplicate
+# Consider entries were removed from checked.json for 1942, 1943 and 1944 (Bob Burkard is already in those top 15s).
+def _merge_burkard(rows):
+    out = []
+    seen = set()
+    best = {}
+    for r in rows:
+        if r['name'] in ('Robert Burkhardt', 'Bob Burkard'):
+            y = r['year']
+            best[y] = min(best.get(y, r['rank']), r['rank'])
+    by_y = {}
+    for r in rows:
+        by_y.setdefault(r['year'], []).append(r)
+    changed = {r['year'] for r in rows if r['name'] == 'Robert Burkhardt'}
+    for y in changed:
+        kept = []
+        for r in sorted(by_y[y], key=lambda r: r['rank']):
+            if r['name'] in ('Robert Burkhardt', 'Bob Burkard'):
+                if y in seen:
+                    continue
+                seen.add(y)
+                r = dict(r, name='Bob Burkard')
+            kept.append(dict(r, rank=len(kept) + 1))
+        by_y[y] = kept
+    emitted = set()
+    for r in rows:
+        y = r['year']
+        if y not in changed:
+            out.append(r)
+        elif y not in emitted:
+            out.extend(by_y[y])
+            emitted.add(y)
+    return out
+
+men = _merge_burkard(men)
+for _y in list(by_year):
+    by_year[_y] = _merge_burkard(by_year[_y])
+
+# Billy (Dec 28, 2026, t767u): drop Steve Wisniewski and Herman Schmidtke from years before 1944.
+# Removed Herman Schmidtke* from 1941 Men Consider (checked.json). Neither was in a pre-1944 top 15.
+# Steve Wisniewski remains in 1945, 1946 and 1950 Consider.
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

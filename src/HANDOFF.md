@@ -390,10 +390,8 @@ Don't hand-edit the outputs.
 
 ## 11. Known flags
 
-- **Burkard / Burkhardt, 1945–51.** The men's yearly lists contain both **Bob Burkard** (1940–1960)
-  and **Robert Burkhardt** (1945 #15, 1946 #13, 1947 #11, 1948 #10, 1949 #9, 1950 #5, 1951 #5).
-  They may be the same keeper spelled two ways, which would mean duplicates in those years. This has
-  not been resolved. Ask Billy before merging them. "Robert Burkhardt" also has no age/team entry.
+- **Burkard / Burkhardt (resolved Dec 28, 2026).** Billy confirmed that Robert Burkhardt is **Bob Burkard**.
+  All years now use Bob Burkard, and the duplicate Encyclopedia stub #469 was removed in favor of card #47.
 - **Birth-year conflicts.** Where the sources disagree without a majority, the age shows `n/a`.
   These conflicts have not been reviewed one by one.
 - **Low team coverage.** Only about half of men's ranks 2–15 (728/1498) and about half of women's

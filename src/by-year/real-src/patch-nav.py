@@ -437,6 +437,10 @@ function gkNtStandoutIndexes(player, items) {
 </script>
 """
 
+# Dec 28, 2026: use the canonical name in the tournament roster; retain the reference alias for lookups.
+rep('keepers: ["Svend Engedahl", "Leroy Franks", "Robert Burkhardt"]',
+    'keepers: ["Svend Engedahl", "Leroy Franks", "Bob Burkard"]')
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
 
