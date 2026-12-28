@@ -4121,6 +4121,14 @@ assert 1985 in won_hist and 1985 not in won_recent
 assert won_hist[1985] in (_w1985h_prev, _w1985h_new), won_hist[1985]
 won_hist[1985] = list(_w1985h_new)
 
+# Billy (Dec 27, 2026, t702u): 1996 Men "move zach thornton 1996 below ian feuer and unclear him and everyone under him".
+# Zach Thornton moves from #8 to #12, immediately below Ian Feuer. Jeff Causey, Bo Oshoniyi, Mike Ammann and Ian Feuer
+# move up one spot to #8-#11. #1-#11 remain cleared; #12-#15 (Zach Thornton, Marcus Hahnemann, Jon Busch, Kevin Hartman)
+# are uncleared. Supersedes earlier 1996 Men overrides.
+_set_men_b2(1996,
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mark Dougherty', 'Mark Simpson', 'Jeff Causey', 'Bo Oshoniyi', 'Mike Ammann', 'Ian Feuer', 'Zach Thornton', 'Marcus Hahnemann', 'Jon Busch', 'Kevin Hartman'],
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Mark Dodd', 'Tony Meola', 'Mark Dougherty', 'Mark Simpson', 'Zach Thornton', 'Jeff Causey', 'Bo Oshoniyi', 'Mike Ammann', 'Ian Feuer', 'Marcus Hahnemann', 'Jon Busch', 'Kevin Hartman'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
