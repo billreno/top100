@@ -3590,9 +3590,9 @@ function drawRiver(){
       var injYrs = rrInjuredBetween(GENDER, k.name, a[0], b2[0]);
       var lx1 = rrX(a[0]), ly1 = rrY(a[1]), lx2 = rrX(b2[0]), ly2 = rrY(b2[1]);
       if(injYrs.length){
-        var iop = isA ? 1 : (active ? 0.45 : 0.85);
         el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6), "data-injured": injYrs.join(",")}, g);
-        rrInjuryMark(g, (lx1 + lx2) / 2, (ly1 + ly2) / 2, injYrs, iop, k.name);
+        /* Dec 27, 2026 (Billy, t654u): "i don't want to see an injury symbol unless it's of the selected gk" */
+        if(isA) rrInjuryMark(g, (lx1 + lx2) / 2, (ly1 + ly2) / 2, injYrs, 1, k.name);
       } else {
         el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6)}, g);
       }
