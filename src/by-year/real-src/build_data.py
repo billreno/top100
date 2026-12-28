@@ -4010,6 +4010,32 @@ assert 2017 in won_recent, sorted(won_recent)
 assert [s_[2] for s_ in won_recent[2017]] in (_w2017g_prev, _w2017g_new), won_recent[2017]
 won_recent[2017] = [(None, None, n) for n in _w2017g_new]
 
+# Billy (Dec 27, 2026, t656u-t675u): 1982 Women final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches: Schockow, Marianne Johnson, O'Dell, Wyant (#1-#4);
+# Harker > O'Hare > Huber > Easton (Batch 3); Breen, Ford > Harker, O'Hare (Batch 4, "ya");
+# Waltz > Hilberath > Judge > Easton (Batch 5); Waltz > Hilberath > Judge > Huber (Batch 6);
+# Harker, O'Hare > Waltz, Hilberath (Batch 7, "ya"); Frumhoff > Smith > Easton > Huber (Batch 8);
+# Frumhoff > Hilberath (Batch 9); O'Hare, Waltz > Frumhoff (Batch 10, "ya");
+# Kats > Burrows > Easton > Huber (Batch 11); Kats > Judge > Smith > Burrows (Batch 12);
+# Kats > Frumhoff (Batch 13); Kats > Waltz (Batch 14); Corliss > Burrows > Ticknor > Bedard (Batch 15);
+# Corliss > Judge (Batch 16); Frumhoff, Hilberath > Corliss (Batch 17, "ya").
+# Final 1982 Women #1-#15 = Joan Schockow, Marianne Johnson, Kelly O'Dell, Kim Wyant, Mary Lou Breen, Amy Ford,
+# Ruth Harker, Sue O'Hare, Lori Kats, Robyn Waltz, Lisa Frumhoff, Linda Hilberath, Ellen Corliss, Janet Judge, Alex Smith.
+# Amy Ford, Ellen Corliss, Janet Judge and Alex Smith enter the top 15; displaced Beth Huber, Jeanne Paul, Gina Burrows and
+# Monica Hall leave it. 1982 Women Consider: Gina Burrows, Tammie Easton, Beth Huber, Estey Ticknor, Sharon Bedard
+# (Jeanne Paul and Monica Hall had no verified 1982 play, so they are omitted). Ellen Corliss is also added to the
+# 1984 Women Consider note (t676u). Consider notes are kept in checked.json "notes".
+_w1982g_prev = ['Joan Schockow', 'Marianne Johnson', "Kelly O'Dell", 'Kim Wyant', 'Mary Lou Breen', 'Beth Huber',
+                "Sue O'Hare", 'Ruth Harker', 'Jeanne Paul', 'Robyn Waltz', 'Linda Hilberath', 'Lisa Frumhoff',
+                'Lori Kats', 'Gina Burrows', 'Monica Hall']
+_w1982g_new = ['Joan Schockow', 'Marianne Johnson', "Kelly O'Dell", 'Kim Wyant', 'Mary Lou Breen', 'Amy Ford',
+               'Ruth Harker', "Sue O'Hare", 'Lori Kats', 'Robyn Waltz', 'Lisa Frumhoff', 'Linda Hilberath',
+               'Ellen Corliss', 'Janet Judge', 'Alex Smith']
+assert len(_w1982g_new) == 15 and len(set(_w1982g_new)) == 15
+assert 1982 in won_hist
+assert won_hist[1982] in (_w1982g_prev, _w1982g_new), won_hist[1982]
+won_hist[1982] = list(_w1982g_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
