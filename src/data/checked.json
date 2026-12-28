@@ -1309,11 +1309,20 @@
       "Sue O'Hare"
     ],
     "1984": [
+      "Beth Huber",
+      "Ellen Corliss",
       "Gina Burrows",
+      "Jeanne Paul",
+      "Joan Schockow",
       "Kim Wyant",
+      "Linda Hilberath",
+      "Lisa Frumhoff",
+      "Lori Kats",
       "Mary Harvey",
       "Monica Hall",
+      "Robyn Waltz",
       "Ruth Harker",
+      "Sue O'Hare",
       "Tracee Whitley"
     ],
     "1985": [
@@ -2109,7 +2118,7 @@
       "2012": "Haley Kopmeyer, Bianca Henninger, Adrianna Franch, Emily Oliver",
       "1981": "Estey Ticknor, Sharon Bedard, Janet Raiche, Grace Cucchissi, Melanie Moreau, Priscilla Duffy, Ellen Corliss, Sue O'Hare, Molly Current, Ann Diamond",
       "1983": "Kelly O'Dell, Ann Diamond, Alex Smith, Janet Judge, Lori Kats",
-      "1984": "Lori Kats, Lori Farber Taylor, Estey Ticknor, Ellen Corliss",
+      "1984": "Kathy Kostic, Laura Skaza, Estey Ticknor, Kathleen O’Dell, Gretchen Zigante",
       "2004": "Jillian Loyden, Ashlyn Harris, Tyler Griffin, McCall Smith, Robyn Jones, Anna Picarelli",
       "2006": "Brittany Cameron, Michelle Betos, Robyn Jones, Anna Picarelli",
       "2007": "Brittany Cameron, Anna Picarelli",
@@ -2236,6 +2245,10 @@
         "Tyler Deric"
       ]
     },
-    "women": {}
+    "women": {
+      "1984": [
+        "Lori Farber Taylor"
+      ]
+    }
   }
 }

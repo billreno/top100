@@ -4651,6 +4651,17 @@ assert _cur2012h in (_m2012h_prev, _m2012h_new), _cur2012h
 by_year[2012] = [{'year': 2012, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2012h_new)]
 men[_idx2012h[0]:_idx2012h[-1] + 1] = by_year[2012]
 
+# 1984 Women (Billy, Dec 28, 2026): final top 15 from comparison batches; Mary Harvey above Robyn Waltz.
+# Lori Kats and Ellen Corliss enter the top 15; Kathleen O’Dell and Gretchen Zigante move to Consider.
+# All 15 cleared. Lori Farber Taylor has a 1984 career break in checked.json.
+# Supersedes earlier 1984 Women overrides.
+_w1984final_prev = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Mary Harvey', 'Kathleen O’Dell', 'Jeanne Paul', 'Robyn Waltz', 'Beth Huber', "Sue O'Hare", 'Gretchen Zigante', 'Linda Hilberath', 'Lisa Frumhoff', 'Joan Schockow']
+_w1984final_new = ['Kim Wyant', 'Ruth Harker', 'Monica Hall', 'Gina Burrows', 'Tracee Whitley', 'Lori Kats', 'Joan Schockow', 'Beth Huber', 'Lisa Frumhoff', 'Ellen Corliss', "Sue O'Hare", 'Linda Hilberath', 'Mary Harvey', 'Robyn Waltz', 'Jeanne Paul']
+assert len(_w1984final_new) == 15 and len(set(_w1984final_new)) == 15
+assert 1984 in won_hist and 1984 not in won_recent
+assert won_hist[1984] in (_w1984final_prev, _w1984final_new), won_hist[1984]
+won_hist[1984] = list(_w1984final_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
