@@ -3957,6 +3957,16 @@ assert 2004 not in won_recent
 assert won_hist[2004] in (_w2004f_prev, _w2004f_new), won_hist[2004]
 won_hist[2004] = list(_w2004f_new)
 
+# Billy (Dec 27, 2026, t640u): "(for other years, emily shaw should be emily Oleksiuk)".
+# Permanent rename, applied last so every women's year (1998 #15 and 2001 #5) outputs "Emily Oleksiuk",
+# matching 1999 #11 and 2000 #10. Encyclopedia card #52 "Emily Shaw (née Oleksiuk)" links both names.
+for _y in won_hist:
+    won_hist[_y] = ['Emily Oleksiuk' if n == 'Emily Shaw' else n for n in won_hist[_y]]
+for _y in won_hist_full:
+    won_hist_full[_y] = ['Emily Oleksiuk' if n == 'Emily Shaw' else n for n in won_hist_full[_y]]
+for _y in won_recent:
+    won_recent[_y] = [tuple(list(s_[:-1]) + ['Emily Oleksiuk']) if s_[-1] == 'Emily Shaw' else s_ for s_ in won_recent[_y]]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
