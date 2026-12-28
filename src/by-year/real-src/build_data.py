@@ -4057,6 +4057,24 @@ assert 2004 in won_hist
 assert won_hist[2004] in (_w2004g_prev, _w2004g_new), won_hist[2004]
 won_hist[2004] = list(_w2004g_new)
 
+# Billy (Dec 27, 2026): 1974 Men final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches: Rigby, Ivanow, Winter, Mayer, Messing, Nuttall (#1-#6);
+# Kuykendall > Bruce Brown > Tom Reynolds (Batch 8); Norm Wingert > George Taratsides > John Grasser (Batch 9);
+# Bruce Brown > Tom Reynolds > Arnie Mausser (Batch 7); Jokerst > Gary Allison > Jim May (#15 cutoff, Batch 10).
+# Final 1974 Men #1-#15 = Bob Rigby, Mike Ivanow, Mike Winter, Alan Mayer, Shep Messing, Bill Nuttall, Kurt Kuykendall,
+# Bruce Brown, Tom Reynolds, Norm Wingert, George Taratsides, John Grasser, Arnie Mausser, Mickey Cohen, Dave Jokerst.
+# Kurt Kuykendall, Bruce Brown, Tom Reynolds, George Taratsides and John Grasser enter the top 15; displaced Bill Mishalow,
+# Bob Stetler, Bruce Arena, Jim May and Pete Mannos leave it. 1974 Men Consider: Pete Mannos, Gene DuChateau, Matt Weiss,
+# Bill Mishalow, Gary Allison, Jim May, Bob Stetler, Bruce Arena, Winston DuBose (kept in checked.json notes).
+# No 1974 Men injury markers.
+_set_men_b2(1974,
+    ["Bob Rigby", "Mike Ivanow", "Mike Winter", "Alan Mayer", "Shep Messing", "Bill Nuttall", "Kurt Kuykendall",
+     "Bruce Brown", "Tom Reynolds", "Norm Wingert", "George Taratsides", "John Grasser", "Arnie Mausser", "Mickey Cohen",
+     "Dave Jokerst"],
+    ["Bob Rigby", "Mike Ivanow", "Mike Winter", "Alan Mayer", "Shep Messing", "Bill Nuttall", "Dave Jokerst",
+     "Norm Wingert", "Mickey Cohen", "Arnie Mausser", "Bill Mishalow", "Bob Stetler", "Bruce Arena", "Jim May",
+     "Pete Mannos"])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
