@@ -4030,28 +4030,59 @@ function discChecked(){
 function discIsInjured(g, name, y){
   return typeof rrIsInjured === "function" ? rrIsInjured(g, name, y) : false;
 }
-/* Dec 27, 2026 (Billy, t719u): "if the comparative year is completely cleared 1-15, give that gk's ranking that year a 16th
-   place and take the absolute value from it. However if the comparative year has uncleared gks, give that gk's ranking of that
-   year the best uncleared ranking." So a keeper unranked in an in-scope year counts as 16 when all 15 ranks of that year are
-   cleared, otherwise as that year's best (lowest-numbered) uncleared rank U (a rank with no listed keeper counts as uncleared).
-   Applies to any of A, B, C that is unranked; injured years and out-of-scope years stay excluded as before. */
-function discUnrankedValue(list, dn){
+/* Dec 28, 2026 (Billy, t720u): "for years that are getting compared where there are still uncleared gks, just take the gk's
+   place, counting up from the consider section. If they are the third name in consider, then their rank that year would be 18".
+   So a keeper unranked in an in-scope year Y counts as 16 when all 15 ranks of Y are cleared (short years 1943-1945 Men, with
+   fewer than 15 keepers, are never fully cleared). Otherwise Y's Consider list (notes[gender][Y], comma-separated) is used:
+   the k-th name in Consider counts as 15 + k (1st = 16, 2nd = 17, 3rd = 18, ...), and a keeper not in Consider counts one spot
+   past the end of Consider, 15 + Consider length + 1 (16 if Consider is empty). Consider names are matched after normalizing
+   whitespace and stripping a trailing "*", case-insensitively; names already in that year's top 15 are dropped first, as in the
+   displayed Consider block. Applies to any of A, B, C that is unranked; injured years and out-of-scope years stay excluded. */
+function discNormName(n){
+  return String(n || "").replace(/\s+/g, " ").trim().replace(/\*+$/, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+function discNotes(){
+  var el = document.getElementById("es-topgk-checked");
+  try { return (el ? JSON.parse(el.textContent).notes : null) || {}; } catch(e){ return {}; }
+}
+function discYearFullyCleared(list, dn){
   var cleared = {};
   (list || []).forEach(function(e){ if(e.rank >= 1 && e.rank <= 15 && e.name && dn.indexOf(e.name) >= 0) cleared[e.rank] = true; });
-  for(var rk = 1; rk <= 15; rk++) if(!cleared[rk]) return rk;   // best (lowest-numbered) uncleared rank
-  return 16;   // fully cleared 1-15
+  for(var rk = 1; rk <= 15; rk++) if(!cleared[rk]) return false;
+  return true;
+}
+function discConsiderList(g, y, list, notes){
+  var txt = ((notes && notes[g]) || {})[String(y)];
+  if(typeof txt !== "string") return [];
+  var top = {};
+  (list || []).forEach(function(e){ if(e.rank >= 1 && e.rank <= 15 && e.name) top[discNormName(e.name)] = 1; });
+  return txt.split(",").map(function(x){ return x.replace(/\s+/g, " ").trim(); })
+    .filter(function(x){ return x && !top[discNormName(x)]; });
+}
+function discUnrankedInfo(name, fully, consider){
+  if(fully) return { v: 16, why: "cleared" };
+  var want = discNormName(name);
+  for(var i = 0; i < consider.length; i++) if(discNormName(consider[i]) === want) return { v: 15 + i + 1, why: "consider", k: i + 1 };
+  return { v: 15 + consider.length + 1, why: "unlisted" };
+}
+function discOrdinal(k){
+  var t = k % 100, sfx = (t >= 11 && t <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[k % 10] || "th";
+  return k + sfx;
 }
 function discRows(){
   var out = [], saveG = GENDER, cdata = discChecked();
   ["men", "women"].forEach(function(g){
     if(!(DATA[g] || []).length) return;
     useModel(g);
-    var done = cdata[g] || {}, byYear = {}, yset = {}, unrankedVal = {}, discDone = (cdata.disc && cdata.disc[g]) || {};
+    var done = cdata[g] || {}, byYear = {}, yset = {}, yearFull = {}, yearConsider = {}, discDone = (cdata.disc && cdata.disc[g]) || {};
+    var notes = discNotes();   // t720u
     YEARS.forEach(function(y){
       yset[y] = true; byYear[y] = {};
       (rankings[y] || []).forEach(function(e){ if(e.rank >= 1 && e.rank <= 15 && e.name) byYear[y][e.name] = e.rank; });
-      unrankedVal[y] = discUnrankedValue(rankings[y], done[String(y)] || []);   // t719u
+      yearFull[y] = discYearFullyCleared(rankings[y], done[String(y)] || []);   // t720u
+      yearConsider[y] = discConsiderList(g, y, rankings[y], notes);           // t720u
     });
+    function unrankedInfo(n, y){ return yset[y] ? discUnrankedInfo(n, yearFull[y], yearConsider[y]) : { v: 16, why: "cleared" }; }
     YEARS.forEach(function(B){
       var names = {};
       [B - 1, B, B + 1].forEach(function(y){ var m = byYear[y]; if(m) Object.keys(m).forEach(function(n){ names[n] = 1; }); });
@@ -4059,14 +4090,15 @@ function discRows(){
       Object.keys(names).forEach(function(n){
         if(discIsInjured(g, n, B)) return;   // t628u: an injured year is not rated
         var a = (byYear[B - 1] && byYear[B - 1][n]) || null, b = byYear[B][n] || null, c = (byYear[B + 1] && byYear[B + 1][n]) || null;
-        var au = unrankedVal[B - 1] || 16, bu = unrankedVal[B] || 16, cu = unrankedVal[B + 1] || 16;   // t719u: surrogate ranks for unranked years
+        var ai = unrankedInfo(n, B - 1), bi = unrankedInfo(n, B), ci = unrankedInfo(n, B + 1);   // t720u: surrogate ranks for unranked years
+        var au = ai.v, bu = bi.v, cu = ci.v;
         var A = a || au, BB = b || bu, CC = c || cu;
         var hasPrev = !!yset[B - 1], hasNext = !!yset[B + 1];   // t616u: out-of-scope neighbor years are not counted
         var prevInj = discIsInjured(g, n, B - 1), nextInj = discIsInjured(g, n, B + 1);   // t628u: injured neighbor years are not counted
         if(prevInj) hasPrev = false;
         if(nextInj) hasNext = false;
         var status = b ? (dn.indexOf(n) >= 0 ? "Cleared" : "Unchecked") : "Gap";
-        out.push({ g: g, name: n, year: B, a: a, b: b, c: c, au: au, bu: bu, cu: cu, bv: BB, hasPrev: hasPrev, hasNext: hasNext, prevInj: prevInj, nextInj: nextInj,
+        out.push({ g: g, name: n, year: B, a: a, b: b, c: c, au: au, bu: bu, cu: cu, ai: ai, bi: bi, ci: ci, bv: BB, hasPrev: hasPrev, hasNext: hasNext, prevInj: prevInj, nextInj: nextInj,
           score: (hasPrev ? Math.abs(A - BB) : 0) + (hasNext ? Math.abs(BB - CC) : 0), status: status,
           discCleared: (discDone[String(B)] || []).indexOf(n) >= 0 });
       });
@@ -4120,12 +4152,14 @@ function discFiltered(){
   });
   return rows;
 }
-function discCell(v, inScope, injured, unrankedAs){
+function discCell(v, inScope, injured, unrankedAs, info){
   if(injured) return '<span class="inj" title="Injured that year (not counted)">Inj.</span>';
   if(inScope === false) return '<span title="Year outside this list\u2019s scope (not counted)">n/a</span>';
   if(v) return String(v);
-  var t = unrankedAs === 16 ? "Unranked (that year is fully cleared 1\u201315, so it counts as 16)"
-                            : "Unranked (counts as " + unrankedAs + ", that year\u2019s best uncleared rank)";
+  info = info || { why: "cleared" };
+  var t = info.why === "consider" ? "Unranked (" + discOrdinal(info.k) + " in Consider \u2014 counts as " + unrankedAs + ")"
+        : info.why === "unlisted" ? "Unranked (not in Consider \u2014 counts as " + unrankedAs + ")"
+        : "Unranked (cleared year \u2014 counts as " + unrankedAs + ")";
   return '<span title="' + t + '">&ndash;</span>';
 }
 function discSeg(name, opts, cur){
@@ -4139,7 +4173,7 @@ function renderDisc(){
   if(!host.getAttribute("data-built")){
     host.setAttribute("data-built", "1");
     host.innerHTML = '<h3>Year-to-Year Discontinuity</h3>' +
-      '<p class="sub">Score = |A &minus; B| + |B &minus; C|, where A = rank the year before, B = rank this year, C = rank the year after. An unranked year counts as 16 if that year is fully cleared 1&ndash;15, otherwise as that year\u2019s best (lowest-numbered) uncleared rank. A year before or after the list\u2019s scope (n/a) is not counted. An injured year is not listed, and an injured neighboring year (Inj.) is not counted. Includes every year, cleared or not. Click a name to open that keeper\u2019s Rank River.</p>' +
+      '<p class="sub">Score = |A &minus; B| + |B &minus; C|, where A = rank the year before, B = rank this year, C = rank the year after. An unranked year counts as 16 if that year is fully cleared 1&ndash;15; otherwise it counts from that year\u2019s Consider list (16 for 1st, 17 for 2nd, 18 for 3rd, etc., or one spot past Consider if unlisted). A year before or after the list\u2019s scope (n/a) is not counted. An injured year is not listed, and an injured neighboring year (Inj.) is not counted. Includes every year, cleared or not. Click a name to open that keeper\u2019s Rank River.</p>' +
       '<div class="ck-disc-bar">' +
         discSeg("g", [["all", "All"], ["men", "Men"], ["women", "Women"]], DISC.g) +
         discSeg("kind", [["all", "All rows"], ["ranked", "Ranked in B only"], ["gap", "Unranked gaps only"]], DISC.kind) +
@@ -4168,9 +4202,9 @@ function renderDiscBody(){
                   : '<button type="button" class="ck-disc-name plain" disabled title="No Rank River">' + esc(r.name) + '</button>';
     return '<tr><td><span class="rk">' + (i + 1) + '</span></td><td>' + nm + '</td>' +
       '<td>' + (r.g === "women" ? "Women" : "Men") + '</td><td class="ctr">' + r.year + '</td>' +
-      '<td class="ctr' + (r.a && r.hasPrev ? '' : ' un') + '">' + discCell(r.a, r.hasPrev, r.prevInj, r.au) + '</td>' +
-      '<td class="ctr' + (r.b ? '' : ' un') + '">' + discCell(r.b, true, false, r.bu) + '</td>' +
-      '<td class="ctr' + (r.c && r.hasNext ? '' : ' un') + '">' + discCell(r.c, r.hasNext, r.nextInj, r.cu) + '</td>' +
+      '<td class="ctr' + (r.a && r.hasPrev ? '' : ' un') + '">' + discCell(r.a, r.hasPrev, r.prevInj, r.au, r.ai) + '</td>' +
+      '<td class="ctr' + (r.b ? '' : ' un') + '">' + discCell(r.b, true, false, r.bu, r.bi) + '</td>' +
+      '<td class="ctr' + (r.c && r.hasNext ? '' : ' un') + '">' + discCell(r.c, r.hasNext, r.nextInj, r.cu, r.ci) + '</td>' +
       '<td class="num sc">' + r.score + '</td>' +
       '<td><span class="st ' + r.status.toLowerCase() + '">' + r.status + '</span>' +
       (r.discCleared ? ' <span class="st gap" title="Cleared from this table">Dismissed</span>' : '') + '</td></tr>';
