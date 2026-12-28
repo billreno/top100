@@ -4239,6 +4239,18 @@ _set_men_b2(2011,
     ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Kasey Keller', 'Nick Rimando', 'Tally Hall', 'Kevin Hartman', 'Matt Pickens',
      'Will Hesmer', 'Bill Hamid', 'Dan Kennedy', 'Jon Busch', 'Troy Perkins', 'Matt Reis', 'Joe Cannon'])
 
+# Billy (Dec 28, 2026): 2010 Men final Top 15, all 15 cleared (15/15).
+# Final 2010 Men #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Marcus Hahnemann, Nick Rimando, Troy Perkins, Kevin Hartman,
+# Jon Busch, Matt Pickens, David Yelldell, Kasey Keller, Will Hesmer, Zach Thornton, Sean Johnson, Bill Hamid.
+# David Yelldell enters the top 15 at #10; displaced Steve Clark (was #15)
+# moves to the front of the 2010 Men Consider note: Steve Clark (kept in checked.json notes -> men -> "2010").
+# Supersedes earlier 2010 Men overrides.
+_set_men_b2(2010,
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Nick Rimando', 'Troy Perkins', 'Kevin Hartman',
+     'Jon Busch', 'Matt Pickens', 'David Yelldell', 'Kasey Keller', 'Will Hesmer', 'Zach Thornton', 'Sean Johnson', 'Bill Hamid'],
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Nick Rimando', 'Troy Perkins', 'Kevin Hartman',
+     'Jon Busch', 'Matt Pickens', 'Will Hesmer', 'Kasey Keller', 'Zach Thornton', 'Sean Johnson', 'Bill Hamid', 'Steve Clark'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
