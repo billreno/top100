@@ -1203,7 +1203,6 @@
       "Walter Romanowicz"
     ],
     "1947": [
-      "Al Schaufelberger",
       "Albert Di'Orio",
       "Archie Strimel",
       "Bob Burkard",
@@ -1221,7 +1220,6 @@
     "1946": [
       "Albert Di'Orio",
       "Archie Strimel",
-      "Bob Yingling",
       "Chuck Tengler",
       "Frank Borghi",
       "Gene Olaff",
@@ -2057,7 +2055,7 @@
       "1940": "Bob Yingling, Phil Newman, Bob Denton, Tony Almeida, Joe Myshko, Roy Damitz*",
       "1941": "Bob Yingling, Phil Newman, Joe Myshko, Tony Almeida",
       "1942": "Bob Yingling, Charlie Bedogne, Joe Myshko",
-      "1943": "Joe Myshko, Ray Voltz, Bob Yingling, Tony Almeida",
+      "1943": "Joe Myshko, Ray Voltz, Bob Yingling, Tony Almeida, Gene Raboy",
       "1944": "Bob Yingling, Frank Borghi",
       "1945": "",
       "1948": "Phil Newman, Edward McGrath, Roger Pott, Irving Seymour, Nick Riggio",
@@ -2072,8 +2070,8 @@
       "2023": "Luis Barraza, Sean Johnson, David Bingham",
       "1920": "Jack Surgenor, Arthur Taylor, Tommy Whalen, Al Ramsay, Bobby Geudert",
       "1932": "Johnny Reder, Albert Zintl, Ted Elliott, John Richard Dillon, Earl Perloff, James Stewart, Harold Brindley Jr.",
-      "1946": "Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman, Steve Wisniewski*, Stanley Chesney",
-      "1947": "Tony Almeida, Mort Thau, Phil Newman, Nick Riggio, Stanley Chesney",
+      "1946": "Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman, Steve Wisniewski*, Stanley Chesney, Gene Raboy",
+      "1947": "Tony Almeida, Mort Thau, Phil Newman, Nick Riggio, Stanley Chesney, Gene Raboy",
       "1963": "Kevin O'Connell, Victor Gerley, Paul Freitag, Joe Machnik, Bob Johnson, Walter Kopczuk, Richard Trout, Ken Eklund, Timothy Tarpley, David Meyers",
       "1964": "Paul Freitag, Joe Machnik, Bob Johnson, Mike Spinello, Charlie Toth, John Garrison, Robert Levering, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo, Volker Bauerle*",
       "1965": "John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson, Gerald Vredenburgh, Rob Black, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski*",
@@ -2226,7 +2224,8 @@
         "John Bryndza"
       ],
       "1945": [
-        "Gene Olaff"
+        "Gene Olaff",
+        "Gene Raboy"
       ]
     },
     "women": {}
