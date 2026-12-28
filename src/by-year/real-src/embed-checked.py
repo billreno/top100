@@ -7,6 +7,7 @@ src = os.path.join(here, "..", "..", "data", "checked.json")
 d = json.load(open(src, encoding="utf-8")) if os.path.exists(src) else {}
 _dc = d.get("discontinuityCleared") or {}
 _inj = d.get("injured") or {}
+_ret = d.get("retiredAfter") or {}
 d = {"men": d.get("men", {}), "women": d.get("women", {}), "notes": d.get("notes") or {"men": {}, "women": {}}}  # Round 8: notes under Check columns
 # Dec 27, 2026 (Billy, t623u): "clear bendik from Year-to-Year Discontinuity table" - rows dismissed from that table,
 # kept in checked.json as "discontinuityCleared": {"men": {"2017": ["Joe Bendik"]}, "women": {}}.
@@ -14,6 +15,10 @@ d["discontinuityCleared"] = {"men": _dc.get("men") or {}, "women": _dc.get("wome
 # Dec 27, 2026 (Billy, t628u): injury years (Rank River red dotted gap + medical cross; not counted in the Discontinuity table),
 # kept in checked.json as "injured": {"men": {}, "women": {"2014": ["Adrianna Franch"]}}.
 d["injured"] = {"men": _inj.get("men") or {}, "women": _inj.get("women") or {}}
+# Dec 28, 2026 (Billy, t724u): "nick riggio retired after 1965 so his 1966 year shouldn't count" - retirement years,
+# kept in checked.json as "retiredAfter": {"men": {"Nick Riggio": 1965}, "women": {}}. Years after the retirement year are not
+# counted in the Year-to-Year Discontinuity table (not listed as rows; shown as "Ret." as a neighboring year, with no penalty).
+d["retiredAfter"] = {"men": _ret.get("men") or {}, "women": _ret.get("women") or {}}
 lut = json.dumps(d, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 assert "</" + "script" not in lut
 p = os.path.join(here, "template-real.html")

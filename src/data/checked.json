@@ -2031,5 +2031,11 @@
         "Abby Smith"
       ]
     }
+  },
+  "retiredAfter": {
+    "men": {
+      "Nick Riggio": 1965
+    },
+    "women": {}
   }
 }

@@ -48,6 +48,9 @@ def load_checked():
     # Dec 27, 2026 (t628u): keep injury years across check.py saves.
     if "injured" in d:
         out["injured"] = d["injured"]
+    # Dec 28, 2026 (t724u): keep retirement years across check.py saves.
+    if "retiredAfter" in d:
+        out["retiredAfter"] = d["retiredAfter"]
     return out
 
 def save_checked(d):
@@ -64,6 +67,8 @@ def save_checked(d):
             out["discontinuityCleared"] = d["discontinuityCleared"]
         if "injured" in d:
             out["injured"] = d["injured"]
+        if "retiredAfter" in d:
+            out["retiredAfter"] = d["retiredAfter"]
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
