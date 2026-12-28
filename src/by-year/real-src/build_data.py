@@ -4194,6 +4194,19 @@ _set_men_b2(1973,
     ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Gary Allison', 'Dave Jokerst', 'Mickey Cohen',
      'Bill Nuttall', 'Alan Mayer', 'Bruce Arena', 'Chuck Zorumski', 'Frank Tusinski', 'Jim May', 'Gene DuChateau'])
 
+# Billy (Dec 28, 2026): 2009 Men final Top 15, all 15 cleared (15/15).
+# Final 2009 Men #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Nick Rimando, Marcus Hahnemann, Zach Thornton, Jon Busch, Troy Perkins,
+# Kasey Keller, Joe Cannon, Matt Reis, Kevin Hartman, Luis Robles, David Yelldell, Matt Pickens.
+# Luis Robles (2009 Men Consider note) and David Yelldell enter the top 15; displaced Andy Gruenebaum (was #13) and Will Hesmer (was #15)
+# move to the front of the 2009 Men Consider note: Will Hesmer, Andy Gruenebaum, Dan Kennedy, Steve Clark, Bill Hamid, Stefan Frei
+# (kept in checked.json notes -> men -> "2009"). Dan Kennedy gets the 2009 injury icon (checked.json injured -> men -> "2009").
+# Supersedes earlier 2009 Men overrides.
+_set_men_b2(2009,
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'Marcus Hahnemann', 'Zach Thornton', 'Jon Busch', 'Troy Perkins',
+     'Kasey Keller', 'Joe Cannon', 'Matt Reis', 'Kevin Hartman', 'Luis Robles', 'David Yelldell', 'Matt Pickens'],
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'Marcus Hahnemann', 'Zach Thornton', 'Jon Busch', 'Kasey Keller',
+     'Joe Cannon', 'Matt Reis', 'Kevin Hartman', 'Matt Pickens', 'Andy Gruenebaum', 'Troy Perkins', 'Will Hesmer'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
