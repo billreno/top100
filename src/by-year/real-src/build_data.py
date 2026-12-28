@@ -4590,6 +4590,33 @@ for _y, _fill in _mcclure_fill.items():
     by_year[_y] = [{'year': _y, 'rank': i + 1, 'name': n} for i, n in enumerate(_new)]
     men[_idx[0]:_idx[-1] + 1] = by_year[_y]
 
+# 1983 Men (Billy, Dec 28, 2026): final #1-#15 = Winston DuBose, Arnie Mausser, David Brcic, Victor Nogueira,
+# Alan Mayer, Dragan Radovich, Jim Gorsek, Shep Messing, Tad DeLorm, Ed Gettemeier, Randy Phillips, Billy Phillips,
+# Scott Manning, Keith Van Eron, Bob Rigby. All 15 cleared (15/15). #1-#3 unchanged.
+# Victor Nogueira moves from #7 to #4 and Alan Mayer from #4 to #5 (Billy: "Victor Nogueira #4, Alan Mayer #5");
+# Dragan Radovich #6 -> #6, Jim Gorsek #8 -> #7, Bob Rigby #5 -> #15. Shep Messing, Tad DeLorm and Billy Phillips
+# (1983 Men Consider note) and Ed Gettemeier (#15), Randy Phillips, Scott Manning and Keith Van Eron (unlisted)
+# enter the list. Displaced Lou Cioffi (was #9), Paul Coffee (was #10), David Vanole (was #11), Tim Harris
+# (was #12), P.J. Johns (was #13) and Jim May (was #14) move to the 1983 Men Consider note, with #16 Joe Papaleo
+# and the remaining Consider keepers:
+# Joe Papaleo, Bill Mishalow, Tim Harris, Paul Coffee, Jamie Swanner, Lou Cioffi, P.J. Johns, David Vanole,
+# Gary Allison, Skip Gilbert, Jim May (kept in checked.json notes -> men -> "1983").
+# Jim Tietjens is recorded as injured in 1983 (February 1983 knee surgery; checked.json injured -> men -> "1983").
+# Supersedes the Dec 18/Dec 24, 2026 t108u/t197u 1983 Men override.
+_m1983f_prev = ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Dragan Radovich',
+               'Victor Nogueira', 'Jim Gorsek', 'Lou Cioffi', 'Paul Coffee', 'David Vanole', 'Tim Harris',
+               'P.J. Johns', 'Jim May', 'Ed Gettemeier']
+_m1983f_new = ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Dragan Radovich',
+               'Jim Gorsek', 'Shep Messing', 'Tad DeLorm', 'Ed Gettemeier', 'Randy Phillips', 'Billy Phillips',
+               'Scott Manning', 'Keith Van Eron', 'Bob Rigby']
+assert len(_m1983f_new) == 15 and len(set(_m1983f_new)) == 15
+_idx1983f = [i for i, r in enumerate(men) if r['year'] == 1983]
+assert len(_idx1983f) == 15 and _idx1983f == list(range(_idx1983f[0], _idx1983f[-1] + 1)), _idx1983f
+_cur1983f = [men[i]['name'] for i in sorted(_idx1983f, key=lambda i: men[i]['rank'])]
+assert _cur1983f in (_m1983f_prev, _m1983f_new), _cur1983f
+by_year[1983] = [{'year': 1983, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1983f_new)]
+men[_idx1983f[0]:_idx1983f[-1] + 1] = by_year[1983]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
