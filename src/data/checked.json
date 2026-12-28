@@ -2011,7 +2011,11 @@
     "women": {}
   },
   "injured": {
-    "men": {},
+    "men": {
+      "2024": [
+        "JT Marcinkowski"
+      ]
+    },
     "women": {
       "2014": [
         "Adrianna Franch"
