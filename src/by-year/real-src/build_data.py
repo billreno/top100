@@ -4251,6 +4251,13 @@ _set_men_b2(2010,
     ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Marcus Hahnemann', 'Nick Rimando', 'Troy Perkins', 'Kevin Hartman',
      'Jon Busch', 'Matt Pickens', 'Will Hesmer', 'Kasey Keller', 'Zach Thornton', 'Sean Johnson', 'Bill Hamid', 'Steve Clark'])
 
+# Billy (Dec 28, 2026, t741u): 1992 Men move Marcus Hahnemann off #10 to the bottom of 1992 Consider;
+# #11-#15 move up to #10-#14; Scott Garlick (1992 Men Consider note) in at #15. Checked status unchanged.
+# Supersedes earlier 1992 Men overrides.
+_set_men_b2(1992,
+    ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer', 'Victor Nogueira', 'Nicky Broujos', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson', 'Kevin Hartman', 'Scott Garlick'],
+    ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer', 'Victor Nogueira', 'Nicky Broujos', 'Marcus Hahnemann', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson', 'Kevin Hartman'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
