@@ -4258,6 +4258,22 @@ _set_men_b2(1992,
     ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer', 'Victor Nogueira', 'Nicky Broujos', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson', 'Kevin Hartman', 'Scott Garlick'],
     ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer', 'Victor Nogueira', 'Nicky Broujos', 'Marcus Hahnemann', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson', 'Kevin Hartman'])
 
+# Billy (Dec 28, 2026): 1993 Men final Top 15, all 15 cleared (15/15).
+# Final 1993 Men #1-#15 = Tony Meola, Brad Friedel, Kasey Keller, Juergen Sommer, Mark Dodd, Mark Dougherty, Ian Feuer,
+# Jim St. Andre, Victor Nogueira, Jamie Swanner, Nicky Broujos, Joe Papaleo, Jim Gorsek, Bill Andracki, Kris Peat.
+# Jim St. Andre, Joe Papaleo, Jim Gorsek and Kris Peat enter the top 15;
+# displaced Tim Deck (was #15) moves to the front of the 1993 Men Consider note.
+# Billy dropped Jeff Duback (was #14), Pat Johnston (was #10), Matt Reis, Matthew Olson and Justin Bryant for 1993 only.
+# 1993 Men Consider note: Tim Deck, Bo Oshoniyi, Marcus Hahnemann, Zach Thornton, P.J. Johns, Tony Pierce, Jeff Causey,
+# Kyle Krpata, Mike Ammann, Dusty Hudock, Joe Cannon, Kevin Hartman, Tom Presthus (kept in checked.json notes -> men -> "1993").
+# Mark Simpson (was #13) gets the 1993 injury icon (checked.json injured -> men -> "1993").
+# Supersedes earlier 1993 Men overrides.
+_set_men_b2(1993,
+    ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Mark Dougherty', 'Ian Feuer',
+     'Jim St. Andre', 'Victor Nogueira', 'Jamie Swanner', 'Nicky Broujos', 'Joe Papaleo', 'Jim Gorsek', 'Bill Andracki', 'Kris Peat'],
+    ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Mark Dougherty', 'Ian Feuer',
+     'Nicky Broujos', 'Bill Andracki', 'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback', 'Tim Deck'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
