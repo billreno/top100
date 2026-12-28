@@ -9,6 +9,7 @@ _dc = d.get("discontinuityCleared") or {}
 _inj = d.get("injured") or {}
 _ret = d.get("retiredAfter") or {}
 _mat = d.get("maternity") or {}
+_mil = d.get("military") or {}
 d = {"men": d.get("men", {}), "women": d.get("women", {}), "notes": d.get("notes") or {"men": {}, "women": {}}}  # Round 8: notes under Check columns
 # Dec 27, 2026 (Billy, t623u): "clear bendik from Year-to-Year Discontinuity table" - rows dismissed from that table,
 # kept in checked.json as "discontinuityCleared": {"men": {"2017": ["Joe Bendik"]}, "women": {}}.
@@ -25,6 +26,11 @@ d["retiredAfter"] = {"men": _ret.get("men") or {}, "women": _ret.get("women") or
 # Rank River shows a purple heart badge on the selected keeper's gap spanning a maternity year; the Year-to-Year Discontinuity table
 # does not list a maternity year, and shows it as "Mat." (not counted) as a neighboring year.
 d["maternity"] = {"men": _mat.get("men") or {}, "women": _mat.get("women") or {}}
+# Dec 28, 2026 (Billy, t123u): "we need a military service icon like the injury one for gene olaff's 1945 season" - military
+# service years, kept in checked.json as "military": {"men": {"1945": ["Gene Olaff"]}, "women": {}} (keyed by year, like "injured").
+# Rank River shows an olive-green star badge on the selected keeper's gap spanning a military service year; the Year-to-Year
+# Discontinuity table does not list a military service year, and shows it as "Mil." (not counted) as a neighboring year.
+d["military"] = {"men": _mil.get("men") or {}, "women": _mil.get("women") or {}}
 lut = json.dumps(d, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 assert "</" + "script" not in lut
 p = os.path.join(here, "template-real.html")
