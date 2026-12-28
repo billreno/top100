@@ -4274,6 +4274,22 @@ _set_men_b2(1993,
     ['Tony Meola', 'Brad Friedel', 'Kasey Keller', 'Juergen Sommer', 'Mark Dodd', 'Mark Dougherty', 'Ian Feuer',
      'Nicky Broujos', 'Bill Andracki', 'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Mark Simpson', 'Jeff Duback', 'Tim Deck'])
 
+# Billy (Dec 28, 2026, t754u): 1990 Men final Top 15, all 15 cleared (15/15).
+# Final 1990 Men #1-#15 = Tony Meola, Kasey Keller, David Vanole, Mark Dodd, Dale Caya, Arnie Mausser, Mark White,
+# Winston DuBose, Anton Nistl, Mark Dougherty, Jeff Duback, Nicky Broujos, Mark Simpson, Pat Johnston, Dragan Radovich.
+# Dale Caya, Arnie Mausser, Winston DuBose, Anton Nistl, Mark Dougherty and Mark Simpson enter the top 15;
+# displaced Victor Nogueira (was #9), Jamie Swanner (was #10), Joe Papaleo (was #11), P.J. Johns (was #12),
+# Scott Manning (was #13) and Charles Arndt (was #14) move to the 1990 Men Consider note.
+# Billy (t755u): "you don't need 16+ actually" - the other 16+ candidates from the ranking tool are not added to Consider.
+# 1990 Men Consider note: Juergen Sommer, Jamie Swanner, Victor Nogueira, Charles Arndt, Joe Papaleo, David Brcic,
+# P.J. Johns, Scott Manning, Brad Friedel, Marcus Hahnemann (kept in checked.json notes -> men -> "1990").
+# Supersedes earlier 1990 Men overrides.
+_set_men_b2(1990,
+    ['Tony Meola', 'Kasey Keller', 'David Vanole', 'Mark Dodd', 'Dale Caya', 'Arnie Mausser', 'Mark White',
+     'Winston DuBose', 'Anton Nistl', 'Mark Dougherty', 'Jeff Duback', 'Nicky Broujos', 'Mark Simpson', 'Pat Johnston', 'Dragan Radovich'],
+    ['Tony Meola', 'Kasey Keller', 'David Vanole', 'Mark Dodd', 'Nicky Broujos', 'Jeff Duback', 'Mark White',
+     'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Joe Papaleo', 'P.J. Johns', 'Scott Manning', 'Charles Arndt', 'Dragan Radovich'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
