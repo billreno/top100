@@ -4168,6 +4168,20 @@ _set_men_b2(1965,
     ['Victor Gerley', 'Uwe Schwart', 'Gary DeLong', 'Nick Riggio', 'Hank Noga', 'Paul Freitag', 'Sandy Feher', 'Joe Machnik', 'Dave Robben', 'Dave Wilson', 'Timothy Tarpley', 'Frank Mangiola', 'John Petronis', 'Thomas Allen', 'Don Brennan'],
     ['Victor Gerley', 'Uwe Schwart', 'Paul Freitag', 'Gary DeLong', 'Joe Machnik', 'Don Brennan', 'Sandy Feher', 'John Cotton', 'Mike Spinello', 'Thomas Allen', 'Mike Ivanow', 'John Garrison', 'George Scipione', 'Ted Isaacson', 'Gerald Vredenburgh'])
 
+# Billy (Dec 27, 2026, t718u): "put sue wall at 15 and clear her for 1993."
+# Sue Wall enters 1993 Women at #15 and is cleared. Maja Hansen (was #15) moves to the 1993 Women Consider note
+# (kept in checked.json notes -> women -> "1993"). #1-#14 and all other cleared statuses unchanged.
+_w1993s_prev = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry', 'Jen Mead',
+     'Shelley Finger', 'Skye Eddy', 'Karen Romero', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger', 'Janine Szpara',
+     'Maja Hansen']
+_w1993s_new = ['Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Amy Griffin', 'Karen Richter', 'Briana Scurry', 'Jen Mead',
+     'Shelley Finger', 'Skye Eddy', 'Karen Romero', 'Erin Fahey', 'Tracy Noonan', 'Jen Grissinger', 'Janine Szpara',
+     'Sue Wall']
+assert len(_w1993s_new) == 15 and len(set(_w1993s_new)) == 15
+assert 1993 in won_hist, sorted(won_hist)
+assert won_hist[1993] in (_w1993s_prev, _w1993s_new), won_hist[1993]
+won_hist[1993] = list(_w1993s_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
