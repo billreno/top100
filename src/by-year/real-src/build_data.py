@@ -3999,6 +3999,17 @@ assert 2005 not in won_recent
 assert won_hist[2005] in (_w2005g_prev, _w2005g_new), won_hist[2005]
 won_hist[2005] = list(_w2005g_new)
 
+# Billy (Dec 27, 2026, t653u): 2017 Women "2017. abby smith to 10 but keep her uncleared. unclear haracic at 11 ."
+# Abby Smith enters from the 2017 Women Consider note at #10 (uncleared). Previous #10-#14 shift to #11-#15;
+# Didi Haracic moves to #11 and is uncleared. Audrey Baldwin (was #15) leaves the top 15 and remains in Consider,
+# where she was already listed. Abby Smith is removed from Consider. #1-#9 remain cleared.
+_w2017g_prev = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart', 'Michelle Betos', 'Aubrey Kingsbury', 'Libby Stout', 'Brittany Cameron', 'Didi Haracic', 'Adelaide Gay', 'Lindsey Harris', 'Katie Fraine', 'Rebecca Ritchie', 'Audrey Baldwin']
+_w2017g_new = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart', 'Michelle Betos', 'Aubrey Kingsbury', 'Libby Stout', 'Brittany Cameron', 'Abby Smith', 'Didi Haracic', 'Adelaide Gay', 'Lindsey Harris', 'Katie Fraine', 'Rebecca Ritchie']
+assert len(_w2017g_new) == 15 and len(set(_w2017g_new)) == 15
+assert 2017 in won_recent, sorted(won_recent)
+assert [s_[2] for s_ in won_recent[2017]] in (_w2017g_prev, _w2017g_new), won_recent[2017]
+won_recent[2017] = [(None, None, n) for n in _w2017g_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
