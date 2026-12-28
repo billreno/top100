@@ -4182,6 +4182,18 @@ assert 1993 in won_hist, sorted(won_hist)
 assert won_hist[1993] in (_w1993s_prev, _w1993s_new), won_hist[1993]
 won_hist[1993] = list(_w1993s_new)
 
+# Billy (Dec 28, 2026): 1973 Men final Top 15, all 15 cleared (15/15).
+# Final 1973 Men #1-#15 = Bob Rigby, Mike Winter, Mike Ivanow, Norm Wingert, Shep Messing, Tony DiCicco, Dave Jokerst, Mickey Cohen, Bill Nuttall,
+# Frank Tusinski, Kurt Kuykendall, George Taratsides, Alan Mayer, Pete Mannos, Gary Allison.
+# Tony DiCicco, Kurt Kuykendall, George Taratsides and Pete Mannos enter the top 15; displaced Chuck Zorumski, Bruce Arena, Jim May and Gene DuChateau
+# move to the 1973 Men Consider note: Chuck Zorumski, Bruce Arena, Jim May, Gene DuChateau, Arnie Mausser, Bill Mishalow, Bob Stetler, Matt Weiss, John Grasser
+# (kept in checked.json notes -> men -> "1973"). Supersedes earlier 1973 Men overrides.
+_set_men_b2(1973,
+    ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Tony DiCicco', 'Dave Jokerst', 'Mickey Cohen',
+     'Bill Nuttall', 'Frank Tusinski', 'Kurt Kuykendall', 'George Taratsides', 'Alan Mayer', 'Pete Mannos', 'Gary Allison'],
+    ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Gary Allison', 'Dave Jokerst', 'Mickey Cohen',
+     'Bill Nuttall', 'Alan Mayer', 'Bruce Arena', 'Chuck Zorumski', 'Frank Tusinski', 'Jim May', 'Gene DuChateau'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
