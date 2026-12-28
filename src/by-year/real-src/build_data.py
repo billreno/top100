@@ -4092,6 +4092,25 @@ _set_men_b2(1984,
      "Jamie Swanner", "Lou Cioffi", "Dragan Radovich", "Bob Rigby", "P.J. Johns", "Ed Gettemeier", "Tim Harris",
      "Jim May"])
 
+# Billy (Dec 27, 2026): 1981 Women final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches: Kats > Huber > Perrault (Batch 2); Judge > Smith > Perrault (Batch 1);
+# Kats > Huber > Judge (Batch 3). #1-#10 unchanged.
+# Final 1981 Women #1-#15 = Mary Lou Breen, Marianne Johnson, Joan Schockow, Robyn Waltz, Amy Ford, Kelly O'Dell,
+# Cindy Hickel, Barb Mahon, Patti Cox, Roxann Donatini, Lori Kats, Beth Huber, Janet Judge, Alex Smith, Terry Perrault.
+# Lori Kats, Beth Huber and Janet Judge enter the top 15; displaced Estey Ticknor, Melanie Moreau and Grace Cucchissi
+# leave it. 1981 Women Consider: Estey Ticknor, Sharon Bedard, Janet Raiche, Grace Cucchissi, Melanie Moreau,
+# Priscilla Duffy, Ellen Corliss, Sue O'Hare, Molly Current, Ann Diamond (kept in checked.json notes). No 1981 injury markers.
+_w1981g_prev = ['Mary Lou Breen', 'Marianne Johnson', 'Joan Schockow', 'Robyn Waltz', 'Amy Ford', "Kelly O'Dell",
+               'Cindy Hickel', 'Barb Mahon', 'Patti Cox', 'Roxann Donatini', 'Alex Smith', 'Terry Perrault',
+               'Estey Ticknor', 'Melanie Moreau', 'Grace Cucchissi']
+_w1981g_new = ['Mary Lou Breen', 'Marianne Johnson', 'Joan Schockow', 'Robyn Waltz', 'Amy Ford', "Kelly O'Dell",
+              'Cindy Hickel', 'Barb Mahon', 'Patti Cox', 'Roxann Donatini', 'Lori Kats', 'Beth Huber',
+              'Janet Judge', 'Alex Smith', 'Terry Perrault']
+assert len(_w1981g_new) == 15 and len(set(_w1981g_new)) == 15
+assert 1981 in won_hist
+assert won_hist[1981] in (_w1981g_prev, _w1981g_new), won_hist[1981]
+won_hist[1981] = list(_w1981g_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
