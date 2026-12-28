@@ -4567,6 +4567,29 @@ assert _cur1944f in (_m1944f_prev, _m1944f_new), _cur1944f
 by_year[1944] = [{'year': 1944, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1944f_new)]
 men[_idx1944f[0]:_idx1944f[-1] + 1] = by_year[1944]
 
+# 1922-1928 Men (Billy, Dec 28, 2026): remove "John McClure" (no historical record of a 1920s U.S. goalkeeper
+# by that name; distinct from the real ASL keeper Dave McClure, who is untouched). Keepers ranked below him shift up
+# one place, and #15 is filled with the first keeper from that year's Men Consider note (checked.json notes -> men):
+# 1922-1925 Bobby Geudert, 1926 Arthur Taylor, 1927 Johnny Reder, 1928 Peter Renzulli. The promoted keepers stay
+# unchecked. "John McClure" is also removed from the 1929 Men Consider note, from age-team.json and from
+# encyclopedia-extra.json (card rank 398).
+_mcclure_fill = {1922: 'Bobby Geudert', 1923: 'Bobby Geudert', 1924: 'Bobby Geudert', 1925: 'Bobby Geudert',
+                1926: 'Arthur Taylor', 1927: 'Johnny Reder', 1928: 'Peter Renzulli'}
+for _y, _fill in _mcclure_fill.items():
+    _idx = [i for i, r in enumerate(men) if r['year'] == _y]
+    assert len(_idx) == 15 and _idx == list(range(_idx[0], _idx[-1] + 1)), (_y, _idx)
+    _cur = [men[i]['name'] for i in sorted(_idx, key=lambda i: men[i]['rank'])]
+    if 'John McClure' in _cur:
+        _new = [n for n in _cur if n != 'John McClure']
+        assert _fill not in _new, (_y, _new)
+        _new.append(_fill)
+    else:
+        _new = _cur
+        assert _cur[-1] == _fill and 'John McClure' not in _cur, (_y, _cur)
+    assert len(_new) == 15 and len(set(_new)) == 15
+    by_year[_y] = [{'year': _y, 'rank': i + 1, 'name': n} for i, n in enumerate(_new)]
+    men[_idx[0]:_idx[-1] + 1] = by_year[_y]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
