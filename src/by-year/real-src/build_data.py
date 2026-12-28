@@ -4637,6 +4637,20 @@ assert 1983 in won_hist and 1983 not in won_recent
 assert won_hist[1983] in (_w1983h2_prev, _w1983h2_new), won_hist[1983]
 won_hist[1983] = list(_w1983h2_new)
 
+# 2012 Men (Billy, Dec 28, 2026): reordered through comparison batches; Bill Hamid moves from #5 to #13.
+# Dan Kennedy #7 -> #5; Jon Busch #8 -> #6; Andy Gruenebaum #9 -> #7; Joe Cannon #10 -> #8; Kevin Hartman #11 -> #9; Matt Pickens #12 -> #10; Tally Hall #13 -> #11; Troy Perkins #14 -> #12; Bill Hamid #5 -> #13; Sean Johnson #6 -> #14.
+# No keeper leaves the top 15. All 15 remain cleared; the 2012 Men Consider note in checked.json is unchanged.
+# Supersedes the Dec 22, 2026 2012 Men override.
+_m2012h_prev = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Bill Hamid', 'Sean Johnson', 'Dan Kennedy', 'Jon Busch', 'Andy Gruenebaum', 'Joe Cannon', 'Kevin Hartman', 'Matt Pickens', 'Tally Hall', 'Troy Perkins', 'Steve Clark']
+_m2012h_new = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Dan Kennedy', 'Jon Busch', 'Andy Gruenebaum', 'Joe Cannon', 'Kevin Hartman', 'Matt Pickens', 'Tally Hall', 'Troy Perkins', 'Bill Hamid', 'Sean Johnson', 'Steve Clark']
+assert len(_m2012h_new) == 15 and len(set(_m2012h_new)) == 15 and sorted(_m2012h_new) == sorted(_m2012h_prev)
+_idx2012h = [i for i, r in enumerate(men) if r['year'] == 2012]
+assert len(_idx2012h) == 15 and _idx2012h == list(range(_idx2012h[0], _idx2012h[-1] + 1)), _idx2012h
+_cur2012h = [men[i]['name'] for i in sorted(_idx2012h, key=lambda i: men[i]['rank'])]
+assert _cur2012h in (_m2012h_prev, _m2012h_new), _cur2012h
+by_year[2012] = [{'year': 2012, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2012h_new)]
+men[_idx2012h[0]:_idx2012h[-1] + 1] = by_year[2012]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
