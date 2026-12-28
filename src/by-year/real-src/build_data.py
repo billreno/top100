@@ -4225,6 +4225,20 @@ assert 2017 in won_recent, sorted(won_recent)
 assert [s_[2] for s_ in won_recent[2017]] in (_w2017f_prev, _w2017f_new), won_recent[2017]
 won_recent[2017] = [(None, None, n) for n in _w2017f_new]
 
+# Billy (Dec 28, 2026): 2011 Men final Top 15, all 15 cleared (15/15).
+# Final 2011 Men #1-#15 = Tim Howard, Brad Friedel, Brad Guzan, Nick Rimando, David Yelldell, Marcus Hahnemann, Troy Perkins,
+# Dan Kennedy, Matt Pickens, Jon Busch, Tally Hall, Kevin Hartman, Kasey Keller, Luis Robles, Sean Johnson.
+# David Yelldell, Marcus Hahnemann, Luis Robles and Sean Johnson (2011 Men Consider note) enter the top 15;
+# displaced Bill Hamid (was #10), Will Hesmer (was #9), Joe Cannon (was #15) and Matt Reis (was #14)
+# move to the front of the 2011 Men Consider note: Bill Hamid, Will Hesmer, Joe Cannon, Matt Reis, Steve Clark, Brad Knighton
+# (kept in checked.json notes -> men -> "2011"). Zach Thornton gets the 2011 injury icon (checked.json injured -> men -> "2011").
+# Supersedes earlier 2011 Men overrides.
+_set_men_b2(2011,
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'David Yelldell', 'Marcus Hahnemann', 'Troy Perkins',
+     'Dan Kennedy', 'Matt Pickens', 'Jon Busch', 'Tally Hall', 'Kevin Hartman', 'Kasey Keller', 'Luis Robles', 'Sean Johnson'],
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Kasey Keller', 'Nick Rimando', 'Tally Hall', 'Kevin Hartman', 'Matt Pickens',
+     'Will Hesmer', 'Bill Hamid', 'Dan Kennedy', 'Jon Busch', 'Troy Perkins', 'Matt Reis', 'Joe Cannon'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
