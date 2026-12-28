@@ -4111,6 +4111,16 @@ assert 1981 in won_hist
 assert won_hist[1981] in (_w1981g_prev, _w1981g_new), won_hist[1981]
 won_hist[1981] = list(_w1981g_new)
 
+# Billy (Dec 27, 2026, t696u): "put monica hall at 13 for 1985 and clear her".
+# Monica Hall enters 1985 Women at #13 and is cleared. Kathy Kostic moves from #13 to #14; Jan Holland moves
+# from #14 to #15. Gretchen Zigante (was #15) moves to the 1985 Women Consider note. All other cleared statuses unchanged.
+_w1985h_prev = ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin', 'Kathleen O’Dell', 'Barb Wickstrand', 'Mary Harvey', 'Lori Kats', 'Lori Farber Taylor', 'Joan Schockow', 'Kathy Kostic', 'Jan Holland', 'Gretchen Zigante']
+_w1985h_new = ['Kim Wyant', 'Ruth Harker', 'Janine Szpara', 'Gina Burrows', 'Tracee Whitley', 'Kim Maslin', 'Kathleen O’Dell', 'Barb Wickstrand', 'Mary Harvey', 'Lori Kats', 'Lori Farber Taylor', 'Joan Schockow', 'Monica Hall', 'Kathy Kostic', 'Jan Holland']
+assert len(_w1985h_new) == 15 and len(set(_w1985h_new)) == 15
+assert 1985 in won_hist and 1985 not in won_recent
+assert won_hist[1985] in (_w1985h_prev, _w1985h_new), won_hist[1985]
+won_hist[1985] = list(_w1985h_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
