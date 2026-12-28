@@ -4075,6 +4075,23 @@ _set_men_b2(1974,
      "Norm Wingert", "Mickey Cohen", "Arnie Mausser", "Bill Mishalow", "Bob Stetler", "Bruce Arena", "Jim May",
      "Pete Mannos"])
 
+# Billy (Dec 27, 2026): 1984 Men final Top 15, all 15 cleared (15/15).
+# Locked order from the comparison batches. Final 1984 Men #1-#15 = Winston DuBose, Arnie Mausser, David Brcic,
+# Paul Coffee, Alan Mayer, Jim Gorsek, Victor Nogueira, Jamie Swanner, Randy Phillips, Scott Manning, Keith Van Eron,
+# Jim Tietjens, Bob Rigby, Lou Cioffi, Tim Harris.
+# Randy Phillips, Scott Manning, Keith Van Eron and Jim Tietjens enter the top 15; displaced Dragan Radovich,
+# P.J. Johns, Ed Gettemeier and Jim May leave it. 1984 Men Consider: Ed Gettemeier, P.J. Johns, Jeff Duback,
+# David Vanole, Joe Papaleo, Shep Messing, Bill Mishalow, Jim May, Dragan Radovich, Billy Phillips, Mark Dodd,
+# Jim Leahy, Warren Lipka, Roland Sikinger, John Spurgeon* (kept in checked.json notes).
+# No 1984 Men injury markers.
+_set_men_b2(1984,
+    ["Winston DuBose", "Arnie Mausser", "David Brcic", "Paul Coffee", "Alan Mayer", "Jim Gorsek", "Victor Nogueira",
+     "Jamie Swanner", "Randy Phillips", "Scott Manning", "Keith Van Eron", "Jim Tietjens", "Bob Rigby", "Lou Cioffi",
+     "Tim Harris"],
+    ["Winston DuBose", "Arnie Mausser", "David Brcic", "Paul Coffee", "Alan Mayer", "Jim Gorsek", "Victor Nogueira",
+     "Jamie Swanner", "Lou Cioffi", "Dragan Radovich", "Bob Rigby", "P.J. Johns", "Ed Gettemeier", "Tim Harris",
+     "Jim May"])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
