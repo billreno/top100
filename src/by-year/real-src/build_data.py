@@ -4506,6 +4506,46 @@ assert _cur1967f in (_m1967f_prev, _m1967f_new), _cur1967f
 by_year[1967] = [{'year': 1967, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1967f_new)]
 men[_idx1967f[0]:_idx1967f[-1] + 1] = by_year[1967]
 
+# 1975 Men (Billy, Dec 28, 2026): final #1-#15 = Bob Rigby, Arnie Mausser, Mike Ivanow, Shep Messing, Alan Mayer,
+# Bill Nuttall, Gary Allison, Mike Winter, Jim May, Kurt Kuykendall, Norm Wingert, Dave Jokerst, Matt Weiss,
+# Mickey Cohen, Tony DiCicco. All 15 cleared (15/15). #1-#14 unchanged.
+# Tony DiCicco enters at #15 from the 1975 Men Consider candidates; displaced Pete Mannos (was #15) moves to the
+# front of the 1975 Men Consider note, followed by the existing Consider keepers:
+# Pete Mannos, Peter Arnautoff, Dragan Radovich, John Grasser, Bill Mishalow, Winston DuBose, Bob Stetler,
+# Gene DuChateau, Bruce Arena, Bruce Brown (kept in checked.json notes -> men -> "1975").
+_m1975f_prev = ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall',
+               'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst',
+               'Matt Weiss', 'Mickey Cohen', 'Pete Mannos']
+_m1975f_new = ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall',
+               'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst',
+               'Matt Weiss', 'Mickey Cohen', 'Tony DiCicco']
+assert len(_m1975f_new) == 15 and len(set(_m1975f_new)) == 15
+_idx1975f = [i for i, r in enumerate(men) if r['year'] == 1975]
+assert len(_idx1975f) == 15 and _idx1975f == list(range(_idx1975f[0], _idx1975f[-1] + 1)), _idx1975f
+_cur1975f = [men[i]['name'] for i in sorted(_idx1975f, key=lambda i: men[i]['rank'])]
+assert _cur1975f in (_m1975f_prev, _m1975f_new), _cur1975f
+by_year[1975] = [{'year': 1975, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1975f_new)]
+men[_idx1975f[0]:_idx1975f[-1] + 1] = by_year[1975]
+
+# 1976 Men (Billy, Dec 28, 2026): reorder #5-#9 so Gene DuChateau drops a few spots.
+# Final #1-#15 = Arnie Mausser, Alan Mayer, Shep Messing, Bob Rigby, Dave Jokerst, Mike Ivanow, Bill Nuttall,
+# Bill Mishalow, Gene DuChateau, Norm Wingert, Gary Allison, Bob Stetler, Mickey Cohen, Kurt Kuykendall, Jim May.
+# #1-#4 and #10-#15 unchanged. Dave Jokerst #6 -> #5, Mike Ivanow #9 -> #6, Bill Nuttall #8 -> #7,
+# Bill Mishalow #7 -> #8, Gene DuChateau #5 -> #9. checked.json for 1976 Men unchanged (all five already cleared).
+_m1976f_prev = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Gene DuChateau', 'Dave Jokerst',
+                'Bill Mishalow', 'Bill Nuttall', 'Mike Ivanow', 'Norm Wingert', 'Gary Allison', 'Bob Stetler',
+                'Mickey Cohen', 'Kurt Kuykendall', 'Jim May']
+_m1976f_new = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst', 'Mike Ivanow',
+               'Bill Nuttall', 'Bill Mishalow', 'Gene DuChateau', 'Norm Wingert', 'Gary Allison', 'Bob Stetler',
+               'Mickey Cohen', 'Kurt Kuykendall', 'Jim May']
+assert len(_m1976f_new) == 15 and len(set(_m1976f_new)) == 15
+_idx1976f = [i for i, r in enumerate(men) if r['year'] == 1976]
+assert len(_idx1976f) == 15 and _idx1976f == list(range(_idx1976f[0], _idx1976f[-1] + 1)), _idx1976f
+_cur1976f = [men[i]['name'] for i in sorted(_idx1976f, key=lambda i: men[i]['rank'])]
+assert _cur1976f in (_m1976f_prev, _m1976f_new), _cur1976f
+by_year[1976] = [{'year': 1976, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1976f_new)]
+men[_idx1976f[0]:_idx1976f[-1] + 1] = by_year[1976]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
