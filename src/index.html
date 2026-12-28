@@ -2608,6 +2608,8 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk table.ck-disc-tbl button.ck-disc-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
 #es-topgk table.ck-disc-tbl button.ck-disc-name:hover{text-decoration:underline}
 #es-topgk table.ck-disc-tbl button.ck-disc-name.plain{cursor:default;color:#111}
+#es-topgk table.ck-disc-tbl button.ck-disc-year{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:700;color:#005689}
+#es-topgk table.ck-disc-tbl button.ck-disc-year:hover,#es-topgk table.ck-disc-tbl button.ck-disc-year:focus-visible{text-decoration:underline;background:#e6eef4}
 #es-topgk table.ck-disc-tbl .st{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;border:1px solid #bbb;color:#444;background:#f4f4f4}
 #es-topgk table.ck-disc-tbl .st.cleared{border-color:#2e7d32;color:#2e7d32;background:#eef7ee}
 #es-topgk table.ck-disc-tbl .st.unchecked{border-color:#b26a00;color:#8a5200;background:#fff6e6}
@@ -4270,7 +4272,8 @@ function renderDiscBody(){
     var nm = rkey ? '<button type="button" class="ck-disc-name" data-disc-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>'
                   : '<button type="button" class="ck-disc-name plain" disabled title="No Rank River">' + esc(r.name) + '</button>';
     return '<tr><td><span class="rk">' + (i + 1) + '</span></td><td>' + nm + '</td>' +
-      '<td>' + (r.g === "women" ? "Women" : "Men") + '</td><td class="ctr">' + r.year + '</td>' +
+      '<td><button type="button" class="ck-disc-year" data-disc-yearbook="' + r.year + '" data-g="' + r.g + '" title="Open ' + r.year + ' ' + (r.g === "women" ? "Women" : "Men") + ' in the Yearbook">' + (r.g === "women" ? "Women" : "Men") + '</button></td>' +
+      '<td class="ctr"><button type="button" class="ck-disc-year" data-disc-yearbook="' + r.year + '" data-g="' + r.g + '" title="Open ' + r.year + ' ' + (r.g === "women" ? "Women" : "Men") + ' in the Yearbook">' + r.year + '</button></td>' +
       '<td class="ctr' + (r.a && r.hasPrev ? '' : ' un') + '">' + discCell(r.a, r.hasPrev, r.prevInj, r.au, r.ai, r.prevRet ? r.retAfter : null) + '</td>' +
       '<td class="ctr' + (r.b ? '' : ' un') + '">' + discCell(r.b, true, false, r.bu, r.bi) + '</td>' +
       '<td class="ctr' + (r.c && r.hasNext ? '' : ' un') + '">' + discCell(r.c, r.hasNext, r.nextInj, r.cu, r.ci, r.nextRet ? r.retAfter : null) + '</td>' +
@@ -4293,6 +4296,16 @@ function renderDiscBody(){
 }
 (function(){
   var host = q('[data-ck="disc"]'); if(!host) return;
+  /* Dec 28, 2026 (Billy, t759u): open the row's year and division in the Yearbook. */
+  host.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-disc-yearbook]"); if(!b || !host.contains(b)) return;
+    ev.stopPropagation();
+    var g = b.getAttribute("data-g"), y = +b.getAttribute("data-disc-yearbook");
+    if(g !== GENDER) switchGender(g, false);
+    goToYear(y);
+    var controls = q(".tg-controls-row");
+    if(controls && controls.scrollIntoView && controls.getBoundingClientRect().top < 0) controls.scrollIntoView({ block: "start" });
+  }, true);
   host.addEventListener("click", function(ev){
     var t = ev.target.closest("button"); if(!t || !host.contains(t)) return;
     if(t.hasAttribute("data-disc-g")) DISC.g = t.getAttribute("data-disc-g");
