@@ -4145,6 +4145,17 @@ _set_men_b2(1994,
     ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Zach Thornton', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman'],
     ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Mike Ammann', 'David Kramer', 'Joe Cannon', 'Jeff Duback', 'Kevin Hartman', 'Pat Johnston', 'Mark Simpson', 'Jamie Swanner'])
 
+# Billy (Dec 27, 2026): 2022 Women final Top 15, all 15 cleared (15/15).
+# Final 2022 Women #1-#15 = Bella Bixby, Aubrey Kingsbury, Alyssa Naeher, Jane Campbell, Casey Murphy, Adrianna Franch, Phallon Tullis-Joyce, Michelle Betos, Mandy McGlynn, Katie Atkinson, Kaylan Marckese, Katie Fraine, Katelyn Rowland, Ashlyn Harris, Emily Boyd.
+# Kaylan Marckese enters the top 15; displaced Cassie Miller leaves it.
+# 2022 Women Consider: Cassie Miller, Abby Smith, Jalen Tompkins, Kelsey Daugherty, Cosette Morche, Shae Yanez, Carly Nelson (kept in checked.json notes). Supersedes earlier 2022 Women overrides.
+_w2022_final_prev = ['Bella Bixby', 'Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Casey Murphy', 'Adrianna Franch', 'Phallon Tullis-Joyce', 'Michelle Betos', 'Mandy McGlynn', 'Katie Atkinson', 'Ashlyn Harris', 'Katie Fraine', 'Emily Boyd', 'Katelyn Rowland', 'Cassie Miller']
+_w2022_final = ['Bella Bixby', 'Aubrey Kingsbury', 'Alyssa Naeher', 'Jane Campbell', 'Casey Murphy', 'Adrianna Franch', 'Phallon Tullis-Joyce', 'Michelle Betos', 'Mandy McGlynn', 'Katie Atkinson', 'Kaylan Marckese', 'Katie Fraine', 'Katelyn Rowland', 'Ashlyn Harris', 'Emily Boyd']
+assert len(_w2022_final) == 15 and len(set(_w2022_final)) == 15
+assert 2022 in won_recent and 2022 not in won_hist
+assert [s[2] for s in won_recent[2022]] in (_w2022_final_prev, _w2022_final), won_recent[2022]
+won_recent[2022] = [(None, None, n) for n in _w2022_final]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
