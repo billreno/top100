@@ -4458,6 +4458,30 @@ assert 2018 in won_recent, sorted(won_recent)
 assert [s_[2] for s_ in won_recent[2018]] in (_w2018f_prev, _w2018f_new), won_recent[2018]
 won_recent[2018] = [(None, None, n) for n in _w2018f_new]
 
+# 1985 Men (Billy, Dec 28, 2026): final #1-#15 = Arnie Mausser, Winston DuBose, David Brcic, Jim Gorsek, Tim Harris,
+# Jamie Swanner, Alan Mayer, Victor Nogueira, Keith Van Eron, Scott Manning, Ed Gettemeier, Jim Tietjens,
+# Randy Phillips, Joe Papaleo, Jim May. All 15 cleared (15/15). #1-#8 unchanged.
+# Keith Van Eron, Scott Manning, Jim Tietjens, Randy Phillips, Joe Papaleo and Jim May enter #9, #10, #12, #13, #14
+# and #15; Ed Gettemeier moves from #10 to #11. Displaced P.J. Johns (was #9), Lou Cioffi (was #11), David Vanole
+# (was #12), Jeff Duback (was #13), Dragan Radovich (was #14) and Mark Dodd (was #15) move to the front of the
+# 1985 Men Consider note, followed by the remaining Consider keepers:
+# P.J. Johns, Lou Cioffi, David Vanole, Jeff Duback, Dragan Radovich, Mark Dodd, Bob Rigby, Warren Lipka,
+# Stephen Fuchs, Billy Phillips, Marine Cano, Pat Johnston (kept in checked.json notes -> men -> "1985").
+# Supersedes the Dec 24, 2026 t223u 1985 Men override.
+_m1985f_prev = ['Arnie Mausser', 'Winston DuBose', 'David Brcic', 'Jim Gorsek', 'Tim Harris', 'Jamie Swanner',
+               'Alan Mayer', 'Victor Nogueira', 'P.J. Johns', 'Ed Gettemeier', 'Lou Cioffi', 'David Vanole',
+               'Jeff Duback', 'Dragan Radovich', 'Mark Dodd']
+_m1985f_new = ['Arnie Mausser', 'Winston DuBose', 'David Brcic', 'Jim Gorsek', 'Tim Harris', 'Jamie Swanner',
+               'Alan Mayer', 'Victor Nogueira', 'Keith Van Eron', 'Scott Manning', 'Ed Gettemeier', 'Jim Tietjens',
+               'Randy Phillips', 'Joe Papaleo', 'Jim May']
+assert len(_m1985f_new) == 15 and len(set(_m1985f_new)) == 15
+_idx1985f = [i for i, r in enumerate(men) if r['year'] == 1985]
+assert len(_idx1985f) == 15 and _idx1985f == list(range(_idx1985f[0], _idx1985f[-1] + 1)), _idx1985f
+_cur1985f = [men[i]['name'] for i in sorted(_idx1985f, key=lambda i: men[i]['rank'])]
+assert _cur1985f in (_m1985f_prev, _m1985f_new), _cur1985f
+by_year[1985] = [{'year': 1985, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1985f_new)]
+men[_idx1985f[0]:_idx1985f[-1] + 1] = by_year[1985]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
