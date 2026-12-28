@@ -4416,6 +4416,28 @@ men[_idx1945f[0]:_idx1945f[-1] + 1] = by_year[1945]
 # Removed Herman Schmidtke* from 1941 Men Consider (checked.json). Neither was in a pre-1944 top 15.
 # Steve Wisniewski remains in 1945, 1946 and 1950 Consider.
 
+# 1963 Men (Billy, Dec 28, 2026): final #1-#15 = Uwe Schwart, Helmut Michel, Hank Noga, Leroy Franks, Heinz Grett,
+# Dan Bell, Dave Wilson, Stephen Daar, Dave Robben, Roger Curylo, Don Malinowski, Nick Riggio, Sandy Feher,
+# Gary DeLong, Roger Rupp. All 15 cleared (15/15).
+# Dave Wilson, Stephen Daar and Nick Riggio enter the list; Paul Freitag, Victor Gerley and Joe Machnik move to the
+# 1963 Men Consider note. Billy dropped Frank Borghi (not playing in 1963); "Donald Bell" in 1963 Consider was a
+# duplicate of Dan Bell and is dropped; Frank Martinez* and Louis Talarico are held out pending a nationality check.
+# checked.json notes -> men -> "1963" = "Kevin O'Connell, Victor Gerley, Paul Freitag, Joe Machnik, Bob Johnson,
+# Walter Kopczuk, Richard Trout, Ken Eklund, Timothy Tarpley, David Meyers".
+_m1963f_prev = ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Dave Robben', 'Leroy Franks', 'Don Malinowski',
+               'Heinz Grett', 'Roger Curylo', 'Paul Freitag', 'Gary DeLong', 'Roger Rupp', 'Dan Bell',
+               'Victor Gerley', 'Sandy Feher', 'Joe Machnik']
+_m1963f_new = ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Dan Bell',
+               'Dave Wilson', 'Stephen Daar', 'Dave Robben', 'Roger Curylo', 'Don Malinowski', 'Nick Riggio',
+               'Sandy Feher', 'Gary DeLong', 'Roger Rupp']
+assert len(_m1963f_new) == 15 and len(set(_m1963f_new)) == 15
+_idx1963f = [i for i, r in enumerate(men) if r['year'] == 1963]
+assert _idx1963f and _idx1963f == list(range(_idx1963f[0], _idx1963f[-1] + 1)), _idx1963f
+_cur1963f = [men[i]['name'] for i in sorted(_idx1963f, key=lambda i: men[i]['rank'])]
+assert _cur1963f in (_m1963f_prev, _m1963f_new), _cur1963f
+by_year[1963] = [{'year': 1963, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1963f_new)]
+men[_idx1963f[0]:_idx1963f[-1] + 1] = by_year[1963]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
