@@ -4306,6 +4306,21 @@ _set_men_b2(1964,
      'Timothy Tarpley', 'Bob Johnson', 'Frank Mangiola', 'Dave Robben', 'Mike Spinello', 'Charlie Toth',
      'John Garrison', 'Robert Levering'])
 
+# 1989 Men (Billy, Dec 28, 2026, t764u, slider ranking tool): final #1-#15 = Tony Meola, David Vanole, Jeff Duback,
+# Winston DuBose, Arnie Mausser, Mark Dodd, Kasey Keller, Dale Caya, Mark Dougherty, Tim Harris, Dragan Radovich,
+# Anton Nistl, David Brcic, Victor Nogueira, Nicky Broujos. All 15 cleared.
+# Mark Dodd, Dale Caya, Dragan Radovich and David Brcic (1989 Men Consider note) and Nicky Broujos (unlisted) enter the
+# top 15; displaced Pat Johnston (was #9), Lou Cioffi (was #10), Scott Manning (was #13), Jamie Swanner (was #14) and
+# P.J. Johns (was #15) move to the 1989 Men Consider note, ahead of the remaining Consider keepers (kept in
+# checked.json notes -> men -> "1989").
+_set_men_b2(1989,
+    ['Tony Meola', 'David Vanole', 'Jeff Duback', 'Winston DuBose', 'Arnie Mausser', 'Mark Dodd', 'Kasey Keller',
+     'Dale Caya', 'Mark Dougherty', 'Tim Harris', 'Dragan Radovich', 'Anton Nistl', 'David Brcic', 'Victor Nogueira',
+     'Nicky Broujos'],
+    ['Tony Meola', 'David Vanole', 'Jeff Duback', 'Winston DuBose', 'Victor Nogueira', 'Arnie Mausser',
+     'Mark Dougherty', 'Tim Harris', 'Pat Johnston', 'Lou Cioffi', 'Kasey Keller', 'Anton Nistl', 'Scott Manning',
+     'Jamie Swanner', 'P.J. Johns'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
