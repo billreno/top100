@@ -4290,6 +4290,22 @@ _set_men_b2(1990,
     ['Tony Meola', 'Kasey Keller', 'David Vanole', 'Mark Dodd', 'Nicky Broujos', 'Jeff Duback', 'Mark White',
      'Pat Johnston', 'Victor Nogueira', 'Jamie Swanner', 'Joe Papaleo', 'P.J. Johns', 'Scott Manning', 'Charles Arndt', 'Dragan Radovich'])
 
+# 1964 Men (Billy, Dec 28, 2026, t760u, slider ranking tool): final #1-#15 = Uwe Schwart, Victor Gerley, Helmut Michel,
+# Nick Riggio, Gary DeLong, Hank Noga, Heinz Grett, Dave Robben, Sandy Feher, Dave Wilson, Leroy Franks, Roger Rupp,
+# Timothy Tarpley, Frank Mangiola, Walter Kopczuk. All 15 cleared.
+# Helmut Michel, Nick Riggio, Heinz Grett, Dave Wilson, Leroy Franks, Roger Rupp and Walter Kopczuk (1964 Men Consider)
+# enter the top 15; displaced Paul Freitag (was #3), Joe Machnik (was #7), Bob Johnson (was #9), Mike Spinello (was #12),
+# Charlie Toth (was #13), John Garrison (was #14) and Robert Levering (was #15) move to the 1964 Men Consider note,
+# ahead of the remaining Consider keepers (kept in checked.json notes -> men -> "1964").
+# Supersedes the Dec 23, 2026 1964 Men override.
+_set_men_b2(1964,
+    ['Uwe Schwart', 'Victor Gerley', 'Helmut Michel', 'Nick Riggio', 'Gary DeLong', 'Hank Noga', 'Heinz Grett',
+     'Dave Robben', 'Sandy Feher', 'Dave Wilson', 'Leroy Franks', 'Roger Rupp', 'Timothy Tarpley', 'Frank Mangiola',
+     'Walter Kopczuk'],
+    ['Uwe Schwart', 'Victor Gerley', 'Paul Freitag', 'Hank Noga', 'Gary DeLong', 'Sandy Feher', 'Joe Machnik',
+     'Timothy Tarpley', 'Bob Johnson', 'Frank Mangiola', 'Dave Robben', 'Mike Spinello', 'Charlie Toth',
+     'John Garrison', 'Robert Levering'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
