@@ -4336,6 +4336,22 @@ _set_men_b2(1988,
      'David Brcic', 'Victor Nogueira', 'Jim Gorsek', 'P.J. Johns', 'Kasey Keller', 'Charles Arndt',
      'Mark Dodd', 'Tim Harris', 'Dragan Radovich'])
 
+# 1991 Men (Billy, Dec 28, 2026): final #1-#15 = Tony Meola, Mark Dodd, Kasey Keller, Brad Friedel,
+# Nicky Broujos, Jeff Duback, Pat Johnston, David Vanole, Mark Dougherty, Steve Powers, Juergen Sommer,
+# Mark White, Arnie Mausser, Winston DuBose, Victor Nogueira. All 15 cleared.
+# Mark Dougherty, Steve Powers, Arnie Mausser and Winston DuBose (unlisted) and Mark White (1991 Men Consider note)
+# enter #9-#15; displaced Jamie Swanner (was #10), Jim Gorsek (was #11), P.J. Johns (was #12),
+# Mark Simpson (was #13) and Tony Pierce (was #14) move to the 1991 Men Consider note, with Charles Arndt and
+# Dale Caya (checked against the cutoff) ahead of the remaining Consider keepers (kept in checked.json
+# notes -> men -> "1991"). Supersedes the Dec 22, 2026 1991 Men override.
+_set_men_b2(1991,
+    ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Nicky Broujos', 'Jeff Duback',
+     'Pat Johnston', 'David Vanole', 'Mark Dougherty', 'Steve Powers', 'Juergen Sommer', 'Mark White',
+     'Arnie Mausser', 'Winston DuBose', 'Victor Nogueira'],
+    ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Nicky Broujos', 'Jeff Duback',
+     'Pat Johnston', 'David Vanole', 'Victor Nogueira', 'Jamie Swanner', 'Jim Gorsek', 'P.J. Johns',
+     'Mark Simpson', 'Tony Pierce', 'Juergen Sommer'])
+
 # Billy (Dec 28, 2026, t766u): "also robert burkhardt is bob burkard."
 # Permanent merge across all years into "Bob Burkard" (Encyclopedia #47). Keep the higher-ranked entry if both
 # appear in the same year. The duplicate stub card #469 was removed from encyclopedia-extra.json, and duplicate
