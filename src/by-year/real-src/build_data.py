@@ -4482,6 +4482,30 @@ assert _cur1985f in (_m1985f_prev, _m1985f_new), _cur1985f
 by_year[1985] = [{'year': 1985, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1985f_new)]
 men[_idx1985f[0]:_idx1985f[-1] + 1] = by_year[1985]
 
+# 1967 Men (Billy, Dec 28, 2026): final #1-#15 = Paul Freitag, Mike Ivanow, Gary DeLong, Victor Gerley, Orest Banach,
+# Sandy Feher, Dave Robben, Ford Brunner, Mario Jelencovich, Craig Hannas, Ted Isaacson, Rob Black, Jim Conley,
+# Mickey Cohen, Joe Baum. All 15 cleared (15/15). #1-#6 unchanged.
+# Dave Robben (#7), Ted Isaacson (#11), Rob Black (#12) and Jim Conley (#13) enter from the 1967 Men Consider note;
+# Ford Brunner moves from #7 to #8, Mario Jelencovich stays at #9, Craig Hannas from #13 to #10, Mickey Cohen from
+# #11 to #14 and Joe Baum from #8 to #15. Displaced Dan Bowler (was #12), Dave Jokerst (was #14) and Tony DiCicco
+# (was #15) move to the front of the 1967 Men Consider note, followed by the remaining Consider keepers:
+# Dan Bowler, Dave Jokerst, Tony DiCicco, Thomas Allen, Gerald Vredenburgh, Bill Nuttall, Dave Wilson, Ron Mella
+# (kept in checked.json notes -> men -> "1967"). Joe Machnik (was #10) is dropped, not moved to Consider, because
+# Billy said he was not active in 1967 (t134u). Supersedes the earlier 1967 Men override.
+_m1967f_prev = ['Paul Freitag', 'Mike Ivanow', 'Gary DeLong', 'Victor Gerley', 'Orest Banach', 'Sandy Feher',
+                'Ford Brunner', 'Joe Baum', 'Mario Jelencovich', 'Joe Machnik', 'Mickey Cohen', 'Dan Bowler',
+                'Craig Hannas', 'Dave Jokerst', 'Tony DiCicco']
+_m1967f_new = ['Paul Freitag', 'Mike Ivanow', 'Gary DeLong', 'Victor Gerley', 'Orest Banach', 'Sandy Feher',
+               'Dave Robben', 'Ford Brunner', 'Mario Jelencovich', 'Craig Hannas', 'Ted Isaacson', 'Rob Black',
+               'Jim Conley', 'Mickey Cohen', 'Joe Baum']
+assert len(_m1967f_new) == 15 and len(set(_m1967f_new)) == 15
+_idx1967f = [i for i, r in enumerate(men) if r['year'] == 1967]
+assert len(_idx1967f) == 15 and _idx1967f == list(range(_idx1967f[0], _idx1967f[-1] + 1)), _idx1967f
+_cur1967f = [men[i]['name'] for i in sorted(_idx1967f, key=lambda i: men[i]['rank'])]
+assert _cur1967f in (_m1967f_prev, _m1967f_new), _cur1967f
+by_year[1967] = [{'year': 1967, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1967f_new)]
+men[_idx1967f[0]:_idx1967f[-1] + 1] = by_year[1967]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

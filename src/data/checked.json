@@ -787,11 +787,20 @@
       "Victor Gerley"
     ],
     "1967": [
+      "Craig Hannas",
+      "Dave Robben",
+      "Ford Brunner",
       "Gary DeLong",
+      "Jim Conley",
+      "Joe Baum",
+      "Mario Jelencovich",
+      "Mickey Cohen",
       "Mike Ivanow",
       "Orest Banach",
       "Paul Freitag",
+      "Rob Black",
       "Sandy Feher",
+      "Ted Isaacson",
       "Victor Gerley"
     ],
     "1966": [
@@ -2044,7 +2053,7 @@
       "1964": "Paul Freitag, Joe Machnik, Bob Johnson, Mike Spinello, Charlie Toth, John Garrison, Robert Levering, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo, Volker Bauerle*",
       "1965": "John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson, Gerald Vredenburgh, Rob Black, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski*",
       "1966": "Dave Wilson, Dave Robben, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall, Gil Zamora*",
-      "1967": "Thomas Allen, Gerald Vredenburgh, Rob Black, Ted Isaacson, Dave Robben, Jim Conley, Ron Mella, Bill Nuttall, Dave Wilson",
+      "1967": "Dan Bowler, Dave Jokerst, Tony DiCicco, Thomas Allen, Gerald Vredenburgh, Bill Nuttall, Dave Wilson, Ron Mella",
       "1968": "Ford Brunner, Joe Machnik, Dave Robben, Horazio Valdez, Don Copple, Dave Wilson",
       "1969": "Bob Rigby, Dave Robben, Joe Right, Don Copple, Horazio Valdez, Dave Wilson",
       "1970": "Bruce Parkhill, Craig Hannas, Don Copple, Dave Robben, Alan Mayer, Horazio Valdez, Dave Wilson",
@@ -2144,6 +2153,9 @@
       ],
       "2026": [
         "Bella Bixby"
+      ],
+      "2025": [
+        "Cassie Miller"
       ]
     }
   },
@@ -2155,12 +2167,14 @@
       "Roger Rupp": 1965,
       "Dan Bell": 1963,
       "Paul Coffee": 1984,
-      "Bob Rigby": 1985
+      "Bob Rigby": 1985,
+      "John Garrison": 1966
     },
     "women": {
       "Hope Solo": 2017,
       "Caroline Stanley": 2017,
-      "Madalyn Schiffel": 2017
+      "Madalyn Schiffel": 2017,
+      "Katelyn Rowland": 2024
     }
   },
   "maternity": {
