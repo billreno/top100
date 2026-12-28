@@ -1242,6 +1242,23 @@
       "Tom Tyree",
       "Tony Almeida",
       "Walter Romanowicz"
+    ],
+    "1944": [
+      "Albert Di'Orio",
+      "Chuck Tengler",
+      "Daniel Carroll",
+      "Eugene Graebner",
+      "Gene Olaff",
+      "Gene Raboy",
+      "George Davis",
+      "Gil Schuerholz",
+      "Joe Myshko",
+      "Joe Silovsky",
+      "John Joseph DeMayo Jr.",
+      "Stanley Chesney",
+      "Steve Rozbora",
+      "Walter Romanowicz",
+      "William Matchneer"
     ]
   },
   "women": {
@@ -2034,7 +2051,7 @@
       "1941": "Bob Yingling, Phil Newman, Joe Myshko, Tony Almeida",
       "1942": "Bob Yingling, Charlie Bedogne, Joe Myshko",
       "1943": "Joe Myshko, Ray Voltz, Bob Yingling, Tony Almeida",
-      "1944": "Joe Myshko, Bob Yingling, Frank Borghi, Tony Almeida",
+      "1944": "Bob Yingling, Frank Borghi",
       "1945": "",
       "1948": "Phil Newman, Edward McGrath, Roger Pott, Irving Seymour, Nick Riggio",
       "1949": "Eli Jarmalowsky, Peter Rose, Phil Newman, Nick Riggio",
@@ -2188,6 +2205,11 @@
   },
   "military": {
     "men": {
+      "1944": [
+        "Archie Strimel",
+        "Phil Newman",
+        "John Bryndza"
+      ],
       "1945": [
         "Gene Olaff"
       ]

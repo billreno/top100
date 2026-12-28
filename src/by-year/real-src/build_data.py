@@ -4546,6 +4546,27 @@ assert _cur1976f in (_m1976f_prev, _m1976f_new), _cur1976f
 by_year[1976] = [{'year': 1976, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1976f_new)]
 men[_idx1976f[0]:_idx1976f[-1] + 1] = by_year[1976]
 
+
+# 1944 Men (Billy, Dec 28, 2026): final #1-#15 = Gene Olaff, Joe Myshko, Gil Schuerholz, George Davis, Steve Rozbora,
+# Joe Silovsky, Gene Raboy, Albert Di'Orio, Stanley Chesney, Walter Romanowicz, Chuck Tengler, Eugene Graebner,
+# William Matchneer, John Joseph DeMayo Jr., Daniel Carroll. All 15 cleared (15/15).
+# Joe Myshko (1944 Men Consider note), Gene Raboy, Eugene Graebner, William Matchneer, John Joseph DeMayo Jr. and
+# Daniel Carroll (unlisted) enter the list. Billy said John Bryndza was in the military in 1944 (t139u) and dropped
+# Tom Tyree from 1944 (t142u). Archie Strimel, Phil Newman and John Bryndza are recorded as military service in 1944
+# (checked.json military -> men -> "1944"); the dropped inactive/military keepers (Archie Strimel, Phil Newman,
+# John Bryndza, Stan Rogala, Tony Almeida, Bob Burkard, Tom Tyree) do not go to Consider. The 1944 Men Consider note
+# keeps Bob Yingling and Frank Borghi (checked.json notes -> men -> "1944" = "Bob Yingling, Frank Borghi").
+# The previous 1944 Men list had 14 keepers; the new list has 15.
+_m1944f_prev = ['Joe Silovsky', 'Walter Romanowicz', 'Gil Schuerholz', 'Gene Olaff', 'Steve Rozbora', "Albert Di'Orio", 'Archie Strimel', 'John Bryndza', 'Stanley Chesney', 'Bob Burkard', 'George Davis', 'Chuck Tengler', 'Stan Rogala', 'Phil Newman']
+_m1944f_new = ['Gene Olaff', 'Joe Myshko', 'Gil Schuerholz', 'George Davis', 'Steve Rozbora', 'Joe Silovsky', 'Gene Raboy', "Albert Di'Orio", 'Stanley Chesney', 'Walter Romanowicz', 'Chuck Tengler', 'Eugene Graebner', 'William Matchneer', 'John Joseph DeMayo Jr.', 'Daniel Carroll']
+assert len(_m1944f_new) == 15 and len(set(_m1944f_new)) == 15
+_idx1944f = [i for i, r in enumerate(men) if r['year'] == 1944]
+assert _idx1944f and _idx1944f == list(range(_idx1944f[0], _idx1944f[-1] + 1)), _idx1944f
+_cur1944f = [men[i]['name'] for i in sorted(_idx1944f, key=lambda i: men[i]['rank'])]
+assert _cur1944f in (_m1944f_prev, _m1944f_new), _cur1944f
+by_year[1944] = [{'year': 1944, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1944f_new)]
+men[_idx1944f[0]:_idx1944f[-1] + 1] = by_year[1944]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
