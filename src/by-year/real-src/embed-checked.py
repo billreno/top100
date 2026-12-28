@@ -10,6 +10,7 @@ _inj = d.get("injured") or {}
 _ret = d.get("retiredAfter") or {}
 _mat = d.get("maternity") or {}
 _mil = d.get("military") or {}
+_brk = d.get("careerBreak") or {}
 d = {"men": d.get("men", {}), "women": d.get("women", {}), "notes": d.get("notes") or {"men": {}, "women": {}}}  # Round 8: notes under Check columns
 # Dec 27, 2026 (Billy, t623u): "clear bendik from Year-to-Year Discontinuity table" - rows dismissed from that table,
 # kept in checked.json as "discontinuityCleared": {"men": {"2017": ["Joe Bendik"]}, "women": {}}.
@@ -31,6 +32,8 @@ d["maternity"] = {"men": _mat.get("men") or {}, "women": _mat.get("women") or {}
 # Rank River shows an olive-green star badge on the selected keeper's gap spanning a military service year; the Year-to-Year
 # Discontinuity table does not list a military service year, and shows it as "Mil." (not counted) as a neighboring year.
 d["military"] = {"men": _mil.get("men") or {}, "women": _mil.get("women") or {}}
+# Dec 28, 2026 (Billy, t148u): career break years, keyed by year like "injured" and "military".
+d["careerBreak"] = {"men": _brk.get("men") or {}, "women": _brk.get("women") or {}}
 lut = json.dumps(d, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")
 assert "</" + "script" not in lut
 p = os.path.join(here, "template-real.html")

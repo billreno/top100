@@ -2188,7 +2188,9 @@
       "Bob Rigby": 1985,
       "John Garrison": 1966,
       "Uwe Schwart": 1965,
-      "Hank Noga": 1965
+      "Hank Noga": 1965,
+      "Mike Winter": 1975,
+      "Jimmy Douglas": 1931
     },
     "women": {
       "Hope Solo": 2017,
@@ -2214,6 +2216,14 @@
       ],
       "1945": [
         "Gene Olaff"
+      ]
+    },
+    "women": {}
+  },
+  "careerBreak": {
+    "men": {
+      "2018": [
+        "Tyler Deric"
       ]
     },
     "women": {}

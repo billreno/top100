@@ -57,6 +57,9 @@ def load_checked():
     # Dec 28, 2026 (t123u): keep military service years across check.py saves.
     if "military" in d:
         out["military"] = d["military"]
+    # Dec 28, 2026 (t148u): keep career break years across check.py saves.
+    if "careerBreak" in d:
+        out["careerBreak"] = d["careerBreak"]
     return out
 
 def save_checked(d):
@@ -79,6 +82,8 @@ def save_checked(d):
             out["maternity"] = d["maternity"]
         if "military" in d:
             out["military"] = d["military"]
+        if "careerBreak" in d:
+            out["careerBreak"] = d["careerBreak"]
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
