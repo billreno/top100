@@ -4939,6 +4939,23 @@ assert 1995 in won_hist and 1995 not in won_recent
 assert list(won_hist[1995]) in (_w1995b_prev, _w1995b_new), won_hist[1995]
 won_hist[1995] = list(_w1995b_new)
 
+# 1977 Men (Billy, Dec 29, 2026, t207u): "move ivanow to 10 for 1977 but leave uncleared".
+# #1-#9 unchanged and remain cleared (9/15). Mike Ivanow enters at #10, uncleared.
+# Jim May, Peter Arnautoff, Gene DuChateau, Gary Allison and Kurt Kuykendall move to #11-#15, uncleared.
+# Dragan Radovich (was #15) moves to the 1977 Men Consider note.
+# 1977 Men Consider note: Mickey Cohen, George Taratsides, Paul Gizzi, Tad DeLorm, Marine Cano, Dragan Radovich.
+# No new age or team data added for uncleared Mike Ivanow. Cleared list intentionally unchanged.
+# Supersedes earlier 1977 Men overrides.
+_m1977d29_prev = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst', 'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Jim Gorsek', 'Jim May', 'Peter Arnautoff', 'Gene DuChateau', 'Gary Allison', 'Kurt Kuykendall', 'Dragan Radovich']
+_m1977d29_new = ['Arnie Mausser', 'Alan Mayer', 'Shep Messing', 'Bob Rigby', 'Dave Jokerst', 'Bill Mishalow', 'Winston DuBose', 'Bob Stetler', 'Jim Gorsek', 'Mike Ivanow', 'Jim May', 'Peter Arnautoff', 'Gene DuChateau', 'Gary Allison', 'Kurt Kuykendall']
+assert len(_m1977d29_new) == 15 and len(set(_m1977d29_new)) == 15
+_idx1977d29 = [i for i, r in enumerate(men) if r['year'] == 1977]
+assert _idx1977d29 and _idx1977d29 == list(range(_idx1977d29[0], _idx1977d29[-1] + 1)), _idx1977d29
+_cur1977d29 = [men[i]['name'] for i in sorted(_idx1977d29, key=lambda i: men[i]['rank'])]
+assert _cur1977d29 in (_m1977d29_prev, _m1977d29_new), _cur1977d29
+by_year[1977] = [{'year': 1977, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1977d29_new)]
+men[_idx1977d29[0]:_idx1977d29[-1] + 1] = by_year[1977]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
