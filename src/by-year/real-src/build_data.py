@@ -4923,6 +4923,22 @@ assert 2019 in won_recent and 2019 not in won_hist
 assert [s[2] for s in won_recent[2019]] in (_w2019e_prev, _w2019e_new), won_recent[2019]
 won_recent[2019] = [(None, None, n) for n in _w2019e_new]
 
+# 1995 Women (Billy, Dec 29, 2026, t204u): "put shelley finger at 10 for 1995".
+# #1-#9 unchanged. Shelley Finger (cleared) enters at #10; Jen Grissinger through Jaime Pagliarulo move down one.
+# Rebecca Hornbacher (was #15) leaves the list and becomes the 1995 Women Consider note; she is no longer cleared.
+# Jaime Pagliarulo (#15) is uncleared because a keeper was added to Consider (14/15 cleared).
+# 1995 Women Consider note: Rebecca Hornbacher (kept in checked.json notes -> women -> "1995").
+# age-team.json:
+#   Shelley Finger 1995 = [23, "Wacker München / TSV Fortuna Sachsenross"]
+#   Erin Fahey 1995 = [22, "Portland"]
+# Supersedes earlier 1995 Women overrides.
+_w1995b_prev = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Karen Richter', 'Karen Romero', 'Jen Mead', 'Maja Hansen', 'Tracy Noonan', 'Jen Grissinger', 'Erin Fahey', 'Melissa Carr', 'Melissa Moore', 'Jaime Pagliarulo', 'Rebecca Hornbacher']
+_w1995b_new = ['Briana Scurry', 'Saskia Webber', 'Mary Harvey', 'Kim Wyant', 'Karen Richter', 'Karen Romero', 'Jen Mead', 'Maja Hansen', 'Tracy Noonan', 'Shelley Finger', 'Jen Grissinger', 'Erin Fahey', 'Melissa Carr', 'Melissa Moore', 'Jaime Pagliarulo']
+assert len(_w1995b_new) == 15 and len(set(_w1995b_new)) == 15
+assert 1995 in won_hist and 1995 not in won_recent
+assert list(won_hist[1995]) in (_w1995b_prev, _w1995b_new), won_hist[1995]
+won_hist[1995] = list(_w1995b_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
