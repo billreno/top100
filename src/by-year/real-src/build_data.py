@@ -4910,6 +4910,19 @@ men[_idx1970d29[0]:_idx1970d29[-1] + 1] = by_year[1970]
 #   Craig Hannas 1970 = [21, "St. Andrews Presbyterian"]
 #   Bruce Parkhill 1970 = [20, null]
 
+# 2019 Women (Billy, Dec 29, 2026, t203u): Abby Smith enters at #14 over Kelsey Wys, who moves from #14 to #15.
+# Both Abby Smith and Kelsey Wys are uncleared; #1-#13 unchanged and remain cleared (13/15).
+# Hannah Seabert (was #15) leaves the list and joins Casey Murphy in the 2019 Women Consider note.
+# 2019 Women Consider note: Casey Murphy, Hannah Seabert (kept in checked.json notes -> women -> "2019").
+# Abby Smith is in the top 15, so she has no 2019 injury listing. No age or team added for uncleared Abby Smith.
+# Supersedes earlier 2019 Women overrides.
+_w2019e_prev = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Britt Eckerstrom', 'Haley Kopmeyer', 'Bryane Heaberlin', 'Nicole Barnhart', 'Emily Boyd', 'Katelyn Rowland', 'Michelle Betos', 'Lindsey Harris', 'Kelsey Wys', 'Hannah Seabert']
+_w2019e_new = ['Alyssa Naeher', 'Aubrey Kingsbury', 'Ashlyn Harris', 'Jane Campbell', 'Adrianna Franch', 'Britt Eckerstrom', 'Haley Kopmeyer', 'Bryane Heaberlin', 'Nicole Barnhart', 'Emily Boyd', 'Katelyn Rowland', 'Michelle Betos', 'Lindsey Harris', 'Abby Smith', 'Kelsey Wys']
+assert len(_w2019e_new) == 15 and len(set(_w2019e_new)) == 15
+assert 2019 in won_recent and 2019 not in won_hist
+assert [s[2] for s in won_recent[2019]] in (_w2019e_prev, _w2019e_new), won_recent[2019]
+won_recent[2019] = [(None, None, n) for n in _w2019e_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
