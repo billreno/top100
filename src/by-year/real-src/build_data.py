@@ -4841,6 +4841,15 @@ won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
 #   Cecil Moore 1954 = [28, "Brooklyn Hispano"]
 #   Cecil Moore 1955 = [29, "Brooklyn Hispano"]
 
+# Backfill of previously identified facts (Billy, Dec 29, 2026): carry over ages, teams and hometowns already identified in research.
+# Rankings and cleared status unchanged. Permanent values for src/by-year/real-src/age-team.json (division -> name -> year):
+#   men Winston DuBose 1986 = [31, "Columbus Capitals (indoor)"]
+#   men Dragan Radovich 1981 = [25, null]; 1986 = [30, "NY Greek-Americans"]; 1989 = [33, "NY Greek-Americans"]; 1990 = [34, "Brooklyn Italians"]
+#   men Matt Pickens 2012 = [30, "Colorado Rapids"]
+#   women Haley Kopmeyer 2019 = [29, "Orlando Pride"]
+#   women Bryane Heaberlin 2019 = [26, "Frankfurt"]
+# Birth year: Dragan Radovich 1956 (Wikipedia, nasljerseys); Robyn Jones 1985.
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
