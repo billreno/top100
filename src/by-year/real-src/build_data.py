@@ -4755,6 +4755,45 @@ _set_men_b2(1968,
      'Joe Baum', 'Dave Jokerst', 'Shep Messing', 'Bill Nuttall', 'Craig Hannas', 'Ron Mella', 'Bruce Parkhill',
      'Mickey Cohen'])
 
+# 1943 Men (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 1943 Men #1-#15 = Gene Olaff, Gene Raboy, Joe Myshko, Ray Voltz, Albert Di'Orio, Joe Silovsky, Steve Rozbora,
+# Stanley Chesney, Gil Schuerholz, George Davis, John Bryndza, Chuck Tengler, Bob Yingling, Phil Newman, Charlie Bedogne.
+# Gene Raboy, Joe Myshko, Ray Voltz and Bob Yingling enter from the 1943 Men Consider note; Charlie Bedogne (unlisted) enters at #15.
+# Walter Romanowicz (was #3), Bob Burkard (was #12) and Stan Rogala (was #13) move to the 1943 Men Consider note.
+# Billy said Archie Strimel was military in 1943 (t175u); he is recorded in checked.json military -> men -> "1943".
+# Billy decided "Deyor" (Morgan Strasser GK in the 1943 press) is Albert Di'Orio.
+# 1943 Men Consider note: Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala
+# (kept in checked.json notes -> men -> "1943"). The previous 1943 Men list had 14 keepers; the new list has 15.
+# Supersedes earlier 1943 Men overrides.
+_m1943f_prev = ['Joe Silovsky', 'Gil Schuerholz', 'Walter Romanowicz', 'Gene Olaff', 'Stanley Chesney', 'Steve Rozbora',
+               "Albert Di'Orio", 'George Davis', 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Bob Burkard',
+               'Stan Rogala', 'Phil Newman']
+_m1943f_new = ['Gene Olaff', 'Gene Raboy', 'Joe Myshko', 'Ray Voltz', "Albert Di'Orio", 'Joe Silovsky', 'Steve Rozbora',
+               'Stanley Chesney', 'Gil Schuerholz', 'George Davis', 'John Bryndza', 'Chuck Tengler', 'Bob Yingling',
+               'Phil Newman', 'Charlie Bedogne']
+assert len(_m1943f_new) == 15 and len(set(_m1943f_new)) == 15
+_idx1943f = [i for i, r in enumerate(men) if r['year'] == 1943]
+assert _idx1943f and _idx1943f == list(range(_idx1943f[0], _idx1943f[-1] + 1)), _idx1943f
+_cur1943f = [men[i]['name'] for i in sorted(_idx1943f, key=lambda i: men[i]['rank'])]
+assert _cur1943f in (_m1943f_prev, _m1943f_new), _cur1943f
+by_year[1943] = [{'year': 1943, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1943f_new)]
+men[_idx1943f[0]:_idx1943f[-1] + 1] = by_year[1943]
+
+# 2000 Women (Billy, Dec 29, 2026): new order #1-#8 = Siri Mullinix, Briana Scurry, LaKeysia Beene, Saskia Webber,
+# Tracy Noonan, Jaime Pagliarulo, Hope Solo, Jenni Branam; #9-#15 unchanged (Jen Mead, Emily Oleksiuk,
+# Kristin Luckenbill, Erin Fahey, Melissa Moore, Rebecca Hornbacher, Janine Szpara). All 15 stay cleared (15/15).
+# Supersedes earlier 2000 Women overrides.
+_w2000d29_prev = ["Siri Mullinix", "Briana Scurry", "LaKeysia Beene", "Hope Solo", "Jenni Branam", "Saskia Webber", "Tracy Noonan",
+     "Jaime Pagliarulo", "Jen Mead", "Emily Oleksiuk", "Kristin Luckenbill", "Erin Fahey", "Melissa Moore", "Rebecca Hornbacher",
+     "Janine Szpara"]
+_w2000d29_new = ["Siri Mullinix", "Briana Scurry", "LaKeysia Beene", "Saskia Webber", "Tracy Noonan", "Jaime Pagliarulo", "Hope Solo",
+     "Jenni Branam", "Jen Mead", "Emily Oleksiuk", "Kristin Luckenbill", "Erin Fahey", "Melissa Moore", "Rebecca Hornbacher",
+     "Janine Szpara"]
+assert len(_w2000d29_new) == 15 and len(set(_w2000d29_new)) == 15
+assert 2000 in won_hist, sorted(won_hist)
+assert won_hist[2000] in (_w2000d29_prev, _w2000d29_new), won_hist[2000]
+won_hist[2000] = list(_w2000d29_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
