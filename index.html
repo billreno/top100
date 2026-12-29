@@ -4143,23 +4143,57 @@ function renderPctDone(){
       return '<tr' + (i === 0 ? ' class="all"' : '') + '><td class="per">' + r.label + '</td>' + pctCell(r.men) + pctCell(r.women) + pctCell(tot) + '</tr>';
     }).join("") + '</tbody></table>';
 }
-/* Dec 21, 2026 (Billy): "add a new table between no picture and percent done. this table will rank every gk that you have written a bio for.
-   sort them by the same formula as w/o a picture does. i will tell you when to remove them. this is so i can check your work"
-   Lists every keeper in the embedded bio-review list (by-year/real-src/bio-review.json: Encyclopedia ranks of the AI-written bios).
-   Same formula and order as "Highest-rated keepers without a picture": best (16 - rank) x (year - 1919) / 10 over the keeper's cleared
-   top-15 year entries, sorted by score desc, then year desc, then name.
-   Dec 21, 2026 (Billy): "for AI bios to check (210), don't show anyone without a score. only show top 5. when i click on their name,
-   pull up their card so i can check it out". Only keepers with a cleared-year score are listed, and only the top 5 are shown; the
-   heading count is the number of scored keepers still on the list. Clicking a name opens that keeper's Encyclopedia card (showModal). */
-function bioReviewList(){
-  var el = document.getElementById("es-topgk-bioreview");
-  try { var d = el ? JSON.parse(el.textContent) : []; return (d && d.keepers) || (Array.isArray(d) ? d : []); } catch(e){ return []; }
+/* Dec 29, 2026 (Billy): "let's change the AI bios to check table to \"GKs need survey\" and include gks that are missing one of three:
+   1) hometown 2) birthyear 3) all teams with years. same scoring system"
+   Replaces the Dec 21, 2026 "AI bios to check" table (which listed the keepers in bio-review.json, i.e. AI-written bios).
+   Now lists every keeper who has at least one cleared top-15 entry and whose Encyclopedia card is missing ANY of:
+   1) hometown: the card's `hometown` field is empty AND the bio does not state one ("born ... in <Place>", "native of <Place>",
+      "<Place> native", "from <Place>, <State/Country>", "hometown ...", "grew up in <Place>", "raised in <Place>").
+   2) birth year: the card's `birthDate` has no 4-digit year (it holds "1991" or "December 11, 1985") AND the bio does not say
+      "born ... <year>". Ages in age-team.json are not counted as a birth year.
+   3) all teams with years: the card's `teams` is empty, or any team line has no 4-digit year. Years marked * (estimated) count as
+      present; the "*estimated but not confirmed" note line is ignored.
+   Cards are the built `players` array (reference base cards + encyclopedia-extra.json + encyclopedia-overrides.json).
+   A cleared keeper with no Encyclopedia card counts as missing all three.
+   Same formula, filters and size as before (same as "Highest-rated keepers without a picture"): best (16 - rank) x (year - 1919) / 10
+   over the keeper's cleared top-15 year entries, men and women combined; only keepers with a cleared-year score; sorted by score desc,
+   then year desc, then name; only the top 5 are shown; the heading count is the number of scored keepers that need a survey.
+   Clicking a name opens that keeper's Encyclopedia card (showModal), or the Yearbook for that keeper's best year if there is no card. */
+function surveyBioText(p){
+  return String((p && p.bio) || "").replace(/<[^>]+>/g, " ");
+}
+function surveyHasHometown(p){
+  if(!p) return false;
+  var h = p.hometown;
+  if(Array.isArray(h) ? h.some(function(x){ return String(x).trim(); }) : !!(h && String(h).trim())) return true;
+  var b = surveyBioText(p);
+  return /native of [A-Z]/.test(b) || /\b[A-Z][\w.'’-]+(?:, [A-Z][\w.]+)?,? native\b/.test(b) ||
+    /\bborn\b[^.;]{0,40}?\bin (?!\d)[A-Z]/.test(b) || /\bfrom [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)*, [A-Z]/.test(b) ||
+    /hometown(?: is| of|:)? [A-Z]/.test(b) || /\bgrew up in [A-Z]/.test(b) || /\braised in [A-Z]/.test(b);
+}
+function surveyHasBirthYear(p){
+  if(!p) return false;
+  if(/\b(18|19|20)\d\d\b/.test(String(p.birthDate || ""))) return true;
+  return /\bborn\b[^.]{0,40}?\b(18|19|20)\d\d\b/.test(surveyBioText(p));
+}
+function surveyTeamsComplete(p){
+  if(!p) return false;
+  var clubs = String(p.teams || "").split(/<br\s*\/?>/).map(function(t){ return t.trim(); }).filter(function(t){
+    return t && t.charAt(0) !== "*" && t !== "\u2014" && t !== "-";
+  });
+  if(!clubs.length) return false;
+  return clubs.every(function(t){ return /(18|19|20)\d\d/.test(t); });
+}
+function surveyMissing(p){
+  var m = [];
+  if(!surveyHasHometown(p)) m.push("hometown");
+  if(!surveyHasBirthYear(p)) m.push("birth year");
+  if(!surveyTeamsComplete(p)) m.push("teams with years");
+  return m;
 }
 function bioReviewRows(){
-  var want = {};
-  bioReviewList().forEach(function(k){ var rk = (k && typeof k === "object") ? +k.rank : +k; if(rk) want[rk] = (k && k.name) || ""; });
   var cdata = (function(){ var el = document.getElementById("es-topgk-checked"); try { var d = el ? JSON.parse(el.textContent) : {}; return { men: d.men || {}, women: d.women || {} }; } catch(e){ return { men: {}, women: {} }; } })();
-  var best = {}, any = {};
+  var best = {};
   ["men", "women"].forEach(function(g){
     if(!(DATA[g] || []).length) return;
     useModel(g);
@@ -4170,46 +4204,30 @@ function bioReviewRows(){
       var factor = (y - 1919) / 10;
       list.forEach(function(e){
         if(!(e.rank >= 1 && e.rank <= 15)) return;
-        var p = top100For(e.name); if(!p || !want[+p.rank]) return;
-        var id = +p.rank, sc = (16 - e.rank) * factor;
-        var row = { rk: id, g: g, name: e.name, year: y, rank: e.rank, score: sc, key: e.key };
-        if(!any[id] || sc > any[id].score) any[id] = row;
         if(dn.indexOf(e.name) < 0) return;   // not cleared for this year
-        if(!best[id] || sc > best[id].score) best[id] = row;
+        var p = top100For(e.name);
+        var id = p ? "r" + (+p.rank) : "n" + g + "|" + e.name;
+        var sc = (16 - e.rank) * factor;
+        if(!best[id] || sc > best[id].score) best[id] = { rk: p ? +p.rank : null, p: p, g: g, name: p ? String(p.fullName || e.name) : e.name, year: y, rank: e.rank, score: sc, key: e.key };
       });
     });
   });
-  var P = [];
-  try { if(typeof players !== "undefined" && players && players.length) P = players; } catch(e){ P = []; }
-  var byRank = {};
-  P.forEach(function(p){ byRank[+p.rank] = p; });
-  var rows = Object.keys(want).map(function(id){
-    id = +id;
-    var b = best[id], a = any[id], p = byRank[id];
-    var full = p ? String(p.fullName || "") : (want[id] || "");
-    if(b) return { rk: id, g: b.g, name: full || b.name, year: b.year, rank: b.rank, score: b.score, key: b.key, scored: true };
-    return { rk: id, g: a ? a.g : "", name: full || (a ? a.name : ""), year: a ? a.year : null, rank: a ? a.rank : null, score: null, key: a ? a.key : null, scored: false };
-  });
-  rows.sort(function(a, b){
-    if(a.scored !== b.scored) return a.scored ? -1 : 1;
-    if(a.scored) return b.score - a.score || b.year - a.year || (a.name < b.name ? -1 : 1);
-    var x = a.name.toLowerCase(), y = b.name.toLowerCase();
-    return x < y ? -1 : x > y ? 1 : 0;
-  });
+  var rows = Object.keys(best).map(function(id){ var r = best[id]; r.missing = surveyMissing(r.p); return r; }).filter(function(r){ return r.missing.length > 0; });
+  rows.sort(function(a, b){ return b.score - a.score || b.year - a.year || (a.name < b.name ? -1 : 1); });
   return rows;
 }
 function renderBioReview(){
   var host = q('[data-ck="bioreview"]'); if(!host) return;
   var saveG = GENDER;
-  var rows = bioReviewRows().filter(function(r){ return r.scored; });   // Dec 21, 2026: only keepers with a score
+  var rows = bioReviewRows();
   useModel(saveG);
-  host.innerHTML = '<h3>AI bios to check (' + rows.length + ')</h3>' +
-    '<p class="sub">Top 5 AI-written bios by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank. Click a name to open the card.</p>' +
-    '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th></tr></thead><tbody>' +
-    rows.slice(0, 5).map(function(r, i){   // Dec 21, 2026: only the top 5
+  host.innerHTML = '<h3>GKs need survey (' + rows.length + ')</h3>' +
+    '<p class="sub">Top 5 keepers missing a hometown, birth year or teams with years, by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank. Click a name to open the card.</p>' +
+    '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th><th>Missing</th></tr></thead><tbody>' +
+    rows.slice(0, 5).map(function(r, i){   // only the top 5
       return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
-        '<td><button type="button" class="ck-np-name ck-bio-name" data-rank="' + r.rk + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button></td>' +
-        '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + (r.scored ? fmtNum(r.score) : "&mdash;") + '</td></tr>';
+        '<td><button type="button" class="ck-np-name ck-bio-name" data-rank="' + (r.rk || "") + '" data-g="' + r.g + '" data-year="' + r.year + '" data-key="' + esc(r.key) + '" title="Open the ' + esc(r.name) + (r.rk ? ' card' : ' in the ' + r.year + ' Yearbook') + '">' + esc(r.name) + '</button></td>' +
+        '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + fmtNum(r.score) + '</td><td>' + esc(r.missing.join(", ")) + '</td></tr>';
     }).join("") + '</tbody></table>';
 }
 (function(){
@@ -4218,8 +4236,17 @@ function renderBioReview(){
     var b = ev.target.closest(".ck-bio-name"); if(!b) return;
     /* Dec 21, 2026 (Billy): "when i click on their name, pull up their card so i can check it out" - open the Encyclopedia card, stay on Check */
     var rk = +b.getAttribute("data-rank"), P = [];
-    try { if(typeof players !== "undefined") P = players; } catch(e){}
-    for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
+    if(rk){
+      try { if(typeof players !== "undefined") P = players; } catch(e){}
+      for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
+      return;
+    }
+    /* Dec 29, 2026: a keeper with no Encyclopedia card opens in the Yearbook at the best year instead. */
+    var g = b.getAttribute("data-g"), y = +b.getAttribute("data-year"), key = b.getAttribute("data-key");
+    if(g !== GENDER) switchGender(g, false);
+    goToYear(y);
+    ybSel = { gender: GENDER, year: y, key: key };
+    renderYearbook();
   });
 })();
 /* Dec 18, 2026 (Billy): Yearbook keeper squares not yet cleared (not checked off in data/checked.json) always get a
