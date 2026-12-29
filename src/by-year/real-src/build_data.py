@@ -4807,6 +4807,24 @@ assert 2024 in won_recent and 2024 not in won_hist
 assert [s[2] for s in won_recent[2024]] in (_w2024d29_prev, _w2024d29_new), won_recent[2024]
 won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
 
+# 1943 Men backfill (Billy, Dec 29, 2026): carry over facts identified in the 1943 Men research.
+# Rankings and cleared status unchanged. Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Gene Raboy 1943 = [19, "Brooklyn Wanderers"]
+#   Gene Raboy 1944 = [20, "Brooklyn Wanderers"]
+#   John Bryndza 1943 = [26, "Brookhattan / Kearny Americans"]
+#   John Bryndza 1946 = [29, null]
+#   John Bryndza 1947 = [30, "Kearny Scots"]
+#   John Bryndza 1948 = [31, "Kearny Scots"]
+#   John Bryndza 1949 = [32, null]
+#   John Bryndza 1950 = [33, "Kearny Scots"]
+#   John Bryndza 1951 = [34, "Kearny Scots"]
+#   John Bryndza 1952 = [35, "Kearny Scots"]
+#   John Bryndza 1953 = [36, "Kearny Scots"]
+#   Chuck Tengler 1943 = [26, "Cleveland"]
+#   Chuck Tengler 1944 = [27, "Cleveland"]
+#   Gil Schuerholz 1943 = [31, "Baltimore Americans / Baltimore Santa Maria"]
+# Birth years: Gene Raboy 1924; John Bryndza 1917 (corrected from the previously implied 1918).
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
