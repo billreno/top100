@@ -4825,6 +4825,11 @@ won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
 #   Gil Schuerholz 1943 = [31, "Baltimore Americans / Baltimore Santa Maria"]
 # Birth years: Gene Raboy 1924; John Bryndza 1917 (corrected from the previously implied 1918).
 
+# Cecil Moore (Billy, Dec 29, 2026): Billy confirmed Moore played for Brooklyn Hispano in 1954 and 1955.
+# Rankings and cleared status unchanged. Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Cecil Moore 1954 = [28, "Brooklyn Hispano"]
+#   Cecil Moore 1955 = [29, "Brooklyn Hispano"]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
