@@ -4890,6 +4890,26 @@ men[_idx1942f[0]:_idx1942f[-1] + 1] = by_year[1942]
 #   Steve Rozbora 1942 = [23, "Prague"]
 #   Walter Romanowicz 1942 = [24, "St. John's AC"]
 
+# 1970 Men (Billy, Dec 29, 2026): Billy asked to put Bill Nuttall, Craig Hannas and Bruce Parkhill at #9-#11, uncleared.
+# #1-#8 remain cleared unchanged; #9-#15 remain uncleared.
+# Craig Hannas and Bruce Parkhill enter from the 1970 Men Consider note.
+# Ron Mella, Cal Kern, Norm Wingert and Joe Baum move to #12-#15.
+# Mickey Cohen (was #14) and Bob Rigby (was #15) move to the 1970 Men Consider note.
+# 1970 Men Consider note: Don Copple, Dave Robben, Alan Mayer, Horazio Valdez, Dave Wilson, Mickey Cohen, Bob Rigby.
+# Supersedes earlier 1970 Men overrides.
+_m1970d29_prev = ['Orest Banach', 'Joe Right', 'Dave Jokerst', 'Sandy Feher', 'Mike Ivanow', 'Victor Gerley', 'Gary DeLong', 'Shep Messing', 'Ron Mella', 'Bill Nuttall', 'Cal Kern', 'Norm Wingert', 'Joe Baum', 'Mickey Cohen', 'Bob Rigby']
+_m1970d29_new = ['Orest Banach', 'Joe Right', 'Dave Jokerst', 'Sandy Feher', 'Mike Ivanow', 'Victor Gerley', 'Gary DeLong', 'Shep Messing', 'Bill Nuttall', 'Craig Hannas', 'Bruce Parkhill', 'Ron Mella', 'Cal Kern', 'Norm Wingert', 'Joe Baum']
+assert len(_m1970d29_new) == 15 and len(set(_m1970d29_new)) == 15
+_idx1970d29 = [i for i, r in enumerate(men) if r['year'] == 1970]
+assert _idx1970d29 and _idx1970d29 == list(range(_idx1970d29[0], _idx1970d29[-1] + 1)), _idx1970d29
+_cur1970d29 = [men[i]['name'] for i in sorted(_idx1970d29, key=lambda i: men[i]['rank'])]
+assert _cur1970d29 in (_m1970d29_prev, _m1970d29_new), _cur1970d29
+by_year[1970] = [{'year': 1970, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1970d29_new)]
+men[_idx1970d29[0]:_idx1970d29[-1] + 1] = by_year[1970]
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year), from existing encyclopedia cards:
+#   Craig Hannas 1970 = [21, "St. Andrews Presbyterian"]
+#   Bruce Parkhill 1970 = [20, null]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
