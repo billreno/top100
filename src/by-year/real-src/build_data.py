@@ -4956,6 +4956,28 @@ assert _cur1977d29 in (_m1977d29_prev, _m1977d29_new), _cur1977d29
 by_year[1977] = [{'year': 1977, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1977d29_new)]
 men[_idx1977d29[0]:_idx1977d29[-1] + 1] = by_year[1977]
 
+# 1983 Women (Billy, Dec 29, 2026, t206u): "put lori kats at 8 for 1983."
+# Lori Kats enters from Consider at #8 and is cleared; former #8-#14 Linda Hilberath through Robyn Waltz move down one.
+# Mary Harvey (was #15) leaves the top 15 and joins the 1983 Women Consider note.
+# 1983 Women Consider note: Kelly O'Dell, Ann Diamond, Alex Smith, Janet Judge, Mary Harvey.
+# Sue O'Hare (#11) is uncleared because Mary Harvey was added to Consider. #1-#10 are cleared (10/15).
+# Lori Kats is in the top 15, so she has no 1983 injury listing.
+# Supersedes earlier 1983 Women overrides.
+_w1983kats_prev = ['Joan Schockow', 'Mary Lou Breen', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Beth Huber', 'Ruth Harker', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall', 'Robyn Waltz', 'Mary Harvey']
+_w1983kats_new = ['Joan Schockow', 'Mary Lou Breen', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Beth Huber', 'Ruth Harker', 'Lori Kats', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall', 'Robyn Waltz']
+assert len(_w1983kats_new) == 15 and len(set(_w1983kats_new)) == 15
+assert 1983 in won_hist and 1983 not in won_recent
+assert won_hist[1983] in (_w1983kats_prev, _w1983kats_new), won_hist[1983]
+won_hist[1983] = list(_w1983kats_new)
+# Permanent values for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Lori Kats 1983 = [20, null] (age from existing site ages and birth year 1963; 1983 team unconfirmed)
+#   Mary Lou Breen 1983 = [24, "HIK FC"] (carried over from encyclopedia card)
+#   Lisa Frumhoff 1983 = [22, "Missouri-Rolla"] (carried over from encyclopedia card)
+#   Ellen Corliss 1983 = [22, "Tufts"] (carried over from encyclopedia card)
+#   Beth Huber 1983 = [21, "University of North Carolina"] (carried over from encyclopedia card)
+#   Linda Hilberath 1983 = [22, "George Mason"] (carried over from encyclopedia card)
+#   Jeanne Paul 1983 = [21, "University of Massachusetts"] (carried over from encyclopedia card)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
