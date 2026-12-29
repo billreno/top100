@@ -4662,17 +4662,18 @@ assert 1984 in won_hist and 1984 not in won_recent
 assert won_hist[1984] in (_w1984final_prev, _w1984final_new), won_hist[1984]
 won_hist[1984] = list(_w1984final_new)
 
-# Billy (Dec 28, 2026): 1992 Men final Top 15, all 15 cleared (15/15).
-# Final 1992 Men #1-#15 = Tony Meola, Kasey Keller, Mark Dodd, Brad Friedel, Juergen Sommer, Mark Dougherty,
+# Billy (Dec 29, 2026): 1992 Men Top 15; Nicky Broujos moves to #14 and Jeff Duback to #15, both uncleared.
+# 1992 Men #1-#15 = Tony Meola, Kasey Keller, Mark Dodd, Brad Friedel, Juergen Sommer, Mark Dougherty,
 # Ian Feuer, Victor Nogueira, Bill Andracki, Scott Garlick, Jamie Swanner, Jim St. Andre, P.J. Johns,
-# Mark Simpson, Kris Peat. Bill Andracki, Jim St. Andre, P.J. Johns and Kris Peat enter the top 15;
-# Nicky Broujos and Kevin Hartman move to the 1992 Men Consider note; Jeff Duback and Pat Johnston have a
-# 1992 career break in checked.json. Supersedes earlier 1992 Men overrides.
+# Nicky Broujos, Jeff Duback. #1-#13 remain cleared (13/15).
+# Mark Simpson and Kris Peat move to the 1992 Men Consider note; Nicky Broujos is removed from it and Kevin Hartman remains.
+# Jeff Duback is removed from the 1992 career break in checked.json; Pat Johnston still has a 1992 career break.
+# Supersedes earlier 1992 Men overrides.
 # Placed after the 1989-1998 Keller-over-Friedel rule and every other men's step.
 _set_men_b2(1992,
     ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer',
      'Victor Nogueira', 'Bill Andracki', 'Scott Garlick', 'Jamie Swanner', 'Jim St. Andre', 'P.J. Johns',
-     'Mark Simpson', 'Kris Peat'],
+     'Nicky Broujos', 'Jeff Duback'],
     ['Tony Meola', 'Kasey Keller', 'Mark Dodd', 'Brad Friedel', 'Juergen Sommer', 'Mark Dougherty', 'Ian Feuer',
      'Victor Nogueira', 'Nicky Broujos', 'Jeff Duback', 'Jamie Swanner', 'Pat Johnston', 'Mark Simpson',
      'Kevin Hartman', 'Scott Garlick'])
