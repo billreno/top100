@@ -1291,6 +1291,23 @@
       "Ray Voltz",
       "Stanley Chesney",
       "Steve Rozbora"
+    ],
+    "1942": [
+      "Albert Di'Orio",
+      "Bob Yingling",
+      "Charlie Bedogne",
+      "Chuck Tengler",
+      "Gene Olaff",
+      "George Davis",
+      "Gil Schuerholz",
+      "Joe Silovsky",
+      "John Bryndza",
+      "Phil Newman",
+      "Ray Voltz",
+      "Stan Rogala",
+      "Stanley Chesney",
+      "Steve Rozbora",
+      "Walter Romanowicz"
     ]
   },
   "women": {
@@ -2099,7 +2116,7 @@
       "1939": "Bob Yingling, Phil Newman, Frank Bartkus, Les Griffith, Frank Benick, Roy Damitz*",
       "1940": "Bob Yingling, Phil Newman, Bob Denton, Tony Almeida, Joe Myshko, Roy Damitz*",
       "1941": "Bob Yingling, Phil Newman, Joe Myshko, Tony Almeida",
-      "1942": "Bob Yingling, Charlie Bedogne, Joe Myshko",
+      "1942": "Bob Burkard",
       "1943": "Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala",
       "1944": "Bob Yingling, Frank Borghi",
       "1945": "",
@@ -2274,6 +2291,10 @@
   },
   "military": {
     "men": {
+      "1942": [
+        "Archie Strimel",
+        "Gene Raboy"
+      ],
       "1943": [
         "Archie Strimel"
       ],

@@ -4850,6 +4850,46 @@ won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
 #   women Bryane Heaberlin 2019 = [26, "Frankfurt"]
 # Birth year: Dragan Radovich 1956 (Wikipedia, nasljerseys); Robyn Jones 1985.
 
+# 1942 Men (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 1942 Men #1-#15 = Ray Voltz, Joe Silovsky, Charlie Bedogne, Albert Di'Orio, Stanley Chesney, Gil Schuerholz,
+# George Davis, Gene Olaff, Phil Newman, Stan Rogala, John Bryndza, Chuck Tengler, Bob Yingling, Steve Rozbora, Walter Romanowicz.
+# Charlie Bedogne and Bob Yingling enter from the 1942 Men Consider note; Walter Romanowicz takes #15 over Bob Burkard.
+# Archie Strimel (was #11) and Bob Burkard (was #13) leave the list; Billy gave Archie Strimel military service in 1942.
+# Billy said Gene Raboy was in the military in 1942 and 1945 (t197u); Raboy was already military for 1945.
+# Both are recorded in checked.json military -> men -> "1942".
+# Billy said Joe Myshko was a field player for Delpark in 1942, so he leaves the 1942 Men Consider note.
+# 1942 Men Consider note: Bob Burkard (kept in checked.json notes -> men -> "1942").
+# Billy said Steve Rozbora played for Prague in 1942, and that Albert Di'Orio was with Morgan Strasser (Morgan) in 1942.
+_m1942f_prev = ['Joe Silovsky', 'Ray Voltz', 'Gil Schuerholz', 'Stanley Chesney', 'Walter Romanowicz', 'Gene Olaff', 'Steve Rozbora',
+               'George Davis', "Albert Di'Orio", 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Bob Burkard', 'Stan Rogala',
+               'Phil Newman']
+_m1942f_new = ['Ray Voltz', 'Joe Silovsky', 'Charlie Bedogne', "Albert Di'Orio", 'Stanley Chesney', 'Gil Schuerholz', 'George Davis',
+              'Gene Olaff', 'Phil Newman', 'Stan Rogala', 'John Bryndza', 'Chuck Tengler', 'Bob Yingling', 'Steve Rozbora',
+              'Walter Romanowicz']
+assert len(_m1942f_new) == 15 and len(set(_m1942f_new)) == 15
+_idx1942f = [i for i, r in enumerate(men) if r['year'] == 1942]
+assert _idx1942f and _idx1942f == list(range(_idx1942f[0], _idx1942f[-1] + 1)), _idx1942f
+_cur1942f = [men[i]['name'] for i in sorted(_idx1942f, key=lambda i: men[i]['rank'])]
+assert _cur1942f in (_m1942f_prev, _m1942f_new), _cur1942f
+by_year[1942] = [{'year': 1942, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1942f_new)]
+men[_idx1942f[0]:_idx1942f[-1] + 1] = by_year[1942]
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Ray Voltz 1942 = [26, "Philadelphia Americans"]
+#   Joe Silovsky 1942 = [27, "Sparta Garden City"]
+#   Charlie Bedogne 1942 = [null, "Gallatin"]
+#   Albert Di'Orio 1942 = [25, "Morgan Strasser"]
+#   Stanley Chesney 1942 = [32, "New York Americans"]
+#   Gil Schuerholz 1942 = [30, "Baltimore SC / Baltimore Americans"]
+#   George Davis 1942 = [28, "Kearny Irish / Kearny Celtic"]
+#   Gene Olaff 1942 = [22, "Brooklyn Hispano"]
+#   Phil Newman 1942 = [null, "Brooklyn Wanderers"]
+#   Stan Rogala 1942 = [24, "Pawtucket Rangers"]
+#   John Bryndza 1942 = [25, "Brookhattan / Kearny Americans"]
+#   Chuck Tengler 1942 = [25, "Cleveland Slavia"]
+#   Bob Yingling 1942 = [22, "Kearny Scots / Brookhattan"]
+#   Steve Rozbora 1942 = [23, "Prague"]
+#   Walter Romanowicz 1942 = [24, "St. John's AC"]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
