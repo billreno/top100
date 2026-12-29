@@ -4794,18 +4794,29 @@ assert 2000 in won_hist, sorted(won_hist)
 assert won_hist[2000] in (_w2000d29_prev, _w2000d29_new), won_hist[2000]
 won_hist[2000] = list(_w2000d29_new)
 
-# 2024 Women (Billy, Dec 29, 2026): Claudia Dickey enters from Consider at #7 (cleared); 14/15 cleared.
-# Final 2024 Women #1-#15 = Aubrey Kingsbury, Jane Campbell, Casey Murphy, Mandy McGlynn, Alyssa Naeher, Katie Atkinson, Claudia Dickey, Phallon Tullis-Joyce, Katelyn Rowland, Samantha Murphy, Cassie Miller, Shelby Hogan, Jordan Silkowitz, Jalen Tompkins, Halle Mackiewicz.
-# Phallon Tullis-Joyce moves from #4 to #8; displaced Hillary Beall (was #15) moves to Consider.
-# Halle Mackiewicz (#15) remains uncleared. Other previously cleared keepers remain cleared.
-# 2024 Women Consider note: Adrianna Franch, Hillary Beall (kept in checked.json notes -> women -> "2024").
+# 2024 Women (Billy, Dec 29, 2026): re-sorted by Billy; 15/15 cleared.
+# Final 2024 Women #1-#15 = Aubrey Kingsbury, Mandy McGlynn, Jane Campbell, Alyssa Naeher, Casey Murphy, Katie Atkinson, Claudia Dickey, Katelyn Rowland, Adrianna Franch, Phallon Tullis-Joyce, Shelby Hogan, Samantha Murphy, Cassie Miller, Jordan Silkowitz, Laurel Ivory.
+# Adrianna Franch and Laurel Ivory enter; displaced Jalen Tompkins and Halle Mackiewicz move to Consider.
+# 2024 Women Consider note: Jalen Tompkins, Halle Mackiewicz, Hillary Beall, Kelsey Daugherty.
 # Supersedes earlier 2024 Women overrides.
 _w2024d29_prev = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Phallon Tullis-Joyce', 'Mandy McGlynn', 'Alyssa Naeher', 'Katie Atkinson', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller', 'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz', 'Hillary Beall']
-_w2024d29_new = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Mandy McGlynn', 'Alyssa Naeher', 'Katie Atkinson', 'Claudia Dickey', 'Phallon Tullis-Joyce', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller', 'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz']
+_w2024d29_mid = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Mandy McGlynn', 'Alyssa Naeher', 'Katie Atkinson', 'Claudia Dickey', 'Phallon Tullis-Joyce', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller', 'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz']
+_w2024d29_new = ['Aubrey Kingsbury', 'Mandy McGlynn', 'Jane Campbell', 'Alyssa Naeher', 'Casey Murphy', 'Katie Atkinson', 'Claudia Dickey', 'Katelyn Rowland', 'Adrianna Franch', 'Phallon Tullis-Joyce', 'Shelby Hogan', 'Samantha Murphy', 'Cassie Miller', 'Jordan Silkowitz', 'Laurel Ivory']
 assert len(_w2024d29_new) == 15 and len(set(_w2024d29_new)) == 15
 assert 2024 in won_recent and 2024 not in won_hist
-assert [s[2] for s in won_recent[2024]] in (_w2024d29_prev, _w2024d29_new), won_recent[2024]
+assert [s[2] for s in won_recent[2024]] in (_w2024d29_prev, _w2024d29_mid, _w2024d29_new), won_recent[2024]
 won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
+# Permanent values for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Katie Atkinson 2024 = [28, "Racing Louisville FC"]
+#   Katelyn Rowland 2024 = [30, "Bay FC"]
+#   Adrianna Franch 2024 = [34, "Kansas City Current"]
+#   Shelby Hogan 2024 = [26, "Portland Thorns FC"]
+#   Samantha Murphy 2024 = [27, "Piteå IF"]
+#   Cassie Miller 2024 = [29, "Gotham FC"]
+#   Laurel Ivory 2024 = [25, "Seattle Reign FC"]
+#   Katie Atkinson 2023 = [27, "Racing Louisville FC"]
+#   Katelyn Rowland 2023 = [29, "North Carolina Courage"]
+#   Cassie Miller 2023 = [28, "Kansas City Current"]
 
 # 1943 Men backfill (Billy, Dec 29, 2026): carry over facts identified in the 1943 Men research.
 # Rankings and cleared status unchanged. Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
