@@ -4696,6 +4696,21 @@ assert 2019 in won_recent and 2019 not in won_hist
 assert [s[2] for s in won_recent[2019]] in (_w2019d_prev, _w2019d_new), won_recent[2019]
 won_recent[2019] = [(None, None, n) for n in _w2019d_new]
 
+# 2007 Women (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 2007 Women #1-#15 = Hope Solo, Briana Scurry, Nicole Barnhart, Jenni Branam, Kristin Luckenbill,
+# Valerie Henderson, Alyssa Naeher, Jillian Loyden, Kati Jo Spisak, Ashlyn Harris, Meghann Burke,
+# Cori Alexander, Robyn Jones, Allison Whitworth, Brittany Cameron.
+# Kati Jo Spisak moves up to #9 and Brittany Cameron enters from the 2007 Women Consider note at #15;
+# displaced Katie Fraine (was #12) moves to the 2007 Women Consider note.
+# 2007 Women Consider note: Katie Fraine, Anna Picarelli, Kelsey Davis, Kristin Olsen, Joanna Haig
+# (kept in checked.json notes -> women -> "2007"). Supersedes earlier 2007 Women overrides.
+_w2007final_prev = ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Valerie Henderson', 'Alyssa Naeher', 'Jillian Loyden', 'Ashlyn Harris', 'Meghann Burke', 'Kati Jo Spisak', 'Katie Fraine', 'Cori Alexander', 'Allison Whitworth', 'Robyn Jones']
+_w2007final_new = ['Hope Solo', 'Briana Scurry', 'Nicole Barnhart', 'Jenni Branam', 'Kristin Luckenbill', 'Valerie Henderson', 'Alyssa Naeher', 'Jillian Loyden', 'Kati Jo Spisak', 'Ashlyn Harris', 'Meghann Burke', 'Cori Alexander', 'Robyn Jones', 'Allison Whitworth', 'Brittany Cameron']
+assert len(_w2007final_new) == 15 and len(set(_w2007final_new)) == 15
+assert 2007 in won_recent and 2007 not in won_hist
+assert [s[2] for s in won_recent[2007]] in (_w2007final_prev, _w2007final_new), won_recent[2007]
+won_recent[2007] = [(None, None, n) for n in _w2007final_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
