@@ -4794,6 +4794,19 @@ assert 2000 in won_hist, sorted(won_hist)
 assert won_hist[2000] in (_w2000d29_prev, _w2000d29_new), won_hist[2000]
 won_hist[2000] = list(_w2000d29_new)
 
+# 2024 Women (Billy, Dec 29, 2026): Claudia Dickey enters from Consider at #7 (cleared); 14/15 cleared.
+# Final 2024 Women #1-#15 = Aubrey Kingsbury, Jane Campbell, Casey Murphy, Mandy McGlynn, Alyssa Naeher, Katie Atkinson, Claudia Dickey, Phallon Tullis-Joyce, Katelyn Rowland, Samantha Murphy, Cassie Miller, Shelby Hogan, Jordan Silkowitz, Jalen Tompkins, Halle Mackiewicz.
+# Phallon Tullis-Joyce moves from #4 to #8; displaced Hillary Beall (was #15) moves to Consider.
+# Halle Mackiewicz (#15) remains uncleared. Other previously cleared keepers remain cleared.
+# 2024 Women Consider note: Adrianna Franch, Hillary Beall (kept in checked.json notes -> women -> "2024").
+# Supersedes earlier 2024 Women overrides.
+_w2024d29_prev = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Phallon Tullis-Joyce', 'Mandy McGlynn', 'Alyssa Naeher', 'Katie Atkinson', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller', 'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz', 'Hillary Beall']
+_w2024d29_new = ['Aubrey Kingsbury', 'Jane Campbell', 'Casey Murphy', 'Mandy McGlynn', 'Alyssa Naeher', 'Katie Atkinson', 'Claudia Dickey', 'Phallon Tullis-Joyce', 'Katelyn Rowland', 'Samantha Murphy', 'Cassie Miller', 'Shelby Hogan', 'Jordan Silkowitz', 'Jalen Tompkins', 'Halle Mackiewicz']
+assert len(_w2024d29_new) == 15 and len(set(_w2024d29_new)) == 15
+assert 2024 in won_recent and 2024 not in won_hist
+assert [s[2] for s in won_recent[2024]] in (_w2024d29_prev, _w2024d29_new), won_recent[2024]
+won_recent[2024] = [(None, None, n) for n in _w2024d29_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
