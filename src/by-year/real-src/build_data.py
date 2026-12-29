@@ -4978,6 +4978,71 @@ won_hist[1983] = list(_w1983kats_new)
 #   Linda Hilberath 1983 = [22, "George Mason"] (carried over from encyclopedia card)
 #   Jeanne Paul 1983 = [21, "University of Massachusetts"] (carried over from encyclopedia card)
 
+# 1943 Men (Billy, Dec 29, 2026): "move bedgone up to 13 in 1943".
+# Charlie Bedogne moves from #15 to #13; Bob Yingling (#13) and Phil Newman (#14) move down one to #14 and #15.
+# Everyone keeps their cleared status: all 15 remain cleared (15/15).
+# 1943 Men Consider note unchanged: Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala.
+# Supersedes earlier 1943 Men overrides.
+_m1943bed_prev = ['Gene Olaff', 'Gene Raboy', 'Joe Myshko', 'Ray Voltz', "Albert Di'Orio", 'Joe Silovsky', 'Steve Rozbora',
+                  'Stanley Chesney', 'Gil Schuerholz', 'George Davis', 'John Bryndza', 'Chuck Tengler', 'Bob Yingling',
+                  'Phil Newman', 'Charlie Bedogne']
+_m1943bed_new = ['Gene Olaff', 'Gene Raboy', 'Joe Myshko', 'Ray Voltz', "Albert Di'Orio", 'Joe Silovsky', 'Steve Rozbora',
+                 'Stanley Chesney', 'Gil Schuerholz', 'George Davis', 'John Bryndza', 'Chuck Tengler', 'Charlie Bedogne',
+                 'Bob Yingling', 'Phil Newman']
+assert len(_m1943bed_new) == 15 and len(set(_m1943bed_new)) == 15
+_idx1943bed = [i for i, r in enumerate(men) if r['year'] == 1943]
+assert _idx1943bed and _idx1943bed == list(range(_idx1943bed[0], _idx1943bed[-1] + 1)), _idx1943bed
+_cur1943bed = [men[i]['name'] for i in sorted(_idx1943bed, key=lambda i: men[i]['rank'])]
+assert _cur1943bed in (_m1943bed_prev, _m1943bed_new), _cur1943bed
+by_year[1943] = [{'year': 1943, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1943bed_new)]
+men[_idx1943bed[0]:_idx1943bed[-1] + 1] = by_year[1943]
+
+# 1944 Men (Billy, Dec 29, 2026): "add bedgone to 12 in 1944".
+# Charlie Bedogne (unlisted in 1944) enters at #12, uncleared. Eugene Graebner (#12), William Matchneer (#13) and
+# John Joseph DeMayo Jr. (#14) move down one to #13-#15. Daniel Carroll (was #15) moves to the 1944 Men Consider note.
+# 1944 Men Consider note: Bob Yingling, Frank Borghi, Daniel Carroll (kept in checked.json notes -> men -> "1944").
+# Because Daniel Carroll was added to Consider, John Joseph DeMayo Jr. (#15, the worst-ranked still-cleared keeper)
+# is uncleared. #1-#11 and #13-#14 remain cleared (13/15).
+# Supersedes earlier 1944 Men overrides.
+_m1944bed_prev = ['Gene Olaff', 'Joe Myshko', 'Gil Schuerholz', 'George Davis', 'Steve Rozbora', 'Joe Silovsky', 'Gene Raboy',
+                  "Albert Di'Orio", 'Stanley Chesney', 'Walter Romanowicz', 'Chuck Tengler', 'Eugene Graebner',
+                  'William Matchneer', 'John Joseph DeMayo Jr.', 'Daniel Carroll']
+_m1944bed_new = ['Gene Olaff', 'Joe Myshko', 'Gil Schuerholz', 'George Davis', 'Steve Rozbora', 'Joe Silovsky', 'Gene Raboy',
+                 "Albert Di'Orio", 'Stanley Chesney', 'Walter Romanowicz', 'Chuck Tengler', 'Charlie Bedogne',
+                 'Eugene Graebner', 'William Matchneer', 'John Joseph DeMayo Jr.']
+assert len(_m1944bed_new) == 15 and len(set(_m1944bed_new)) == 15
+_idx1944bed = [i for i, r in enumerate(men) if r['year'] == 1944]
+assert _idx1944bed and _idx1944bed == list(range(_idx1944bed[0], _idx1944bed[-1] + 1)), _idx1944bed
+_cur1944bed = [men[i]['name'] for i in sorted(_idx1944bed, key=lambda i: men[i]['rank'])]
+assert _cur1944bed in (_m1944bed_prev, _m1944bed_new), _cur1944bed
+by_year[1944] = [{'year': 1944, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1944bed_new)]
+men[_idx1944bed[0]:_idx1944bed[-1] + 1] = by_year[1944]
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Charlie Bedogne 1944 = [null, "Gallatin"] (team carried over from his encyclopedia card, "Gallatin (1942-1944)",
+#   which cites a Gallatin lineup of January 3, 1944; birth year unconfirmed, so age is null)
+
+# 1945 Men (Billy, Dec 29, 2026): "add bedgone to 13 in 1945".
+# Charlie Bedogne (unlisted in 1945) enters at #13, uncleared. Frank Borghi (#13) and Tom Tyree (#14) move down one
+# to #14 and #15. Al Jackson (was #15) moves to the 1945 Men Consider note.
+# 1945 Men Consider note: Al Jackson (kept in checked.json notes -> men -> "1945").
+# Because Al Jackson was added to Consider, Tom Tyree (#15, the worst-ranked still-cleared keeper) is uncleared.
+# #1-#12 and #14 remain cleared (13/15).
+# No 1945 age or team added for Charlie Bedogne: birth year unconfirmed and 1945 team not confirmed.
+# Supersedes earlier 1945 Men overrides.
+_m1945bed_prev = ['Steve Rozbora', 'Joe Silovsky', 'Gil Schuerholz', 'Joe Myshko', 'George Davis', 'Stanley Chesney',
+                  'Chuck Tengler', "Albert Di'Orio", 'Phil Newman', 'Walter Romanowicz', 'Tony Almeida', 'Bob Burkard',
+                  'Frank Borghi', 'Tom Tyree', 'Al Jackson']
+_m1945bed_new = ['Steve Rozbora', 'Joe Silovsky', 'Gil Schuerholz', 'Joe Myshko', 'George Davis', 'Stanley Chesney',
+                 'Chuck Tengler', "Albert Di'Orio", 'Phil Newman', 'Walter Romanowicz', 'Tony Almeida', 'Bob Burkard',
+                 'Charlie Bedogne', 'Frank Borghi', 'Tom Tyree']
+assert len(_m1945bed_new) == 15 and len(set(_m1945bed_new)) == 15
+_idx1945bed = [i for i, r in enumerate(men) if r['year'] == 1945]
+assert _idx1945bed and _idx1945bed == list(range(_idx1945bed[0], _idx1945bed[-1] + 1)), _idx1945bed
+_cur1945bed = [men[i]['name'] for i in sorted(_idx1945bed, key=lambda i: men[i]['rank'])]
+assert _cur1945bed in (_m1945bed_prev, _m1945bed_new), _cur1945bed
+by_year[1945] = [{'year': 1945, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1945bed_new)]
+men[_idx1945bed[0]:_idx1945bed[-1] + 1] = by_year[1945]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
