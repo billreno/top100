@@ -4711,6 +4711,50 @@ assert 2007 in won_recent and 2007 not in won_hist
 assert [s[2] for s in won_recent[2007]] in (_w2007final_prev, _w2007final_new), won_recent[2007]
 won_recent[2007] = [(None, None, n) for n in _w2007final_new]
 
+# 1986 Men (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 1986 Men #1-#15 = David Vanole, David Brcic, Victor Nogueira, Alan Mayer, Jamie Swanner, Winston DuBose,
+# Jim Gorsek, Arnie Mausser, Keith Van Eron, Tim Harris, Ed Gettemeier, Dragan Radovich, Marine Cano, Lou Cioffi,
+# Jeff Duback. Keith Van Eron and Marine Cano enter from the 1986 Men Consider note; P.J. Johns (was #8) and
+# Mark Dodd (was #15) move to the 1986 Men Consider note.
+# 1986 Men Consider note: Stephen Fuchs, Mark Dodd, Joe Papaleo, P.J. Johns, Scott Manning, Bob Willen,
+# Billy Phillips, Pat Johnston (kept in checked.json notes -> men -> "1986"). Supersedes earlier 1986 Men overrides.
+# Placed after every other men's step.
+_set_men_b2(1986,
+    ['David Vanole', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jamie Swanner', 'Winston DuBose', 'Jim Gorsek',
+     'Arnie Mausser', 'Keith Van Eron', 'Tim Harris', 'Ed Gettemeier', 'Dragan Radovich', 'Marine Cano', 'Lou Cioffi',
+     'Jeff Duback'],
+    ['David Vanole', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jamie Swanner', 'Winston DuBose', 'Jim Gorsek',
+     'P.J. Johns', 'Arnie Mausser', 'Tim Harris', 'Ed Gettemeier', 'Lou Cioffi', 'Dragan Radovich', 'Jeff Duback',
+     'Mark Dodd'])
+
+# 1966 Men (Billy, Dec 29, 2026): "move dave robben up to ... 8 in 1966, leave him uncleared".
+# Dave Robben (1966 Men Consider note) enters at #8; previous #8-#14 (John Garrison, Thomas Allen, Ford Brunner,
+# Gerald Vredenburgh, Joe Baum, Mickey Cohen, Ted Isaacson) move down one to #9-#15; Jim Conley (was #15) moves to
+# the front of the 1966 Men Consider note. Dave Robben stays uncleared; the cleared list is unchanged (7/15).
+# 1966 Men Consider note: Jim Conley, Dave Wilson, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall,
+# Gil Zamora* (kept in checked.json notes -> men -> "1966"). Supersedes earlier 1966 Men overrides.
+_set_men_b2(1966,
+    ['Victor Gerley', 'Paul Freitag', 'Gary DeLong', 'Mike Ivanow', 'Sandy Feher', 'Joe Machnik', 'Orest Banach',
+     'Dave Robben', 'John Garrison', 'Thomas Allen', 'Ford Brunner', 'Gerald Vredenburgh', 'Joe Baum', 'Mickey Cohen',
+     'Ted Isaacson'],
+    ['Victor Gerley', 'Paul Freitag', 'Gary DeLong', 'Mike Ivanow', 'Sandy Feher', 'Joe Machnik', 'Orest Banach',
+     'John Garrison', 'Thomas Allen', 'Ford Brunner', 'Gerald Vredenburgh', 'Joe Baum', 'Mickey Cohen',
+     'Ted Isaacson', 'Jim Conley'])
+
+# 1968 Men (Billy, Dec 29, 2026): "move dave robben up to 10 in 1968 ..., leave him uncleared".
+# Dave Robben (1968 Men Consider note) enters at #10; previous #10-#14 (Shep Messing, Bill Nuttall, Craig Hannas,
+# Ron Mella, Bruce Parkhill) move down one to #11-#15; Mickey Cohen (was #15) moves to the front of the 1968 Men
+# Consider note. Dave Robben stays uncleared; the cleared list is unchanged (9/15).
+# 1968 Men Consider note: Mickey Cohen, Ford Brunner, Joe Machnik, Horazio Valdez, Don Copple, Dave Wilson
+# (kept in checked.json notes -> men -> "1968"). Supersedes earlier 1968 Men overrides.
+_set_men_b2(1968,
+    ['Gary DeLong', 'Sandy Feher', 'Victor Gerley', 'Paul Freitag', 'Orest Banach', 'Mario Jelencovich', 'Mike Ivanow',
+     'Joe Baum', 'Dave Jokerst', 'Dave Robben', 'Shep Messing', 'Bill Nuttall', 'Craig Hannas', 'Ron Mella',
+     'Bruce Parkhill'],
+    ['Gary DeLong', 'Sandy Feher', 'Victor Gerley', 'Paul Freitag', 'Orest Banach', 'Mario Jelencovich', 'Mike Ivanow',
+     'Joe Baum', 'Dave Jokerst', 'Shep Messing', 'Bill Nuttall', 'Craig Hannas', 'Ron Mella', 'Bruce Parkhill',
+     'Mickey Cohen'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
