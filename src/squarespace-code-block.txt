@@ -18528,12 +18528,13 @@ const players = [
     activeYears: "",
     birthDate: "1924",
     hometown: "Bronx, New York",
+    deceased: "2013",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
     teams: "Brooklyn Wanderers (1943\u20131945*)<br>*estimated but not confirmed",
-    bio: "Gene Raboy was a goalkeeper for the Brooklyn Wanderers of the American Soccer League during World War II. StatsCrew lists him on the Brooklyn Wanderers roster for the 1943\u201344 season, when the Wanderers finished second in the ASL behind the Philadelphia Americans, and records four starts for him that season. He is also listed on the Wanderers roster for the 1944\u201345 season, again with four recorded starts. A separate StatsCrew entry under the surname Raboy lists appearances for St. Mary's Celtic and Brooklyn Hispano in 1941\u201342, but it is not confirmed that this is the same player. He has no recorded senior caps for the United States. Raboy was born on June 12, 1924, grew up in the Bronx, and served in the U.S. Army during World War II. He was the first-team goalkeeper on the ASL fans' all-star team for 1944, with 124 votes. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
+    bio: "Gene Raboy was born on June 12, 1924, grew up in the Bronx, and served in the U.S. Army during World War II. He played goalkeeper for the Brooklyn Wanderers of the American Soccer League during World War II; StatsCrew records four starts for him in 1943\u201344, when the Wanderers finished second behind the Philadelphia Americans, and four more in 1944\u201345. He was the first-team goalkeeper on the ASL fans' all-star team for 1944, with 124 votes, and has no recorded senior caps for the United States. A separate StatsCrew entry under the surname Raboy lists appearances for St. Mary's Celtic and Brooklyn Hispano in 1941\u201342, but it is not confirmed that this is the same player. His obituary describes a brief professional career as a soccer player for a Scottish team; he also earned a BA with honors in philosophy from Queens College and worked as a furrier. He died March 21, 2013, at age 88. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
     ],
