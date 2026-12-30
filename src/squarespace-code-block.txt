@@ -11827,7 +11827,7 @@ const players = [
     hallOfFame: false,
     caps: "1",
     wct: "\u2014",
-    nationalTeamExperience: "1949 British Home Championship (Ireland)",
+    nationalTeamExperience: "1949 British Home Championship (Ireland)<br>1953 Friendly vs. England (United States)",
     teams: "Glentoran (1945\u20131951)<br>New York Americans (1951*\u20131953)<br>Uhrik Truckers (1954)<br>Brooklyn Hispano (1954\u20131956)<br>*estimated but not confirmed",
     bio: "Cecil Moore, a Belfast goalkeeper, played six seasons for Glentoran from 1945 and made one appearance for Ireland, against Wales on March 9, 1949. After moving to the United States he played for the New York Americans of the American Soccer League. He earned one U.S. cap in a 6\u20133 loss to England on June 8, 1953, and died on March 1, 1984. After leaving the New York Americans in 1953, Moore was acquired by the Uhrik Truckers by March 1954 and then kept goal for Brooklyn Hispano from later that year through at least May 1956. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
