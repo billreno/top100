@@ -5388,6 +5388,19 @@ _set_men_b2(2013,
     ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth', 'Joe Cannon', 'Zac MacMath', 'Sean Johnson'],
     ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth', 'Zac MacMath', 'Sean Johnson', 'Bill Hamid'])
 
+# 2013 Men (Billy, Dec 30, 2026): "drop steve clark 2013 to 10."
+# Steve Clark moves from #5 to #10 and remains cleared.
+# Luis Robles moves from #6 to #5.
+# Dan Kennedy moves from #7 to #6.
+# Tally Hall moves from #8 to #7.
+# Troy Perkins moves from #9 to #8.
+# Jon Busch moves from #10 to #9.
+# Joe Cannon remains at #13, uncleared. All cleared statuses and the Consider note are unchanged.
+# Supersedes earlier 2013 Men overrides.
+_set_men_b2(2013,
+    ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Steve Clark', 'Joe Bendik', 'Bobby Shuttleworth', 'Joe Cannon', 'Zac MacMath', 'Sean Johnson'],
+    ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth', 'Joe Cannon', 'Zac MacMath', 'Sean Johnson'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
