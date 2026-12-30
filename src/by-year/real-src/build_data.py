@@ -5318,6 +5318,19 @@ assert sorted(_w2017k_new) == sorted(_w2017k_prev)
 assert [s_[2] for s_ in won_recent[2017]] in (_w2017k_prev, _w2017k_new), won_recent[2017]
 won_recent[2017] = [(None, None, n) for n in _w2017k_new]
 
+# 1981 Men (Billy, Dec 30, 2026): "move gene duchateau to 10 for 1981 but leave uncleared".
+# Gene DuChateau enters from Consider at #10, uncleared. Former #10-#14 move down one.
+# Lou Cioffi (was #15) moves to the 1981 Men Consider note.
+# 1981 Men Consider note: P.J. Johns, Peter Arnautoff, Victor Nogueira, Marine Cano, Randy Phillips, Lou Cioffi (kept in checked.json notes -> men -> "1981").
+# Because Lou Cioffi was added to Consider, Bob Stetler (#9, the worst-ranked cleared keeper) is uncleared.
+# 8/15 cleared.
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Gene DuChateau 1981 = [27, 'Detroit Express (indoor)'] (born January 23, 1954; traded to Detroit Express December 22, 1980, per UPI; Detroit Express indoor 1980-81 per Wikipedia)
+# Supersedes earlier 1981 Men overrides.
+_set_men_b2(1981,
+    ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'],
+    ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow', 'Lou Cioffi'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
