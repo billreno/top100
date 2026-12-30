@@ -5110,6 +5110,36 @@ assert 2001 in won_hist, sorted(won_hist)
 assert won_hist[2001] in (_w2001final_prev, _w2001final_new), won_hist[2001]
 won_hist[2001] = list(_w2001final_new)
 
+# 2006 Women (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 2006 Women #1-#15 = Hope Solo, Briana Scurry, Jenni Branam, Nicole Barnhart, Kristin Luckenbill,
+# Jillian Loyden, Tyler Griffin, Valerie Henderson, Kati Jo Spisak, Meghann Burke, Kelsey Davis, Ashley Phillips,
+# Anna Rodenbough, Joanna Haig, Lauren Karas.
+# Tyler Griffin (#7), Kelsey Davis (#11), Ashley Phillips (#12), Anna Rodenbough (#13), Joanna Haig (#14) and
+# Lauren Karas (#15) enter the 2006 list; displaced Cori Alexander, Alyssa Naeher, Allison Whitworth, Ashlyn Harris,
+# Aly Winget and Katie Fraine leave it.
+# 2006 Women Consider note: Cori Alexander, Alyssa Naeher, Allison Whitworth, Ali Mims, Brittany Cameron, Anna Picarelli,
+# Michelle Betos, Robyn Jones, Katie Fraine, Ashlyn Harris (kept in checked.json notes -> women -> "2006").
+# 2006 injuries (checked.json injured -> women -> "2006"): Ashlyn Harris (torn left ACL at a U-21 camp, June 2006),
+# Katie Fraine (dislocated right little finger, Sept 21, 2006; medical hardship).
+# Retirement (checked.json retiredAfter -> women): Aly Winget retired after 2005 (Billy, t117u).
+# Permanent values for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Tyler Griffin 2006 = [23, "Vanderbilt University"]; Kelsey Davis 2006 = [19, "University of Portland"] (born May 14, 1987)
+#   Ashley Phillips 2006 = [20, "Clemson University"]; Anna Rodenbough 2006 = [19, "University of North Carolina"]
+#     (born Sept 8, 1987, per goheels.com; the dossier's 21 assumed birth year 1985)
+#   Joanna Haig 2006 = [20, "University of Louisville"]; Lauren Karas 2006 = [20, "Notre Dame"] (born May 15, 1986)
+#   Aly Winget 2006 age 22 -> 23 (born Oct 25, 1983)
+# Supersedes earlier 2006 Women overrides.
+_w2006final_prev = ['Hope Solo', 'Nicole Barnhart', 'Briana Scurry', 'Jenni Branam', 'Kristin Luckenbill', 'Valerie Henderson',
+                   'Cori Alexander', 'Jillian Loyden', 'Meghann Burke', 'Ashlyn Harris', 'Alyssa Naeher', 'Aly Winget',
+                   'Kati Jo Spisak', 'Allison Whitworth', 'Katie Fraine']
+_w2006final_new = ['Hope Solo', 'Briana Scurry', 'Jenni Branam', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jillian Loyden',
+                   'Tyler Griffin', 'Valerie Henderson', 'Kati Jo Spisak', 'Meghann Burke', 'Kelsey Davis', 'Ashley Phillips',
+                   'Anna Rodenbough', 'Joanna Haig', 'Lauren Karas']
+assert len(_w2006final_new) == 15 and len(set(_w2006final_new)) == 15
+assert 2006 in won_hist, sorted(won_hist)
+assert won_hist[2006] in (_w2006final_prev, _w2006final_new), won_hist[2006]
+won_hist[2006] = list(_w2006final_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
