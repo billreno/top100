@@ -5083,6 +5083,33 @@ assert _cur1952cm in (_m1952cm_prev, _m1952cm_new), _cur1952cm
 by_year[1952] = [{'year': 1952, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1952cm_new)]
 men[_idx1952cm[0]:_idx1952cm[-1] + 1] = by_year[1952]
 
+# 2001 Women (Billy, Dec 29, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 2001 Women #1-#15 = LaKeysia Beene, Siri Mullinix, Briana Scurry, Tracy Noonan, Jaime Pagliarulo,
+# Kristin Luckenbill, Saskia Webber, Melissa Moore, Janine Szpara, Carly Smolak, Erin Fahey, Melanie Wilson,
+# Emily Oleksiuk, Hope Solo, Jenni Branam.
+# Janine Szpara (#9) and Carly Smolak (#10) enter the 2001 list; Erin Fahey (#11) comes in from the 2001 Women Consider note.
+# Displaced Dawn Greathouse (was #15), Nicole Barnhart (was #11) and Shelley Finger (was #10) move to the 2001 Women Consider note.
+# 2001 Women Consider note: Dawn Greathouse, Nicole Barnhart, Shelley Finger, Jen Mead (kept in checked.json notes -> women -> "2001").
+# 2001 injuries (checked.json injured -> women -> "2001"): Nicole Barnhart, Jen Mead, Shelley Finger (already marked),
+# plus Tracy Noonan (eye injury, August 2001), Hope Solo (torn adductor, Sept 2001), Jenni Branam (broken kneecap),
+# Melissa Moore (sidelined part of the season).
+# Permanent values for src/by-year/real-src/age-team.json (women -> name -> year):
+#   LaKeysia Beene 2001 team "Bay Area CyberRays" (club name in 2001; renamed San Jose CyberRays in 2002)
+#   Janine Szpara 2001 = [34, "Bay Area CyberRays"]; Carly Smolak 2001 = [22, "San Diego Spirit"] (born Aug 13, 1979)
+#   Erin Fahey 2001 = [28, "Washington Freedom"]; Melanie Wilson 2001 = [23, "Atlanta Beat"]
+#   Laurie Pells birth year 1975 (StatsCrew: June 20, 1975): 1999 = 24, 2001 = 26, 2002 = 27
+# Supersedes earlier 2001 Women overrides.
+_w2001final_prev = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Emily Oleksiuk', 'Jaime Pagliarulo',
+                   'Saskia Webber', 'Melissa Moore', 'Hope Solo', 'Shelley Finger', 'Nicole Barnhart', 'Kristin Luckenbill',
+                   'Jenni Branam', 'Melanie Wilson', 'Dawn Greathouse']
+_w2001final_new = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Jaime Pagliarulo', 'Kristin Luckenbill',
+                   'Saskia Webber', 'Melissa Moore', 'Janine Szpara', 'Carly Smolak', 'Erin Fahey', 'Melanie Wilson',
+                   'Emily Oleksiuk', 'Hope Solo', 'Jenni Branam']
+assert len(_w2001final_new) == 15 and len(set(_w2001final_new)) == 15
+assert 2001 in won_hist, sorted(won_hist)
+assert won_hist[2001] in (_w2001final_prev, _w2001final_new), won_hist[2001]
+won_hist[2001] = list(_w2001final_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
