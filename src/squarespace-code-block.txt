@@ -14204,7 +14204,7 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1954",
-    hometown: "",
+    hometown: "Ridgewood, New Jersey",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
