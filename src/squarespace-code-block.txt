@@ -17723,7 +17723,7 @@ const players = [
     team: "",
     country: "United States",
     activeYears: "",
-    birthDate: "",
+    birthDate: "1962*",
     hometown: "",
     hallOfFame: false,
     caps: "",
