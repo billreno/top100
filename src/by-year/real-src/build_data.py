@@ -5431,6 +5431,18 @@ _set_men_b2(1998,
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Zach Thornton', 'Kevin Hartman', 'Mark Dodd', 'Marcus Hahnemann', 'Mike Ammann', 'Scott Garlick', 'Ian Feuer', 'Mark Dougherty', 'Jeff Causey', 'Matt Reis', 'Tim Howard'],
     ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Zach Thornton', 'Kevin Hartman', 'Mark Dodd', 'Scott Garlick', 'Marcus Hahnemann', 'Mike Ammann', 'Ian Feuer', 'Jeff Causey', 'Matt Reis', 'Tim Howard', 'Jon Busch'])
 
+# 1940 Men (Billy, Dec 30, 2026): "move Charlie Bedogne to 13 for 1940".
+# Charlie Bedogne enters from Consider at #13, uncleared. Bob Yingling and Gene Olaff move to #14 and #15.
+# Walter Romanowicz (was #15) moves to the 1940 Men Consider note.
+# 1940 Men Consider note: Walter Romanowicz (kept in checked.json notes -> men -> "1940").
+# Because Walter Romanowicz was added to Consider, Gene Olaff (#15, the worst-ranked remaining cleared keeper) is uncleared.
+# Charlie Bedogne 1940 team left blank: Gallatin is unconfirmed for 1940.
+# 13/15 cleared.
+# Supersedes earlier 1940 Men overrides.
+_set_men_b2(1940,
+    ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling', 'Gene Olaff'],
+    ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Bob Yingling', 'Gene Olaff', 'Walter Romanowicz'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
