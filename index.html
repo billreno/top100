@@ -3699,6 +3699,12 @@ function yearFromClientX(cx){
   });
 })();
 
+/* Dec 29, 2026 (Billy, pt137u): uncleared = ranked in the year's top 15 but not in that year's cleared list in checked.json
+   (a year with no cleared list, e.g. Men before 1942, counts as uncleared, as on the Yearbook). */
+function rrUncleared(g, name, year){
+  var all = ybCheckedFromDom();
+  return (((all[g] || {})[String(year)] || []).indexOf(name) < 0);
+}
 function drawRiver(){
   if(state.riverStart === null || state.riverEnd === null || state.riverStart === undefined) defaultRiverWindow();
   rrStart = clampN(state.riverStart, Y0, Y1);
@@ -3766,7 +3772,11 @@ function drawRiver(){
       seg.forEach(function(p){
         if(p[0] < rrStart - 1 || p[0] > end + 1) return;
         el("circle", {cx: rrX(p[0]), cy: rrY(p[1]), r: isA ? 5 : 2.6, fill: isA ? "#005689" : col, stroke: isA ? "#fff" : "none", "stroke-width": 1.5, opacity: isA ? 1 : (active ? 0.35 : 0.9)}, g);
-        dots.push({k: k, y: p[0], r: p[1], isA: isA});
+        /* Dec 29, 2026 (Billy, pt137u): "rank river to have a white circle on its dots if it's an uncleared selection" - a small white
+           filled circle in the center of a dot for a year where the keeper is ranked but not cleared (same rule as the Yearbook gray squares). */
+        var unc = rrUncleared(GENDER, k.name, p[0]);
+        if(unc) el("circle", {cx: rrX(p[0]), cy: rrY(p[1]), r: isA ? 2.2 : 1.15, fill: "#ffffff", opacity: isA ? 1 : (active ? 0.35 : 0.9), "class": "rr-uncleared", "data-uncleared-year": p[0], "pointer-events": "none"}, g);
+        dots.push({k: k, y: p[0], r: p[1], isA: isA, unc: unc});
       });
     });
     for(var i = 1; i < segs.length; i++){
@@ -3821,7 +3831,7 @@ function drawRiver(){
   dots.forEach(function(dt){
     if(dt.y < rrStart || dt.y > end) return;
     var c = el("circle", {cx: rrX(dt.y), cy: rrY(dt.r), r: 8, fill: "transparent", style: "cursor:pointer"}, dg);
-    var ti = el("title", {}, c); ti.textContent = K[dt.k.key].name + ": #" + dt.r + " in " + dt.y;
+    var ti = el("title", {}, c); ti.textContent = K[dt.k.key].name + ": #" + dt.r + " in " + dt.y + (dt.unc ? " (white center = uncleared)" : "");
     c.addEventListener("click", function(ev){ ev.stopPropagation(); state.keeper = (state.keeper === dt.k.key ? null : dt.k.key); rrHover = null; drawRiver(); writeHash(); });
   });
   // labels for highlighted keeper
