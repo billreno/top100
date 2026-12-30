@@ -5229,6 +5229,22 @@ assert 1991 in won_hist and 1991 not in won_recent
 assert won_hist[1991] in (_w1991wall_prev, _w1991wall_new), won_hist[1991]
 won_hist[1991] = list(_w1991wall_new)
 
+# 2006 Women (Billy, Dec 29, 2026): "Cori Alexander should be 11 in 2006".
+# Cori Alexander enters from Consider at #11, uncleared. Former #11-#14 Kelsey Davis through Joanna Haig move down one.
+# Lauren Karas (was #15) leaves the top 15 and joins the 2006 Women Consider note.
+# 2006 Women Consider note: Alyssa Naeher, Allison Whitworth, Ali Mims, Brittany Cameron, Anna Picarelli, Michelle Betos, Robyn Jones, Katie Fraine, Ashlyn Harris, Lauren Karas (kept in checked.json notes -> women -> "2006").
+# Joanna Haig (#15) is uncleared because Lauren Karas was added to Consider.
+# Permanent value for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Cori Alexander 2006 = [21, 'University of Portland']
+# 13/15 cleared.
+# Supersedes earlier 2006 Women overrides.
+_w2006alex_prev = ['Hope Solo', 'Briana Scurry', 'Jenni Branam', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jillian Loyden', 'Tyler Griffin', 'Valerie Henderson', 'Kati Jo Spisak', 'Meghann Burke', 'Kelsey Davis', 'Ashley Phillips', 'Anna Rodenbough', 'Joanna Haig', 'Lauren Karas']
+_w2006alex_new = ['Hope Solo', 'Briana Scurry', 'Jenni Branam', 'Nicole Barnhart', 'Kristin Luckenbill', 'Jillian Loyden', 'Tyler Griffin', 'Valerie Henderson', 'Kati Jo Spisak', 'Meghann Burke', 'Cori Alexander', 'Kelsey Davis', 'Ashley Phillips', 'Anna Rodenbough', 'Joanna Haig']
+assert len(_w2006alex_new) == 15 and len(set(_w2006alex_new)) == 15
+assert 2006 in won_hist, sorted(won_hist)
+assert won_hist[2006] in (_w2006alex_prev, _w2006alex_new), won_hist[2006]
+won_hist[2006] = list(_w2006alex_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
