@@ -5140,6 +5140,20 @@ assert 2006 in won_hist, sorted(won_hist)
 assert won_hist[2006] in (_w2006final_prev, _w2006final_new), won_hist[2006]
 won_hist[2006] = list(_w2006final_new)
 
+# 1983 Women (Billy, Dec 29, 2026): "put kelly o'dell at 11 but leave her uncleared", "for 1983".
+# Kelly O'Dell (Princeton, 1980-1983; not Kathleen O'Dell of UNC) enters from Consider at #11 and remains uncleared.
+# Former #11-#14 Sue O'Hare through Monica Hall move down one.
+# Robyn Waltz (was #15) leaves the top 15 and joins the 1983 Women Consider note.
+# 1983 Women Consider note: Ann Diamond, Alex Smith, Janet Judge, Mary Harvey, Robyn Waltz.
+# Jeanne Paul (#10) is uncleared because Robyn Waltz was added to Consider.
+# Supersedes earlier 1983 Women overrides.
+_w1983odell_prev = ['Joan Schockow', 'Mary Lou Breen', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Beth Huber', 'Ruth Harker', 'Lori Kats', 'Linda Hilberath', 'Jeanne Paul', "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall', 'Robyn Waltz']
+_w1983odell_new = ['Joan Schockow', 'Mary Lou Breen', 'Kim Wyant', 'Lisa Frumhoff', 'Ellen Corliss', 'Beth Huber', 'Ruth Harker', 'Lori Kats', 'Linda Hilberath', 'Jeanne Paul', "Kelly O'Dell", "Sue O'Hare", 'Gina Burrows', 'Lori Farber Taylor', 'Monica Hall']
+assert len(_w1983odell_new) == 15 and len(set(_w1983odell_new)) == 15
+assert 1983 in won_hist and 1983 not in won_recent
+assert won_hist[1983] in (_w1983odell_prev, _w1983odell_new), won_hist[1983]
+won_hist[1983] = list(_w1983odell_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
