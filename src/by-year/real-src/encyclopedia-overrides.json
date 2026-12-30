@@ -635,5 +635,21 @@
   "fullName": "Helmut Michel",
   "birthDate": "December 5, 1935",
   "teams": "Chicago Schwaben (1954, 1956–1957, 1959–1961)"
+ },
+ {
+   "rank": 273,
+   "fullName": "Uwe Schwart",
+   "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/fe9ce614-6832-4a0a-815e-399843090314/The_Toronto_Telegram_1961_07_10_11.jpg?content-type=image%2Fjpeg",
+   "photoSubtitle": "The Toronto Telegram, July 10, 1961",
+   "clippings": [
+     {
+       "url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/1495043d-a223-4e59-8230-b2034bf587b4/The_Toronto_Telegram_1962_06_25_12.jpg?content-type=image%2Fjpeg",
+       "subtitle": "The Toronto Telegram, June 25, 1962"
+     },
+     {
+       "url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/415b09c8-4433-4a4b-9249-367f68423ea5/Daily_Mirror_1964_05_27_30.jpg?content-type=image%2Fjpeg",
+       "subtitle": "Daily Mirror, May 27, 1964"
+     }
+   ]
  }
 ]
