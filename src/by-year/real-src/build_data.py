@@ -5154,6 +5154,27 @@ assert 1983 in won_hist and 1983 not in won_recent
 assert won_hist[1983] in (_w1983odell_prev, _w1983odell_new), won_hist[1983]
 won_hist[1983] = list(_w1983odell_new)
 
+# 2012 Men (Billy, Dec 29, 2026): "put david yelldell at 13 for 2012".
+# David Yelldell enters at #13, uncleared.
+# Bill Hamid moves from #13 to #14.
+# Sean Johnson moves from #14 to #15.
+# Steve Clark (was #15) moves to the 2012 Men Consider note.
+# 2012 Men Consider note: Steve Clark (kept in checked.json notes -> men -> "2012").
+# Because Steve Clark was added to Consider, Sean Johnson (#15, the worst-ranked still-cleared keeper) is uncleared.
+# 13/15 cleared.
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   David Yelldell 2012 = [31, 'Bayer Leverkusen'] (born October 1, 1981; Bayer Leverkusen 2011-2016, per Wikipedia and his encyclopedia card)
+# Supersedes earlier 2012 Men overrides.
+_m2012yell_prev = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Dan Kennedy', 'Jon Busch', 'Andy Gruenebaum', 'Joe Cannon', 'Kevin Hartman', 'Matt Pickens', 'Tally Hall', 'Troy Perkins', 'Bill Hamid', 'Sean Johnson', 'Steve Clark']
+_m2012yell_new = ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Dan Kennedy', 'Jon Busch', 'Andy Gruenebaum', 'Joe Cannon', 'Kevin Hartman', 'Matt Pickens', 'Tally Hall', 'Troy Perkins', 'David Yelldell', 'Bill Hamid', 'Sean Johnson']
+assert len(_m2012yell_new) == 15 and len(set(_m2012yell_new)) == 15
+_idx2012yell = [i for i, r in enumerate(men) if r['year'] == 2012]
+assert len(_idx2012yell) == 15 and _idx2012yell == list(range(_idx2012yell[0], _idx2012yell[-1] + 1)), _idx2012yell
+_cur2012yell = [men[i]['name'] for i in sorted(_idx2012yell, key=lambda i: men[i]['rank'])]
+assert _cur2012yell in (_m2012yell_prev, _m2012yell_new), _cur2012yell
+by_year[2012] = [{'year': 2012, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2012yell_new)]
+men[_idx2012yell[0]:_idx2012yell[-1] + 1] = by_year[2012]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
