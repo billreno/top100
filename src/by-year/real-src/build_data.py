@@ -5310,6 +5310,14 @@ _set_men_b2(1941,
     ['Ray Voltz', 'Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Stan Rogala', 'Charlie Bedogne', 'George Davis', 'Gene Olaff', 'Bob Yingling', 'John Bryndza', 'Chuck Tengler', 'Archie Strimel', 'Walter Romanowicz', "Albert Di'Orio", 'Phil Newman'],
     ['Ray Voltz', 'Stan Rogala', 'Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Charlie Bedogne', 'George Davis', 'Gene Olaff', 'Bob Yingling', 'John Bryndza', 'Chuck Tengler', 'Archie Strimel', 'Walter Romanowicz', "Albert Di'Orio", 'Phil Newman'])
 
+# 2017 Women (Billy, Dec 30, 2026): Haley Kopmeyer drops from #4 to #7; #4-#8 = Barnhart, Campbell, Kingsbury, Kopmeyer, Rowland.
+# All 15 stay cleared. Supersedes earlier 2017 Women overrides.
+_w2017k_prev = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Haley Kopmeyer', 'Nicole Barnhart', 'Jane Campbell', 'Katelyn Rowland', 'Aubrey Kingsbury', 'Michelle Betos', 'Abby Smith', 'Alyssa Giannetti', 'Brittany Cameron', 'Katie Fraine', 'Bryane Heaberlin', 'Sammy Jo Prudhomme']
+_w2017k_new = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Nicole Barnhart', 'Jane Campbell', 'Aubrey Kingsbury', 'Haley Kopmeyer', 'Katelyn Rowland', 'Michelle Betos', 'Abby Smith', 'Alyssa Giannetti', 'Brittany Cameron', 'Katie Fraine', 'Bryane Heaberlin', 'Sammy Jo Prudhomme']
+assert sorted(_w2017k_new) == sorted(_w2017k_prev)
+assert [s_[2] for s_ in won_recent[2017]] in (_w2017k_prev, _w2017k_new), won_recent[2017]
+won_recent[2017] = [(None, None, n) for n in _w2017k_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
