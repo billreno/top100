@@ -5273,6 +5273,37 @@ _set_men_b2(1991,
      'Pat Johnston', 'David Vanole', 'Mark Dougherty', 'Steve Powers', 'Juergen Sommer', 'Mark White',
      'Arnie Mausser', 'Winston DuBose', 'Victor Nogueira'])
 
+# 1941 Men (Billy, Dec 30, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 1941 Men #1-#15 = Ray Voltz, Stan Rogala, Joe Silovsky, Stanley Chesney, Gil Schuerholz, Charlie Bedogne, George Davis, Gene Olaff, Bob Yingling, John Bryndza, Chuck Tengler, Archie Strimel, Walter Romanowicz, Albert Di'Orio, Phil Newman.
+# Bob Yingling and Phil Newman enter from the 1941 Men Consider note.
+# Steve Rozbora (#8) and Bob Burkard (#15) leave the list.
+# Billy said Steve Rozbora, Bob Burkard, Joe Myshko and Tony Almeida were not goalkeepers in 1941 (t146u); all four are dropped.
+# The 1941 Men Consider note is removed (checked.json notes -> men -> "1941").
+# Supersedes earlier 1941 Men overrides.
+_m1941f_prev = ['Joe Silovsky', 'Ray Voltz', 'Stanley Chesney', 'Gil Schuerholz', 'Walter Romanowicz', 'George Davis', 'Gene Olaff', 'Steve Rozbora', "Albert Di'Orio", 'Charlie Bedogne', 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Stan Rogala', 'Bob Burkard']
+_m1941f_new = ['Ray Voltz', 'Stan Rogala', 'Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Charlie Bedogne', 'George Davis', 'Gene Olaff', 'Bob Yingling', 'John Bryndza', 'Chuck Tengler', 'Archie Strimel', 'Walter Romanowicz', "Albert Di'Orio", 'Phil Newman']
+assert len(_m1941f_new) == 15 and len(set(_m1941f_new)) == 15
+_idx1941f = [i for i, r in enumerate(men) if r['year'] == 1941]
+assert len(_idx1941f) == 15 and _idx1941f == list(range(_idx1941f[0], _idx1941f[-1] + 1)), _idx1941f
+_cur1941f = [men[i]['name'] for i in sorted(_idx1941f, key=lambda i: men[i]['rank'])]
+assert _cur1941f in (_m1941f_prev, _m1941f_new), _cur1941f
+by_year[1941] = [{'year': 1941, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1941f_new)]
+men[_idx1941f[0]:_idx1941f[-1] + 1] = by_year[1941]
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Archie Strimel 1941 = [23, "Morgan Strasser"]
+#   Charlie Bedogne 1941 = [null, "Gallatin"]
+#   George Davis 1941 = [27, "Kearny Irish"]
+#   Stan Rogala 1941 = [23, "Pawtucket Rangers"]
+#   Bob Yingling 1941 = [21, "Kearny Scots"]
+#   Phil Newman 1941 = [null, "St. Mary's Celtic"]
+#   Albert Di'Orio 1941 = [24, "Morgan Strasser"]
+# John Bryndza born June 17, 1917; his recorded ages now equal year - 1917.
+#   John Bryndza 1939 = [22, "Baltimore Germans / Brookhattan"]
+#   John Bryndza 1940 = [23, "Brookhattan"]
+#   John Bryndza 1941 = [24, "Brookhattan"]
+#   John Bryndza 1944 = [27, "Kearny Americans"]
+#   John Bryndza 1945 = [28, null]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
