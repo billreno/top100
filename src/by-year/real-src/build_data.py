@@ -5062,6 +5062,27 @@ assert _cur1954cm in (_m1954cm_prev, _m1954cm_new), _cur1954cm
 by_year[1954] = [{'year': 1954, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1954cm_new)]
 men[_idx1954cm[0]:_idx1954cm[-1] + 1] = by_year[1954]
 
+# 1952 Men (Billy, Dec 29, 2026): "move cecil moore of new york americans in 1952 up to 8".
+# Cecil Moore moves from #11 to #8; John Bryndza (#8), Mike McGrail (#9) and Hank Noga (#10) move down one to #9-#11.
+# Everyone keeps their cleared status (14/15; William Cox #15 uncleared).
+# 1952 Men Consider note unchanged: Archie Strimel, Joe Silovsky, Gil Schuerholz, Leo Radaiz*, Nick Riggio.
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Cecil Moore 1952 = [26, "New York Americans"] (team was blank; Billy identified him as the New York Americans keeper)
+# Supersedes earlier 1952 Men overrides.
+_m1952cm_prev = ['Frank Borghi', 'Bob Burkard', 'Don Malinowski', 'Gene Olaff', 'Bob Yingling', 'Gino Gardassanich',
+                 'Louis Scott', 'John Bryndza', 'Mike McGrail', 'Hank Noga', 'Cecil Moore', 'Ted Bondi', 'Will Ferguson',
+                 'Robert Buck', 'William Cox']
+_m1952cm_new = ['Frank Borghi', 'Bob Burkard', 'Don Malinowski', 'Gene Olaff', 'Bob Yingling', 'Gino Gardassanich',
+                'Louis Scott', 'Cecil Moore', 'John Bryndza', 'Mike McGrail', 'Hank Noga', 'Ted Bondi', 'Will Ferguson',
+                'Robert Buck', 'William Cox']
+assert len(_m1952cm_new) == 15 and len(set(_m1952cm_new)) == 15
+_idx1952cm = [i for i, r in enumerate(men) if r['year'] == 1952]
+assert _idx1952cm and _idx1952cm == list(range(_idx1952cm[0], _idx1952cm[-1] + 1)), _idx1952cm
+_cur1952cm = [men[i]['name'] for i in sorted(_idx1952cm, key=lambda i: men[i]['rank'])]
+assert _cur1952cm in (_m1952cm_prev, _m1952cm_new), _cur1952cm
+by_year[1952] = [{'year': 1952, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1952cm_new)]
+men[_idx1952cm[0]:_idx1952cm[-1] + 1] = by_year[1952]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
