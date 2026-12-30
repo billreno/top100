@@ -3198,7 +3198,7 @@ function renderProfile(e, year){
     html += '<div class="yb-prof-title">' + esc(p.fullName) + '</div>';
     if(p.hallOfFame) html += '<div class="yb-prof-sub"><span class="yb-prof-badge hof">National Soccer Hall of Fame</span></div>';
     var meta = [];
-    if(p.birthDate && /^\d{4}$/.test(String(p.birthDate))) meta.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + (at.age !== null ? ' (age ' + esc(at.age) + ' in ' + year + ')' : '') + '</span>');
+    if(p.birthDate && /^\d{4}\*?$/.test(String(p.birthDate))) meta.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + (at.age !== null ? ' (age ' + esc(at.age) + ' in ' + year + ')' : '') + '</span>');
     var ht = ybHometownList(p);
     if(ht.length) meta.push('<span><span class="k">Hometown:</span> ' + ht.map(esc).join("; ") + '</span>');
     if(p.deceased && String(p.deceased).trim()) meta.push('<span><span class="k">Deceased:</span> ' + esc(p.deceased) + '</span>');
@@ -3226,7 +3226,7 @@ function renderProfile(e, year){
     html += ybClubBlockHTML(p, year, at);
     if(p){
       var meta3 = [], ht2 = ybHometownList(p);
-      if(p.birthDate && /^\d{4}$/.test(String(p.birthDate))) meta3.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + '</span>');
+      if(p.birthDate && /^\d{4}\*?$/.test(String(p.birthDate))) meta3.push('<span><span class="k">Born:</span> ' + esc(p.birthDate) + '</span>');
       if(ht2.length) meta3.push('<span><span class="k">Hometown:</span> ' + ht2.map(esc).join("; ") + '</span>');
       if(meta3.length) html += '<div class="yb-prof-meta">' + meta3.join('<span class="sep">&middot;</span>') + '</div>';
     }
@@ -4124,7 +4124,7 @@ function renderPctDone(){
    1) hometown: the card's `hometown` field is empty AND the bio does not state one ("born ... in <Place>", "native of <Place>",
       "<Place> native", "from <Place>, <State/Country>", "hometown ...", "grew up in <Place>", "raised in <Place>").
    2) birth year: the card's `birthDate` has no 4-digit year (it holds "1991" or "December 11, 1985") AND the bio does not say
-      "born ... <year>". Ages in age-team.json are not counted as a birth year.
+      "born ... <year>". An estimated year marked * ("1964*") counts as present. Ages in age-team.json are not counted as a birth year.
    3) all teams with years: the card's `teams` is empty, or any team line has no 4-digit year. Years marked * (estimated) count as
       present; the "*estimated but not confirmed" note line is ignored.
    Cards are the built `players` array (reference base cards + encyclopedia-extra.json + encyclopedia-overrides.json).
@@ -14330,7 +14330,7 @@ const players = [
     team: "",
     country: "United States",
     activeYears: "",
-    birthDate: "",
+    birthDate: "1964*",
     hometown: "Fayetteville, New York",
     hallOfFame: false,
     caps: "0",
@@ -16585,7 +16585,7 @@ const players = [
     team: "",
     country: "United States",
     activeYears: "",
-    birthDate: "",
+    birthDate: "1949*",
     hometown: "Port Washington, New York",
     hallOfFame: false,
     caps: "0",
@@ -17416,7 +17416,7 @@ const players = [
     team: "",
     country: "United States",
     activeYears: "",
-    birthDate: "",
+    birthDate: "1959*",
     hometown: "Great Barrington, Massachusetts",
     hallOfFame: false,
     caps: "",
@@ -17623,7 +17623,7 @@ const players = [
     team: "",
     country: "United States",
     activeYears: "",
-    birthDate: "",
+    birthDate: "1960*",
     hometown: "Sharon, Connecticut",
     hallOfFame: false,
     caps: "",
@@ -19035,7 +19035,7 @@ function gkBioMetaHTML(player) {
   const deceasedYear = gkDeceasedYear(player);
   if (birthYear == null && hometown == null && deceasedYear == null) return '';
   const birthPart = birthYear != null
-    ? ("<span class=\"gk-modal-bio-meta-birth\"><span class=\"gk-modal-bio-meta-label\">Born:</span> " + (birthYear) + "</span>")
+    ? ("<span class=\"gk-modal-bio-meta-birth\"><span class=\"gk-modal-bio-meta-label\">Born:</span> " + (birthYear) + (/\d{4}\*\s*$/.test(String(player.birthDate)) ? '<span title="estimated but not confirmed">*</span>' : '') + "</span>")
     : '';
   const hometownList = gkHometownList(player);
   const hometownPart = hometown != null

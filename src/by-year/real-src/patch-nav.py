@@ -441,6 +441,9 @@ function gkNtStandoutIndexes(player, items) {
 rep('keepers: ["Svend Engedahl", "Leroy Franks", "Robert Burkhardt"]',
     'keepers: ["Svend Engedahl", "Leroy Franks", "Bob Burkard"]')
 
+# Dec 30, 2026 (Billy): an estimated birth year is stored as "1964*" and shown with its asterisk.
+rep("""+ (birthYear) + "</span>")""", """+ (birthYear) + (/\\d{4}\\*\\s*$/.test(String(player.birthDate)) ? '<span title="estimated but not confirmed">*</span>' : '') + "</span>")""")
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
 
