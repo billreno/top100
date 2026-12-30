@@ -12753,12 +12753,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1982",
-    hometown: "",
+    hometown: "Overland Park, Kansas",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "Kentucky (2001\u20132005)<br>Des Moines Menace (2005)<br>Columbus Crew (2006\u20132013)<br>Sporting Kansas City (2014)",
     bio: "",
     clippings: [
       ""
@@ -14294,7 +14294,7 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "",
-    hometown: "",
+    hometown: "Fayetteville, New York",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
@@ -16549,12 +16549,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "",
-    hometown: "",
+    hometown: "Port Washington, New York",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "Brockport State (1968\u20131969)<br>Rochester Lancers (1970\u20131972)",
     bio: "",
     clippings: [
       ""
@@ -17058,12 +17058,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1988",
-    hometown: "",
+    hometown: "Spring, Texas",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "North Carolina (2007)<br>Houston Dynamo (2009\u20132019)<br>Austin Aztex (loan, 2009)<br>San Antonio Scorpions (loan, 2012)<br>Rio Grande Valley FC (loan, 2016\u20132019)<br>Rio Grande Valley FC (2021\u20132023)<br>Memphis 901 (2024)<br>FC Tulsa (2025)",
     bio: "",
     clippings: [
       ""
