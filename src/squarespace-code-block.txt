@@ -13690,7 +13690,8 @@ const players = [
     rank: 347,
     lastName: "Jokerst",
     fullName: "Dave Jokerst",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/0bed3b53-37e1-4309-aeef-74941b6046ec/The_Atlanta_Constitution_1969_08_23_35.jpg?content-type=image%2Fjpeg",
+    photoSubtitle: "The Atlanta Constitution, August 23, 1969",
     team: "",
     country: "United States",
     activeYears: "",
@@ -13897,7 +13898,8 @@ const players = [
     rank: 356,
     lastName: "Corliss",
     fullName: "Ellen Corliss",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/493fe61b-b231-4dca-97f4-7bee7b4dedc2/6efce887a4a417d1f16145480cb37177dafc4293be049739834a528c06dd6a6c.jpg?content-type=image%2Fjpeg",
+    photoSubtitle: "Tufts Jumbo yearbook, 1983",
     team: "",
     country: "United States",
     activeYears: "",
@@ -13910,7 +13912,7 @@ const players = [
     teams: "Tufts (1981\u20131984)",
     bio: "Ellen Corliss played goalkeeper for the Tufts University women's soccer team from 1981 to 1984. She was named a third-team All-American in 1983. Tufts program records list her with 369 career saves, second in program history, and 20 career shutouts, and credit her with a 22-save game against Brown in 1984. She allowed only six goals in the 1984 season, tying the Tufts record for fewest goals allowed in a season (minimum 900 minutes). Public documentation of her career outside Tufts is limited. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
-      ""
+      {"url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/1bca15de-7f37-4c35-9540-cf95b47ddac8/583de47e5a0679a4cf71178c8546d6f06c1772c160f4e446109e294420a8cc8f.jpg?content-type=image%2Fjpeg", "subtitle": "Tufts Jumbo yearbook, 1985"}
     ],
     videos: [
       ""
