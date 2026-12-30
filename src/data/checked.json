@@ -415,11 +415,9 @@
       "Jon Busch",
       "Kasey Keller",
       "Kevin Hartman",
-      "Luis Robles",
       "Marcus Hahnemann",
       "Matt Pickens",
       "Nick Rimando",
-      "Sean Johnson",
       "Tally Hall",
       "Tim Howard",
       "Troy Perkins"
@@ -440,7 +438,6 @@
       "Troy Perkins"
     ],
     "2013": [
-      "Bill Hamid",
       "Bobby Shuttleworth",
       "Brad Friedel",
       "Brad Guzan",
@@ -449,7 +446,6 @@
       "Jon Busch",
       "Luis Robles",
       "Nick Rimando",
-      "Sean Johnson",
       "Steve Clark",
       "Tally Hall",
       "Tim Howard",
@@ -2153,7 +2149,7 @@
       "1953": "Harold Merrick, Bruce Newell, Will Ferguson, Charley Mottes*, Nick Riggio",
       "1954": "Richard Stuebben, Vic Ottoboni, Charley Mottes*, Nick Riggio",
       "1955": "Michael Easterling, Dave Whitney, Frank Alameda, Nick Riggio, Cecil Moore",
-      "2011": "Bill Hamid, Will Hesmer, Joe Cannon, Matt Reis, Steve Clark, Brad Knighton",
+      "2011": "Bill Hamid, Will Hesmer, Matt Reis, Steve Clark, Brad Knighton, Sean Johnson",
       "2015": "Clint Irwin, Tally Hall, Sean Johnson",
       "2022": "Alex Bono",
       "2023": "Luis Barraza, Sean Johnson, David Bingham",
@@ -2187,7 +2183,8 @@
       "1959": "Joe McNulty*, Nick Riggio",
       "1960": "Nick Riggio",
       "1961": "Nick Riggio",
-      "2012": "Steve Clark"
+      "2012": "Steve Clark",
+      "2013": "Bill Hamid"
     },
     "women": {
       "1980": "Terry Perrault, Susan Dempf",

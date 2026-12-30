@@ -5360,6 +5360,34 @@ men[_idx1940f[0]:_idx1940f[-1] + 1] = by_year[1940]
 # Ranking unchanged. 11/15 cleared.
 # Caroline Stanley 2016 Women is dismissed from the Discontinuity table (checked.json discontinuityCleared -> women -> "2016").
 
+# 2011 Men (Billy, Dec 30, 2026): "put joe cannon at 15 for 2011".
+# Joe Cannon enters at #15, uncleared.
+# Sean Johnson (was #15) leaves the top 15 for the 2011 Men Consider note.
+# 2011 Men Consider note: Bill Hamid, Will Hesmer, Matt Reis, Steve Clark, Brad Knighton, Sean Johnson (kept in checked.json notes -> men -> "2011").
+# Because a keeper was added to Consider, Luis Robles (#14, the worst-ranked remaining cleared keeper) is uncleared.
+# 13/15 cleared.
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Joe Cannon 2011 = [36,"Vancouver Whitecaps FC"] (born January 1, 1975; Vancouver Whitecaps FC 2011-2013, per his encyclopedia card and Wikipedia)
+# Supersedes earlier 2011 Men overrides.
+_set_men_b2(2011,
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'David Yelldell', 'Marcus Hahnemann', 'Troy Perkins', 'Dan Kennedy', 'Matt Pickens', 'Jon Busch', 'Tally Hall', 'Kevin Hartman', 'Kasey Keller', 'Luis Robles', 'Joe Cannon'],
+    ['Tim Howard', 'Brad Friedel', 'Brad Guzan', 'Nick Rimando', 'David Yelldell', 'Marcus Hahnemann', 'Troy Perkins', 'Dan Kennedy', 'Matt Pickens', 'Jon Busch', 'Tally Hall', 'Kevin Hartman', 'Kasey Keller', 'Luis Robles', 'Sean Johnson'])
+
+# 2013 Men (Billy, Dec 30, 2026): put Joe Cannon at #13.
+# Joe Cannon enters at #13, uncleared.
+# Zac MacMath moves from #13 to #14.
+# Sean Johnson moves from #14 to #15.
+# Bill Hamid (was #15) leaves the top 15 for the 2013 Men Consider note.
+# 2013 Men Consider note: Bill Hamid (kept in checked.json notes -> men -> "2013").
+# Because a keeper was added to Consider, Sean Johnson (#15, the worst-ranked remaining cleared keeper) is uncleared.
+# 13/15 cleared.
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Joe Cannon 2013 = [38,"Vancouver Whitecaps FC"] (born January 1, 1975; Vancouver Whitecaps FC 2011-2013, per his encyclopedia card and Wikipedia)
+# Supersedes earlier 2013 Men overrides.
+_set_men_b2(2013,
+    ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth', 'Joe Cannon', 'Zac MacMath', 'Sean Johnson'],
+    ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'Luis Robles', 'Dan Kennedy', 'Tally Hall', 'Troy Perkins', 'Jon Busch', 'Joe Bendik', 'Bobby Shuttleworth', 'Zac MacMath', 'Sean Johnson', 'Bill Hamid'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
