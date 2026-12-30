@@ -5412,6 +5412,14 @@ _set_men_b2(2014,
     ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'William Yarbrough', 'Luis Robles', 'Sean Johnson', 'Steve Clark', 'Bobby Shuttleworth', 'Dan Kennedy', 'Jon Busch', 'Joe Bendik', 'Troy Perkins', 'Tally Hall', 'Chris Seitz'],
     ['Tim Howard', 'Brad Guzan', 'Brad Friedel', 'Nick Rimando', 'Steve Clark', 'William Yarbrough', 'Luis Robles', 'Sean Johnson', 'Bobby Shuttleworth', 'Dan Kennedy', 'Jon Busch', 'Joe Bendik', 'Troy Perkins', 'Tally Hall', 'Chris Seitz'])
 
+# 2000 and 2001 Men (Billy, Dec 30, 2026): "add mark dougherty to consider for 2000 and 2001".
+# 2000 Men Consider note: Scott Garlick, Jon Conway, Adin Brown, Mark Dougherty (kept in checked.json notes -> men -> "2000").
+# Because Mark Dougherty was added to Consider, Tom Presthus (#10, the worst-ranked cleared keeper) is uncleared (checked.json men -> "2000").
+# 2000 Men ranking unchanged. 9/15 cleared.
+# 2001 Men Consider note: Scott Garlick, Jon Conway, Dan Kennedy, Mark Dougherty (kept in checked.json notes -> men -> "2001").
+# Because Mark Dougherty was added to Consider, Marcus Hahnemann (#11, the worst-ranked cleared keeper) is uncleared (checked.json men -> "2001").
+# 2001 Men ranking unchanged. 10/15 cleared.
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
