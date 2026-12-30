@@ -5331,6 +5331,29 @@ _set_men_b2(1981,
     ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'],
     ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow', 'Lou Cioffi'])
 
+# 1940 Men (Billy, Dec 30, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Final 1940 Men #1-#15 = Joe Silovsky, Gil Schuerholz, Ray Voltz, Stanley Chesney, John Bryndza, Archie Strimel, Roy Damitz, George Davis, Stan Rogala, Phil Newman, Albert Di'Orio, Chuck Tengler, Bob Yingling, Gene Olaff, Walter Romanowicz.
+# Roy Damitz, Bob Yingling and Phil Newman enter from the 1940 Men Consider note.
+# Charlie Bedogne moves to the 1940 Men Consider note, which contains only Charlie Bedogne (checked.json notes -> men -> "1940").
+# Billy dropped Steve Rozbora, Bob Burkard, Joe Myshko, Tony Almeida and Bob Denton from 1940 entirely.
+# Supersedes earlier 1940 Men overrides.
+_m1940f_prev = ['Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Ray Voltz', 'Walter Romanowicz', 'George Davis', 'Charlie Bedogne', 'Gene Olaff', 'Steve Rozbora', "Albert Di'Orio", 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Stan Rogala', 'Bob Burkard']
+_m1940f_new = ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Bob Yingling', 'Gene Olaff', 'Walter Romanowicz']
+assert len(_m1940f_new) == 15 and len(set(_m1940f_new)) == 15
+_idx1940f = [i for i, r in enumerate(men) if r['year'] == 1940]
+assert len(_idx1940f) == 15 and _idx1940f == list(range(_idx1940f[0], _idx1940f[-1] + 1)), _idx1940f
+_cur1940f = [men[i]['name'] for i in sorted(_idx1940f, key=lambda i: men[i]['rank'])]
+assert _cur1940f in (_m1940f_prev, _m1940f_new), _cur1940f
+by_year[1940] = [{'year': 1940, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1940f_new)]
+men[_idx1940f[0]:_idx1940f[-1] + 1] = by_year[1940]
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Archie Strimel 1940 = [22, "Morgan Strasser"]
+#   Roy Damitz 1940 = [null, "Kearny Scots"]
+#   George Davis 1940 = [26, "Kearny Irish"]
+#   Phil Newman 1940 = [null, "St. Mary's Celtic"]
+#   Albert Di'Orio 1940 = [23, "Morgan Strasser"]
+#   Bob Yingling 1940 = [20, "Kearny Scots"]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
