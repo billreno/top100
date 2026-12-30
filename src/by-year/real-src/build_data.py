@@ -5304,6 +5304,12 @@ men[_idx1941f[0]:_idx1941f[-1] + 1] = by_year[1941]
 #   John Bryndza 1944 = [27, "Kearny Americans"]
 #   John Bryndza 1945 = [28, null]
 
+# 1941 Men (Billy, Dec 30, 2026): "move stan rogala down to 5 for 1941". All 15 stay cleared.
+# Supersedes earlier 1941 Men overrides.
+_set_men_b2(1941,
+    ['Ray Voltz', 'Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Stan Rogala', 'Charlie Bedogne', 'George Davis', 'Gene Olaff', 'Bob Yingling', 'John Bryndza', 'Chuck Tengler', 'Archie Strimel', 'Walter Romanowicz', "Albert Di'Orio", 'Phil Newman'],
+    ['Ray Voltz', 'Stan Rogala', 'Joe Silovsky', 'Stanley Chesney', 'Gil Schuerholz', 'Charlie Bedogne', 'George Davis', 'Gene Olaff', 'Bob Yingling', 'John Bryndza', 'Chuck Tengler', 'Archie Strimel', 'Walter Romanowicz', "Albert Di'Orio", 'Phil Newman'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
