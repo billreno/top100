@@ -4679,8 +4679,9 @@ function renderCareerPointsBody(){
   host.querySelector("[data-pts-body]").innerHTML = shown.map(function(r){
     var p = top100For(r.name), rkey = ckRiverKey(r.g, r.name);
     var nm;
-    if(p) nm = '<button type="button" class="ck-pts-name" data-pts-card="' + (+p.rank) + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button>';
-    else if(rkey) nm = '<button type="button" class="ck-pts-name" data-pts-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>';
+    /* Dec 29, 2026 (Billy, t136u): clicking a keeper opens their Rank River (card only if there is no river). */
+    if(rkey) nm = '<button type="button" class="ck-pts-name" data-pts-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>';
+    else if(p) nm = '<button type="button" class="ck-pts-name" data-pts-card="' + (+p.rank) + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button>';
     else nm = '<button type="button" class="ck-pts-name plain" disabled>' + esc(r.name) + '</button>';
     return '<tr data-pts-g="' + r.g + '"><td><span class="rk">' + r.pos + '</span></td><td>' + nm + '</td>' +
       '<td class="ctr">' + (r.g === "women" ? "W" : "M") + '</td>' +
