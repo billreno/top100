@@ -16022,12 +16022,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1931",
-    hometown: "",
+    hometown: "Bronx, New York",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "Bronx Scots (1946)<br>Brooklyn Sports Club (1952)<br>New York Americans (1953\u20131954)<br>Yonkers Scottish-Americans (1955)",
     bio: "",
     clippings: [
       ""
