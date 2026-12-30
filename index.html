@@ -4158,7 +4158,11 @@ function renderPctDone(){
    Same formula, filters and size as before (same as "Highest-rated keepers without a picture"): best (16 - rank) x (year - 1919) / 10
    over the keeper's cleared top-15 year entries, men and women combined; only keepers with a cleared-year score; sorted by score desc,
    then year desc, then name; only the top 5 are shown; the heading count is the number of scored keepers that need a survey.
-   Clicking a name opens that keeper's Encyclopedia card (showModal), or the Yearbook for that keeper's best year if there is no card. */
+   Clicking a name opens that keeper's Encyclopedia card (showModal), or the Yearbook for that keeper's best year if there is no card.
+   Dec 29, 2026 (Billy, via survey): "each keeper's score should be multiplied by how many of these four things his card is missing
+   (so a multiplier of up to 4): picture, hometown, teams with years, birth year." Picture is now a fourth missing item, using exactly
+   the "Highest-rated keepers without a picture" test (!ckHasPhoto on the keeper's best cleared entry). A cleared, scored keeper missing
+   only a picture now qualifies (multiplier 1). Score = base x number of missing items (1-4); sorted by the multiplied score. */
 function surveyBioText(p){
   return String((p && p.bio) || "").replace(/<[^>]+>/g, " ");
 }
@@ -4208,11 +4212,19 @@ function bioReviewRows(){
         var p = top100For(e.name);
         var id = p ? "r" + (+p.rank) : "n" + g + "|" + e.name;
         var sc = (16 - e.rank) * factor;
-        if(!best[id] || sc > best[id].score) best[id] = { rk: p ? +p.rank : null, p: p, g: g, name: p ? String(p.fullName || e.name) : e.name, year: y, rank: e.rank, score: sc, key: e.key };
+        if(!best[id] || sc > best[id].score) best[id] = { rk: p ? +p.rank : null, p: p, g: g, name: p ? String(p.fullName || e.name) : e.name, year: y, rank: e.rank, score: sc, key: e.key, e: e };
       });
     });
   });
-  var rows = Object.keys(best).map(function(id){ var r = best[id]; r.missing = surveyMissing(r.p); return r; }).filter(function(r){ return r.missing.length > 0; });
+  var rows = Object.keys(best).map(function(id){
+    var r = best[id];
+    r.missing = surveyMissing(r.p);
+    if(!ckHasPhoto({ g: r.g }, r.e)) r.missing.unshift("picture");   // Dec 29, 2026: same no-picture test as the No Picture table
+    r.base = r.score;
+    r.mult = r.missing.length;          // 1-4
+    r.score = r.base * r.mult;          // Dec 29, 2026: multiply by the number of missing items
+    return r;
+  }).filter(function(r){ return r.missing.length > 0; });
   rows.sort(function(a, b){ return b.score - a.score || b.year - a.year || (a.name < b.name ? -1 : 1); });
   return rows;
 }
@@ -4222,12 +4234,12 @@ function renderBioReview(){
   var rows = bioReviewRows();
   useModel(saveG);
   host.innerHTML = '<h3>GKs need survey (' + rows.length + ')</h3>' +
-    '<p class="sub">Top 5 keepers missing a hometown, birth year or teams with years, by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank. Click a name to open the card.</p>' +
+    '<p class="sub">Top 5 keepers missing a picture, hometown, birth year or teams with years, by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank, multiplied by how many of those four the card is missing (&times;1 to &times;4). Click a name to open the card.</p>' +
     '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th><th>Missing</th></tr></thead><tbody>' +
     rows.slice(0, 5).map(function(r, i){   // only the top 5
       return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
         '<td><button type="button" class="ck-np-name ck-bio-name" data-rank="' + (r.rk || "") + '" data-g="' + r.g + '" data-year="' + r.year + '" data-key="' + esc(r.key) + '" title="Open the ' + esc(r.name) + (r.rk ? ' card' : ' in the ' + r.year + ' Yearbook') + '">' + esc(r.name) + '</button></td>' +
-        '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + fmtNum(r.score) + '</td><td>' + esc(r.missing.join(", ")) + '</td></tr>';
+        '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + fmtNum(r.score) + '</td><td>' + esc(r.missing.join(", ")) + ' &times;' + r.mult + '</td></tr>';
     }).join("") + '</tbody></table>';
 }
 (function(){
