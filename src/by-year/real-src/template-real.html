@@ -2286,7 +2286,7 @@ function renderBioReview(){
    hidden by default (Status = Active), shown again with Status = "All incl. dismissed". */
 var DISC;   // Dec 28, 2026: created on first use - on a direct #check load, renderDisc runs before this line is reached
 function discState(){
-  if(!DISC) DISC = { rows: null, g: "all", kind: "all", status: "active", q: "", limit: 50, sort: "score", dir: -1 };
+  if(!DISC) DISC = { rows: null, g: "all", kind: "all", status: "active", q: "", limit: 10, sort: "score", dir: -1 };
   return DISC;
 }
 discState();
@@ -2531,7 +2531,6 @@ function renderDisc(){
         discSeg("kind", [["all", "All rows"], ["ranked", "Ranked in B only"], ["gap", "Unranked gaps only"]], discState().kind) +
         discSeg("status", [["active", "Active"], ["unchecked", "Unchecked only"], ["all", "All incl. dismissed"]], discState().status) +
         '<input type="search" data-disc-q placeholder="Search keeper or year" aria-label="Search keeper or year">' +
-        '<label>Show <select data-disc-limit aria-label="Rows to show"><option value="50">50</option><option value="100">100</option><option value="250">250</option><option value="0">All</option></select></label>' +
         '<span class="ck-disc-count" data-disc-count></span>' +
       '</div>' +
       '<div class="ck-disc-scroll"><table class="ck-disc-tbl"><thead><tr>' +
@@ -2545,7 +2544,7 @@ function renderDisc(){
 }
 function renderDiscBody(){
   var host = q('[data-ck="disc"]'); if(!host || !discState().rows) return;
-  var rows = discFiltered(), lim = discState().limit > 0 ? discState().limit : rows.length, shown = rows.slice(0, lim);
+  var rows = discFiltered(), shown = rows.slice(0, 10);
   var body = host.querySelector("[data-disc-body]");
   body.innerHTML = shown.map(function(r, i){
     /* Dec 27, 2026 (Billy, t617u): "when i click on a gk's name, show me their river rank" - open the keeper's Rank River. */
