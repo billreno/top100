@@ -5354,6 +5354,12 @@ men[_idx1940f[0]:_idx1940f[-1] + 1] = by_year[1940]
 #   Albert Di'Orio 1940 = [23, "Morgan Strasser"]
 #   Bob Yingling 1940 = [20, "Kearny Scots"]
 
+# 2015 Women (Billy, Dec 30, 2026): "add caroline stanley to 2015 consider. remove her 2016 season from discon."
+# 2015 Women Consider note: Ashley Thompson, Caroline Casey, Jami Kranich, Caroline Stanley (kept in checked.json notes -> women -> "2015").
+# Because Caroline Stanley was added to Consider, Kelsey Wys (#12, the worst-ranked cleared keeper) is uncleared (checked.json women -> "2015").
+# Ranking unchanged. 11/15 cleared.
+# Caroline Stanley 2016 Women is dismissed from the Discontinuity table (checked.json discontinuityCleared -> women -> "2016").
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
