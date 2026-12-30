@@ -13912,7 +13912,8 @@ const players = [
     teams: "Tufts (1981\u20131984)",
     bio: "Ellen Corliss played goalkeeper for the Tufts University women's soccer team from 1981 to 1984. She was named a third-team All-American in 1983. Tufts program records list her with 369 career saves, second in program history, and 20 career shutouts, and credit her with a 22-save game against Brown in 1984. She allowed only six goals in the 1984 season, tying the Tufts record for fewest goals allowed in a season (minimum 900 minutes). Public documentation of her career outside Tufts is limited. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
-      {"url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/1bca15de-7f37-4c35-9540-cf95b47ddac8/583de47e5a0679a4cf71178c8546d6f06c1772c160f4e446109e294420a8cc8f.jpg?content-type=image%2Fjpeg", "subtitle": "Tufts Jumbo yearbook, 1985"}
+      {"url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/1bca15de-7f37-4c35-9540-cf95b47ddac8/583de47e5a0679a4cf71178c8546d6f06c1772c160f4e446109e294420a8cc8f.jpg?content-type=image%2Fjpeg", "subtitle": "Tufts Jumbo yearbook, 1985"},
+      {"url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/175edf80-7ef1-42bf-a1fe-08b92cddf082/296c932f6bd78901f41b242daf66e87e678afc3818f36c6ae3cb362f62b930a6.jpg?content-type=image%2Fjpeg", "subtitle": "Tufts women's soccer, 1981"}
     ],
     videos: [
       ""
