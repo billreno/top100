@@ -5262,6 +5262,17 @@ assert _cur1951scott in (_m1951scott_prev, _m1951scott_new), _cur1951scott
 by_year[1951] = [{'year': 1951, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1951scott_new)]
 men[_idx1951scott[0]:_idx1951scott[-1] + 1] = by_year[1951]
 
+# 1991 Men (Billy via survey, Dec 29, 2026): move Nicky Broujos to #13 and Jeff Duback to #14;
+# Broujos, Duback and Victor Nogueira (#15) set to uncleared in checked.json (men -> "1991"). 12/15 cleared.
+# Supersedes earlier 1991 Men overrides.
+_set_men_b2(1991,
+    ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Pat Johnston', 'David Vanole',
+     'Mark Dougherty', 'Steve Powers', 'Juergen Sommer', 'Mark White', 'Arnie Mausser', 'Winston DuBose',
+     'Nicky Broujos', 'Jeff Duback', 'Victor Nogueira'],
+    ['Tony Meola', 'Mark Dodd', 'Kasey Keller', 'Brad Friedel', 'Nicky Broujos', 'Jeff Duback',
+     'Pat Johnston', 'David Vanole', 'Mark Dougherty', 'Steve Powers', 'Juergen Sommer', 'Mark White',
+     'Arnie Mausser', 'Winston DuBose', 'Victor Nogueira'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
