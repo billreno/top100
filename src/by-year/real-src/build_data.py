@@ -5043,6 +5043,25 @@ assert _cur1945bed in (_m1945bed_prev, _m1945bed_new), _cur1945bed
 by_year[1945] = [{'year': 1945, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1945bed_new)]
 men[_idx1945bed[0]:_idx1945bed[-1] + 1] = by_year[1945]
 
+# 1954 Men (Billy, Dec 29, 2026): "move cecil moore 1954 up to 9".
+# Cecil Moore moves from #12 to #9; Hank Noga (#9), Bruce Newell (#10) and Juri Kulishenko (#11) move down one to #10-#12.
+# Everyone keeps their cleared status (14/15; Kenneth Woods #15 uncleared).
+# 1954 Men Consider note unchanged: Richard Stuebben, Vic Ottoboni, Charley Mottes*, Nick Riggio.
+# Supersedes earlier 1954 Men overrides.
+_m1954cm_prev = ['Don Malinowski', 'Frank Borghi', 'Bob Burkard', 'Mike McGrail', 'Gino Gardassanich', 'Bob Yingling',
+                 'Louis Scott', 'Orlando Jorge', 'Hank Noga', 'Bruce Newell', 'Juri Kulishenko', 'Cecil Moore',
+                 'Will Ferguson', 'Joseph Szymanski', 'Kenneth Woods']
+_m1954cm_new = ['Don Malinowski', 'Frank Borghi', 'Bob Burkard', 'Mike McGrail', 'Gino Gardassanich', 'Bob Yingling',
+                'Louis Scott', 'Orlando Jorge', 'Cecil Moore', 'Hank Noga', 'Bruce Newell', 'Juri Kulishenko',
+                'Will Ferguson', 'Joseph Szymanski', 'Kenneth Woods']
+assert len(_m1954cm_new) == 15 and len(set(_m1954cm_new)) == 15
+_idx1954cm = [i for i, r in enumerate(men) if r['year'] == 1954]
+assert _idx1954cm and _idx1954cm == list(range(_idx1954cm[0], _idx1954cm[-1] + 1)), _idx1954cm
+_cur1954cm = [men[i]['name'] for i in sorted(_idx1954cm, key=lambda i: men[i]['rank'])]
+assert _cur1954cm in (_m1954cm_prev, _m1954cm_new), _cur1954cm
+by_year[1954] = [{'year': 1954, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1954cm_new)]
+men[_idx1954cm[0]:_idx1954cm[-1] + 1] = by_year[1954]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
