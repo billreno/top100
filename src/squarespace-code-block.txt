@@ -12799,12 +12799,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1966",
-    hometown: "",
+    hometown: "Dayton, Ohio",
     hallOfFame: false,
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "North Carolina (1985\u20131988)",
     bio: "",
     clippings: [
       ""
@@ -13351,12 +13351,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1950",
-    hometown: "",
+    hometown: "State College, Pennsylvania",
     hallOfFame: false,
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "Lock Haven (1968\u20131970)",
     bio: "",
     clippings: [
       ""
@@ -13903,7 +13903,7 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1962",
-    hometown: "",
+    hometown: "Foxboro, Massachusetts",
     hallOfFame: false,
     caps: "",
     wct: "\u2014",
@@ -15951,12 +15951,12 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "1989",
-    hometown: "",
+    hometown: "Mount Prospect, Illinois",
     hallOfFame: false,
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "Wisconsin (2007\u20132011)<br>San Diego United (2009\u20132010)<br>Madison 56ers (2011)<br>Philadelphia Fever (2012)<br>UMF Selfoss (2013)<br>Kvarnsvedens IK (2014)<br>Chicago Red Stars (2015\u20132017)<br>North Carolina Courage (2018)<br>Apollon LFC (2018\u20132019)",
     bio: "",
     clippings: [
       ""
@@ -18859,6 +18859,29 @@ const players = [
     wct: "\u2014",
     nationalTeamExperience: "",
     teams: "Florida State (2010\u20132013)<br>Western New York Flash (2014)<br>Washington Spirit (2015\u20132018)<br>Newcastle Jets (loan, 2016\u20132017)<br>UMF Selfoss (2019)",
+    bio: "",
+    clippings: [
+      ""
+    ],
+    videos: [
+      ""
+    ]
+  },
+  {
+    rank: 576,
+    lastName: "Abkowitz",
+    fullName: "Sue Abkowitz",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    team: "",
+    country: "United States",
+    activeYears: "",
+    birthDate: "",
+    hometown: "",
+    hallOfFame: false,
+    caps: "0",
+    wct: "\u2014",
+    nationalTeamExperience: "",
+    teams: "Penn (1980)",
     bio: "",
     clippings: [
       ""
