@@ -15910,7 +15910,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "North Carolina (1987\u20131990)",
     bio: "",
     clippings: [
       ""
@@ -17380,7 +17380,7 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "",
-    hometown: "",
+    hometown: "Great Barrington, Massachusetts",
     hallOfFame: false,
     caps: "",
     wct: "\u2014",
@@ -17587,7 +17587,7 @@ const players = [
     country: "United States",
     activeYears: "",
     birthDate: "",
-    hometown: "",
+    hometown: "Sharon, Connecticut",
     hallOfFame: false,
     caps: "",
     wct: "\u2014",
@@ -18836,6 +18836,29 @@ const players = [
     wct: "\u2014",
     nationalTeamExperience: "",
     teams: "San Francisco (2012\u20132015)<br>Avaldsnes IL (2016)<br>Seattle Reign FC (2017)",
+    bio: "",
+    clippings: [
+      ""
+    ],
+    videos: [
+      ""
+    ]
+  },
+  {
+    rank: 575,
+    lastName: "Wys",
+    fullName: "Kelsey Wys",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    team: "",
+    country: "United States",
+    activeYears: "",
+    birthDate: "February 4, 1991",
+    hometown: "Coral Springs, Florida",
+    hallOfFame: false,
+    caps: "0",
+    wct: "\u2014",
+    nationalTeamExperience: "",
+    teams: "Florida State (2010\u20132013)<br>Western New York Flash (2014)<br>Washington Spirit (2015\u20132018)<br>Newcastle Jets (loan, 2016\u20132017)<br>UMF Selfoss (2019)",
     bio: "",
     clippings: [
       ""
