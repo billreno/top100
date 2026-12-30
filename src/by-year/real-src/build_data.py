@@ -5245,6 +5245,23 @@ assert 2006 in won_hist, sorted(won_hist)
 assert won_hist[2006] in (_w2006alex_prev, _w2006alex_new), won_hist[2006]
 won_hist[2006] = list(_w2006alex_new)
 
+# 1951 Men (Billy, Dec 29, 2026): "put louis scott 1951 to 5".
+# Louis Scott moves from #2 to #5; retains cleared status: cleared. Others shift to fill the gap.
+# No keeper leaves the top 15; the 1951 Men Consider note and cleared flags are unchanged.
+# 14/15 cleared.
+# Existing value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Louis Scott 1951 = [26, 'German-Hungarians']
+# Supersedes earlier 1951 Men overrides.
+_m1951scott_prev = ['Frank Borghi', 'Louis Scott', 'Gene Olaff', 'Joe Silovsky', 'Bob Burkard', 'John Bryndza', 'Gino Gardassanich', 'Gil Schuerholz', 'Bob Yingling', 'Don Malinowski', 'Hank Noga', 'Ted Bondi', 'Mike McGrail', 'Archie Strimel', 'Richard Miller']
+_m1951scott_new = ['Frank Borghi', 'Gene Olaff', 'Joe Silovsky', 'Bob Burkard', 'Louis Scott', 'John Bryndza', 'Gino Gardassanich', 'Gil Schuerholz', 'Bob Yingling', 'Don Malinowski', 'Hank Noga', 'Ted Bondi', 'Mike McGrail', 'Archie Strimel', 'Richard Miller']
+assert len(_m1951scott_new) == 15 and sorted(_m1951scott_new) == sorted(_m1951scott_prev)
+_idx1951scott = [i for i, r in enumerate(men) if r['year'] == 1951]
+assert len(_idx1951scott) == 15 and _idx1951scott == list(range(_idx1951scott[0], _idx1951scott[-1] + 1)), _idx1951scott
+_cur1951scott = [men[i]['name'] for i in sorted(_idx1951scott, key=lambda i: men[i]['rank'])]
+assert _cur1951scott in (_m1951scott_prev, _m1951scott_new), _cur1951scott
+by_year[1951] = [{'year': 1951, 'rank': i + 1, 'name': n} for i, n in enumerate(_m1951scott_new)]
+men[_idx1951scott[0]:_idx1951scott[-1] + 1] = by_year[1951]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
