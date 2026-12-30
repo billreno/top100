@@ -5175,6 +5175,44 @@ assert _cur2012yell in (_m2012yell_prev, _m2012yell_new), _cur2012yell
 by_year[2012] = [{'year': 2012, 'rank': i + 1, 'name': n} for i, n in enumerate(_m2012yell_new)]
 men[_idx2012yell[0]:_idx2012yell[-1] + 1] = by_year[2012]
 
+# 1988 Women (Billy, Dec 29, 2026): "kim wyant 4 at 1988", corrected to #5; Janine Szpara must rank above Wyant.
+# Kim Wyant moves from #8 to #5; retains cleared status: cleared. Others shift to fill the gap.
+# 15/15 cleared.
+# Supersedes earlier 1988 Women overrides.
+_w1988wyant_prev = ['Amy Griffin', 'Kim Maslin', 'Mary Harvey', 'Janine Szpara', 'Carla DeSantis', 'Lindsay Brecher', 'Heather Taggart', 'Kim Wyant', 'Gretchen Zigante', 'Anne Sherow', 'Karen Richter', 'Kathy Carter', 'Melissa Gambrell', 'Jen Starr', 'Wendy Johanson']
+_w1988wyant_new = ['Amy Griffin', 'Kim Maslin', 'Mary Harvey', 'Janine Szpara', 'Kim Wyant', 'Carla DeSantis', 'Lindsay Brecher', 'Heather Taggart', 'Gretchen Zigante', 'Anne Sherow', 'Karen Richter', 'Kathy Carter', 'Melissa Gambrell', 'Jen Starr', 'Wendy Johanson']
+assert len(_w1988wyant_new) == 15 and len(set(_w1988wyant_new)) == 15
+assert 1988 in won_hist and 1988 not in won_recent
+assert won_hist[1988] in (_w1988wyant_prev, _w1988wyant_new), won_hist[1988]
+won_hist[1988] = list(_w1988wyant_new)
+
+# 1989 Women (Billy, Dec 29, 2026): "put carla desantis at 7 for 1989".
+# Carla DeSantis enters at #7, uncleared. Former #7-#14 move down one.
+# Deb Tripaldi (was #15) leaves the top 15 and joins the 1989 Women Consider note.
+# Andrea Rippe (#15) is uncleared because Deb Tripaldi was added to Consider.
+# 1989 Women Consider note: Deb Tripaldi (kept in checked.json notes -> women -> "1989").
+# Permanent value for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Carla DeSantis 1989 = [22, null] (born 1967 per her existing encyclopedia card and consistent with her 1986-1988 ages; 1989 team unverified).
+# 13/15 cleared.
+# Supersedes earlier 1989 Women overrides.
+_w1989desantis_prev = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Jen Starr', 'Karen Richter', 'Wendy Johanson', 'Heather Taggart', 'Kathy Carter', 'Barb Wickstrand', 'Melissa Gambrell', 'Andrea Rippe', 'Deb Tripaldi']
+_w1989desantis_new = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Gretchen Zigante', 'Carla DeSantis', 'Jen Starr', 'Karen Richter', 'Wendy Johanson', 'Heather Taggart', 'Kathy Carter', 'Barb Wickstrand', 'Melissa Gambrell', 'Andrea Rippe']
+assert len(_w1989desantis_new) == 15 and len(set(_w1989desantis_new)) == 15
+assert 1989 in won_hist and 1989 not in won_recent
+assert won_hist[1989] in (_w1989desantis_prev, _w1989desantis_new), won_hist[1989]
+won_hist[1989] = list(_w1989desantis_new)
+
+# 1990 Women (Billy, Dec 29, 2026): "move kim wyant to 5 for 1990", corrected to #6; Janine Szpara must rank above Wyant.
+# Kim Wyant moves from #7 to #6; retains cleared status: cleared. Others shift to fill the gap.
+# 15/15 cleared.
+# Supersedes earlier 1990 Women overrides.
+_w1990wyant_prev = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Gretchen Zigante', 'Janine Szpara', 'Heather Taggart', 'Kim Wyant', 'Karen Richter', 'Merridee Proost', 'Karen Romero', 'Wendy Logan', 'Saskia Webber', 'Andrea Rippe', 'Kathy Carter', 'Sue Wall']
+_w1990wyant_new = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Gretchen Zigante', 'Janine Szpara', 'Kim Wyant', 'Heather Taggart', 'Karen Richter', 'Merridee Proost', 'Karen Romero', 'Wendy Logan', 'Saskia Webber', 'Andrea Rippe', 'Kathy Carter', 'Sue Wall']
+assert len(_w1990wyant_new) == 15 and len(set(_w1990wyant_new)) == 15
+assert 1990 in won_hist and 1990 not in won_recent
+assert won_hist[1990] in (_w1990wyant_prev, _w1990wyant_new), won_hist[1990]
+won_hist[1990] = list(_w1990wyant_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
