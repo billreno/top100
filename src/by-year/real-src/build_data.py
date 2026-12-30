@@ -5213,6 +5213,22 @@ assert 1990 in won_hist and 1990 not in won_recent
 assert won_hist[1990] in (_w1990wyant_prev, _w1990wyant_new), won_hist[1990]
 won_hist[1990] = list(_w1990wyant_new)
 
+# 1991 Women (Billy, Dec 29, 2026): "sue wall 11 in 1991".
+# Sue Wall enters at #11, uncleared. Former #11-#14 move down one.
+# Maja Hansen (was #15) leaves the top 15 and joins the 1991 Women Consider note.
+# 1991 Women Consider note: Maja Hansen (kept in checked.json notes -> women -> "1991").
+# Jen Mead (#15) is uncleared because Maja Hansen was added to Consider.
+# Permanent value for src/by-year/real-src/age-team.json (women -> name -> year):
+#   Sue Wall 1991 = [20, 'Santa Clara Broncos'] (born 1971 per her existing encyclopedia card; Santa Clara all four years, 1989-1992, per Santa Clara Athletics Hall of Fame and her card).
+# 13/15 cleared.
+# Supersedes earlier 1991 Women overrides.
+_w1991wall_prev = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Karen Richter', 'Heather Taggart', 'Saskia Webber', 'Briana Scurry', 'Shelley Finger', 'Lori Walker', 'Wendy Logan', 'Erin Fahey', 'Jen Mead', 'Maja Hansen']
+_w1991wall_new = ['Mary Harvey', 'Kim Maslin', 'Amy Griffin', 'Janine Szpara', 'Kim Wyant', 'Karen Richter', 'Heather Taggart', 'Saskia Webber', 'Briana Scurry', 'Shelley Finger', 'Sue Wall', 'Lori Walker', 'Wendy Logan', 'Erin Fahey', 'Jen Mead']
+assert len(_w1991wall_new) == 15 and len(set(_w1991wall_new)) == 15
+assert 1991 in won_hist and 1991 not in won_recent
+assert won_hist[1991] in (_w1991wall_prev, _w1991wall_new), won_hist[1991]
+won_hist[1991] = list(_w1991wall_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
