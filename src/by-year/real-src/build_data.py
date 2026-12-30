@@ -5420,6 +5420,17 @@ _set_men_b2(2014,
 # Because Mark Dougherty was added to Consider, Marcus Hahnemann (#11, the worst-ranked cleared keeper) is uncleared (checked.json men -> "2001").
 # 2001 Men ranking unchanged. 10/15 cleared.
 
+# 1998 Men (Billy, Dec 30, 2026): final list settled by comparison; all 15 cleared (15/15).
+# #1-#7 unchanged; #8-#15 = Marcus Hahnemann, Mike Ammann, Scott Garlick, Ian Feuer, Mark Dougherty, Jeff Causey, Matt Reis, Tim Howard.
+# Mark Dougherty enters at #12, cleared. Jon Busch (was #15) leaves the top 15.
+# 1998 Men Consider note: Jon Busch (kept in checked.json notes -> men -> "1998").
+# Permanent value for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Mark Dougherty 1998 = [31,"Columbus Crew"]
+# Supersedes earlier 1998 Men overrides.
+_set_men_b2(1998,
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Zach Thornton', 'Kevin Hartman', 'Mark Dodd', 'Marcus Hahnemann', 'Mike Ammann', 'Scott Garlick', 'Ian Feuer', 'Mark Dougherty', 'Jeff Causey', 'Matt Reis', 'Tim Howard'],
+    ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Zach Thornton', 'Kevin Hartman', 'Mark Dodd', 'Scott Garlick', 'Marcus Hahnemann', 'Mike Ammann', 'Ian Feuer', 'Jeff Causey', 'Matt Reis', 'Tim Howard', 'Jon Busch'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
