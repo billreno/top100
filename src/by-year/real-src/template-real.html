@@ -640,6 +640,27 @@ __PORTRAITS__
 #es-topgk table.ck-disc-tbl .st.cleared{border-color:#2e7d32;color:#2e7d32;background:#eef7ee}
 #es-topgk table.ck-disc-tbl .st.unchecked{border-color:#b26a00;color:#8a5200;background:#fff6e6}
 #es-topgk table.ck-disc-tbl .st.gap{border-color:#999;color:#555;background:#f0f0f0}
+/* Dec 29, 2026 (Billy, t121u-t123u): Check tab "Career points" table (men and women combined). */
+#es-topgk .ck-pts{margin-top:18px}
+#es-topgk .ck-pts h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:#111;margin:0 0 6px}
+#es-topgk .ck-pts .sub{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#555;margin:0 0 8px}
+#es-topgk .ck-pts-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px}
+#es-topgk .ck-pts-bar .ck-pts-count{color:#555;margin-left:auto}
+#es-topgk .ck-pts-foot button.ck-pts-more{appearance:none;-webkit-appearance:none;border:1px solid #222;border-radius:3px;background:#fff;color:#111;font:inherit;font-size:12px;padding:4px 9px;cursor:pointer}
+#es-topgk .ck-pts-foot button.ck-pts-more:hover{background:#f3f7fa}
+#es-topgk .ck-pts-foot{margin-top:6px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px}
+#es-topgk .ck-pts-scroll{max-height:560px;overflow:auto;border:2px solid #222;background:#fff;max-width:860px}
+#es-topgk table.ck-pts-tbl{border-collapse:separate;border-spacing:0;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px}
+#es-topgk table.ck-pts-tbl th{position:sticky;top:0;z-index:1;background:#f3f7fa;border-bottom:2px solid #222;text-align:left;padding:6px 8px;font-weight:700;color:#111;white-space:nowrap}
+#es-topgk table.ck-pts-tbl td{padding:5px 8px;border-bottom:1px solid #e3e3e3;vertical-align:middle;font-variant-numeric:tabular-nums}
+#es-topgk table.ck-pts-tbl td.num,#es-topgk table.ck-pts-tbl th.num{text-align:right}
+#es-topgk table.ck-pts-tbl td.ctr,#es-topgk table.ck-pts-tbl th.ctr{text-align:center}
+#es-topgk table.ck-pts-tbl td.sc{font-weight:700}
+#es-topgk table.ck-pts-tbl .rk{display:inline-block;min-width:20px;text-align:center;background:#005689;color:#fff;font-size:11px;font-weight:700;padding:1px 3px;border-radius:2px}
+#es-topgk table.ck-pts-tbl button.ck-pts-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
+#es-topgk table.ck-pts-tbl button.ck-pts-name:hover{text-decoration:underline}
+#es-topgk table.ck-pts-tbl button.ck-pts-name.plain{cursor:default;color:#111}
+
 </style>
 
 <div id="es-topgk">
@@ -697,6 +718,7 @@ __PORTRAITS__
     <div class="ck-disc" data-ck="disc"></div>
     <div class="ck-nophoto-top ck-bio-review" data-ck="bioreview"></div>
     <div class="ck-pct" data-ck="pct"></div>
+    <div class="ck-pts" data-ck="points"></div>
   </div>
 
   <!-- ===================== RANK RIVER ===================== -->
@@ -2065,6 +2087,7 @@ function renderCheck(){
   renderBioReview();
   renderPctDone();
   renderDisc();
+  renderCareerPoints();   // Dec 29, 2026: Career points table
 }
 /* Dec 18, 2026 (Billy): percent cleared (checked off in data/checked.json) for all years and by decade, men / women / total.
    Counts every ranked slot (ranks 1-15) in the Yearbook lists. Read from the embedded checked JSON and the Yearbook data on
@@ -2590,6 +2613,138 @@ function renderDiscBody(){
   });
   host.addEventListener("change", function(ev){
     if(ev.target.matches("[data-disc-limit]")){ discState().limit = +ev.target.value || 0; renderDiscBody(); }
+  });
+})();
+
+/* Dec 29, 2026 (Billy, t121u): "create a new table. give (16-x) points for each year they're ranked in a top 15. if they're playing at all (that we know of), give them a .25 for that year as well. sort them by total, tie break by first year they are ranked. put that as a new table under check tab"
+   t122u: "have a toggle option that shows gks in and out of top 100"; t123u: "should be combined both men and women".
+   Total = sum over the keeper's top-15 years of (16 - rank) + 0.25 for every year with a known (non-null, non-empty) team in the
+   embedded age-team data (AGETEAM[gender][name][year] = [age, team]), ranked years included. Consider lists do not count as ranked.
+   Sorted by total desc, then earliest first ranked year (never-ranked keepers last among ties), then name.
+   "In top 100" = the keeper's Encyclopedia / 100 Best entry has rank 1-100 (same test as the Yearbook: p.rank <= 100).
+   Computed from the live Yearbook data on every Check render, so ranking updates flow in automatically. */
+var PTS = { top: "all", all: false, rows: null };
+function careerPointsRows(){
+  var out = [], saveG = GENDER;
+  ["men", "women"].forEach(function(g){
+    if(!(DATA[g] || []).length) return;
+    useModel(g);
+    var byName = {}, at = AGETEAM[g] || {};
+    function rec(n){
+      n = String(n || "").replace(/\s+/g, " ").trim();
+      if(!byName[n]) byName[n] = { g: g, name: n, rankPts: 0, yearsRanked: 0, first: null, best: null, playing: 0, rankedYears: {} };
+      return byName[n];
+    }
+    YEARS.forEach(function(y){
+      (rankings[y] || []).forEach(function(e){
+        if(!(e.rank >= 1 && e.rank <= 15) || !e.name) return;
+        var r = rec(e.name);
+        if(r.rankedYears[y]) return;
+        r.rankedYears[y] = true;
+        r.rankPts += 16 - e.rank;
+        r.yearsRanked++;
+        if(r.first === null || y < r.first) r.first = y;
+        if(r.best === null || e.rank < r.best) r.best = e.rank;
+      });
+    });
+    Object.keys(at).forEach(function(n){ rec(n); });
+    Object.keys(byName).forEach(function(n){
+      var r = byName[n], ys = at[n] || {};
+      Object.keys(ys).forEach(function(y){
+        var v = ys[y];
+        if(v && v[1] !== null && v[1] !== undefined && String(v[1]).trim() !== "") r.playing++;
+      });
+      if(!r.yearsRanked && !r.playing) return;
+      var p = top100For(n);
+      r.rk = p ? +p.rank : null;
+      r.inTop = !!(p && +p.rank <= 100);
+      r.total = r.rankPts + 0.25 * r.playing;
+      out.push(r);
+    });
+  });
+  useModel(saveG);
+  out.sort(function(a, b){
+    var fa = a.first === null ? 9999 : a.first, fb = b.first === null ? 9999 : b.first;
+    return (b.total - a.total) || (fa - fb) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || (a.g < b.g ? -1 : 1);
+  });
+  out.forEach(function(r, i){ r.pos = i + 1; });
+  return out;
+}
+function ptsFmt(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+function ptsFiltered(){
+  return (PTS.rows || []).filter(function(r){
+    if(PTS.top === "in") return r.inTop;
+    if(PTS.top === "out") return !r.inTop;
+    return true;
+  });
+}
+function renderCareerPoints(){
+  var host = q('[data-ck="points"]'); if(!host) return;
+  PTS.rows = careerPointsRows();
+  if(!host.getAttribute("data-built")){
+    host.setAttribute("data-built", "1");
+    host.innerHTML = '<h3>Career points (top-15 years)</h3>' +
+      '<p class="sub">Men and women combined. Total = (16 &minus; rank) for each year the keeper is ranked in that year\u2019s top 15, plus 0.25 for each year they are known to be playing (a team is listed for that year). Ties go to the keeper ranked first earliest. Top 100 = rank in the all-time 100 Best Goalkeepers.</p>' +
+      '<div class="ck-pts-bar">' +
+        '<span class="ck-disc-seg" role="group" aria-label="Top 100 filter">' +
+          [["all", "All"], ["in", "In top 100"], ["out", "Not in top 100"]].map(function(o){
+            return '<button type="button" data-pts-top="' + o[0] + '" aria-pressed="' + (PTS.top === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
+          }).join("") + '</span>' +
+        '<span class="ck-pts-count" data-pts-count></span>' +
+      '</div>' +
+      '<div class="ck-pts-scroll"><table class="ck-pts-tbl"><thead><tr><th>#</th><th>Goalkeeper</th><th class="ctr">M/W</th><th class="num">Total</th><th class="num">Rank points</th><th class="num">Years playing</th><th class="num">Years ranked</th><th class="ctr">First ranked</th><th class="ctr">Best rank</th><th class="ctr">Top 100</th></tr></thead><tbody data-pts-body></tbody></table></div>' +
+      '<div class="ck-pts-foot" data-pts-foot></div>';
+  }
+  renderCareerPointsBody();
+}
+function renderCareerPointsBody(){
+  var host = q('[data-ck="points"]'); if(!host || !PTS.rows) return;
+  var rows = ptsFiltered(), shown = PTS.all ? rows : rows.slice(0, 50);
+  host.querySelector("[data-pts-body]").innerHTML = shown.map(function(r){
+    var p = top100For(r.name), rkey = ckRiverKey(r.g, r.name);
+    var nm;
+    if(p) nm = '<button type="button" class="ck-pts-name" data-pts-card="' + (+p.rank) + '" title="Open the ' + esc(r.name) + ' card">' + esc(r.name) + '</button>';
+    else if(rkey) nm = '<button type="button" class="ck-pts-name" data-pts-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>';
+    else nm = '<button type="button" class="ck-pts-name plain" disabled>' + esc(r.name) + '</button>';
+    return '<tr data-pts-g="' + r.g + '"><td><span class="rk">' + r.pos + '</span></td><td>' + nm + '</td>' +
+      '<td class="ctr">' + (r.g === "women" ? "W" : "M") + '</td>' +
+      '<td class="num sc">' + ptsFmt(r.total) + '</td>' +
+      '<td class="num">' + r.rankPts + '</td>' +
+      '<td class="num">' + r.playing + '</td>' +
+      '<td class="num">' + r.yearsRanked + '</td>' +
+      '<td class="ctr">' + (r.first === null ? "&mdash;" : r.first) + '</td>' +
+      '<td class="ctr">' + (r.best === null ? "&mdash;" : "#" + r.best) + '</td>' +
+      '<td class="ctr">' + (r.inTop ? "#" + r.rk : "No") + '</td></tr>';
+  }).join("") || '<tr><td colspan="10">No keepers match.</td></tr>';
+  var cnt = host.querySelector("[data-pts-count]");
+  if(cnt) cnt.textContent = "Showing " + shown.length.toLocaleString() + " of " + rows.length.toLocaleString() + " keepers";
+  var foot = host.querySelector("[data-pts-foot]");
+  if(foot) foot.innerHTML = rows.length > 50 ? '<button type="button" class="ck-pts-more" data-pts-more>' + (PTS.all ? "Show top 50" : "Show all " + rows.length.toLocaleString()) + '</button>' : "";
+  Array.prototype.forEach.call(host.querySelectorAll("[data-pts-top]"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-pts-top") === PTS.top ? "true" : "false");
+  });
+}
+(function(){
+  var host = q('[data-ck="points"]'); if(!host) return;
+  host.addEventListener("click", function(ev){
+    var t = ev.target.closest("button"); if(!t || !host.contains(t)) return;
+    if(t.hasAttribute("data-pts-top")){ PTS.top = t.getAttribute("data-pts-top"); PTS.all = false; renderCareerPointsBody(); return; }
+    if(t.hasAttribute("data-pts-more")){ PTS.all = !PTS.all; renderCareerPointsBody(); return; }
+    if(t.hasAttribute("data-pts-card")){
+      var rk = +t.getAttribute("data-pts-card"), P = [];
+      try { if(typeof players !== "undefined") P = players; } catch(e){}
+      for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
+      return;
+    }
+    if(t.hasAttribute("data-pts-river")){
+      var rg = t.getAttribute("data-g"), rkey = t.getAttribute("data-pts-river");
+      if(rg !== GENDER) switchGender(rg, false);
+      if(MODELS[rg] && MODELS[rg].K[rkey]){
+        goToRiver(rkey);
+        var rp = document.getElementById("es-topgk-panel-river");
+        if(rp && rp.scrollIntoView) rp.scrollIntoView({ block: "start" });
+      }
+    }
   });
 })();
 
