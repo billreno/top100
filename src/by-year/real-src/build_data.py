@@ -5486,6 +5486,21 @@ for _yr in range(1920, 1939):
         by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
         men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
 
+# 2015 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 2015 Men #1-#15 = Brad Guzan, Tim Howard, Luis Robles, Nick Rimando, William Yarbrough, Brad Friedel, Stefan Frei, Tyler Deric, Tim Melia, Steve Clark, Bill Hamid, Evan Bush, Sean Johnson, David Bingham, Bobby Shuttleworth.
+# Sean Johnson (2015 Men Consider note) enters at #13; Brian Rowe moves to 2015 Men Consider.
+# 2015 Men Consider note: Clint Irwin, Tally Hall, Brian Rowe (kept in checked.json notes -> men -> "2015").
+# Sean Johnson is in the top 15, so he has no 2015 injury listing despite missing part of the season injured.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Sean Johnson 2015 = [26, "Chicago Fire"]
+#   Tyler Deric 2015 = [27, "Houston Dynamo"]
+#   Evan Bush 2015 = [29, "Montreal Impact"]
+#   Bobby Shuttleworth 2015 = [28, "New England Revolution"]
+# Supersedes earlier 2015 Men overrides.
+_set_men_b2(2015,
+    ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei', 'Tyler Deric', 'Tim Melia', 'Steve Clark', 'Bill Hamid', 'Evan Bush', 'Sean Johnson', 'David Bingham', 'Bobby Shuttleworth'],
+    ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei', 'Steve Clark', 'Tim Melia', 'Tyler Deric', 'Bill Hamid', 'Evan Bush', 'Brian Rowe', 'Bobby Shuttleworth', 'David Bingham'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
