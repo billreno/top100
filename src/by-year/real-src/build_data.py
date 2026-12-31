@@ -5647,6 +5647,16 @@ _set_men_b2(1988,
     ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Mark Dodd', 'Stephen Fuchs', 'Jamie Swanner', 'Arnie Mausser', 'David Brcic', 'Victor Nogueira', 'Tim Harris', 'Keith Van Eron', 'Dale Caya', 'Alan Mayer', 'Jim Gorsek'],
     ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jamie Swanner', 'Arnie Mausser', 'David Brcic', 'Victor Nogueira', 'Mark Dodd', 'Stephen Fuchs', 'Tim Harris', 'Dale Caya', 'Alan Mayer', 'Jim Gorsek', 'Joe Papaleo'])
 
+# 2001 Women (Billy, Dec 31, 2026): final top 15 from comparison batches, all 15 cleared (15/15).
+# Hope Solo moves from #14 to #9. Consider unchanged. No 2001 top-15 keeper carries an injury flag.
+# Final 2001 Women #1-#15 = LaKeysia Beene, Siri Mullinix, Briana Scurry, Tracy Noonan, Jaime Pagliarulo, Kristin Luckenbill, Saskia Webber, Melissa Moore, Hope Solo, Janine Szpara, Carly Smolak, Erin Fahey, Melanie Wilson, Emily Oleksiuk, Jenni Branam.
+# Supersedes earlier 2001 Women overrides.
+_w2001_dec31_prev = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Jaime Pagliarulo', 'Kristin Luckenbill', 'Saskia Webber', 'Melissa Moore', 'Janine Szpara', 'Carly Smolak', 'Erin Fahey', 'Melanie Wilson', 'Emily Oleksiuk', 'Hope Solo', 'Jenni Branam']
+_w2001_dec31_new = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Jaime Pagliarulo', 'Kristin Luckenbill', 'Saskia Webber', 'Melissa Moore', 'Hope Solo', 'Janine Szpara', 'Carly Smolak', 'Erin Fahey', 'Melanie Wilson', 'Emily Oleksiuk', 'Jenni Branam']
+assert len(_w2001_dec31_new) == 15 and len(set(_w2001_dec31_new)) == 15
+assert won_hist[2001] in (_w2001_dec31_prev, _w2001_dec31_new), won_hist[2001]
+won_hist[2001] = list(_w2001_dec31_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
