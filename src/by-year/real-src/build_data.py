@@ -5657,6 +5657,16 @@ assert len(_w2001_dec31_new) == 15 and len(set(_w2001_dec31_new)) == 15
 assert won_hist[2001] in (_w2001_dec31_prev, _w2001_dec31_new), won_hist[2001]
 won_hist[2001] = list(_w2001_dec31_new)
 
+# 2001 Women (Billy, Dec 31, 2026): revised final top 15, all 15 cleared (15/15).
+# Consider unchanged. No 2001 top-15 keeper carries an injury flag.
+# Final 2001 Women #1-#15 = LaKeysia Beene, Siri Mullinix, Briana Scurry, Tracy Noonan, Jaime Pagliarulo, Kristin Luckenbill, Saskia Webber, Melissa Moore, Emily Oleksiuk, Hope Solo, Jenni Branam, Janine Szpara, Carly Smolak, Erin Fahey, Melanie Wilson.
+# Supersedes earlier 2001 Women overrides.
+_w2001_dec31_v2_prev = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Jaime Pagliarulo', 'Kristin Luckenbill', 'Saskia Webber', 'Melissa Moore', 'Hope Solo', 'Janine Szpara', 'Carly Smolak', 'Erin Fahey', 'Melanie Wilson', 'Emily Oleksiuk', 'Jenni Branam']
+_w2001_dec31_v2_new = ['LaKeysia Beene', 'Siri Mullinix', 'Briana Scurry', 'Tracy Noonan', 'Jaime Pagliarulo', 'Kristin Luckenbill', 'Saskia Webber', 'Melissa Moore', 'Emily Oleksiuk', 'Hope Solo', 'Jenni Branam', 'Janine Szpara', 'Carly Smolak', 'Erin Fahey', 'Melanie Wilson']
+assert len(_w2001_dec31_v2_new) == 15 and len(set(_w2001_dec31_v2_new)) == 15
+assert won_hist[2001] in (_w2001_dec31_v2_prev, _w2001_dec31_v2_new), won_hist[2001]
+won_hist[2001] = list(_w2001_dec31_v2_new)
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
