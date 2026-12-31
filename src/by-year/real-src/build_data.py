@@ -5532,6 +5532,12 @@ _set_men_b2(2002,
     ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Joe Cannon', 'Kevin Hartman', 'Marcus Hahnemann', 'Tony Meola', 'Nick Rimando', 'Zach Thornton', 'Jon Busch', 'Jonny Walker', 'Matt Jordan', 'Scott Garlick', 'Juergen Sommer', 'Tom Presthus'],
     ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Joe Cannon', 'Kevin Hartman', 'Marcus Hahnemann', 'Tony Meola', 'Nick Rimando', 'Jon Busch', 'Scott Garlick', 'Zach Thornton', 'Jonny Walker', 'Juergen Sommer', 'Tom Presthus', 'Matt Reis'])
 
+# 1994 Men (Billy, Dec 31, 2026): Zach Thornton (was #8) moves to #15 and is unchecked; former #9-#15 move up one place each, keeping their relative order. Other keepers retain their cleared status.
+# Supersedes earlier 1994 Men overrides.
+_set_men_b2(1994,
+    ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman', 'Zach Thornton'],
+    ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Zach Thornton', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
