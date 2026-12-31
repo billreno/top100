@@ -5501,6 +5501,25 @@ _set_men_b2(2015,
     ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei', 'Tyler Deric', 'Tim Melia', 'Steve Clark', 'Bill Hamid', 'Evan Bush', 'Sean Johnson', 'David Bingham', 'Bobby Shuttleworth'],
     ['Brad Guzan', 'Tim Howard', 'Luis Robles', 'Nick Rimando', 'William Yarbrough', 'Brad Friedel', 'Stefan Frei', 'Steve Clark', 'Tim Melia', 'Tyler Deric', 'Bill Hamid', 'Evan Bush', 'Brian Rowe', 'Bobby Shuttleworth', 'David Bingham'])
 
+# 1939 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 1939 Men #1-#15 = Stanley Chesney, Ray Voltz, Joe Silovsky, Les Griffith, Phil Newman, George Davis, Gil Schuerholz, Roy Damitz, John Bryndza, Bob Denton, Albert Di'Orio, Stan Rogala, Archie Strimel, Walter Romanowicz, Chuck Tengler.
+# 1939 Men Consider note: Steve Rozbora, Bob Yingling, Frank Benick, Gene Olaff, Charlie Bedogne (kept in checked.json notes -> men -> "1939").
+# Frank Bartkus removed from 1939 Men Consider: Billy says he was not playing in 1939.
+# Roy Damitz nationality remains unconfirmed (formerly "Roy Damitz*" in the 1939 Men Consider note); ranked under his canonical name, as in 1940.
+# Archie Strimel 1939 team left blank: his 1939 club role is unconfirmed.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   George Davis 1939 = [25, "Kearny Irish"]
+#   Les Griffith 1939 = [25, "Chicago Manhattan Beer"]
+#   Phil Newman 1939 = [null, "Brookhattan / St. Mary's Celtic"]
+#   Roy Damitz 1939 = [null, "Kearny Scots"]
+#   Albert Di'Orio 1939 = [22, "Morgan Strasser"]
+#   Chuck Tengler 1939 = [22, "Cleveland Bartunek-Slavia"]
+#   Stan Rogala 1939 = [21, "Fall River St. Michael's"]
+# Supersedes earlier 1939 Men overrides.
+_set_men_b2(1939,
+    ['Stanley Chesney', 'Ray Voltz', 'Joe Silovsky', 'Les Griffith', 'Phil Newman', 'George Davis', 'Gil Schuerholz', 'Roy Damitz', 'John Bryndza', 'Bob Denton', "Albert Di'Orio", 'Stan Rogala', 'Archie Strimel', 'Walter Romanowicz', 'Chuck Tengler'],
+    ['Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Ray Voltz', 'Walter Romanowicz', 'George Davis', 'Charlie Bedogne', 'Bob Denton', "Albert Di'Orio", 'Steve Rozbora', 'Gene Olaff', 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Stan Rogala'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

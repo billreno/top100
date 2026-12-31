@@ -1336,6 +1336,23 @@
       "Roy Damitz",
       "Stan Rogala",
       "Stanley Chesney"
+    ],
+    "1939": [
+      "Albert Di'Orio",
+      "Archie Strimel",
+      "Bob Denton",
+      "Chuck Tengler",
+      "George Davis",
+      "Gil Schuerholz",
+      "Joe Silovsky",
+      "John Bryndza",
+      "Les Griffith",
+      "Phil Newman",
+      "Ray Voltz",
+      "Roy Damitz",
+      "Stan Rogala",
+      "Stanley Chesney",
+      "Walter Romanowicz"
     ]
   },
   "women": {
@@ -2145,7 +2162,7 @@
       "1936": "John Bryndza, Phil Newman, Gene Olaff, Steve Rozbora, Stan Rogala, Harper Follansbee",
       "1937": "John Bryndza, Phil Newman, Gene Olaff, Archie Strimel, Stan Rogala",
       "1938": "John Bryndza, Phil Newman, Archie Strimel, Johnny Hamm, Stan Rogala",
-      "1939": "Bob Yingling, Phil Newman, Frank Bartkus, Les Griffith, Frank Benick, Roy Damitz*",
+      "1939": "Steve Rozbora, Bob Yingling, Frank Benick, Gene Olaff, Charlie Bedogne",
       "1940": "Walter Romanowicz",
       "1942": "Bob Burkard",
       "1943": "Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala",
@@ -2248,6 +2265,9 @@
       ],
       "2017": [
         "Joe Bendik"
+      ],
+      "2026": [
+        "Diego Kochen"
       ]
     },
     "women": {
@@ -2342,7 +2362,8 @@
       "Uwe Schwart": 1965,
       "Hank Noga": 1965,
       "Mike Winter": 1975,
-      "Jimmy Douglas": 1931
+      "Jimmy Douglas": 1931,
+      "Roy Damitz": 1940
     },
     "women": {
       "Hope Solo": 2017,
