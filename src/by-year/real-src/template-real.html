@@ -479,7 +479,7 @@ __PORTRAITS__
 #es-topgk table.ck-np td.num,#es-topgk table.ck-np th.num{text-align:right;white-space:nowrap}
 #es-topgk table.ck-np .rk{display:inline-block;min-width:20px;text-align:center;background:#005689;color:#fff;font-size:11px;font-weight:700;padding:1px 3px;border-radius:2px;margin-right:6px}
 #es-topgk table.ck-np button.ck-np-name{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:14px;color:#005689;text-align:left}
-#es-topgk table.ck-np button.ck-np-name:hover{text-decoration:underline}
+#es-topgk table.ck-np button.ck-np-name:hover,#es-topgk table.ck-np button.ck-bio-name:focus-visible{text-decoration:underline}
 /* Dec 21, 2026 (Billy): "add a new table between no picture and percent done. this table will rank every gk that you have written a bio for." */
 #es-topgk .ck-bio-review{margin-top:18px}
 #es-topgk .ck-bio-review h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:#111;margin:0 0 6px}
@@ -2171,7 +2171,7 @@ function renderPctDone(){
    Same formula, filters and size as before (same as "Highest-rated keepers without a picture"): best (16 - rank) x (year - 1919) / 10
    over the keeper's cleared top-15 year entries, men and women combined; only keepers with a cleared-year score; sorted by score desc,
    then year desc, then name; only the top 5 are shown; the heading count is the number of scored keepers that need a survey.
-   Clicking a name opens that keeper's Encyclopedia card (showModal), or the Yearbook for that keeper's best year if there is no card.
+   Clicking a name opens that keeper's Rank River (Dec 31, 2026, Billy).
    Dec 29, 2026 (Billy, via survey): "each keeper's score should be multiplied by how many of these four things his card is missing
    (so a multiplier of up to 4): picture, hometown, teams with years, birth year." Picture is now a fourth missing item, using exactly
    the "Highest-rated keepers without a picture" test (!ckHasPhoto on the keeper's best cleared entry). A cleared, scored keeper missing
@@ -2428,31 +2428,27 @@ function renderBioReview(){
   var rows = bioReviewRows();
   useModel(saveG);
   host.innerHTML = '<h3>GKs need survey (' + rows.length + ')</h3>' +
-    '<p class="sub">Top 5 keepers missing a picture, hometown, birth year or teams with years, by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank, multiplied by how many of those four the card is missing (&times;1 to &times;4). Click a name to open the card.</p>' +
+    '<p class="sub">Top 5 keepers missing a picture, hometown, birth year or teams with years, by score. Score = (16 &minus; rank) &times; (year &minus; 1919) / 10, using each keeper\u2019s best cleared year and rank, multiplied by how many of those four the card is missing (&times;1 to &times;4). Click a name to open the keeper\u2019s Rank River.</p>' +
     '<table class="ck-np"><thead><tr><th></th><th>Goalkeeper</th><th>M/W</th><th>Best year</th><th>Rank</th><th class="num">Score</th><th>Missing</th></tr></thead><tbody>' +
     rows.slice(0, 5).map(function(r, i){   // only the top 5
+      var M = MODELS[r.g], rkey = M && r.e && M.K[r.e.key] ? r.e.key : ckRiverKey(r.g, r.e ? r.e.name : r.name);
       return '<tr><td><span class="rk">' + (i + 1) + '</span></td>' +
-        '<td><button type="button" class="ck-np-name ck-bio-name" data-rank="' + (r.rk || "") + '" data-g="' + r.g + '" data-year="' + r.year + '" data-key="' + esc(r.key) + '" title="Open the ' + esc(r.name) + (r.rk ? ' card' : ' in the ' + r.year + ' Yearbook') + '">' + esc(r.name) + '</button></td>' +
+        '<td>' + (rkey ? '<button type="button" class="ck-np-name ck-bio-name" data-survey-river="' + esc(rkey) + '" data-g="' + r.g + '" title="Open ' + esc(r.name) + '\u2019s Rank River">' + esc(r.name) + '</button>' : esc(r.name)) + '</td>' +
         '<td>' + (r.g === "women" ? "W" : r.g === "men" ? "M" : "&mdash;") + '</td><td>' + (r.year || "&mdash;") + '</td><td>' + (r.rank ? "#" + r.rank : "&mdash;") + '</td><td class="num">' + fmtNum(r.score) + '</td><td>' + esc(r.missing.join(", ")) + ' &times;' + r.mult + '</td></tr>';
     }).join("") + '</tbody></table>';
 }
 (function(){
   var host = q('[data-ck="bioreview"]');
   if(host) host.addEventListener("click", function(ev){
-    var b = ev.target.closest(".ck-bio-name"); if(!b) return;
-    /* Dec 21, 2026 (Billy): "when i click on their name, pull up their card so i can check it out" - open the Encyclopedia card, stay on Check */
-    var rk = +b.getAttribute("data-rank"), P = [];
-    if(rk){
-      try { if(typeof players !== "undefined") P = players; } catch(e){}
-      for(var i = 0; i < P.length; i++){ if(+P[i].rank === rk){ if(typeof showModal === "function") showModal(P[i]); break; } }
-      return;
+    var b = ev.target.closest("[data-survey-river]"); if(!b) return;
+    /* Dec 31, 2026 (Billy): survey names open the keeper's Rank River, same as the other Check tables. */
+    var rg = b.getAttribute("data-g"), rkey = b.getAttribute("data-survey-river");
+    if(rg !== GENDER) switchGender(rg, false);
+    if(MODELS[rg] && MODELS[rg].K[rkey]){
+      goToRiver(rkey);
+      var rp = document.getElementById("es-topgk-panel-river");
+      if(rp && rp.scrollIntoView) rp.scrollIntoView({ block: "start" });
     }
-    /* Dec 29, 2026: a keeper with no Encyclopedia card opens in the Yearbook at the best year instead. */
-    var g = b.getAttribute("data-g"), y = +b.getAttribute("data-year"), key = b.getAttribute("data-key");
-    if(g !== GENDER) switchGender(g, false);
-    goToYear(y);
-    ybSel = { gender: GENDER, year: y, key: key };
-    renderYearbook();
   });
 })();
 /* Dec 18, 2026 (Billy): Yearbook keeper squares not yet cleared (not checked off in data/checked.json) always get a
