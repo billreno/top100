@@ -5672,6 +5672,14 @@ won_hist[2001] = list(_w2001_dec31_v2_new)
 # 13/15 cleared. 1995 Men Consider note: Paul Grafer. Supersedes earlier 1995 Men overrides.
 _set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki', 'Tom Liner'], ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Pat Johnston', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki'])
 
+# 1995 Men (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 1995 Men #1-#15 = Kasey Keller, Brad Friedel, Juergen Sommer, Tony Meola, Mark Dodd, Mark Dougherty, Marcus Hahnemann, Ian Feuer, Mike Ammann, Jeff Causey, Jeff Duback, Mark Simpson, Justin Bryant, Bill Andracki, Zach Thornton.
+# Zach Thornton enters at #15; Tom Liner moves to the 1995 Men Consider note: Paul Grafer, Tom Liner.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1995):
+# Zach Thornton [22, 'United States U-23']; Bill Andracki [26, 'Atlanta Ruckus'].
+# Supersedes earlier 1995 Men overrides.
+_set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mike Ammann', 'Jeff Causey', 'Jeff Duback', 'Mark Simpson', 'Justin Bryant', 'Bill Andracki', 'Zach Thornton'], ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki', 'Tom Liner'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
