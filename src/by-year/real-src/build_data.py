@@ -5586,6 +5586,14 @@ assert _cur1935 in (['Stanley Chesney', 'Johnny Hamm', 'Gil Schuerholz', 'Bob De
 by_year[1935] = [{'year': 1935, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1935)]
 men[_idx1935[0]:_idx1935[-1] + 1] = by_year[1935]
 
+# 1986 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 1986 Men #1-#15 = Keith Van Eron, David Brcic, David Vanole, Alan Mayer, Jamie Swanner, Victor Nogueira, Winston DuBose, Jim Gorsek, Arnie Mausser, Tim Harris, Ed Gettemeier, Dragan Radovich, Marine Cano, Lou Cioffi, Jeff Duback.
+# 1986 Men Consider note unchanged: Stephen Fuchs, Mark Dodd, Joe Papaleo, P.J. Johns, Scott Manning, Bob Willen, Billy Phillips, Pat Johnston (kept in checked.json notes -> men -> "1986"). All Consider keepers uncleared.
+# Supersedes earlier 1986 Men overrides.
+_set_men_b2(1986,
+    ['Keith Van Eron', 'David Brcic', 'David Vanole', 'Alan Mayer', 'Jamie Swanner', 'Victor Nogueira', 'Winston DuBose', 'Jim Gorsek', 'Arnie Mausser', 'Tim Harris', 'Ed Gettemeier', 'Dragan Radovich', 'Marine Cano', 'Lou Cioffi', 'Jeff Duback'],
+    ['David Vanole', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jamie Swanner', 'Winston DuBose', 'Jim Gorsek', 'Arnie Mausser', 'Keith Van Eron', 'Tim Harris', 'Ed Gettemeier', 'Dragan Radovich', 'Marine Cano', 'Lou Cioffi', 'Jeff Duback'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
