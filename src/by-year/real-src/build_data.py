@@ -5608,6 +5608,15 @@ _set_men_b2(1940,
     ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Phil Newman', 'Les Griffith', 'Stan Rogala', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling'],
     ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling', 'Gene Olaff'])
 
+# 2019 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 2019 Men #1-#15 = Zack Steffen, Brad Guzan, Tim Melia, Ethan Horvath, Stefan Frei, Tyler Miller, Bill Hamid, Sean Johnson, David Bingham, Luis Robles, Steve Clark, Matt Turner, Jeff Attinella, Jimmy Maurer, Quentin Westberg.
+# 2019 Men Consider note: Tim Howard (kept in checked.json notes -> men -> "2019").
+# Permanent value for src/by-year/real-src/age-team.json (men -> Matt Turner -> 2019): [25, 'New England Revolution'].
+# No 2019 injury flag for Jeff Attinella.
+_set_men_b2(2019,
+    ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Tyler Miller', 'Bill Hamid', 'Sean Johnson', 'David Bingham', 'Luis Robles', 'Steve Clark', 'Matt Turner', 'Jeff Attinella', 'Jimmy Maurer', 'Quentin Westberg'],
+    ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Tyler Miller', 'Bill Hamid', 'Jeff Attinella', 'Luis Robles', 'Jimmy Maurer', 'Steve Clark', 'Sean Johnson', 'David Bingham', 'Tim Howard', 'Quentin Westberg'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
