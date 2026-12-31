@@ -5520,6 +5520,18 @@ _set_men_b2(1939,
     ['Stanley Chesney', 'Ray Voltz', 'Joe Silovsky', 'Les Griffith', 'Phil Newman', 'George Davis', 'Gil Schuerholz', 'Roy Damitz', 'John Bryndza', 'Bob Denton', "Albert Di'Orio", 'Stan Rogala', 'Archie Strimel', 'Walter Romanowicz', 'Chuck Tengler'],
     ['Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Ray Voltz', 'Walter Romanowicz', 'George Davis', 'Charlie Bedogne', 'Bob Denton', "Albert Di'Orio", 'Steve Rozbora', 'Gene Olaff', 'Chuck Tengler', 'Archie Strimel', 'John Bryndza', 'Stan Rogala'])
 
+# 2002 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 2002 Men #1-#15 = Brad Friedel, Kasey Keller, Tim Howard, Joe Cannon, Kevin Hartman, Marcus Hahnemann, Tony Meola, Nick Rimando, Zach Thornton, Jon Busch, Jonny Walker, Matt Jordan, Scott Garlick, Juergen Sommer, Tom Presthus.
+# 2002 Men Consider note: Matt Reis, Adin Brown, David Kramer, Bo Oshoniyi, Brad Guzan (kept in checked.json notes -> men -> "2002").
+# Matt Reis moved to 2002 Men Consider; Ian Feuer removed from 2002 Men Consider.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Matt Jordan 2002 = [27, "Dallas Burn"]
+#   Juergen Sommer 2002 = [33, "New England Revolution"]
+# Supersedes earlier 2002 Men overrides.
+_set_men_b2(2002,
+    ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Joe Cannon', 'Kevin Hartman', 'Marcus Hahnemann', 'Tony Meola', 'Nick Rimando', 'Zach Thornton', 'Jon Busch', 'Jonny Walker', 'Matt Jordan', 'Scott Garlick', 'Juergen Sommer', 'Tom Presthus'],
+    ['Brad Friedel', 'Kasey Keller', 'Tim Howard', 'Joe Cannon', 'Kevin Hartman', 'Marcus Hahnemann', 'Tony Meola', 'Nick Rimando', 'Jon Busch', 'Scott Garlick', 'Zach Thornton', 'Jonny Walker', 'Juergen Sommer', 'Tom Presthus', 'Matt Reis'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
