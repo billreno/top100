@@ -5560,6 +5560,32 @@ assert _cur1938 in (['Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Ray V
 by_year[1938] = [{'year': 1938, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1938)]
 men[_idx1938[0]:_idx1938[-1] + 1] = by_year[1938]
 
+# 1931 Men (Billy, Dec 31, 2026): "put jimmy douglas at 1 for 1931, leave unclear. retire him after 1931."
+# Jimmy Douglas enters from Consider at #1, uncleared. Everyone else moves down one place; nobody is displaced
+# because 1931 previously had 14 keepers. Retired after 1931 (already recorded in checked.json).
+# 1931 Men Consider note: Johnny Pentland, Bob "Ted" McKune, George Seewagen, Robert Hughes, Earl Perloff, Peter Renzulli (kept in checked.json notes -> men -> "1931").
+# Supersedes earlier 1931 Men overrides.
+_new1931 = ['Jimmy Douglas', 'Julius Hjulian', 'Stanley Chesney', 'Johnny Reder', 'Johnny Hamm', 'Bob Denton', 'Charley LaBarge', 'Gil Schuerholz', 'George Davis', 'Joe Silovsky', 'Les Griffith', 'Frank Benick', 'Albert Zintl', 'Ted Elliott', 'John Richard Dillon']
+_idx1931 = [i for i, r in enumerate(men) if r['year'] == 1931]
+assert _idx1931 == list(range(_idx1931[0], _idx1931[-1] + 1)), _idx1931
+_cur1931 = [men[i]['name'] for i in sorted(_idx1931, key=lambda i: men[i]['rank'])]
+assert _cur1931 in (['Julius Hjulian', 'Stanley Chesney', 'Johnny Reder', 'Johnny Hamm', 'Bob Denton', 'Charley LaBarge', 'Gil Schuerholz', 'George Davis', 'Joe Silovsky', 'Les Griffith', 'Frank Benick', 'Albert Zintl', 'Ted Elliott', 'John Richard Dillon'], _new1931), (1931, _cur1931)
+by_year[1931] = [{'year': 1931, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1931)]
+men[_idx1931[0]:_idx1931[-1] + 1] = by_year[1931]
+
+# 1935 Men (Billy, Dec 31, 2026): "put Julius Hjulian at number one for 1935, leave uncleared. retire him after 1935."
+# Julius Hjulian enters from Consider at #1, uncleared. Everyone else moves down one place; nobody is displaced
+# because 1935 previously had 14 keepers. Retired after 1935 (recorded in checked.json).
+# 1935 Men Consider note: Gene Olaff, John Bryndza, Stan Rogala, Phil Newman, Ray Bell, Johnny Conroy* (kept in checked.json notes -> men -> "1935").
+# Supersedes earlier 1935 Men overrides.
+_new1935 = ['Julius Hjulian', 'Stanley Chesney', 'Johnny Hamm', 'Gil Schuerholz', 'Bob Denton', 'Joe Silovsky', 'Ray Voltz', 'George Davis', 'Les Griffith', 'Frank Benick', 'Frank Bartkus', "Albert Di'Orio", 'Walter Romanowicz', 'Chuck Tengler', 'Archie Strimel']
+_idx1935 = [i for i, r in enumerate(men) if r['year'] == 1935]
+assert _idx1935 == list(range(_idx1935[0], _idx1935[-1] + 1)), _idx1935
+_cur1935 = [men[i]['name'] for i in sorted(_idx1935, key=lambda i: men[i]['rank'])]
+assert _cur1935 in (['Stanley Chesney', 'Johnny Hamm', 'Gil Schuerholz', 'Bob Denton', 'Joe Silovsky', 'Ray Voltz', 'George Davis', 'Les Griffith', 'Frank Benick', 'Frank Bartkus', "Albert Di'Orio", 'Walter Romanowicz', 'Chuck Tengler', 'Archie Strimel'], _new1935), (1935, _cur1935)
+by_year[1935] = [{'year': 1935, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1935)]
+men[_idx1935[0]:_idx1935[-1] + 1] = by_year[1935]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
