@@ -2642,11 +2642,11 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 /* Dec 31, 2026 (Billy): the selected keeper's Encyclopedia card appears below the Rank River. */
 #es-topgk .rr-river-card{margin:24px auto 0;max-width:100%;min-width:0}
 #es-topgk .rr-river-card[hidden]{display:none!important}
-#es-topgk .rr-river-card .gk-modal-backdrop.gk-river-inline{position:relative;inset:auto;display:flex;justify-content:center;align-items:stretch;background:transparent;z-index:auto;padding:0!important;width:100%;max-width:100%}
-#es-topgk .rr-river-card .gk-river-inline .gk-modal-card{min-width:0;flex-shrink:1}
+#es-topgk .rr-river-card .gk-modal-backdrop.gk-river-inline{position:relative;inset:auto;display:flex;justify-content:center;align-items:stretch;background:transparent;z-index:auto;padding:0!important;width:100%;max-width:100%;top:auto!important;bottom:auto!important;height:auto!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-card{min-width:0;flex-shrink:1;width:100%!important;max-width:100%!important;box-sizing:border-box;margin-left:0;margin-right:0}
 #es-topgk .rr-river-card .gk-river-inline > .gk-modal-player-nav{display:none!important}
 #es-topgk .rr-river-card .gk-river-inline .gk-modal-close{display:none!important}
-#es-topgk .rr-card-fallback{background:#fff;color:#222;border:1px solid var(--rule);border-radius:8px;padding:20px;max-width:760px;margin:0 auto;overflow-wrap:anywhere}
+#es-topgk .rr-card-fallback{background:#fff;color:#222;border:1px solid var(--rule);border-radius:8px;padding:20px;max-width:none;margin:0;overflow-wrap:anywhere}
 #es-topgk .rr-card-fallback h3{font-family:var(--serif);font-size:26px;margin:0 0 10px}
 #es-topgk .rr-card-fallback p{margin:0 0 12px}
 #es-topgk .rr-card-fallback .rr-card-scroll{max-width:100%;overflow-x:auto;max-height:420px;overflow-y:auto}
@@ -22219,7 +22219,8 @@ function gkNtStandoutIndexes(player, items) {
     document.documentElement.classList.add('tg-embedded');
     document.documentElement.style.setProperty('--tg-vh', parentInfo.height + 'px');
     var vh = parentInfo.height, top = parentInfo.top;
-    var els = document.querySelectorAll('.gk-modal-backdrop, .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
+    /* The card below Rank River is part of the page flow, not a fixed pop-up. */
+    var els = document.querySelectorAll('.gk-modal-backdrop:not(.gk-river-inline), .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') { if (el.dataset.tgFixed) { el.style.top = ''; el.style.bottom = ''; el.style.height = ''; delete el.dataset.tgFixed; } continue; }

@@ -43,7 +43,8 @@
     document.documentElement.classList.add('tg-embedded');
     document.documentElement.style.setProperty('--tg-vh', parentInfo.height + 'px');
     var vh = parentInfo.height, top = parentInfo.top;
-    var els = document.querySelectorAll('.gk-modal-backdrop, .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
+    /* The card below Rank River is part of the page flow, not a fixed pop-up. */
+    var els = document.querySelectorAll('.gk-modal-backdrop:not(.gk-river-inline), .gk-lightbox, .gk-media-viewer, .gk-video-prompt');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') { if (el.dataset.tgFixed) { el.style.top = ''; el.style.bottom = ''; el.style.height = ''; delete el.dataset.tgFixed; } continue; }
