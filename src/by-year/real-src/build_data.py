@@ -5443,6 +5443,32 @@ _set_men_b2(1940,
     ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling', 'Gene Olaff'],
     ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Bob Yingling', 'Gene Olaff', 'Walter Romanowicz'])
 
+# 1982 Men (Billy, Dec 30, 2026): final list settled by comparisons; all 15 cleared (15/15).
+# Final 1982 Men #1-#15 = Winston DuBose, Arnie Mausser, David Brcic, Alan Mayer, Bob Rigby, Shep Messing, Dragan Radovich, Tad DeLorm, Jim Gorsek, Victor Nogueira, Keith Van Eron, Paul Coffee, Scott Manning, John Houska, Gary Allison.
+# 1982 Men Consider note: Ed Gettemeier, Tim Harris, Jamie Swanner, Skip Gilbert, Billy Phillips, Peter Simonini, Jim May, Bill Mishalow, Lou Cioffi, P.J. Johns (kept in checked.json notes -> men -> "1982").
+# Billy dropped Marine Cano from 1982 Men Consider.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Winston DuBose 1982 = [27,"Tulsa Roughnecks"]
+#   Gary Allison 1982 = [30,"Pittsburgh Spirit (indoor) / Los Angeles Lazers (indoor)"]
+#   Jim Gorsek 1982 = [27,"San Diego Sockers (indoor)"]
+#   Tad DeLorm 1982 = [27,"Detroit Express"]
+#   Dragan Radovich 1977 = [21,"St. Francis College"]
+#   Dragan Radovich 1978 = [22,"St. Francis College"]
+#   Dragan Radovich 1979 = [23,"Washington Diplomats"]
+#   Dragan Radovich 1980 = [24,"Washington Diplomats"]
+#   Dragan Radovich 1982 = [26,"Portland Timbers"]
+#   Dragan Radovich 1984 = [28,null]
+#   Dragan Radovich 1985 = [29,null]
+#   Dragan Radovich 1987 = [31,"NY Greek-Americans"]
+#   Dragan Radovich 1988 = [32,"NY Greek-Americans"]
+#   Scott Manning 1982 = [25,"Phoenix Inferno (indoor) / Carolina Lightnin'"]
+#   Keith Van Eron 1982 = [27,"Baltimore Blast (indoor)"]
+#   John Houska 1982 = [26,"Cleveland Force (indoor)"]
+# Supersedes earlier 1982 Men overrides.
+_set_men_b2(1982,
+    ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Shep Messing', 'Dragan Radovich', 'Tad DeLorm', 'Jim Gorsek', 'Victor Nogueira', 'Keith Van Eron', 'Paul Coffee', 'Scott Manning', 'John Houska', 'Gary Allison'],
+    ['Winston DuBose', 'David Brcic', 'Arnie Mausser', 'Alan Mayer', 'Bob Rigby', 'Jim Gorsek', 'Victor Nogueira', 'Dragan Radovich', 'Shep Messing', 'Tad DeLorm', 'Lou Cioffi', 'Jim May', 'Paul Coffee', 'Bill Mishalow', 'P.J. Johns'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
