@@ -3006,7 +3006,7 @@ function top100For(name){
 /* The Top 100 players data comes later in the page: refresh the Yearbook profile once the whole page has loaded. */
 function ybRefreshProfile(){ if(state.tab === "yearbook") renderYearbook(); }
 /* Same for the Check tab: its no-photo symbols depend on the Top 100 / Encyclopedia photos, so re-render once loaded. */
-function ckRefreshAfterLoad(){ if(state.tab === "check") renderCheck(); }
+function ckRefreshAfterLoad(){ if(state.tab === "check" && ckCheckReady()) renderCheck(); }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ckRefreshAfterLoad); else setTimeout(ckRefreshAfterLoad, 0);
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ybRefreshProfile); else setTimeout(ybRefreshProfile, 0);
 function ageTeamOf(e, year){
@@ -4052,7 +4052,23 @@ function ckHasPhoto(en, e){
   return !ckGenericPhotos()[src];
 }
 function fmtNum(x){ return (Math.round(x * 10) / 10).toFixed(1); }
+/* Dec 31, 2026: on a direct #check load the initial showTab() renders the Check tab before the rest of this script
+   (and before the Encyclopedia cards later in the page) has run. An error in that early render (renderCareerPoints setting
+   PTS before "var PTS = ...") stopped the rest of the script, so later variables (SV_STOP, ...) were never assigned and the
+   re-render after load failed too, leaving the survey at its early no-cards result. The body now runs in try/catch, and the
+   survey and career points tables wait until ckCheckReady() and are drawn by ckRefreshAfterLoad(). */
+var CK_SCRIPT_DONE = false;   // set true at the end of this script
 function renderCheck(){
+  try { renderCheckBody(); }
+  catch(err){ if(CK_SCRIPT_DONE) throw err; }
+}
+function ckCardsReady(){
+  try { return typeof players !== "undefined" && !!players && players.length > 0; } catch(e){ return false; }   // Encyclopedia cards are defined later in the page
+}
+function ckCheckReady(){
+  return !!CK_SCRIPT_DONE && ckCardsReady();
+}
+function renderCheckBody(){
   var host = q('[data-ck="cols"]'); if(!host) return;
   var allEn = checkEntries();
   var top;
@@ -4071,10 +4087,10 @@ function renderCheck(){
         return '<li class="' + (e.rank <= 3 ? "top3" : "") + (isDone ? " done" : "") + '"><span class="rk">' + e.rank + '</span><span class="nm">' + (e.key && MODELS[en.g] && MODELS[en.g].K[e.key] ? ckRiverBtn(en.g, e.key, e.name) : esc(e.name)) + (ckHasPhoto(en, e) ? '' : CK_NOPHOTO) + '</span>' + (isDone ? '<span class="ok" aria-label="checked">&#10003;</span>' : '') + '</li>';
       }).join("") + '</ol>' + checkNoteHtml(en) + '</div>'; /* Dec 22, 2026 (Billy): "can you just have consider gks for every year that isn't cleared?" - Consider notes under all 8 visible columns (was first 4 only) */
   }).join("") + '</div>';
-  renderBioReview();
+  if(ckCheckReady()) renderBioReview();   // Dec 31, 2026: survey needs the Encyclopedia cards and the survey tables (SV_STOP, ...)
   renderPctDone();
   renderDisc();
-  renderCareerPoints();   // Dec 29, 2026: Career points table
+  if(ckCheckReady()) renderCareerPoints();   // Dec 29, 2026: Career points table; Dec 31, 2026: only once its data is ready
 }
 /* Dec 18, 2026 (Billy): percent cleared (checked off in data/checked.json) for all years and by decade, men / women / total.
    Counts every ranked slot (ranks 1-15) in the Yearbook lists. Read from the embedded checked JSON and the Yearbook data on
@@ -4193,7 +4209,7 @@ function svBaseNorm(s){
   return s.replace(/\s+/g, " ");
 }
 function svCore(s){
-  return svBaseNorm(s).split(" ").filter(function(t){ return t && !SV_STOP[t]; });
+  return svBaseNorm(s).split(" ").filter(function(t){ return t && !(SV_STOP || {})[t]; });   // Dec 31, 2026: SV_STOP may not be assigned yet
 }
 var SV_ALIAS_GROUPS = [
   ["uconn", "university of connecticut", "connecticut", "uconn huskies", "connecticut huskies"],
@@ -4383,6 +4399,7 @@ function bioReviewRows(){
   return rows;
 }
 function renderBioReview(){
+  if(!ckCheckReady()) return;   // Dec 31, 2026: don't draw the survey before the cards and survey tables exist
   var host = q('[data-ck="bioreview"]'); if(!host) return;
   var saveG = GENDER;
   var rows = bioReviewRows();
@@ -4790,6 +4807,7 @@ function renderDiscBody(){
    "In top 100" = the keeper's Encyclopedia / 100 Best entry has rank 1-100 (same test as the Yearbook: p.rank <= 100).
    Computed from the live Yearbook data on every Check render, so ranking updates flow in automatically. */
 var PTS = { top: "all", all: false, rows: null };
+function ptsState(){ if(!PTS) PTS = { top: "all", all: false, rows: null }; return PTS; }   // Dec 31, 2026: created on first use (direct #check load can render before this line)
 function careerPointsRows(){
   var out = [], saveG = GENDER;
   ["men", "women"].forEach(function(g){
@@ -4838,15 +4856,16 @@ function careerPointsRows(){
 }
 function ptsFmt(x){ return (Math.round(x * 100) / 100).toFixed(2); }
 function ptsFiltered(){
-  return (PTS.rows || []).filter(function(r){
-    if(PTS.top === "in") return r.inTop;
-    if(PTS.top === "out") return !r.inTop;
+  return (ptsState().rows || []).filter(function(r){
+    if(ptsState().top === "in") return r.inTop;
+    if(ptsState().top === "out") return !r.inTop;
     return true;
   });
 }
 function renderCareerPoints(){
+  if(!ckCheckReady()) return;   // Dec 31, 2026: wait until the cards are loaded and this script has finished
   var host = q('[data-ck="points"]'); if(!host) return;
-  PTS.rows = careerPointsRows();
+  ptsState().rows = careerPointsRows();
   if(!host.getAttribute("data-built")){
     host.setAttribute("data-built", "1");
     host.innerHTML = '<h3>Career points (top-15 years)</h3>' +
@@ -4854,7 +4873,7 @@ function renderCareerPoints(){
       '<div class="ck-pts-bar">' +
         '<span class="ck-disc-seg" role="group" aria-label="Top 100 filter">' +
           [["all", "All"], ["in", "In top 100"], ["out", "Not in top 100"]].map(function(o){
-            return '<button type="button" data-pts-top="' + o[0] + '" aria-pressed="' + (PTS.top === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
+            return '<button type="button" data-pts-top="' + o[0] + '" aria-pressed="' + (ptsState().top === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
           }).join("") + '</span>' +
         '<span class="ck-pts-count" data-pts-count></span>' +
       '</div>' +
@@ -4864,8 +4883,8 @@ function renderCareerPoints(){
   renderCareerPointsBody();
 }
 function renderCareerPointsBody(){
-  var host = q('[data-ck="points"]'); if(!host || !PTS.rows) return;
-  var rows = ptsFiltered(), shown = PTS.all ? rows : rows.slice(0, 50);
+  var host = q('[data-ck="points"]'); if(!host || !ptsState().rows) return;
+  var rows = ptsFiltered(), shown = ptsState().all ? rows : rows.slice(0, 50);
   host.querySelector("[data-pts-body]").innerHTML = shown.map(function(r){
     var p = top100For(r.name), rkey = ckRiverKey(r.g, r.name);
     var nm;
@@ -4886,9 +4905,9 @@ function renderCareerPointsBody(){
   var cnt = host.querySelector("[data-pts-count]");
   if(cnt) cnt.textContent = "Showing " + shown.length.toLocaleString() + " of " + rows.length.toLocaleString() + " keepers";
   var foot = host.querySelector("[data-pts-foot]");
-  if(foot) foot.innerHTML = rows.length > 50 ? '<button type="button" class="ck-pts-more" data-pts-more>' + (PTS.all ? "Show top 50" : "Show all " + rows.length.toLocaleString()) + '</button>' : "";
+  if(foot) foot.innerHTML = rows.length > 50 ? '<button type="button" class="ck-pts-more" data-pts-more>' + (ptsState().all ? "Show top 50" : "Show all " + rows.length.toLocaleString()) + '</button>' : "";
   Array.prototype.forEach.call(host.querySelectorAll("[data-pts-top]"), function(b){
-    b.setAttribute("aria-pressed", b.getAttribute("data-pts-top") === PTS.top ? "true" : "false");
+    b.setAttribute("aria-pressed", b.getAttribute("data-pts-top") === ptsState().top ? "true" : "false");
   });
 }
 (function(){
@@ -5016,6 +5035,8 @@ function renderCareerPointsBody(){
   qa(".tg-gbtn").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ closeList(); renderResult(); clr.hidden = !inp.value; }, 0); }); });
 })();
 
+CK_SCRIPT_DONE = true;   // Dec 31, 2026: Check tab tables that need later data may render from here on (still inside the IIFE)
+window.addEventListener("load", ckRefreshAfterLoad);   // Encyclopedia cards come later in the page; redraw the Check tab once everything is loaded
 })();
 </script>
 
