@@ -12596,7 +12596,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "1975 Pan-American Games",
-    teams: "Long Island University<br>Rochester Lancers (1974\u20131975)<br>Washington Diplomats (1976)",
+    teams: "Long Island University (1972)<br>German-Hungarians (1974\u20131975)<br>Rochester Lancers (1974\u20131975)<br>United States (1975)<br>Washington Diplomats (1976)",
     bio: "John Grasser kept goal at Long Island University and was named to the State All-Star team in 1972. He played three NASL games for the Rochester Lancers in 1974, and he was still a Lancer when he was named to the U.S. team for the 1975 Pan American Games in Mexico City as the backup to Kurt Kuykendall, who played both U.S. matches. He was later with the Washington Diplomats in 1976. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
