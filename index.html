@@ -4162,11 +4162,189 @@ function surveyTeamsComplete(p){
   if(!clubs.length) return false;
   return clubs.every(function(t){ return /(18|19|20)\d\d/.test(t); });
 }
-function surveyMissing(p){
+/* Dec 31, 2026 (Billy, pt790u): "lindsey harris ... doesn't have the need for her teams to be marked as missing, which is incorrect."
+   The teams check above only looked at the card itself (teams present, every line has a year). It now ALSO fails when the card's
+   teams do not cover every team listed for that keeper in the embedded age-team data (AGETEAM[gender][name][year] = [age, team]),
+   across all of the keeper's years in that data (ranked, unranked and Consider years). Year-data strings are split on " / "
+   (a slash without spaces, e.g. "NJ/NY Gotham FC", stays inside the name) and "(loan: X, Y)" clubs count as teams too.
+   Team names are matched loosely: case, accents and punctuation ignored; "Univ." = "University", "St." = "Saint", "NY" = "New York";
+   generic words (FC, SC, CF, club, university, college, sports, women/men, soccer) ignored; a few aliases (UConn / University of
+   Connecticut, UNC, UMass, UMSL, Penn, Navy / U.S. Naval Academy, U.S. National Team / United States, Chicago Red Stars / Chicago Stars,
+   Seattle Reign / OL Reign, Sky Blue FC / NJ/NY Gotham FC, Kansas City / Kansas City Current, ...); a shorter year-data name matches a
+   card name that adds only a nickname or descriptor ("Maryland" / "Maryland Terrapins", "Kearny Irish" / "Kearny Irish-Americans",
+   "German-Hungarians" / "Philadelphia United German-Hungarians"); a shorter card name matches a year-data name that adds only a
+   place or "indoor" ("MetroStars" / "New York/New Jersey MetroStars", "Danish-American Soccer Club" / "Danish-American SC Los Angeles");
+   a no-space compound ("\u00de\u00f3r/KA") matches if one of its parts matches. Card lines without years still count as listing the team. */
+function svStripAccents(s){
+  s = String(s == null ? "" : s);
+  if(s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  return s;
+}
+var SV_STOP = { fc: 1, sc: 1, cf: 1, afc: 1, club: 1, university: 1, univ: 1, college: 1, the: 1, "of": 1, women: 1, womens: 1, men: 1, mens: 1, soccer: 1, sports: 1 };
+function svBaseNorm(s){
+  s = svStripAccents(s).toLowerCase();
+  s = s.replace(/&/g, " and ");
+  s = s.replace(/^\s*\u2192\s*/, "");
+  s = s.replace(/\(([^()]*)\)/g, function(all, inner){ return /\d{4}|loan|indoor|trial|club|drafted|redshirt|emergency/i.test(inner) ? " " : " " + inner + " "; });
+  s = s.replace(/\u2192/g, " ");
+  s = s.replace(/[.'\u2019\u201c\u201d"]/g, "");
+  s = s.replace(/[^a-z0-9]+/g, " ").trim();
+  s = s.replace(/\buniv\b/g, "university").replace(/\bsaint\b/g, "st").replace(/\bny\b/g, "new york");
+  return s.replace(/\s+/g, " ");
+}
+function svCore(s){
+  return svBaseNorm(s).split(" ").filter(function(t){ return t && !SV_STOP[t]; });
+}
+var SV_ALIAS_GROUPS = [
+  ["uconn", "university of connecticut", "connecticut", "uconn huskies", "connecticut huskies"],
+  ["unc", "university of north carolina", "north carolina", "north carolina tar heels"],
+  ["umsl", "university of missouri st louis", "umsl riverwomen", "missouri st louis"],
+  ["umass", "university of massachusetts", "umass minutewomen", "massachusetts"],
+  ["penn", "university of pennsylvania", "pennsylvania", "penn quakers"],
+  ["navy", "us naval academy", "united states naval academy", "naval academy", "navy midshipmen"],
+  ["united states", "us national team", "usa", "usmnt", "uswnt", "united states national team", "us"],
+  ["chicago red stars", "chicago stars", "chicago stars fc", "chicago red stars fc"],
+  ["seattle reign", "seattle reign fc", "ol reign", "reign fc", "reign"],
+  ["portland thorns", "portland thorns fc"],
+  ["gotham", "gotham fc", "nj ny gotham fc", "nj ny gotham", "sky blue", "sky blue fc"],
+  ["kansas city current", "kansas city"],
+  ["inter miami", "inter miami cf"],
+  ["racing louisville", "racing louisville fc"],
+  ["liu brooklyn", "long island university brooklyn", "long island university"]
+];
+function svAliasKey(s){
+  var b = svBaseNorm(s), c = svCore(s).join(" ");
+  for(var i = 0; i < SV_ALIAS_GROUPS.length; i++){
+    var grp = SV_ALIAS_GROUPS[i];
+    for(var j = 0; j < grp.length; j++){
+      if(b === svBaseNorm(grp[j]) || c === svCore(grp[j]).join(" ")) return "alias" + i;
+    }
+  }
+  return null;
+}
+var SV_NICK = {};
+("terrapins huskies crimson bears tigers pioneers yellowjackets aggies pilots cavaliers bruins bulldogs tar heels minutemen minutewomen " +
+ "riverwomen quakers owls hawks dons gaels hoyas friars rams wildcats panthers eagles cardinal trojans bobcats beavers dukes pride " +
+ "falcons knights lions wolves orange seminoles hurricanes gators volunteers razorbacks rebels longhorns sooners jayhawks cyclones " +
+ "cowboys mountaineers utes ducks cougars broncos hoosiers boilermakers badgers gophers hawkeyes wolverines buckeyes midshipmen " +
+ "cadets keydets green wave monarchs spartans jayhawks retrievers terriers colonials big").split(/\s+/).forEach(function(w){ SV_NICK[w] = 1; });
+function svContained(short, lng){
+  if(short.length > lng.length) return false;
+  for(var i = 0; i + short.length <= lng.length; i++){
+    var ok = true;
+    for(var j = 0; j < short.length; j++) if(lng[i + j] !== short[j]){ ok = false; break; }
+    if(ok) return true;
+  }
+  return false;
+}
+function svExtra(short, lng){
+  var rest = lng.slice();
+  short.forEach(function(t){ var i = rest.indexOf(t); if(i >= 0) rest.splice(i, 1); });
+  return rest;
+}
+function svAllIn(list, allowed){
+  return list.length > 0 && list.every(function(x){ return allowed[x] || SV_NICK[x]; });
+}
+var SV_YEAR_SHORTER_OK = { state: 1, americans: 1, indoor: 1, united: 1, philadelphia: 1, pittsburgh: 1, akureyri: 1 };
+var SV_CARD_SHORTER_OK = { los: 1, angeles: 1, "new": 1, york: 1, jersey: 1, indoor: 1, denmark: 1 };
+var SV_GENERIC_SINGLE = { cleveland: 1, baltimore: 1, washington: 1, portland: 1, maryland: 1, ludlow: 1, brooklyn: 1, fall: 1, "new": 1 };
+function svLooseContain(yt, c){
+  var yc = svCore(yt), cc = svCore(c);
+  if(!yc.length || !cc.length || yc.join(" ") === cc.join(" ")) return false;
+  if(svContained(yc, cc)){   // year-data name shorter: the card adds words
+    return svAllIn(svExtra(yc, cc), SV_YEAR_SHORTER_OK);
+  }
+  if(svContained(cc, yc)){   // card name shorter: the year data adds words
+    if(cc.length === 1 && SV_GENERIC_SINGLE[cc[0]]) return false;
+    var ex = svExtra(cc, yc);
+    return ex.length > 0 && ex.every(function(x){ return SV_CARD_SHORTER_OK[x]; });
+  }
+  return false;
+}
+function svSplitSpacedSlash(s){
+  var out = [], depth = 0, cur = "";
+  s = String(s || "");
+  for(var i = 0; i < s.length; i++){
+    var ch = s.charAt(i);
+    if(ch === "(") depth++;
+    else if(ch === ")") depth = Math.max(0, depth - 1);
+    if(depth === 0 && s.substr(i, 3) === " / "){ out.push(cur); cur = ""; i += 2; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function svYearTeams(s){
+  var res = [];
+  svSplitSpacedSlash(s).forEach(function(part){
+    var m = /\(\s*(?:emergency\s+)?loan\s*(?::\s*(.*))?\)\s*$/i.exec(part), loans = [];
+    if(m){
+      part = part.slice(0, m.index).trim();
+      if(m[1]) loans = m[1].split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    }
+    [part].concat(loans).forEach(function(x){
+      x = x.replace(/\s*\((?:indoor|trial)\)\s*/gi, " ").trim();
+      if(x) res.push(x);
+    });
+  });
+  return res;
+}
+function svCardCandidates(teams){
+  var cands = [];
+  String(teams || "").split(/<br\s*\/?>/).map(function(t){ return t.trim(); }).forEach(function(line){
+    if(!line || line.charAt(0) === "*" || line === "\u2014" || line === "-") return;
+    cands.push(line);
+    var re = /\(([^()]*)\)/g, m;
+    while((m = re.exec(line))){ if(!/\d{4}|loan|indoor|trial/i.test(m[1])) cands.push(m[1]); }
+    var stripped = line.replace(/\s*\([^()]*\)\s*/g, " ").trim();
+    if(stripped) cands.push(stripped);
+    svSplitSpacedSlash(line).forEach(function(p){
+      cands.push(p);
+      var ps = p.replace(/\s*\([^()]*\)\s*/g, " ").trim();
+      if(ps) cands.push(ps);
+    });
+  });
+  return cands.filter(Boolean);
+}
+function svTeamMatches(yt, cands){
+  var yn = svBaseNorm(yt), yc = svCore(yt).join(" "), ya = svAliasKey(yt);
+  for(var i = 0; i < cands.length; i++){
+    var c = cands[i];
+    if(yn && yn === svBaseNorm(c)) return true;
+    if(yc && yc === svCore(c).join(" ")) return true;
+    if(ya && ya === svAliasKey(c)) return true;
+    if(svLooseContain(yt, c)) return true;
+  }
+  if(/\S\/\S/.test(yt)){
+    var parts = yt.split("/").map(function(x){ return x.trim(); }).filter(Boolean);
+    for(var k = 0; k < parts.length; k++) if(svTeamMatches(parts[k], cands)) return true;
+  }
+  return false;
+}
+/* Teams listed for this keeper in the age-team data, all years. names = the keeper's year-list names (+ card name). */
+function svYearDataTeams(g, names){
+  var byName = (typeof AGETEAM !== "undefined" && AGETEAM[g]) || {}, seen = {}, out = [];
+  (names || []).forEach(function(n){
+    var ys = byName[n] || {};
+    if(n && byName[n] == null && typeof top100For === "function"){ /* no-op: names are year-list names */ }
+    Object.keys(ys).forEach(function(y){
+      var v = ys[y];
+      if(!v || v[1] === null || v[1] === undefined || !String(v[1]).trim()) return;
+      svYearTeams(v[1]).forEach(function(t){ if(!seen[t]){ seen[t] = 1; out.push(t); } });
+    });
+  });
+  return out;
+}
+function surveyTeamsCoverYearData(p, g, names){
+  if(!p) return false;
+  var cands = svCardCandidates(p.teams);
+  return svYearDataTeams(g, names).every(function(t){ return svTeamMatches(t, cands); });
+}
+function surveyMissing(p, g, names){
   var m = [];
   if(!surveyHasHometown(p)) m.push("hometown");
   if(!surveyHasBirthYear(p)) m.push("birth year");
-  if(!surveyTeamsComplete(p)) m.push("teams with years");
+  if(!surveyTeamsComplete(p) || (g && !surveyTeamsCoverYearData(p, g, names))) m.push("teams with years");   // Dec 31, 2026: also incomplete vs. year data
   return m;
 }
 function bioReviewRows(){
@@ -4186,13 +4364,15 @@ function bioReviewRows(){
         var p = top100For(e.name);
         var id = p ? "r" + (+p.rank) : "n" + g + "|" + e.name;
         var sc = (16 - e.rank) * factor;
-        if(!best[id] || sc > best[id].score) best[id] = { rk: p ? +p.rank : null, p: p, g: g, name: p ? String(p.fullName || e.name) : e.name, year: y, rank: e.rank, score: sc, key: e.key, e: e };
+        if(!best[id] || sc > best[id].score) best[id] = { rk: p ? +p.rank : null, p: p, g: g, name: p ? String(p.fullName || e.name) : e.name, year: y, rank: e.rank, score: sc, key: e.key, e: e, names: (best[id] && best[id].names) || [] };
+        if(best[id].names.indexOf(e.name) < 0) best[id].names.push(e.name);   // Dec 31, 2026: year-list names, for the age-team lookup
+        if(p && p.fullName && best[id].names.indexOf(p.fullName) < 0) best[id].names.push(String(p.fullName));
       });
     });
   });
   var rows = Object.keys(best).map(function(id){
     var r = best[id];
-    r.missing = surveyMissing(r.p);
+    r.missing = surveyMissing(r.p, r.g, r.names || [r.e && r.e.name]);
     if(!ckHasPhoto({ g: r.g }, r.e)) r.missing.unshift("picture");   // Dec 29, 2026: same no-picture test as the No Picture table
     r.base = r.score;
     r.mult = r.missing.length;          // 1-4
