@@ -5667,6 +5667,11 @@ assert len(_w2001_dec31_v2_new) == 15 and len(set(_w2001_dec31_v2_new)) == 15
 assert won_hist[2001] in (_w2001_dec31_v2_prev, _w2001_dec31_v2_new), won_hist[2001]
 won_hist[2001] = list(_w2001_dec31_v2_new)
 
+# 1995 Men (Billy, Dec 31, 2026): drop Pat Johnston from 1995 and every later year.
+# Justin Bryant, Jeff Causey and Bill Andracki move up one; Tom Liner comes in from Consider at #15, uncleared.
+# 13/15 cleared. 1995 Men Consider note: Paul Grafer. Supersedes earlier 1995 Men overrides.
+_set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki', 'Tom Liner'], ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Pat Johnston', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
