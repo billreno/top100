@@ -244,7 +244,17 @@
   "fullName": "Heather Taggart",
   "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/6d0d762c-d579-4616-aef1-0664b9e083ca/heather_taggart_1_main.jpg?content-type=image%2Fjpeg",
   "birthDate": "1970*",
-  "teams": "Millard North High School (1984–1988*)<br>Wisconsin Badgers (1988–1991)<br>*estimated but not confirmed"
+  "teams": "Millard North High School (1984–1988*)<br>Wisconsin Badgers (1988–1991)<br>*estimated but not confirmed",
+  "clippings": [
+   {
+    "url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/b65c4950-b54c-46ae-a883-b402b822b089/heather-taggart-1988-wisconsin-in-goal.jpg?content-type=image%2Fjpeg",
+    "subtitle": "Wisconsin, 1988"
+   },
+   {
+    "url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/6f86f793-ac25-4197-8513-454f0e4e6e44/heather-taggart-1988-1991-wisconsin-portrait.jpg?content-type=image%2Fjpeg",
+    "subtitle": "Wisconsin, 1988–1991"
+   }
+  ]
  },
  {
   "rank": 264,
