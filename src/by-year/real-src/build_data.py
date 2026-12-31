@@ -5469,6 +5469,36 @@ _set_men_b2(1982,
     ['Winston DuBose', 'Arnie Mausser', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Shep Messing', 'Dragan Radovich', 'Tad DeLorm', 'Jim Gorsek', 'Victor Nogueira', 'Keith Van Eron', 'Paul Coffee', 'Scott Manning', 'John Houska', 'Gary Allison'],
     ['Winston DuBose', 'David Brcic', 'Arnie Mausser', 'Alan Mayer', 'Bob Rigby', 'Jim Gorsek', 'Victor Nogueira', 'Dragan Radovich', 'Shep Messing', 'Tad DeLorm', 'Lou Cioffi', 'Jim May', 'Paul Coffee', 'Bill Mishalow', 'P.J. Johns'])
 
+# Men (Billy, Dec 31, 2026, t1302u): "remove charlie bedogne from all top 15/considers prior to 1939".
+# Charlie Bedogne removed from the Men top 15 for every year up to and including 1938 (1929 #14, 1930 #10, 1931 #8,
+# 1932-1937 #7, 1938 #6). Keepers ranked below him move up one place; nobody is promoted from Consider, so each of
+# those years ends with 14 entries (ranks 1-14), as 1943 Men was represented while it had 14. He was not in any
+# Men Consider note up to 1938, and no Men year up to 1938 has cleared entries in checked.json. His 1929-1938
+# entries are removed from age-team.json. 1939 and later untouched.
+for _yr in range(1920, 1939):
+    _idxb = [i for i, r in enumerate(men) if r['year'] == _yr]
+    if not _idxb:
+        continue
+    assert _idxb == list(range(_idxb[0], _idxb[-1] + 1)), (_yr, _idxb)
+    _rowsb = sorted((men[i] for i in _idxb), key=lambda r: r['rank'])
+    _keepb = [r['name'] for r in _rowsb if r['name'] != 'Charlie Bedogne']
+    if len(_keepb) != len(_rowsb):
+        by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
+        men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
+
+# Men (Billy, Dec 31, 2026): also drop Steve Rozbora from the 1938 and 1939 Men top 15 (1938 #13 and 1939 #10 before
+# the Bedogne removal above; 1938 #12 after it). Keepers ranked below him move up one place; nobody is promoted from
+# Consider, so 1938 Men ends with 13 entries and 1939 Men with 14. He was not in the 1938 or 1939 Men Consider notes
+# or cleared lists. His 1938 and 1939 entries are removed from age-team.json. His other years are untouched.
+for _yr in (1938, 1939):
+    _idxb = [i for i, r in enumerate(men) if r['year'] == _yr]
+    assert _idxb and _idxb == list(range(_idxb[0], _idxb[-1] + 1)), (_yr, _idxb)
+    _rowsb = sorted((men[i] for i in _idxb), key=lambda r: r['rank'])
+    _keepb = [r['name'] for r in _rowsb if r['name'] != 'Steve Rozbora']
+    if len(_keepb) != len(_rowsb):
+        by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
+        men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
