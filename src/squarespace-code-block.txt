@@ -12070,7 +12070,8 @@ const players = [
     rank: 277,
     lastName: "Yelldell",
     fullName: "David Yelldell",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/58ab5613-f793-46fb-b354-8c65bff5ec16/us-shield-gold-border.png?content-type=image%2Fpng",
+    photo: "https://billreno.github.io/top100/photos/david-yelldell-2011.jpg",
+    photoSubtitle: "MSV Duisburg, 2011 \u2014 photo by xtranews.de, CC BY 2.0, via Wikimedia Commons (cropped)",
     team: "",
     country: "United States",
     activeYears: "",
@@ -12080,7 +12081,7 @@ const players = [
     caps: "1",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "Stuttgarter Kickers II (2002\u20132003)<br>Blackburn Rovers (2003\u20132005)<br>\u2192 Brighton & Hove Albion (loan) (2005)<br>Stuttgarter Kickers (2005\u20132008)<br>TuS Koblenz (2008\u20132010)<br>MSV Duisburg (2010\u20132011)<br>Bayer Leverkusen (2011\u20132016)<br>Sonnenhof Gro\u00dfaspach (2016\u20132017)",
+    teams: "Stuttgarter Kickers II (2002\u20132003)<br>Blackburn Rovers (2003\u20132005)<br>\u2192 Brighton & Hove Albion (loan) (2005)<br>Stuttgarter Kickers (2005\u20132008)<br>TuS Koblenz (2008\u20132010)<br>MSV Duisburg (2010\u20132011)<br>Bayer Leverkusen (2011\u20132016)<br>Sonnenhof Gro\u00dfaspach (2016\u20132017)<br>United States (2011)",
     bio: "David Yelldell was born in Stuttgart to a German mother and an American father serving in the U.S. military. He began with Stuttgarter Kickers II, spent 2003 to 2005 with Blackburn Rovers, including a loan to Brighton & Hove Albion, and later played for Stuttgarter Kickers, TuS Koblenz, MSV Duisburg and Bayer Leverkusen. He earned his only U.S. cap replacing Marcus Hahnemann at halftime in a 1\u20130 loss to Paraguay on March 29, 2011. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       "",
@@ -15452,7 +15453,7 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "",
+    teams: "California Golden Bears (1987\u20131988)",
     bio: "",
     clippings: [
       ""
@@ -16764,7 +16765,7 @@ const players = [
     caps: "0",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "University of Connecticut (1981\u20131984)",
+    teams: "UConn Huskies (1981\u20131984)",
     bio: "Sue O'Hare, listed as Susan O'Hare in Connecticut's record book, lettered as a goalkeeper for the University of Connecticut from 1981 to 1984. As a reserve behind Mary Lou Breen in 1981, she made three saves in UConn's AIAW match against Oregon. She took over the starting job in 1982, posted a 0.32 goals-against average and made eight saves in the NCAA semifinal against Central Florida, and UConn finished third in the first NCAA women's soccer tournament. In 1983 she posted a 0.30 goals-against average, and UConn finished fourth in the NCAA tournament. UConn's record book lists her 0.48 career goals-against average for 1981-84 among the program's leaders. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
       ""
