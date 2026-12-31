@@ -2610,6 +2610,49 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk .rr-river-card .gk-river-inline > .gk-modal-player-nav{display:none!important}
 #es-topgk .rr-river-card .gk-river-inline .gk-modal-close{display:none!important}
 #es-topgk .rr-card-fallback{background:#fff;color:#222;border:1px solid var(--rule);border-radius:8px;padding:20px;max-width:none;margin:0;overflow-wrap:anywhere}
+
+/* Dec 31, 2026 (Billy): center the information beneath Rank River; popup cards are unaffected. */
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-info-wrap,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-title,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-actions-bar,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-mobile-header,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap *,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-meta,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-meta *,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-text .gk-modal-stats,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-text table,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-media-section,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-media-section h4,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-photo-caption,
+#es-topgk .rr-river-card .gk-river-inline .gk-nt-toggle{text-align:center!important;text-indent:0}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats dt,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats dd,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-meta{margin-left:auto!important;margin-right:auto!important;max-width:100%;box-sizing:border-box}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-meta{align-items:center;justify-content:center}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap ul,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap ol{list-style:none!important;padding-left:0!important;padding-right:0!important;margin-left:auto!important;margin-right:auto!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap li{list-style:none!important;margin-left:auto!important;margin-right:auto!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-nt-toggle{margin-left:auto!important;margin-right:auto!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-stats-wrap table,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-text table{margin-left:auto!important;margin-right:auto!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-photo-frame,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-photo-image{margin-left:auto;margin-right:auto;text-align:center}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-photo,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-mobile-photo,
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-photo-frame{align-items:center}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-media-section img{margin-left:auto;margin-right:auto}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-bio-text{width:100%;max-width:75ch;margin-left:auto!important;margin-right:auto!important;align-self:center;text-align:left}
+#es-topgk .rr-river-card .rr-card-fallback,
+#es-topgk .rr-river-card .rr-card-fallback h3,
+#es-topgk .rr-river-card .rr-card-fallback p,
+#es-topgk .rr-river-card .rr-card-fallback table,
+#es-topgk .rr-river-card .rr-card-fallback th,
+#es-topgk .rr-river-card .rr-card-fallback td{text-align:center}
+#es-topgk .rr-river-card .rr-card-fallback table,
+#es-topgk .rr-river-card .rr-card-fallback img{margin-left:auto;margin-right:auto}
 #es-topgk .rr-card-fallback h3{font-family:var(--serif);font-size:26px;margin:0 0 10px}
 #es-topgk .rr-card-fallback p{margin:0 0 12px}
 #es-topgk .rr-card-fallback .rr-card-scroll{max-width:100%;overflow-x:auto;max-height:420px;overflow-y:auto}
