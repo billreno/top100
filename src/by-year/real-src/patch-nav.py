@@ -444,6 +444,60 @@ rep('keepers: ["Svend Engedahl", "Leroy Franks", "Robert Burkhardt"]',
 # Dec 30, 2026 (Billy): an estimated birth year is stored as "1964*" and shown with its asterisk.
 rep("""+ (birthYear) + "</span>")""", """+ (birthYear) + (/\\d{4}\\*\\s*$/.test(String(player.birthDate)) ? '<span title="estimated but not confirmed">*</span>' : '') + "</span>")""")
 
+
+# Dec 31, 2026: reuse the Encyclopedia card renderer inside the Rank River panel.
+if mode == "integrate":
+    start = s.index("function showModal(initialPlayer) {")
+    end = s.index("\n}", start) + 2
+    block = s[start:end]
+
+    def modal_rep(a, b):
+        global block
+        assert block.count(a) == 1, (a, block.count(a))
+        block = block.replace(a, b)
+
+    modal_rep("function showModal(initialPlayer) {", "function showModal(initialPlayer, inlineHost) {")
+    modal_rep("  gkLastSelectedRank = player.rank;\n  const prevOverflow = document.body.style.overflow;\n  document.body.style.overflow = 'hidden';",
+              "  if (!inlineHost) gkLastSelectedRank = player.rank;\n  const prevOverflow = document.body.style.overflow;\n  if (!inlineHost) document.body.style.overflow = 'hidden';")
+    modal_rep("  modal.className = 'gk-modal-backdrop';",
+              "  modal.className = 'gk-modal-backdrop' + (inlineHost ? ' gk-river-inline' : '');")
+    modal_rep("    document.body.style.overflow = prevOverflow;\n    if (!gkIsMobileModal()) gkLastSelectedRank = null;\n    gkApplyLastSelected();",
+              "    if (!inlineHost) {\n      document.body.style.overflow = prevOverflow;\n      if (!gkIsMobileModal()) gkLastSelectedRank = null;\n      gkApplyLastSelected();\n    }")
+    modal_rep("  document.body.appendChild(modal);",
+              """  if (inlineHost) {
+    modal.onclick = null;
+    const inherited = getComputedStyle(document.body);
+    const wrapper = document.createElement('div');
+    wrapper.className = 'gk-river-inline-context';
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'color', 'letterSpacing', 'textAlign', 'textTransform', 'wordSpacing', 'whiteSpace'].forEach(function (prop) {
+      wrapper.style[prop] = inherited[prop];
+    });
+    wrapper.appendChild(modal);
+    inlineHost.appendChild(wrapper);
+  } else document.body.appendChild(modal);""")
+    modal_rep("  window.addEventListener('keydown', onKeyNav);",
+              "  if (!inlineHost) window.addEventListener('keydown', onKeyNav);")
+    modal_rep("  modal._gkKeyNavCleanup = () => window.removeEventListener('keydown', onKeyNav);",
+              """  modal._gkKeyNavCleanup = () => window.removeEventListener('keydown', onKeyNav);
+  if (inlineHost) modal._gkDispose = closeModal;""")
+    s = s[:start] + block + s[end:]
+
+
+    rep("    #gk-top100 button {", "    #gk-top100 button:not(:where(.gk-river-inline button)) {")
+    old_css = """    #gk-top100 .gk-tournaments h2,
+    #gk-top100 .gk-tournaments h3,
+    #gk-top100 .gk-edition-kind,
+    #gk-top100 .gk-tournaments-note,
+    #gk-top100 .gk-tournaments p,
+    #gk-top100 .gk-tournaments li,
+    #gk-top100 .gk-tournaments button {"""
+    new_css = ("," + chr(10)).join(
+        ["    #gk-top100 .gk-tournaments " + t + ":not(:where(.gk-river-inline " + t + "))" for t in ["h2", "h3"]]
+        + ["    #gk-top100 .gk-edition-kind", "    #gk-top100 .gk-tournaments-note"]
+        + ["    #gk-top100 .gk-tournaments " + t + ":not(:where(.gk-river-inline " + t + "))" for t in ["p", "li", "button"]]
+    ) + " {"
+    rep(old_css, new_css)
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
 

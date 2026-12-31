@@ -561,7 +561,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
       border-color: var(--gk-accent);
       color: #fff;
     }
-    #gk-top100 button {
+    #gk-top100 button:not(:where(.gk-river-inline button)) {
       appearance: none;
       -webkit-appearance: none;
       display: inline-flex;
@@ -780,13 +780,13 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
       text-decoration: underline;
     }
 
-    #gk-top100 .gk-tournaments h2,
-    #gk-top100 .gk-tournaments h3,
+    #gk-top100 .gk-tournaments h2:not(:where(.gk-river-inline h2)),
+    #gk-top100 .gk-tournaments h3:not(:where(.gk-river-inline h3)),
     #gk-top100 .gk-edition-kind,
     #gk-top100 .gk-tournaments-note,
-    #gk-top100 .gk-tournaments p,
-    #gk-top100 .gk-tournaments li,
-    #gk-top100 .gk-tournaments button {
+    #gk-top100 .gk-tournaments p:not(:where(.gk-river-inline p)),
+    #gk-top100 .gk-tournaments li:not(:where(.gk-river-inline li)),
+    #gk-top100 .gk-tournaments button:not(:where(.gk-river-inline button)) {
       font-family: 'Helvetica Neue', Arial, sans-serif !important;
       text-transform: none !important;
       letter-spacing: normal !important;
@@ -2044,13 +2044,13 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
   background-image:radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px); background-size:6px 6px;
   font-family:var(--sans); font-size:15px; line-height:1.45; text-align:left;
 }
-#es-topgk *, #es-topgk *::before, #es-topgk *::after{box-sizing:border-box}
-#es-topgk button{font-family:inherit; line-height:inherit}
+#es-topgk *:not(:where(.gk-river-inline, .gk-river-inline *)), #es-topgk *:not(:where(.gk-river-inline, .gk-river-inline *))::before, #es-topgk *:not(:where(.gk-river-inline, .gk-river-inline *))::after{box-sizing:border-box}
+#es-topgk button:not(:where(.rr-river-card button)){font-family:inherit; line-height:inherit}
 /* Guard against host-page button/input styling (e.g. a theme that resets or restyles buttons). */
-#es-topgk button{appearance:none;-webkit-appearance:none;margin:0;text-align:center;text-indent:0;min-width:0;min-height:0;
+#es-topgk button:not(:where(.rr-river-card button)){appearance:none;-webkit-appearance:none;margin:0;text-align:center;text-indent:0;min-width:0;min-height:0;
   box-shadow:none;text-shadow:none;vertical-align:middle;float:none;position:static}
 #es-topgk input[type=range]{appearance:auto;-webkit-appearance:auto;padding:0;border:0;background:transparent;box-shadow:none;height:auto}
-#es-topgk h1, #es-topgk h2, #es-topgk h3, #es-topgk p, #es-topgk ol, #es-topgk li{margin-top:0}
+#es-topgk h1:not(:where(.rr-river-card h1)), #es-topgk h2:not(:where(.rr-river-card h2)), #es-topgk h3:not(:where(.rr-river-card h3)), #es-topgk p:not(:where(.rr-river-card p)), #es-topgk ol:not(:where(.rr-river-card ol)), #es-topgk li:not(:where(.rr-river-card li)) {margin-top:0}
 #es-topgk .tg-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--green);padding-bottom:12px;margin-bottom:0;gap:20px}
 #es-topgk .tg-title{font-family:var(--serif);font-size:34px;line-height:1.1;margin:4px 0 4px;font-weight:700;color:var(--ink)}
 #es-topgk .tg-sub{font-size:14px;color:var(--muted);margin:0}
@@ -2638,6 +2638,21 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
 #es-topgk table.ck-pts-tbl button.ck-pts-name:hover{text-decoration:underline}
 #es-topgk table.ck-pts-tbl button.ck-pts-name.plain{cursor:default;color:#111}
 
+
+/* Dec 31, 2026 (Billy): the selected keeper's Encyclopedia card appears below the Rank River. */
+#es-topgk .rr-river-card{margin:24px auto 0;max-width:100%;min-width:0}
+#es-topgk .rr-river-card[hidden]{display:none!important}
+#es-topgk .rr-river-card .gk-modal-backdrop.gk-river-inline{position:relative;inset:auto;display:flex;justify-content:center;align-items:stretch;background:transparent;z-index:auto;padding:0!important;width:100%;max-width:100%}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-card{min-width:0;flex-shrink:1}
+#es-topgk .rr-river-card .gk-river-inline > .gk-modal-player-nav{display:none!important}
+#es-topgk .rr-river-card .gk-river-inline .gk-modal-close{display:none!important}
+#es-topgk .rr-card-fallback{background:#fff;color:#222;border:1px solid var(--rule);border-radius:8px;padding:20px;max-width:760px;margin:0 auto;overflow-wrap:anywhere}
+#es-topgk .rr-card-fallback h3{font-family:var(--serif);font-size:26px;margin:0 0 10px}
+#es-topgk .rr-card-fallback p{margin:0 0 12px}
+#es-topgk .rr-card-fallback .rr-card-scroll{max-width:100%;overflow-x:auto;max-height:420px;overflow-y:auto}
+#es-topgk .rr-card-fallback table{width:100%;border-collapse:collapse;font-size:14px}
+#es-topgk .rr-card-fallback th,#es-topgk .rr-card-fallback td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid #ddd}
+@media(max-width:520px){#es-topgk .rr-card-fallback{padding:14px 10px}#es-topgk .rr-card-fallback th,#es-topgk .rr-card-fallback td{padding:6px 4px}}
 </style>
 
 <div id="es-topgk">
@@ -2714,6 +2729,7 @@ var GK_UNCROPPED_PHOTO_LAYOUT_RANKS = {  };
         <div class="rr-chart" data-rr="chart"></div>
       </div>
     </div>
+    <section class="rr-river-card" data-rr="card" aria-label="Goalkeeper information" hidden></section>
   </div>
 
 </div>
@@ -3851,7 +3867,88 @@ function drawRiver(){
       lt.textContent = kk.name;
     }
   }
+  renderRiverCard();
 }
+/* ---------- keeper card below Rank River ---------- */
+var rrCardSig = null, rrCardPending = false;
+function rrCardReady(){
+  try { return typeof players !== "undefined" && !!players && players.length > 0 && typeof showModal === "function"; }
+  catch(e){ return false; }
+}
+function rrClearCard(host){
+  var old = host.querySelector(".gk-river-inline");
+  if(old && typeof old._gkDispose === "function") old._gkDispose();
+  host.innerHTML = "";
+}
+function rrFallbackCard(k, g){
+  var years = Object.keys(k.ranks).map(Number).sort(function(a,b){ return a-b; });
+  var byName = (AGETEAM[g] || {});
+  var at = byName[k.name] || byName[k.key] || {};
+  var all = {};
+  years.forEach(function(y){ all[y]=1; });
+  Object.keys(at).forEach(function(y){ if(/^\d{4}$/.test(y)) all[y]=1; });
+  var entryTeams = {};
+  (DATA[g] || []).forEach(function(r){
+    var key = r.id ? String(r.id) : String(r.name).replace(/\s+/g," ").trim();
+    if(key === k.key && r.team) entryTeams[String(r.year)] = r.team;
+  });
+  var rows = Object.keys(all).map(Number).sort(function(a,b){return a-b;}).map(function(y){
+    var v = at[String(y)] || [];
+    var age = v[0] !== null && v[0] !== undefined && v[0] !== "" ? v[0] : "\u2014";
+    var team = v[1] || entryTeams[String(y)] || "\u2014";
+    return '<tr><td>'+y+'</td><td>'+(k.ranks[y] ? "#"+esc(k.ranks[y]) : "\u2014")+'</td><td>'+esc(age)+'</td><td>'+esc(team)+'</td></tr>';
+  }).join("");
+  return '<div class="rr-card-fallback"><h3>'+esc(k.name)+'</h3><p>No Encyclopedia card exists yet for this keeper.</p>'+
+    '<p><strong>Years ranked:</strong> '+esc(years.join(", "))+'<br><strong>Best rank:</strong> #'+esc(k.peak)+'</p>'+
+    '<div class="rr-card-scroll"><table><thead><tr><th>Year</th><th>Rank</th><th>Age</th><th>Team</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}
+function renderRiverCard(){
+  var host = document.querySelector("#es-topgk [data-rr='card']");
+  if(!host) return;
+  var g = GENDER, M = MODELS[g];
+  var k = state.keeper && M ? M.K[state.keeper] : null;
+  if(!k){
+    if(rrCardSig !== null) rrClearCard(host);
+    rrCardSig = null; host.hidden = true;
+    host.removeAttribute("data-g"); host.removeAttribute("data-key");
+    return;
+  }
+  // Encyclopedia data and rendering functions are later in the integrated page.
+  if(document.readyState === "loading"){
+    if(!rrCardPending){
+      rrCardPending = true;
+      document.addEventListener("DOMContentLoaded", function(){ rrCardPending=false; renderRiverCard(); }, {once:true});
+    }
+    return;
+  }
+  var ready = rrCardReady();
+  if(!ready && document.readyState !== "complete") return;
+  var mobile = window.matchMedia("(max-width: 768px), (max-height: 520px)").matches;
+  var sig = JSON.stringify([g,k.key,ready,mobile]);
+  if(sig === rrCardSig && !host.hidden) return;
+  rrClearCard(host);
+  host.hidden = false;
+  host.setAttribute("data-g",g);
+  host.setAttribute("data-key",k.key);
+  var p = ready ? top100For(k.name) : null;
+  if(p){
+    try { showModal(p,host); }
+    catch(err){
+      console.error("Could not show the Encyclopedia card below Rank River",err);
+      rrClearCard(host);
+      host.innerHTML = rrFallbackCard(k,g);
+    }
+  } else host.innerHTML = rrFallbackCard(k,g);
+  rrCardSig = sig;
+}
+window.addEventListener("load", function(){ if(state.tab === "river") renderRiverCard(); });
+(function(){
+  var mq=window.matchMedia("(max-width: 768px), (max-height: 520px)");
+  var change=function(){ if(state.tab === "river") renderRiverCard(); };
+  if(mq.addEventListener) mq.addEventListener("change",change);
+  else if(mq.addListener) mq.addListener(change);
+})();
+
 /* ---------- men / women ---------- */
 function defaultYear(){
   var want = GENDER === "women" ? Y1 : (YEARS.indexOf(1990) >= 0 ? 1990 : Y1);
@@ -20934,14 +21031,14 @@ function gkPlayerTitleText(player) {
   return String(player.rank) + ". " + player.fullName;
 }
 
-function showModal(initialPlayer) {
+function showModal(initialPlayer, inlineHost) {
   let player = initialPlayer;
-  gkLastSelectedRank = player.rank;
+  if (!inlineHost) gkLastSelectedRank = player.rank;
   const prevOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
+  if (!inlineHost) document.body.style.overflow = 'hidden';
 
   const modal = document.createElement('div');
-  modal.className = 'gk-modal-backdrop';
+  modal.className = 'gk-modal-backdrop' + (inlineHost ? ' gk-river-inline' : '');
   let currentPanel = 'info';
   let rotation = 0;
   let isFlipping = false;
@@ -20951,9 +21048,11 @@ function showModal(initialPlayer) {
     if (modal._gkKeyNavCleanup) modal._gkKeyNavCleanup();
     if (modal._gkMobileResizeCleanup) modal._gkMobileResizeCleanup();
     modal.remove();
-    document.body.style.overflow = prevOverflow;
-    if (!gkIsMobileModal()) gkLastSelectedRank = null;
-    gkApplyLastSelected();
+    if (!inlineHost) {
+      document.body.style.overflow = prevOverflow;
+      if (!gkIsMobileModal()) gkLastSelectedRank = null;
+      gkApplyLastSelected();
+    }
   }
 
   const photoSrc = player.photo.replace(/\+/g, '%2B');
@@ -20971,7 +21070,17 @@ function showModal(initialPlayer) {
     e.stopPropagation();
     closeModal();
   };
-  document.body.appendChild(modal);
+  if (inlineHost) {
+    modal.onclick = null;
+    const inherited = getComputedStyle(document.body);
+    const wrapper = document.createElement('div');
+    wrapper.className = 'gk-river-inline-context';
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'color', 'letterSpacing', 'textAlign', 'textTransform', 'wordSpacing', 'whiteSpace'].forEach(function (prop) {
+      wrapper.style[prop] = inherited[prop];
+    });
+    wrapper.appendChild(modal);
+    inlineHost.appendChild(wrapper);
+  } else document.body.appendChild(modal);
   gkFixMobileModalLayout(modal, 'info');
 
   const flipInner = modal.querySelector('.gk-modal-flip-inner');
@@ -21164,8 +21273,9 @@ function showModal(initialPlayer) {
       closeModal();
     }
   };
-  window.addEventListener('keydown', onKeyNav);
+  if (!inlineHost) window.addEventListener('keydown', onKeyNav);
   modal._gkKeyNavCleanup = () => window.removeEventListener('keydown', onKeyNav);
+  if (inlineHost) modal._gkDispose = closeModal;
 
   updatePlayerNav();
 
