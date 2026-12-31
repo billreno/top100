@@ -5627,6 +5627,26 @@ _set_men_b2(1975,
     ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst', 'Bruce Brown', 'Matt Weiss', 'Mickey Cohen'],
     ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst', 'Matt Weiss', 'Mickey Cohen', 'Tony DiCicco'])
 
+# 1987 Men (Billy, Dec 31, 2026): final list settled; Keith Van Eron placed at #3; 10/15 cleared.
+# Final 1987 Men #1-#15 = David Vanole, Jeff Duback, Keith Van Eron, David Brcic, Victor Nogueira, Alan Mayer, Jim Gorsek, Jamie Swanner, Ed Gettemeier, Joe Papaleo, Winston DuBose, Arnie Mausser, P.J. Johns, Tim Harris, Lou Cioffi.
+# Dragan Radovich (was #15) moves to the front of the 1987 Men Consider note, uncleared.
+# 1987 Men Consider note: Dragan Radovich, Scott Manning, Juergen Sommer, Kasey Keller, Stephen Fuchs, Tony Meola, Pat Johnston (kept in checked.json notes -> men -> "1987").
+# Permanent value for src/by-year/real-src/age-team.json (men -> Keith Van Eron -> 1987): [32, 'Baltimore Blast (indoor)'].
+# Supersedes earlier 1987 Men overrides.
+_set_men_b2(1987,
+    ['David Vanole', 'Jeff Duback', 'Keith Van Eron', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jim Gorsek', 'Jamie Swanner', 'Ed Gettemeier', 'Joe Papaleo', 'Winston DuBose', 'Arnie Mausser', 'P.J. Johns', 'Tim Harris', 'Lou Cioffi'],
+    ['David Vanole', 'Jeff Duback', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jim Gorsek', 'Jamie Swanner', 'Ed Gettemeier', 'Joe Papaleo', 'Winston DuBose', 'Arnie Mausser', 'P.J. Johns', 'Tim Harris', 'Lou Cioffi', 'Dragan Radovich'])
+
+# 1988 Men (Billy, Dec 31, 2026): final list settled; Keith Van Eron placed at #12; 15/15 cleared.
+# Final 1988 Men #1-#15 = David Vanole, Tony Meola, Jeff Duback, Winston DuBose, Mark Dodd, Stephen Fuchs, Jamie Swanner, Arnie Mausser, David Brcic, Victor Nogueira, Tim Harris, Keith Van Eron, Dale Caya, Alan Mayer, Jim Gorsek.
+# Joe Papaleo (was #15) moves to the front of the 1988 Men Consider note, uncleared.
+# 1988 Men Consider note: Joe Papaleo, P.J. Johns, Scott Manning, Charles Arndt, Kasey Keller, Juergen Sommer, Pat Johnston, Dragan Radovich, Ed Gettemeier, Lou Cioffi, Ian Feuer, Brad Friedel (kept in checked.json notes -> men -> "1988").
+# Permanent value for src/by-year/real-src/age-team.json (men -> Keith Van Eron -> 1988): [33, 'Baltimore Blast (indoor)'].
+# Supersedes earlier 1988 Men overrides.
+_set_men_b2(1988,
+    ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Mark Dodd', 'Stephen Fuchs', 'Jamie Swanner', 'Arnie Mausser', 'David Brcic', 'Victor Nogueira', 'Tim Harris', 'Keith Van Eron', 'Dale Caya', 'Alan Mayer', 'Jim Gorsek'],
+    ['David Vanole', 'Tony Meola', 'Jeff Duback', 'Winston DuBose', 'Jamie Swanner', 'Arnie Mausser', 'David Brcic', 'Victor Nogueira', 'Mark Dodd', 'Stephen Fuchs', 'Tim Harris', 'Dale Caya', 'Alan Mayer', 'Jim Gorsek', 'Joe Papaleo'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
