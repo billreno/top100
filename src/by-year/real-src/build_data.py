@@ -5617,6 +5617,16 @@ _set_men_b2(2019,
     ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Tyler Miller', 'Bill Hamid', 'Sean Johnson', 'David Bingham', 'Luis Robles', 'Steve Clark', 'Matt Turner', 'Jeff Attinella', 'Jimmy Maurer', 'Quentin Westberg'],
     ['Zack Steffen', 'Brad Guzan', 'Tim Melia', 'Ethan Horvath', 'Stefan Frei', 'Tyler Miller', 'Bill Hamid', 'Jeff Attinella', 'Luis Robles', 'Jimmy Maurer', 'Steve Clark', 'Sean Johnson', 'David Bingham', 'Tim Howard', 'Quentin Westberg'])
 
+# 1975 Men (Billy, Dec 31, 2026): final list settled; Bruce Brown placed at #13 by comparison; all 15 cleared (15/15).
+# Final 1975 Men #1-#15 = Bob Rigby, Arnie Mausser, Mike Ivanow, Shep Messing, Alan Mayer, Bill Nuttall, Gary Allison, Mike Winter, Jim May, Kurt Kuykendall, Norm Wingert, Dave Jokerst, Bruce Brown, Matt Weiss, Mickey Cohen.
+# Tony DiCicco (was #15) moves to the front of the 1975 Men Consider note, uncleared. Bruce Brown comes off Consider.
+# 1975 Men Consider note: Tony DiCicco, Pete Mannos, Peter Arnautoff, Dragan Radovich, John Grasser, Bill Mishalow, Winston DuBose, Bob Stetler, Gene DuChateau, Bruce Arena (kept in checked.json notes -> men -> "1975").
+# Permanent value for src/by-year/real-src/age-team.json (men -> Bruce Brown -> 1975): [23, 'Denver Dynamos']; age estimated from birth year 1952*.
+# Supersedes earlier 1975 Men overrides.
+_set_men_b2(1975,
+    ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst', 'Bruce Brown', 'Matt Weiss', 'Mickey Cohen'],
+    ['Bob Rigby', 'Arnie Mausser', 'Mike Ivanow', 'Shep Messing', 'Alan Mayer', 'Bill Nuttall', 'Gary Allison', 'Mike Winter', 'Jim May', 'Kurt Kuykendall', 'Norm Wingert', 'Dave Jokerst', 'Matt Weiss', 'Mickey Cohen', 'Tony DiCicco'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
