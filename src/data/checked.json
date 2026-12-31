@@ -2364,11 +2364,10 @@
       "2001": [
         "Nicole Barnhart",
         "Jen Mead",
-        "Shelley Finger",
-        "Tracy Noonan",
-        "Hope Solo",
-        "Jenni Branam",
-        "Melissa Moore"
+        "Shelley Finger"
+      ],
+      "2020": [
+        "Bella Bixby"
       ]
     }
   },
@@ -2398,7 +2397,8 @@
       "Mary Lou Breen": 1983,
       "Cindy Hickel": 1981,
       "Aly Winget": 2005,
-      "Barb Mahon": 1981
+      "Barb Mahon": 1981,
+      "Mary Harvey": 1996
     }
   },
   "maternity": {
@@ -2445,6 +2445,9 @@
     "women": {
       "1984": [
         "Lori Farber Taylor"
+      ],
+      "2026": [
+        "Aubrey Kingsbury"
       ]
     }
   }
