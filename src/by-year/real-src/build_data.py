@@ -5486,19 +5486,6 @@ for _yr in range(1920, 1939):
         by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
         men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
 
-# Men (Billy, Dec 31, 2026): also drop Steve Rozbora from the 1938 and 1939 Men top 15 (1938 #13 and 1939 #10 before
-# the Bedogne removal above; 1938 #12 after it). Keepers ranked below him move up one place; nobody is promoted from
-# Consider, so 1938 Men ends with 13 entries and 1939 Men with 14. He was not in the 1938 or 1939 Men Consider notes
-# or cleared lists. His 1938 and 1939 entries are removed from age-team.json. His other years are untouched.
-for _yr in (1938, 1939):
-    _idxb = [i for i, r in enumerate(men) if r['year'] == _yr]
-    assert _idxb and _idxb == list(range(_idxb[0], _idxb[-1] + 1)), (_yr, _idxb)
-    _rowsb = sorted((men[i] for i in _idxb), key=lambda r: r['rank'])
-    _keepb = [r['name'] for r in _rowsb if r['name'] != 'Steve Rozbora']
-    if len(_keepb) != len(_rowsb):
-        by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
-        men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
-
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
