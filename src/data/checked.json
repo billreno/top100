@@ -2447,6 +2447,12 @@
   },
   "military": {
     "men": {
+      "1937": [
+        "Archie Strimel"
+      ],
+      "1938": [
+        "Archie Strimel"
+      ],
       "1942": [
         "Archie Strimel",
         "Gene Raboy"
@@ -2461,7 +2467,8 @@
       ],
       "1945": [
         "Gene Olaff",
-        "Gene Raboy"
+        "Gene Raboy",
+        "Archie Strimel"
       ]
     },
     "women": {}
