@@ -5594,6 +5594,20 @@ _set_men_b2(1986,
     ['Keith Van Eron', 'David Brcic', 'David Vanole', 'Alan Mayer', 'Jamie Swanner', 'Victor Nogueira', 'Winston DuBose', 'Jim Gorsek', 'Arnie Mausser', 'Tim Harris', 'Ed Gettemeier', 'Dragan Radovich', 'Marine Cano', 'Lou Cioffi', 'Jeff Duback'],
     ['David Vanole', 'David Brcic', 'Victor Nogueira', 'Alan Mayer', 'Jamie Swanner', 'Winston DuBose', 'Jim Gorsek', 'Arnie Mausser', 'Keith Van Eron', 'Tim Harris', 'Ed Gettemeier', 'Dragan Radovich', 'Marine Cano', 'Lou Cioffi', 'Jeff Duback'])
 
+
+# 1940 Men (Billy, Dec 31, 2026): Les Griffith placed at #10 by comparison.
+# Final 1940 Men #1-#15 = Joe Silovsky, Gil Schuerholz, Ray Voltz, Stanley Chesney, John Bryndza, Archie Strimel, Roy Damitz, George Davis, Phil Newman, Les Griffith, Stan Rogala, Albert Di'Orio, Chuck Tengler, Charlie Bedogne, Bob Yingling.
+# Gene Olaff (was #15) moves to the 1940 Men Consider note, uncleared.
+# 1940 Men Consider note: Gene Olaff, Walter Romanowicz (kept in checked.json notes -> men -> "1940").
+# Les Griffith is cleared for 1940. Every previously cleared keeper stays cleared. Charlie Bedogne and Bob Yingling stay uncleared.
+# 13/15 cleared.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   Les Griffith 1940 = [26, "Chicago Manhattan Beer"]
+# Supersedes earlier 1940 Men overrides.
+_set_men_b2(1940,
+    ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Phil Newman', 'Les Griffith', 'Stan Rogala', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling'],
+    ['Joe Silovsky', 'Gil Schuerholz', 'Ray Voltz', 'Stanley Chesney', 'John Bryndza', 'Archie Strimel', 'Roy Damitz', 'George Davis', 'Stan Rogala', 'Phil Newman', "Albert Di'Orio", 'Chuck Tengler', 'Charlie Bedogne', 'Bob Yingling', 'Gene Olaff'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
