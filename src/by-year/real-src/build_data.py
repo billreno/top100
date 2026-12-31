@@ -5688,6 +5688,37 @@ _set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola
 # Supersedes earlier 1981 Men overrides.
 _set_men_b2(1981, ['Arnie Mausser', 'Winston DuBose', 'Alan Mayer', 'Bob Rigby', 'Shep Messing', 'Dragan Radovich', 'Paul Coffee', 'Bob Stetler', 'David Brcic', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'], ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'])
 
+# 1937 Men audit (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 1937 Men #1-#15 = Ray Voltz, Stanley Chesney, Johnny Hamm, Bob Denton, George Davis, Phil Newman, John Bryndza, Gil Schuerholz, Les Griffith, Frank Benick, Joe Silovsky, Walter Romanowicz, Chuck Tengler, Lou Fisher, Albert Cooper.
+# 1937 Men Consider note: Frank Bartkus, Richard Brunhouse, Wilson Bieber, Johnny Zimmerman, Archie Strimel, Stan Rogala (kept in checked.json notes -> men -> "1937").
+# Frank Bartkus injured 1937 (checked.json injured -> men -> "1937"); he is out of the 1937 top 15.
+# Billy's removals: Albert Di'Orio, Steve Rozbora and Gene Olaff dropped from 1937 and every earlier year (top 15 and Consider).
+#   Di'Orio removed from the top 15 in 1933 #12, 1934 #12, 1935 #12, 1936 #12 (and 1937 #11). Rozbora removed from 1936 Consider and 1937 #14.
+#   Olaff removed from Consider 1933-1937. Keepers ranked below a removed keeper move up one place; nobody is promoted from Consider.
+#   Their removed years are deleted from age-team.json. 1938 and later untouched.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1937):
+#   George Davis [23, 'Kearny Scots / Kearny Irish']; Phil Newman [null, 'Brookhattan']; John Bryndza [20, 'Kearny Scots'];
+#   Les Griffith [23, 'Wilsons / Chicago Maccabees']; Frank Benick [null, 'Castle Shannon'];
+#   Lou Fisher [null, 'Chicago Maccabees'] (age unknown); Albert Cooper [33, 'Trenton Highlanders'].
+# Lou Fisher added to encyclopedia-extra.json as rank 580.
+for _yr in range(1920, 1937):
+    _idxb = [i for i, r in enumerate(men) if r['year'] == _yr]
+    if not _idxb:
+        continue
+    assert _idxb == list(range(_idxb[0], _idxb[-1] + 1)), (_yr, _idxb)
+    _rowsb = sorted((men[i] for i in _idxb), key=lambda r: r['rank'])
+    _keepb = [r['name'] for r in _rowsb if r['name'] not in ("Albert Di'Orio", 'Steve Rozbora', 'Gene Olaff')]
+    if len(_keepb) != len(_rowsb):
+        by_year[_yr] = [{'year': _yr, 'rank': i + 1, 'name': n} for i, n in enumerate(_keepb)]
+        men[_idxb[0]:_idxb[-1] + 1] = by_year[_yr]
+_new1937 = ['Ray Voltz', 'Stanley Chesney', 'Johnny Hamm', 'Bob Denton', 'George Davis', 'Phil Newman', 'John Bryndza', 'Gil Schuerholz', 'Les Griffith', 'Frank Benick', 'Joe Silovsky', 'Walter Romanowicz', 'Chuck Tengler', 'Lou Fisher', 'Albert Cooper']
+_idx1937 = [i for i, r in enumerate(men) if r['year'] == 1937]
+assert _idx1937 == list(range(_idx1937[0], _idx1937[-1] + 1)), _idx1937
+_cur1937 = [men[i]['name'] for i in sorted(_idx1937, key=lambda i: men[i]['rank'])]
+assert _cur1937 in (['Ray Voltz', 'Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Johnny Hamm', 'Bob Denton', 'George Davis', 'Walter Romanowicz', 'Frank Bartkus', 'Les Griffith', "Albert Di'Orio", 'Frank Benick', 'Chuck Tengler', 'Steve Rozbora'], _new1937), (1937, _cur1937)
+by_year[1937] = [{'year': 1937, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1937)]
+men[_idx1937[0]:_idx1937[-1] + 1] = by_year[1937]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):

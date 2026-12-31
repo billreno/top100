@@ -1362,6 +1362,23 @@
       "Stanley Chesney",
       "Walter Romanowicz"
     ],
+    "1937": [
+      "Albert Cooper",
+      "Bob Denton",
+      "Chuck Tengler",
+      "Frank Benick",
+      "George Davis",
+      "Gil Schuerholz",
+      "Joe Silovsky",
+      "John Bryndza",
+      "Johnny Hamm",
+      "Les Griffith",
+      "Lou Fisher",
+      "Phil Newman",
+      "Ray Voltz",
+      "Stanley Chesney",
+      "Walter Romanowicz"
+    ],
     "1938": [
       "Bob Denton",
       "Chuck Tengler",
@@ -2182,11 +2199,11 @@
       "1929": "Peter Renzulli, Tommy Steel, William Forrest, Dave McClure, Bobby Geudert",
       "1930": "Peter Renzulli, Findlay Kerr, John Finneran, Al Ramsay, Johnny Powers, John Faude, Charles C. Hardy, Ted Elliott, George Seewagen",
       "1931": "Johnny Pentland, Bob \"Ted\" McKune, George Seewagen, Robert Hughes, Earl Perloff, Peter Renzulli",
-      "1933": "Gene Olaff, Charley LaBarge, Robert Hughes, James Stewart, Earl Perloff, Robert Falconer, Harold Brindley Jr., Dex Blake",
-      "1934": "Gene Olaff, Ray Bell, Robert Hughes, James Stewart, Robert Falconer, Harold Brindley Jr., Dex Blake, James McGowan*, Johnny Conroy*",
-      "1935": "Gene Olaff, John Bryndza, Stan Rogala, Phil Newman, Ray Bell, Johnny Conroy*",
-      "1936": "John Bryndza, Phil Newman, Gene Olaff, Steve Rozbora, Stan Rogala, Harper Follansbee",
-      "1937": "John Bryndza, Phil Newman, Gene Olaff, Archie Strimel, Stan Rogala",
+      "1933": "Charley LaBarge, Robert Hughes, James Stewart, Earl Perloff, Robert Falconer, Harold Brindley Jr., Dex Blake",
+      "1934": "Ray Bell, Robert Hughes, James Stewart, Robert Falconer, Harold Brindley Jr., Dex Blake, James McGowan*, Johnny Conroy*",
+      "1935": "John Bryndza, Stan Rogala, Phil Newman, Ray Bell, Johnny Conroy*",
+      "1936": "John Bryndza, Phil Newman, Stan Rogala, Harper Follansbee",
+      "1937": "Frank Bartkus, Richard Brunhouse, Wilson Bieber, Johnny Zimmerman, Archie Strimel, Stan Rogala",
       "1938": "Roy Damitz, Albert Di'Orio, Archie Strimel, Johnny Hamm, Stan Rogala",
       "1939": "Steve Rozbora, Bob Yingling, Frank Benick, Gene Olaff, Charlie Bedogne",
       "1940": "Gene Olaff, Walter Romanowicz",
@@ -2308,6 +2325,9 @@
       "1984": [
         "Monica Hall"
       ],
+      "1985": [
+        "Janine Szpara"
+      ],
       "1986": [
         "Gretchen Zigante"
       ],
@@ -2321,6 +2341,9 @@
   },
   "injured": {
     "men": {
+      "1937": [
+        "Frank Bartkus"
+      ],
       "2024": [
         "JT Marcinkowski"
       ],
@@ -2399,7 +2422,8 @@
       "Roy Damitz": 1940,
       "Steve Powers": 1991,
       "Julius Hjulian": 1935,
-      "Keith Van Eron": 1988
+      "Keith Van Eron": 1988,
+      "Stephen Fuchs": 1988
     },
     "women": {
       "Hope Solo": 2017,
