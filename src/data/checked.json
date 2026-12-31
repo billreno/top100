@@ -1288,7 +1288,6 @@
       "Joe Myshko",
       "Joe Silovsky",
       "John Bryndza",
-      "Phil Newman",
       "Ray Voltz",
       "Stanley Chesney",
       "Steve Rozbora"
@@ -1307,8 +1306,7 @@
       "Ray Voltz",
       "Stan Rogala",
       "Stanley Chesney",
-      "Steve Rozbora",
-      "Walter Romanowicz"
+      "Steve Rozbora"
     ],
     "1941": [
       "Albert Di'Orio",
@@ -1321,7 +1319,6 @@
       "Gil Schuerholz",
       "Joe Silovsky",
       "John Bryndza",
-      "Phil Newman",
       "Ray Voltz",
       "Stan Rogala",
       "Stanley Chesney",
@@ -1330,7 +1327,6 @@
     "1940": [
       "Albert Di'Orio",
       "Archie Strimel",
-      "Bob Yingling",
       "Chuck Tengler",
       "George Davis",
       "Gil Schuerholz",
@@ -2169,9 +2165,9 @@
       "1937": "John Bryndza, Phil Newman, Gene Olaff, Archie Strimel, Stan Rogala",
       "1938": "John Bryndza, Phil Newman, Archie Strimel, Johnny Hamm, Stan Rogala",
       "1939": "Steve Rozbora, Bob Yingling, Frank Benick, Gene Olaff, Charlie Bedogne",
-      "1940": "Walter Romanowicz",
-      "1942": "Bob Burkard",
-      "1943": "Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala",
+      "1940": "Walter Romanowicz, Les Griffith",
+      "1942": "Bob Burkard, Les Griffith",
+      "1943": "Walter Romanowicz, Samuel Gorsline, Tony Almeida, Bob Burkard, Stan Rogala, Les Griffith",
       "1944": "Bob Yingling, Frank Borghi, Daniel Carroll",
       "1945": "Al Jackson",
       "1948": "Phil Newman, Edward McGrath, Roger Pott, Nick Riggio",
@@ -2216,7 +2212,8 @@
       "1961": "Nick Riggio",
       "2012": "Steve Clark",
       "2013": "Bill Hamid",
-      "1998": "Jon Busch"
+      "1998": "Jon Busch",
+      "1941": "Les Griffith"
     },
     "women": {
       "1980": "Terry Perrault, Susan Dempf",
