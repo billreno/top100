@@ -5680,6 +5680,14 @@ _set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola
 # Supersedes earlier 1995 Men overrides.
 _set_men_b2(1995, ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mike Ammann', 'Jeff Causey', 'Jeff Duback', 'Mark Simpson', 'Justin Bryant', 'Bill Andracki', 'Zach Thornton'], ['Kasey Keller', 'Brad Friedel', 'Juergen Sommer', 'Tony Meola', 'Mark Dodd', 'Mark Dougherty', 'Marcus Hahnemann', 'Ian Feuer', 'Mark Simpson', 'Mike Ammann', 'Jeff Duback', 'Justin Bryant', 'Jeff Causey', 'Bill Andracki', 'Tom Liner'])
 
+# 1981 Men (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 1981 Men #1-#15 = Arnie Mausser, Winston DuBose, Alan Mayer, Bob Rigby, Shep Messing, Dragan Radovich, Paul Coffee, Bob Stetler, David Brcic, Gene DuChateau, Gary Allison, Jim Gorsek, Jim May, Tad DeLorm, Bill Mishalow.
+# 1981 Men Consider note: George Taratsides, Scott Manning, Tom Reynolds, Keith Van Eron, P.J. Johns, Peter Arnautoff, Victor Nogueira, Marine Cano, Randy Phillips, Lou Cioffi.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1981):
+# Jim May [28, 'Buffalo Stallions (indoor)']; Tad DeLorm [26, 'Detroit Express']; Bill Mishalow [29, 'Memphis Americans (indoor)'].
+# Supersedes earlier 1981 Men overrides.
+_set_men_b2(1981, ['Arnie Mausser', 'Winston DuBose', 'Alan Mayer', 'Bob Rigby', 'Shep Messing', 'Dragan Radovich', 'Paul Coffee', 'Bob Stetler', 'David Brcic', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'], ['Arnie Mausser', 'Winston DuBose', 'Shep Messing', 'David Brcic', 'Alan Mayer', 'Bob Rigby', 'Paul Coffee', 'Dragan Radovich', 'Bob Stetler', 'Gene DuChateau', 'Gary Allison', 'Jim Gorsek', 'Jim May', 'Tad DeLorm', 'Bill Mishalow'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
