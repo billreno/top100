@@ -5538,6 +5538,28 @@ _set_men_b2(1994,
     ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman', 'Zach Thornton'],
     ['Tony Meola', 'Brad Friedel', 'Juergen Sommer', 'Kasey Keller', 'Mark Dodd', 'Ian Feuer', 'Marcus Hahnemann', 'Zach Thornton', 'Mike Ammann', 'Kyle Krpata', 'Jeff Duback', 'Mark Dougherty', 'Mark Simpson', 'Bill Andracki', 'Mike Littman'])
 
+# 1938 Men (Billy, Dec 31, 2026): final list settled; all 15 cleared (15/15).
+# Final 1938 Men #1-#15 = Ray Voltz, Stanley Chesney, Joe Silovsky, John Bryndza, Phil Newman, Bob Denton, Frank Bartkus, Les Griffith, Gil Schuerholz, George Davis, Steve Rozbora, Frank Benick, Gene Olaff, Walter Romanowicz, Chuck Tengler.
+# 1938 Men Consider note: Roy Damitz, Albert Di'Orio, Archie Strimel, Johnny Hamm, Stan Rogala (kept in checked.json notes -> men -> "1938").
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> year):
+#   John Bryndza 1938 = [21, 'Kearny Scots']
+#   Phil Newman 1938 = [None, 'Brookhattan']
+#   Frank Bartkus 1938 = [22, 'Brooklyn Germans']
+#   Les Griffith 1938 = [24, 'Chicago Maccabees']
+#   George Davis 1938 = [24, 'Kearny Irish']
+#   Steve Rozbora 1938 = [19, 'Prague']
+#   Frank Benick 1938 = [None, 'Castle Shannon*']
+#   Chuck Tengler 1938 = [21, 'Cleveland Slavias']
+# Frank Benick and Phil Newman 1938 ages left blank: unknown.
+# Supersedes earlier 1938 Men overrides.
+_new1938 = ['Ray Voltz', 'Stanley Chesney', 'Joe Silovsky', 'John Bryndza', 'Phil Newman', 'Bob Denton', 'Frank Bartkus', 'Les Griffith', 'Gil Schuerholz', 'George Davis', 'Steve Rozbora', 'Frank Benick', 'Gene Olaff', 'Walter Romanowicz', 'Chuck Tengler']
+_idx1938 = [i for i, r in enumerate(men) if r['year'] == 1938]
+assert _idx1938 == list(range(_idx1938[0], _idx1938[-1] + 1)), _idx1938
+_cur1938 = [men[i]['name'] for i in sorted(_idx1938, key=lambda i: men[i]['rank'])]
+assert _cur1938 in (['Stanley Chesney', 'Gil Schuerholz', 'Joe Silovsky', 'Ray Voltz', 'Bob Denton', 'George Davis', 'Walter Romanowicz', 'Frank Bartkus', "Albert Di'Orio", 'Les Griffith', 'Chuck Tengler', 'Steve Rozbora', 'Frank Benick', 'Gene Olaff'], _new1938), (1938, _cur1938)
+by_year[1938] = [{'year': 1938, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1938)]
+men[_idx1938[0]:_idx1938[-1] + 1] = by_year[1938]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
