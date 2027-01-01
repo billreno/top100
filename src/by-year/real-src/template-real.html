@@ -1663,6 +1663,15 @@ function rrCareerBreakMark(parent, mx, my, yrs, op){
   el("rect", {x: mx + 1, y: my - 4, width: 2.6, height: 8, rx: 0.5, fill: "#ffffff"}, grp);
   return grp;
 }
+function rrOuterMilitary(g, k){
+  var out = [];
+  var m = RR_MILITARY[g] || {};
+  Object.keys(m).forEach(function(y){
+    y = +y;
+    if((y < k.first || y > k.last) && rrIsMilitary(g, k.name, y)) out.push(y);
+  });
+  return out.sort(function(a, b){ return a - b; });
+}
 function rrOuterCareerBreaks(g, k){
   var out = [];
   var m = RR_CAREER_BREAK[g] || {};
@@ -1833,7 +1842,7 @@ function drawRiver(){
   var g = el("g", {"clip-path": "url(#es-topgk-clip)"}, svg);
   var visible = keepers.filter(function(k){
     for(var y = rrStart - 1; y <= end + 1; y++) if(k.ranks[y]) return true;
-    if(k.key === active) return rrOuterCareerBreaks(GENDER, k).some(function(y){ return y >= rrStart && y <= end; });
+    if(k.key === active) return rrOuterCareerBreaks(GENDER, k).concat(rrOuterMilitary(GENDER, k)).some(function(y){ return y >= rrStart && y <= end; });
     return false;
   });
   var ordered = visible.slice().sort(function(a, b){ return (a.key === active) - (b.key === active); });
@@ -1899,6 +1908,21 @@ function drawRiver(){
         el("line", {x1: lx1, y1: ly1, x2: lx2, y2: ly2, stroke: col, "stroke-dasharray": "3 4", "stroke-width": isA ? 2.5 : 1.2, opacity: isA ? 0.9 : (active ? 0.25 : 0.6)}, g);
       }
     }
+    /* Military service before the first ranked year or after the last ranked year (e.g. Ray Voltz, 1944). */
+    if(isA){
+      var outerMil = rrOuterMilitary(GENDER, k);
+      [false, true].forEach(function(after){
+        var ys = outerMil.filter(function(y){ return after ? y > k.last : y < k.first; });
+        if(!ys.length) return;
+        var anchor = after ? k.last : k.first;
+        var far = after ? ys[ys.length - 1] : ys[0];
+        var ay = rrY(k.ranks[anchor]);
+        el("line", {x1: rrX(anchor), y1: ay, x2: rrX(far), y2: ay, stroke: col, "stroke-dasharray": "3 4", "stroke-width": 2.5, opacity: 0.9, "data-military": ys.join(",")}, g);
+        ys.forEach(function(y){
+          if(y >= rrStart && y <= end) rrMilitaryMark(g, rrX(y), ay, [y], 1);
+        });
+      });
+    }
     /* t148u: a career break before the keeper's first ranked year or after the last ranked year (e.g. Tyler Deric, 2018)
        has no ranked year on its far side, so draw a dotted connector from the nearest ranked year to that break year. */
     if(isA){
@@ -1932,7 +1956,7 @@ function drawRiver(){
     if(last){
       var lx = rrX(last[0]), ly = rrY(last[1]), right = lx > W - MR - 110;
       // place the name beyond a trailing career break so it does not cover the badge
-      var tailBrks = last[0] === kk.last ? rrOuterCareerBreaks(GENDER, kk).filter(function(y){ return y > kk.last && y >= rrStart && y <= end; }) : [];
+      var tailBrks = last[0] === kk.last ? rrOuterCareerBreaks(GENDER, kk).concat(rrOuterMilitary(GENDER, kk)).sort(function(a, b){ return a - b; }).filter(function(y){ return y > kk.last && y >= rrStart && y <= end; }) : [];
       if(tailBrks.length && !right){
         lx = rrX(tailBrks[tailBrks.length - 1]);
         if(lx > W - MR - 110){ lx = rrX(last[0]); right = true; }
