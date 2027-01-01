@@ -5743,6 +5743,24 @@ _set_men_b2(1963,
     ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Nick Riggio', 'Don Malinowski', 'Dave Robben', 'Sandy Feher', 'Dave Wilson', 'Stephen Daar', 'Roger Curylo', 'Gary DeLong', 'Dan Bell', 'Victor Gerley'],
     ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Dan Bell', 'Dave Wilson', 'Stephen Daar', 'Dave Robben', 'Roger Curylo', 'Don Malinowski', 'Nick Riggio', 'Sandy Feher', 'Gary DeLong', 'Roger Rupp'])
 
+# 1961 Men (Billy, Jan 1, 2027): final top 15, all 15 cleared (15/15).
+# Final 1961 Men #1-#15 = Helmut Michel, Hank Noga, Juri Kulishenko, Vic Ottoboni, Leroy Franks, Don Malinowski, Uwe Schwart, Bob Burkard, Frank Borghi, Heinz Grett, Stephen Daar, Frank Alameda, Andre Houtkruyer, Norman Knoerlein, John Juenger.
+# Vic Ottoboni enters at #4 from Consider; Coles Hough (was #15) moves to the front of the 1961 Men Consider note, uncleared.
+# 1961 Men Consider note: Coles Hough, Nick Riggio (kept in checked.json notes -> men -> "1961").
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1961):
+#   Vic Ottoboni [27, 'San Francisco Vikings*']; Leroy Franks [25, 'St. Louis Kutis']; Heinz Grett [22, 'NY Hota*'].
+#   Juri Kulishenko, Frank Borghi and Frank Alameda: 1961 team unknown (null).
+# Permanent birth-year corrections (obituary birth dates override site data):
+#   Don Malinowski born Nov. 19, 1928 (2015 obituary); Vic Ottoboni born April 5, 1934 (2014 San Francisco Chronicle obituary).
+#   Every age in age-team.json for these keepers = year minus birth year.
+#   Don Malinowski: 1950=22, 1951=23, 1952=24, 1953=25, 1954=26, 1955=27, 1956=28, 1957=29, 1958=30, 1959=31, 1960=32, 1961=33, 1962=34, 1963=35
+#   Vic Ottoboni: 1955=21, 1956=22, 1957=23, 1958=24, 1959=25, 1960=26, 1961=27
+# Supersedes earlier 1961 Men overrides.
+_set_men_b2(1961,
+    ['Helmut Michel', 'Hank Noga', 'Juri Kulishenko', 'Vic Ottoboni', 'Leroy Franks', 'Don Malinowski', 'Uwe Schwart', 'Bob Burkard', 'Frank Borghi', 'Heinz Grett', 'Stephen Daar', 'Frank Alameda', 'Andre Houtkruyer', 'Norman Knoerlein', 'John Juenger'],
+    ['Helmut Michel', 'Hank Noga', 'Don Malinowski', 'Leroy Franks', 'Juri Kulishenko', 'Bob Burkard', 'Frank Borghi', 'Uwe Schwart', 'Stephen Daar', 'Frank Alameda', 'Heinz Grett', 'Andre Houtkruyer', 'Norman Knoerlein', 'John Juenger', 'Coles Hough'])
+
+
 # 2017 Women (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
 # Final 2017 Women #1-#15 = Alyssa Naeher, Ashlyn Harris, Adrianna Franch, Nicole Barnhart, Jane Campbell, Aubrey Kingsbury, Haley Kopmeyer, Katelyn Rowland, Michelle Betos, Abby Smith, Alyssa Giannetti, Katie Fraine, Brittany Cameron, Britt Eckerstrom, Sammy Jo Prudhomme.
 # Britt Eckerstrom enters at #14; Bryane Heaberlin (was #14) moves to the front of the 2017 Women Consider note, uncleared.
