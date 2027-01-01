@@ -345,6 +345,13 @@ if os.path.exists(_ovr_path):
                 assert _bio, (_o["fullName"], "bio")
                 _blk = _blk[:_bio.start()] + _new + _blk[_bio.start():]
                 _n = 1
+            # Jan 1, 2027: a base card without deceased (e.g. Heinz Grett #237)
+            # gets the field added in its standard slot, directly before hallOfFame.
+            if _n == 0 and _k == "deceased" and not _re.search(r"\n    deceased:", _blk):
+                _hof = _re.search(r"\n    hallOfFame:", _blk)
+                assert _hof, (_o["fullName"], "deceased")
+                _blk = _blk[:_hof.start()] + _new + _blk[_hof.start():]
+                _n = 1
             assert _n == 1, (_o["fullName"], _k)
         s = s[:_start] + _blk + s[_end:]
 
@@ -444,6 +451,20 @@ rep('keepers: ["Svend Engedahl", "Leroy Franks", "Robert Burkhardt"]',
 # Dec 30, 2026 (Billy): an estimated birth year is stored as "1964*" and shown with its asterisk.
 rep("""+ (birthYear) + "</span>")""", """+ (birthYear) + (/\\d{4}\\*\\s*$/.test(String(player.birthDate)) ? '<span title="estimated but not confirmed">*</span>' : '') + "</span>")""")
 
+
+# Jan 1, 2027 (Billy): card #237 is Heinz Grett, not Heine Grett; retain the old spelling as a lookup alias.
+# encyclopedia-overrides.json still identifies the card by its name in the unchanged reference file.
+rep('''    rank: 237,
+    lastName: "Grett",
+    fullName: "Heine Grett",''', '''    rank: 237,
+    lastName: "Grett",
+    fullName: "Heinz Grett",''')
+rep('keepers: ["Gary de Long", "Heine Grett"]',
+    'keepers: ["Gary de Long", "Heinz Grett"]')
+rep('''    "Salomon Fontana": "Sal Fontana"
+''', '''    "Salomon Fontana": "Sal Fontana",
+    "Heine Grett": "Heinz Grett"
+''')
 
 # Dec 31, 2026: reuse the Encyclopedia card renderer inside the Rank River panel.
 if mode == "integrate":
