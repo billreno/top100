@@ -5732,6 +5732,17 @@ _set_men_b2(1973,
     ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Tony DiCicco', 'Dave Jokerst', 'Gary Allison', 'Mickey Cohen', 'Bill Nuttall', 'Orest Banach', 'Frank Tusinski', 'Charles Weisberg', 'George Taratsides', 'Kurt Kuykendall'],
     ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Tony DiCicco', 'Dave Jokerst', 'Mickey Cohen', 'Bill Nuttall', 'Frank Tusinski', 'Kurt Kuykendall', 'George Taratsides', 'Alan Mayer', 'Pete Mannos', 'Gary Allison'])
 
+# 1963 Men (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 1963 Men #1-#15 = Uwe Schwart, Helmut Michel, Hank Noga, Leroy Franks, Heinz Grett, Nick Riggio, Don Malinowski, Dave Robben, Sandy Feher, Dave Wilson, Stephen Daar, Roger Curylo, Gary DeLong, Dan Bell, Victor Gerley.
+# Victor Gerley enters at #15 from Consider; Roger Rupp (was #15) moves to the front of the 1963 Men Consider note, uncleared.
+# 1963 Men Consider note: Roger Rupp, Kevin O'Connell, Paul Freitag, Joe Machnik, Bob Johnson, Walter Kopczuk, Richard Trout, Ken Eklund, Timothy Tarpley, David Meyers, Vic Ottoboni (kept in checked.json notes -> men -> "1963").
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1963):
+#   Victor Gerley [20, 'New York Hungarians']; Leroy Franks [27, 'German Sports Club*']; Dave Wilson age unknown.
+# Supersedes earlier 1963 Men overrides.
+_set_men_b2(1963,
+    ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Nick Riggio', 'Don Malinowski', 'Dave Robben', 'Sandy Feher', 'Dave Wilson', 'Stephen Daar', 'Roger Curylo', 'Gary DeLong', 'Dan Bell', 'Victor Gerley'],
+    ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Dan Bell', 'Dave Wilson', 'Stephen Daar', 'Dave Robben', 'Roger Curylo', 'Don Malinowski', 'Nick Riggio', 'Sandy Feher', 'Gary DeLong', 'Roger Rupp'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
