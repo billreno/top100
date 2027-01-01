@@ -816,7 +816,6 @@
       "Ford Brunner",
       "Gary DeLong",
       "Jim Conley",
-      "Joe Baum",
       "Mario Jelencovich",
       "Mickey Cohen",
       "Mike Ivanow",
@@ -831,7 +830,6 @@
       "Gary DeLong",
       "Joe Machnik",
       "Mike Ivanow",
-      "Orest Banach",
       "Paul Freitag",
       "Sandy Feher",
       "Victor Gerley"
@@ -839,7 +837,6 @@
     "1965": [
       "Dave Robben",
       "Dave Wilson",
-      "Don Brennan",
       "Frank Mangiola",
       "Gary DeLong",
       "Hank Noga",
@@ -867,8 +864,7 @@
       "Sandy Feher",
       "Timothy Tarpley",
       "Uwe Schwart",
-      "Victor Gerley",
-      "Walter Kopczuk"
+      "Victor Gerley"
     ],
     "1963": [
       "Dan Bell",
@@ -882,7 +878,6 @@
       "Leroy Franks",
       "Nick Riggio",
       "Roger Curylo",
-      "Roger Rupp",
       "Sandy Feher",
       "Stephen Daar",
       "Uwe Schwart"
@@ -994,7 +989,6 @@
       "Heinz Grett",
       "Helmut Michel",
       "Leroy Franks",
-      "Roger Curylo",
       "Roger Rupp",
       "Stephen Daar",
       "Ted Breuer",
@@ -1003,7 +997,6 @@
     "1961": [
       "Andre Houtkruyer",
       "Bob Burkard",
-      "Coles Hough",
       "Don Malinowski",
       "Frank Alameda",
       "Frank Borghi",
@@ -2225,11 +2218,11 @@
       "1932": "Johnny Reder, Albert Zintl, Ted Elliott, John Richard Dillon, Earl Perloff, James Stewart, Harold Brindley Jr.",
       "1946": "Gilbert Sitler, Al Schaufelberger, Mort Thau, Tony Almeida, Phil Newman, Steve Wisniewski*, Stanley Chesney, Gene Raboy",
       "1947": "Tony Almeida, Mort Thau, Phil Newman, Nick Riggio, Stanley Chesney, Gene Raboy",
-      "1963": "Kevin O'Connell, Victor Gerley, Paul Freitag, Joe Machnik, Bob Johnson, Walter Kopczuk, Richard Trout, Ken Eklund, Timothy Tarpley, David Meyers",
-      "1964": "Paul Freitag, Joe Machnik, Bob Johnson, Mike Spinello, Charlie Toth, John Garrison, Robert Levering, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo, Volker Bauerle*",
-      "1965": "John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson, Gerald Vredenburgh, Rob Black, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski*",
-      "1966": "Jim Conley, Dave Wilson, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall, Gil Zamora*",
-      "1967": "Dan Bowler, Dave Jokerst, Tony DiCicco, Thomas Allen, Gerald Vredenburgh, Bill Nuttall, Dave Wilson, Ron Mella",
+      "1963": "Kevin O'Connell, Victor Gerley, Paul Freitag, Joe Machnik, Bob Johnson, Walter Kopczuk, Richard Trout, Ken Eklund, Timothy Tarpley, David Meyers, Vic Ottoboni",
+      "1964": "Paul Freitag, Joe Machnik, Bob Johnson, Mike Spinello, Charlie Toth, John Garrison, Robert Levering, Thomas Allen, Gerald Vredenburgh, Kevin O'Connell, Charlie Dedich, Allan Walsh, Dennis Calvo, Volker Bauerle*, Vic Ottoboni",
+      "1965": "John Cotton, Mike Spinello, Mike Ivanow, John Garrison, George Scipione, Ted Isaacson, Gerald Vredenburgh, Rob Black, Jim Conley, Ford Brunner, Dave Jokerst, Orest Banach, Nelson Yableski*, Vic Ottoboni",
+      "1966": "Jim Conley, Dave Wilson, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall, Gil Zamora*, Vic Ottoboni",
+      "1967": "Dan Bowler, Dave Jokerst, Tony DiCicco, Thomas Allen, Gerald Vredenburgh, Bill Nuttall, Dave Wilson, Ron Mella, Vic Ottoboni",
       "1968": "Mickey Cohen, Ford Brunner, Joe Machnik, Horazio Valdez, Don Copple, Dave Wilson",
       "1969": "Bob Rigby, Dave Robben, Joe Right, Don Copple, Horazio Valdez, Dave Wilson",
       "1970": "Don Copple, Dave Robben, Alan Mayer, Horazio Valdez, Dave Wilson, Mickey Cohen, Bob Rigby",
@@ -2240,7 +2233,7 @@
       "1990": "Juergen Sommer, Jamie Swanner, Victor Nogueira, Charles Arndt, Joe Papaleo, David Brcic, P.J. Johns, Scott Manning, Brad Friedel, Marcus Hahnemann",
       "1991": "Charles Arndt, Dale Caya, Jamie Swanner, Jim Gorsek, P.J. Johns, Tony Pierce, Mark Simpson, Warren Lipka, Marcus Hahnemann, Matthew Olson, Hunter Stern",
       "1956": "Ed Adams, Ed Long, Reece Livingston, Helmut Michel, Nick Riggio, Cecil Moore",
-      "1962": "Bob Braghetta, Nick Riggio",
+      "1962": "Bob Braghetta, Nick Riggio, Vic Ottoboni",
       "1999": "Adin Brown",
       "2008": "Chris Seitz",
       "2024": "Patrick Schulte",
@@ -2250,7 +2243,7 @@
       "1958": "Bill Bell*, Joe McNulty*, Nick Riggio",
       "1959": "Joe McNulty*, Nick Riggio",
       "1960": "Nick Riggio",
-      "1961": "Nick Riggio",
+      "1961": "Nick Riggio, Vic Ottoboni",
       "2012": "Steve Clark",
       "2013": "Bill Hamid",
       "1998": "Jon Busch",
@@ -2319,6 +2312,9 @@
       ],
       "2026": [
         "Diego Kochen"
+      ],
+      "1986": [
+        "David Vanole"
       ]
     },
     "women": {
@@ -2426,7 +2422,8 @@
       "Steve Powers": 1991,
       "Julius Hjulian": 1935,
       "Keith Van Eron": 1988,
-      "Stephen Fuchs": 1988
+      "Stephen Fuchs": 1988,
+      "Paul Freitag": 1968
     },
     "women": {
       "Hope Solo": 2017,
@@ -2466,7 +2463,8 @@
       "1944": [
         "Archie Strimel",
         "Phil Newman",
-        "John Bryndza"
+        "John Bryndza",
+        "Ray Voltz"
       ],
       "1945": [
         "Gene Olaff",
