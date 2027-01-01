@@ -8525,7 +8525,8 @@ const players = [
     rank: 107,
     lastName: "Cooper",
     fullName: "Albert Cooper",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/3421d348-9c5f-4184-b816-112579782af1/1924-olympic-rings.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/a385f444-c214-4f71-aa34-cdb744117579/The_Philadelphia_Inquirer_1937_01_25_Page_19.jpg?content-type=image%2Fjpeg",
+    photoSubtitle: "The Philadelphia Inquirer, Jan. 25, 1937, p. 19, \"Trenton Goalie Clears His Rigging\"",
     team: "",
     country: "United States",
     activeYears: "",
@@ -16051,7 +16052,8 @@ const players = [
     rank: 435,
     lastName: "Jelencovich",
     fullName: "Mario Jelencovich",
-    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    photo: "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/80626643-1058-47e7-aef8-1493aee5e0ec/Staten_Island_Advance_1967_10_15_47.jpg?content-type=image%2Fjpeg",
+    photoSubtitle: "Staten Island Advance, Oct. 15, 1967",
     team: "",
     country: "United States",
     activeYears: "",
@@ -16061,10 +16063,10 @@ const players = [
     caps: "",
     wct: "\u2014",
     nationalTeamExperience: "",
-    teams: "Maryland (1967\u20131968)<br>Baltimore Bays (1969)",
+    teams: "Staten Island Community College (1966)<br>Maryland (1967\u20131968)<br>Baltimore Bays (1969)",
     bio: "Mario Jelencovich was the goalkeeper for the University of Maryland in 1967 and 1968. In 1967 he was named a second-team NSCAA All-American, the only goalkeeper on that team, as Maryland went 9\u20132\u20131 and won the Atlantic Coast Conference with a 5\u20130 conference record before losing 4\u20131 at Michigan State in the first round of the NCAA tournament. In 1968 he captained Maryland to a 14\u20130\u20131 record, the ACC championship and a share of the NCAA title after a 2\u20132 final with Michigan State, and he was the first-team All-American goalkeeper. Maryland's athletics department welcomed him back with other members of the 1968 team for a 50th-anniversary reunion in October 2018. After college he played three games in goal for the Baltimore Bays of the North American Soccer League in 1969. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     clippings: [
-      ""
+      {"url": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/877b6e30-8c57-4d2c-be17-32eeec1e3eb3/The_Atlanta_Journal_1968_12_08_164.jpg?content-type=image%2Fjpeg", "subtitle": "\"Michigan State's Tony Keyes kicks goal past Maryland goalie Mario Jelencovich in 2-2 tie\" \u2014 The Atlanta Journal, Dec. 8, 1968"}
     ],
     videos: [
       ""
