@@ -5719,6 +5719,19 @@ assert _cur1937 in (['Ray Voltz', 'Stanley Chesney', 'Gil Schuerholz', 'Joe Silo
 by_year[1937] = [{'year': 1937, 'rank': i + 1, 'name': n} for i, n in enumerate(_new1937)]
 men[_idx1937[0]:_idx1937[-1] + 1] = by_year[1937]
 
+# 1973 Men (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 1973 Men #1-#15 = Bob Rigby, Mike Winter, Mike Ivanow, Norm Wingert, Shep Messing, Tony DiCicco, Dave Jokerst, Gary Allison, Mickey Cohen, Bill Nuttall, Orest Banach, Frank Tusinski, Charles Weisberg, George Taratsides, Kurt Kuykendall.
+# Alan Mayer (was #13) and Pete Mannos (was #14) move to the front of the 1973 Men Consider note, uncleared; Orest Banach comes off Consider.
+# 1973 Men Consider note: Alan Mayer, Pete Mannos, Van Taylor, Chuck Zorumski, Bruce Arena, Jim May, Gene DuChateau, Arnie Mausser, Bill Mishalow, Bob Stetler, Matt Weiss, John Grasser (kept in checked.json notes -> men -> "1973").
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1973):
+#   Orest Banach [25, 'Chicago Ukrainian Lions*']; Charles Weisberg [null, 'Eastern Illinois'] (age unknown);
+#   Mike Ivanow [25, 'Greek Americans'].
+# Charles Weisberg added to encyclopedia-extra.json as rank 581.
+# Supersedes earlier 1973 Men overrides.
+_set_men_b2(1973,
+    ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Tony DiCicco', 'Dave Jokerst', 'Gary Allison', 'Mickey Cohen', 'Bill Nuttall', 'Orest Banach', 'Frank Tusinski', 'Charles Weisberg', 'George Taratsides', 'Kurt Kuykendall'],
+    ['Bob Rigby', 'Mike Winter', 'Mike Ivanow', 'Norm Wingert', 'Shep Messing', 'Tony DiCicco', 'Dave Jokerst', 'Mickey Cohen', 'Bill Nuttall', 'Frank Tusinski', 'Kurt Kuykendall', 'George Taratsides', 'Alan Mayer', 'Pete Mannos', 'Gary Allison'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
