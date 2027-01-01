@@ -5743,6 +5743,19 @@ _set_men_b2(1963,
     ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Nick Riggio', 'Don Malinowski', 'Dave Robben', 'Sandy Feher', 'Dave Wilson', 'Stephen Daar', 'Roger Curylo', 'Gary DeLong', 'Dan Bell', 'Victor Gerley'],
     ['Uwe Schwart', 'Helmut Michel', 'Hank Noga', 'Leroy Franks', 'Heinz Grett', 'Dan Bell', 'Dave Wilson', 'Stephen Daar', 'Dave Robben', 'Roger Curylo', 'Don Malinowski', 'Nick Riggio', 'Sandy Feher', 'Gary DeLong', 'Roger Rupp'])
 
+# 2017 Women (Billy, Dec 31, 2026): final top 15, all 15 cleared (15/15).
+# Final 2017 Women #1-#15 = Alyssa Naeher, Ashlyn Harris, Adrianna Franch, Nicole Barnhart, Jane Campbell, Aubrey Kingsbury, Haley Kopmeyer, Katelyn Rowland, Michelle Betos, Abby Smith, Alyssa Giannetti, Katie Fraine, Brittany Cameron, Britt Eckerstrom, Sammy Jo Prudhomme.
+# Britt Eckerstrom enters at #14; Bryane Heaberlin (was #14) moves to the front of the 2017 Women Consider note, uncleared.
+# 2017 Women Consider note: Bryane Heaberlin, Libby Stout, Didi Haracic, Adelaide Gay, Lindsey Harris, Rebecca Ritchie, Audrey Baldwin, Brett Maron, Megan Dorsey, Kelsey Wys, Christina Dineson, Michele Dalton, Caroline Casey, Cat Parkhill, Ashley Thompson, Megan Kufeld, Emily Armstrong, Emily Boyd (kept in checked.json notes -> women -> "2017").
+# Permanent value for src/by-year/real-src/age-team.json (women -> name -> 2017):
+#   Britt Eckerstrom [24, 'Portland Thorns FC (loan: Newcastle Jets)'].
+# Supersedes earlier 2017 Women overrides.
+_w2017_dec31_prev = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Nicole Barnhart', 'Jane Campbell', 'Aubrey Kingsbury', 'Haley Kopmeyer', 'Katelyn Rowland', 'Michelle Betos', 'Abby Smith', 'Alyssa Giannetti', 'Brittany Cameron', 'Katie Fraine', 'Bryane Heaberlin', 'Sammy Jo Prudhomme']
+_w2017_dec31_new = ['Alyssa Naeher', 'Ashlyn Harris', 'Adrianna Franch', 'Nicole Barnhart', 'Jane Campbell', 'Aubrey Kingsbury', 'Haley Kopmeyer', 'Katelyn Rowland', 'Michelle Betos', 'Abby Smith', 'Alyssa Giannetti', 'Katie Fraine', 'Brittany Cameron', 'Britt Eckerstrom', 'Sammy Jo Prudhomme']
+assert len(_w2017_dec31_new) == 15 and len(set(_w2017_dec31_new)) == 15
+assert [s_[2] for s_ in won_recent[2017]] in (_w2017_dec31_prev, _w2017_dec31_new), won_recent[2017]
+won_recent[2017] = [(None, None, n) for n in _w2017_dec31_new]
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
