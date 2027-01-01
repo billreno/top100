@@ -5774,6 +5774,31 @@ assert len(_w2017_dec31_new) == 15 and len(set(_w2017_dec31_new)) == 15
 assert [s_[2] for s_ in won_recent[2017]] in (_w2017_dec31_prev, _w2017_dec31_new), won_recent[2017]
 won_recent[2017] = [(None, None, n) for n in _w2017_dec31_new]
 
+# 1966 Men (Billy, Jan 1, 2027): final top 15, all 15 cleared (15/15).
+# Final 1966 Men #1-#15 = Victor Gerley, Paul Freitag, Gary DeLong, Mike Ivanow, Orest Banach, Sandy Feher, Dave Robben, Dave Wilson, Joe Machnik, John Garrison, Thomas Allen, Ford Brunner, Joseph Memoli, Joe Baum, Don Brennan.
+# Dave Wilson enters at #8 from Consider; Joseph Memoli enters at #13; Don Brennan enters at #15.
+# Ted Isaacson (was #15), Mickey Cohen (was #14) and Gerald Vredenburgh (was #12) move to the front of the 1966 Men Consider note, uncleared.
+# 1966 Men Consider note: Ted Isaacson, Mickey Cohen, Gerald Vredenburgh, Jim Conley, Dave Jokerst, Rob Black, Mike Spinello, Ron Mella, Bill Nuttall, Gil Zamora*, Vic Ottoboni (kept in checked.json notes -> men -> "1966").
+# John Garrison remains retiredAfter 1966.
+# Permanent values for src/by-year/real-src/age-team.json (men -> name -> 1966):
+#   Paul Freitag [26, 'New York Hota'].
+#   Gary DeLong [24, 'San Francisco Greek American AC'].
+#   Orest Banach [18, 'Chicago Ukrainian Lions / Toronto Roma'].
+#   Sandy Feher [23, 'Long Beach Pirates'].
+#   Dave Robben [24, 'St. Louis Kutis*'].
+#   Dave Wilson [None, 'Philadelphia United German-Hungarians*'].
+#   Joe Machnik [23, 'LIU (coach) / Newark Ukrainian Sitch'].
+#   Thomas Allen [20, 'Buffalo State'].
+#   Ford Brunner [22, 'Akron'].
+#   Joseph Memoli [None, 'Philadelphia Textile'].
+#   Joe Baum [18, 'Michigan State'].
+#   Don Brennan [21, 'Saint Louis University'].
+# Joseph Memoli added to encyclopedia-extra.json as rank 582 (age unknown); John Garrison added as rank 583 (age unknown).
+# Supersedes earlier 1966 Men overrides.
+_set_men_b2(1966,
+    ['Victor Gerley', 'Paul Freitag', 'Gary DeLong', 'Mike Ivanow', 'Orest Banach', 'Sandy Feher', 'Dave Robben', 'Dave Wilson', 'Joe Machnik', 'John Garrison', 'Thomas Allen', 'Ford Brunner', 'Joseph Memoli', 'Joe Baum', 'Don Brennan'],
+    ['Victor Gerley', 'Paul Freitag', 'Gary DeLong', 'Mike Ivanow', 'Sandy Feher', 'Joe Machnik', 'Orest Banach', 'Dave Robben', 'John Garrison', 'Thomas Allen', 'Ford Brunner', 'Gerald Vredenburgh', 'Joe Baum', 'Mickey Cohen', 'Ted Isaacson'])
+
 for y in sorted(won_hist):
     women += [{'year': y, 'rank': i + 1, 'name': n} for i, n in enumerate(won_hist[y])]
 for y in sorted(won_recent):
