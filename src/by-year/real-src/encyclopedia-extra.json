@@ -1068,12 +1068,12 @@
     "country": "United States",
     "activeYears": "",
     "birthDate": "1941",
-    "hometown": "",
+    "hometown": "Grand Rapids, Michigan",
     "hallOfFame": false,
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "Calvin College (1959–1962)",
     "bio": "",
     "clippings": [
       ""
@@ -2876,12 +2876,12 @@
     "country": "United States",
     "activeYears": "",
     "birthDate": "1979",
-    "hometown": "",
+    "hometown": "Spring, Texas",
     "hallOfFame": false,
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "Arizona State (1998–2001)<br>Boston Breakers (2002–2003)",
     "bio": "",
     "clippings": [
       ""
@@ -3582,7 +3582,7 @@
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "Wheaton (1955*–1957)<br>*estimated but not confirmed",
     "bio": "",
     "clippings": [
       ""
@@ -4042,7 +4042,7 @@
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "Pennsylvania (1957–1958)",
     "bio": "",
     "clippings": [
       ""
@@ -5677,7 +5677,7 @@
     "team": "",
     "country": "United States",
     "activeYears": "",
-    "birthDate": "",
+    "birthDate": "1978*",
     "hometown": "Mesa, Arizona",
     "hallOfFame": false,
     "caps": "0",
@@ -6806,6 +6806,30 @@
     "wct": "—",
     "nationalTeamExperience": "",
     "teams": "West Chester (1955*–1957*)<br>*estimated but not confirmed",
+    "bio": "",
+    "clippings": [
+      ""
+    ],
+    "videos": [
+      ""
+    ]
+  },
+  {
+    "rank": 588,
+    "lastName": "Burger",
+    "fullName": "David Burger",
+    "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    "photoSubtitle": "Adelphi varsity soccer, 1960 — 1961 Oracle yearbook, p. 164",
+    "team": "",
+    "country": "United States",
+    "activeYears": "",
+    "birthDate": "",
+    "hometown": "",
+    "hallOfFame": false,
+    "caps": "0",
+    "wct": "—",
+    "nationalTeamExperience": "",
+    "teams": "Ursinus (1955)",
     "bio": "",
     "clippings": [
       ""
