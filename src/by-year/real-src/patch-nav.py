@@ -519,6 +519,11 @@ if mode == "integrate":
     ) + " {"
     rep(old_css, new_css)
 
+# Jan 1, 2027: show Ted Breuer's full Adelphi team photo and the caption names beneath it.
+rep("""  if (player && GK_STACKED_LAYOUT_RANKS[player.rank]) return false;""",
+    """  if (player && GK_STACKED_LAYOUT_RANKS[player.rank]) return false;
+  if (player && String(player.photo || '').endsWith('/photos/ted-breuer-adelphi-varsity-soccer-1960.jpg')) return false;""")
+
 open(dst, "w", encoding="utf-8").write(s)
 print("ok", mode, len(s.encode()))
 
