@@ -100,12 +100,12 @@
     "country": "United States",
     "activeYears": "",
     "birthDate": "1938",
-    "hometown": "",
+    "hometown": "Annapolis, Maryland",
     "hallOfFame": false,
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "Washington College (1952–1953, 1957–1959)",
     "bio": "",
     "clippings": [
       ""
@@ -312,7 +312,7 @@
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "University of Virginia (1987–1990)",
     "bio": "",
     "clippings": [
       ""
@@ -3789,7 +3789,7 @@
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "",
+    "teams": "California (1985–1988)",
     "bio": "",
     "clippings": [
       ""
@@ -5772,7 +5772,7 @@
     "team": "",
     "country": "United States",
     "activeYears": "",
-    "birthDate": "",
+    "birthDate": "1984*",
     "hometown": "Brookfield, Connecticut",
     "hallOfFame": false,
     "caps": "",
@@ -6702,7 +6702,7 @@
     "caps": "",
     "wct": "—",
     "nationalTeamExperience": "",
-    "teams": "Middlebury College (1966)",
+    "teams": "Middlebury College (1965–1966)",
     "bio": "John Garrison was the goalkeeper for Middlebury College in 1966, when he was the only first-team All-American goalkeeper. <p class=\"gk-ai-note\"><em>Written by AI. Please use the <a href=\"https://everybodysoccer.com/contact\">contact page</a> if any of this information is incorrect.</em></p>",
     "clippings": [
       ""
@@ -6737,6 +6737,78 @@
         "url": "https://billreno.github.io/top100/photos/ted-breuer-adelphi-senior-portrait-1963.jpg",
         "subtitle": "Senior portrait — 1963 Oracle yearbook"
       }
+    ],
+    "videos": [
+      ""
+    ]
+  },
+  {
+    "rank": 585,
+    "lastName": "Davins",
+    "fullName": "James Davins",
+    "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    "photoSubtitle": "Adelphi varsity soccer, 1960 — 1961 Oracle yearbook, p. 164",
+    "team": "",
+    "country": "United States",
+    "activeYears": "",
+    "birthDate": "1933",
+    "hometown": "New Haven, Connecticut",
+    "hallOfFame": false,
+    "caps": "0",
+    "wct": "—",
+    "nationalTeamExperience": "",
+    "teams": "University of Bridgeport (1954–1955)",
+    "bio": "",
+    "clippings": [
+      ""
+    ],
+    "videos": [
+      ""
+    ]
+  },
+  {
+    "rank": 586,
+    "lastName": "Newell",
+    "fullName": "Bruce Newell",
+    "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    "photoSubtitle": "Adelphi varsity soccer, 1960 — 1961 Oracle yearbook, p. 164",
+    "team": "",
+    "country": "United States",
+    "activeYears": "",
+    "birthDate": "1932",
+    "hometown": "Alexandria, Virginia",
+    "hallOfFame": false,
+    "caps": "0",
+    "wct": "—",
+    "nationalTeamExperience": "",
+    "teams": "Navy (1953–1954)",
+    "bio": "",
+    "clippings": [
+      ""
+    ],
+    "videos": [
+      ""
+    ]
+  },
+  {
+    "rank": 587,
+    "lastName": "Roznowski",
+    "fullName": "Robert Roznowski",
+    "photo": "https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/9b371c87-db3d-4aef-b756-88d5680393fc/2016-usa-shield-official.png?content-type=image%2Fpng",
+    "photoSubtitle": "Adelphi varsity soccer, 1960 — 1961 Oracle yearbook, p. 164",
+    "team": "",
+    "country": "United States",
+    "activeYears": "",
+    "birthDate": "1936*",
+    "hometown": "Philadelphia, Pennsylvania",
+    "hallOfFame": false,
+    "caps": "0",
+    "wct": "—",
+    "nationalTeamExperience": "",
+    "teams": "West Chester (1955*–1957*)<br>*estimated but not confirmed",
+    "bio": "",
+    "clippings": [
+      ""
     ],
     "videos": [
       ""
